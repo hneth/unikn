@@ -23,12 +23,24 @@ Changes since last release:
 
 - Extend `plot_cube()` function: 
    - Accept a _list_ of color groups (via `x`): Each group is drawn as a point (1 color), line (2 colors), or plane (3+ colors), for direct control over which colors are linked. 
-   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space, sized via `n_boxes` (cube side = 255 / `n_boxes`). Faces show each color's true value by default; `shade = TRUE` adds a subtle 3D effect (keeping the visible face's color faithful). 
+   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space, sized via `n_boxes` (cube side = 255 / `n_boxes`). 
+   Faces show each color's value by default; `shade = TRUE` adds a 3D effect (keeping the visible face's color faithful).  
    - Revise plane outlines: Draw only the outer edges of a plane (no longer the inner diagonals of polygons with 4+ colors), as thin color gradients (or in a solid `col_line`), with a new `lwd_outline` argument (default: 1; 0: no outline), so that `lwd_line` only affects connecting lines.
+
+<!-- next: --> 
     
 - Extend `demopal()` function: 
-   - Add a `"shapes"` plot type, support for several types at once (a vector, or `type = "all"`, arranged in a grid), passing a palette by its name (as a string), a `seed` argument (for reproducible random types), and returning the plotted data invisibly. 
-   - Revise `plot_shapes()`: Arrange colors as auto-sized shapes on a near-square grid, choose the shape symbol (`pch`) and border color (`col_par`), set the color order (`order`: `"keep"`/`"shuffle"`/`"rev"`/custom), and label colors by names, HEX, or RGB values (`labels`), placed below or in each shape (`label_pos`). 
+   - Add a `"shapes"` plot type; 
+   - Support plotting several types at once (a vector, or `type = "all"`, arranged in a grid);   
+   - Support passing a palette by its name (as a string), a `seed` argument (for reproducible randomness), and invisibly returning the plotted data;  
+
+<!-- next: --> 
+   
+- Revise `plot_shapes()` function: 
+   - Arrange colors as auto-sized shapes on a near-square grid; 
+   - Choose the shape symbol (`pch`) and border color (`col_par`);  
+   - Vary color order (`order`: `"keep"`/`"shuffle"`/`"rev"`/custom); 
+   - Label colors by their names, HEX, or RGB values (`labels`), placed below or in each shape (`label_pos`). 
 
 
 <!-- Details:  --> 
@@ -40,7 +52,7 @@ Changes since last release:
     - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle.
     - Several plot types (e.g., `type = "all"`) now start a new page, rather than drawing over the current plot.
 
-- Update examples and documentation.
+- Update documentation and examples.
 
 
 <!-- Development version:  --> 
@@ -442,6 +454,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-11-25.]
+[File `NEWS.md` updated on 2026-11-26.]
 
 <!-- eof. -->
