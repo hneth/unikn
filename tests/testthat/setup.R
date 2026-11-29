@@ -3,6 +3,7 @@
 
 grDevices::pdf(tempfile())
 
-withr::defer(grDevices::dev.off(), teardown_env())
+# Requires withr in Suggests:
+# withr::defer(grDevices::dev.off(), teardown_env())
 
 # eof. 
