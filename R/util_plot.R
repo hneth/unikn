@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn |  2022 12 30
+## spds | uni.kn |  2026 11 29
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -284,6 +284,7 @@ plot_shape <- function(pos_x, pos_y,  # midpoint of shape
     
   }
   
+  
   # Circles: ----- 
   
   if (shape == "circle") {
@@ -445,7 +446,10 @@ layout_y <- function(y_top, y_bot, height_seq, layout_type) {
 
 ## ToDo: ------
 
-# (1) layout_y: Implement 2 special "layout_type"s of "flush" and "even" 
-#               as special cases of numeric y-values (y_dist = 0 and y_dist = constant)
+# - ToDo 1: Is plot_shape() used anywhere? 
+
+# - ToDo 2: layout_y: Implement 2 special "layout_type"s of "flush" and "even" 
+#           as special cases of numeric y-values (y_dist = 0 and y_dist = constant)
+
 
 ## eof. ----------

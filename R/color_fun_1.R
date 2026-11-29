@@ -1,5 +1,5 @@
 ## color_fun_1.R | unikn
-## spds | uni.kn | 2026 11 11
+## spds | uni.kn | 2026 11 29
 ## --------------------------
 
 ## Define color-related functions 
@@ -1310,10 +1310,10 @@ seecol <- function(pal = "unikn_all",  # which palette?
 
 # ToDo next: ---- 
 
-# 1. Consider moving all_colors() to color_fun_2.R (to keep only 2 main functions in this file).
-#
-# 2. Add an option to seecol() to pass the current colors (if not providing multiple palettes) to plot_cube() 
-#   with appropriate parameters (e.g., labels).
+# - ToDo 1: Replace the first argument 'pal' by 'x' in usecol() and seecol() functions
+#           (and deprecate the 'pal' argument).
+
+# - ToDo 2: Consider alternative color swatch functions. 
 
 
 # Other issues: ---- 
