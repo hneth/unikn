@@ -788,18 +788,30 @@ seecol <- function(pal = "unikn_all",  # which palette?
           
           names(pal_tmp)[ix_cp] <- pal_names  # use custom pal_names
           
-        } else { # use default names: 
-          
-          # (a) use pal_nr:
-          # names(pal_tmp)[ix_cp] <- paste0("pal_", which(ix_cp))
-          
-          # (b) use element names of the pal list argument:
-          # list_element_names <- paste0(as.character(substitute(pal)))[-1]
-          list_element_names <- as.character(substitute(pal))[-1]
-          # print(list_element_names)  # 4debugging
-          
-          names(pal_tmp) <- list_element_names  # +++ here now +++ 
-          
+        } else { # derive names for the custom slots (robustly, without producing NAs):
+
+          # (a) prefer the list's own element names, if provided (e.g., list(mypal = ...)):
+          elem_nms <- names(pal)
+
+          # (b) else, for a literal list(...) call, deparse the element expressions:
+          pal_expr <- substitute(pal)
+          if (is.null(elem_nms) && is.call(pal_expr) &&
+              (length(pal_expr) == (length(pal_tmp) + 1L))) {
+            elem_nms <- vapply(as.list(pal_expr)[-1], function(e) paste(deparse(e), collapse = ""), character(1))
+          }
+
+          # (c) else, fall back to generic names (pal_1, pal_2, ...):
+          if (is.null(elem_nms) || (length(elem_nms) != length(pal_tmp))) {
+            elem_nms <- paste0("pal_", seq_along(pal_tmp))
+          }
+
+          # Set ONLY the custom slots (keep other palettes' names);
+          # replace any missing/empty name by a generic one:
+          nm_out <- elem_nms[ix_cp]
+          bad <- is.na(nm_out) | (nm_out == "")
+          if (any(bad)) { nm_out[bad] <- paste0("pal_", which(ix_cp)[bad]) }
+          names(pal_tmp)[ix_cp] <- nm_out
+
         }
       }
     }
