@@ -1,6 +1,6 @@
 ## test-07-seecol.R | unikn
 ## ------------------------
-## ---------------------------
+
 
 # Tests for seecol() ------------------------------------------------------
 
@@ -146,5 +146,6 @@ test_that("seecol(cube = TRUE) falls back to the comparison view for a list", {
     "cube")
   
 })
+
 
 ## eof. ------------------------------------------

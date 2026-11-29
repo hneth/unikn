@@ -11,4 +11,5 @@ test_that("plot_box() runs without error", {
 
 })
 
+
 ## eof. ------------------------------------------

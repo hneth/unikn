@@ -69,4 +69,5 @@ test_that("col_distinct() removes visual duplicate colors", {
 
 })
 
+
 ## eof. ------------------------------------------

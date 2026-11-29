@@ -16,6 +16,7 @@ test_that("plot_axes() returns FALSE only for col_par = NA", {
 })
 
 
+
 # B. plot_exists() ----------
 
 test_that("plot_exists() detects an open graphics device", {
@@ -46,5 +47,6 @@ test_that("layout_y() returns one position per height", {
   expect_type(y, "double")
 
 })
+
 
 ## eof. ------------------------------------------

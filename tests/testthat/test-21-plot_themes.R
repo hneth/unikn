@@ -22,4 +22,5 @@ test_that("the unikn themes are also gg objects (usable with ggplot2)", {
 
 })
 
+
 ## eof. ------------------------------------------

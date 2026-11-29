@@ -36,9 +36,12 @@ test_that("each preferred color matches its palette element", {
 test_that("pal_seeblau is a 5-color data frame with the defined names and values", {
 
   expect_true(is.data.frame(pal_seeblau))
+  
   expect_length(pal_seeblau, 5)
+  
   expect_equal(names(pal_seeblau),
                c("seeblau1", "seeblau2", "seeblau3", "seeblau4", "seeblau5"))
+  
   expect_equal(unname(unlist(pal_seeblau)),
                c("#CCEEF9", "#A6E1F4", "#59C7EB", "#00A9E0", "#008ECE"))
 
@@ -66,7 +69,9 @@ test_that("the base palettes contain only valid colors", {
                pal_karpfenblau, pal_pinky, pal_bordeaux, pal_signal)
 
   for (p in pals) {
+    
     expect_silent(grDevices::col2rgb(unlist(p)))
+    
   }
 
 })
@@ -81,5 +86,6 @@ test_that("all_pals lists existing palette objects", {
   expect_true(all(vapply(all_pals, exists, logical(1))))
 
 })
+
 
 ## eof. ------------------------------------------

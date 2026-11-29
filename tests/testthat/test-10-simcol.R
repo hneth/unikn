@@ -22,4 +22,5 @@ test_that("simcol() finds at least as many colors at a larger tolerance", {
 
 })
 
+
 ## eof. ------------------------------------------

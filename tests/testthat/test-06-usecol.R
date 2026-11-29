@@ -1,6 +1,6 @@
 ## test-06-usecol.R | unikn
 ## ------------------------
-## ---------------------------
+
 
 # Tests for usecol() ------------------------------------------------------
 
@@ -93,6 +93,7 @@ test_that("usecol() accepts a custom vector of colors", {
   x <- usecol(c("red", "blue", "gold"))
 
   expect_length(x, 3)
+  
   expect_silent(grDevices::col2rgb(x))   # all elements are valid colors
 
 })
@@ -103,6 +104,7 @@ test_that("usecol() resolves a single color", {
   x <- usecol("red")
 
   expect_length(x, 1)
+  
   expect_silent(grDevices::col2rgb(x))
 
 })
@@ -125,5 +127,6 @@ test_that("usecol() resolves a palette passed by name (as a string)", {
   expect_length(usecol("pal_seeblau"), length(pal_seeblau))  # "pal_seeblau" -> pal_seeblau
 
 })
+
 
 ## eof. ------------------------------------------

@@ -34,8 +34,10 @@ test_that("demopal(type = 'all') plots every type in a grid", {
   out <- demopal(pal_unikn, type = "all", seed = 1)
 
   expect_type(out, "list")
+  
   expect_length(out, 6)   # bar, curve, mosaic, polygon, scatter, shapes
 
 })
+
 
 ## eof. ------------------------------------------

@@ -7,8 +7,10 @@
 test_that("plot_text() runs without error", {
 
   expect_no_error(plot_text("hi"))
+  
   expect_no_error(plot_text(c("one", "two", "three")))
 
 })
+
 
 ## eof. ------------------------------------------

@@ -38,4 +38,5 @@ test_that("newpal() renames names via pattern / replacement", {
 
 })
 
+
 ## eof. ------------------------------------------

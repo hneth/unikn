@@ -24,4 +24,5 @@ test_that("grepal(ignore_case =) controls case sensitivity", {
 
 })
 
+
 ## eof. ------------------------------------------

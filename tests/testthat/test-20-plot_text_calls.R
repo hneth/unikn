@@ -39,4 +39,5 @@ test_that("heading() runs without error", {
 
 })
 
+
 ## eof. ------------------------------------------

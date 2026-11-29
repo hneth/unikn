@@ -23,4 +23,5 @@ test_that("slide() runs without error", {
 
 })
 
+
 ## eof. ------------------------------------------
