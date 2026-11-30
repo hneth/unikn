@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9005
+## unikn 1.1.0.9006
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -52,20 +52,19 @@ Changes since last release:
 
 ### Details
 
-- Add a test suite (based on **testthat**) covering basic color
-  definitions, key color functions (`usecol`, `seecol`, etc.), `plot_`
-  functions, and internal utilities.
-
+- Add a test suite (based on **testthat**) covering
+  - basic color definitions,
+  - key color functions (`usecol`, `seecol`, etc.),
+  - `plot_` functions, and
+  - internal utilities.
 - Bug fixes to
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md):
-
   - Bound the number of bar categories (in `plot_bar()`) so that a large
-    `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot
+    `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
   - Truncate an over-long auto-generated `pal_name` so that it no longer
-    overflows the plot subtitle.
+    overflows the plot subtitle;
   - Several plot types (e.g., `type = "all"`) now start a new page,
     rather than drawing over the current plot.
-
 - Update documentation and examples.
 
 The current development version of **unikn** is available at
@@ -501,4 +500,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-11-28.\]
+\[File `NEWS.md` updated on 2026-11-30.\]

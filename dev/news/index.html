@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9005</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,18 +38,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0.9005" id="unikn-1109005">unikn 1.1.0.9005<a class="anchor" aria-label="anchor" href="#unikn-1109005"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0.9006" id="unikn-1109006">unikn 1.1.0.9006<a class="anchor" aria-label="anchor" href="#unikn-1109006"></a></h2>
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-11-xx] -->
 <p>This is the development version of <strong>unikn</strong>, available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Log of changes: -->
 <p>Changes since last release:</p>
 <!-- Major changes: -->
 <div class="section level3">
-<h3 id="major-changes-1-1-0-9005">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9005"></a></h3>
+<h3 id="major-changes-1-1-0-9006">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9006"></a></h3>
 <ul><li>none yet</li>
 </ul><!-- Minor changes: --></div>
 <div class="section level3">
-<h3 id="minor-changes-1-1-0-9005">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9005"></a></h3>
+<h3 id="minor-changes-1-1-0-9006">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9006"></a></h3>
 <ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
 <ul><li>Accept a <em>list</em> of color groups (via <code>x</code>): Each group is drawn as a point (1 color), line (2 colors), or plane (3+ colors), for direct control over which colors are linked.</li>
 <li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space, sized via <code>n_boxes</code> (cube side = 255 / <code>n_boxes</code>). Faces show each color’s value by default; <code>shade = TRUE</code> adds a 3D effect (keeping the visible face’s color faithful).<br></li>
@@ -68,15 +68,20 @@
 </ul></li>
 </ul><!-- Details:  --></div>
 <div class="section level3">
-<h3 id="details-1-1-0-9005">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9005"></a></h3>
-<ul><li><p>Add a test suite (based on <strong>testthat</strong>) covering basic color definitions, key color functions (<code>usecol</code>, <code>seecol</code>, etc.), <code>plot_</code> functions, and internal utilities.</p></li>
+<h3 id="details-1-1-0-9006">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9006"></a></h3>
+<ul><li>Add a test suite (based on <strong>testthat</strong>) covering
+<ul><li>basic color definitions,</li>
+<li>key color functions (<code>usecol</code>, <code>seecol</code>, etc.),</li>
 <li>
-<p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
-<ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot</li>
-<li>Truncate an over-long auto-generated <code>pal_name</code> so that it no longer overflows the plot subtitle.</li>
+<code>plot_</code> functions, and</li>
+<li>internal utilities.</li>
+</ul></li>
+<li>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:
+<ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
+<li>Truncate an over-long auto-generated <code>pal_name</code> so that it no longer overflows the plot subtitle;</li>
 <li>Several plot types (e.g., <code>type = "all"</code>) now start a new page, rather than drawing over the current plot.</li>
 </ul></li>
-<li><p>Update documentation and examples.</p></li>
+<li>Update documentation and examples.</li>
 </ul><!-- Development version:  --><p>The current development version of <strong>unikn</strong> is available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Published versions: -->
 <hr></div>
@@ -336,7 +341,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-11-28.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-11-30.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
