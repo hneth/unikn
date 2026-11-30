@@ -1,9 +1,17 @@
-# Route all plotting to a throwaway device during tests
-# (seecol()/usecol() draw to the current device; this avoids creating Rplots.pdf):
+# setup.R
+# 2026 11 30
+# ----------
 
+# Goal: Route all plotting to a throwaway device during tests
+#       (seecol()/usecol() draw to the current device; this avoids creating Rplots.pdf):
+
+
+# Route plotting to the temp device, so no stray Rplots.pdf is created: 
 grDevices::pdf(tempfile())
 
-# Requires withr in Suggests:
+# Using defer() would require withr in Suggests:
 # withr::defer(grDevices::dev.off(), teardown_env())
 
+
+# ----------
 # eof. 
