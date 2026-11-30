@@ -1,3 +1,9 @@
+## _pkgdown.yml | unikn
+## spds, uni.kn | 2026 11 30
+## -------------------------
+
+## site info: ------
+
 title: unikn
 url: https://hneth.github.io/unikn/
 
@@ -9,15 +15,19 @@ authors:
   SPDS:
     href: https://www.spds.uni-konstanz.de/
 
+
 development:
-  mode: devel  # release | devel
+  mode: devel  # devel | release
 
 template:
   bootstrap: 5
-  bootswatch: spacelab  # lumen | spacelab
+  bootswatch: lumen  # lumen | spacelab
 
 toc:
   depth: 3
+  
+
+## navigation menu: ------
 
 navbar:
   title: unikn
@@ -44,6 +54,9 @@ navbar:
   - icon: fa-github
     href: https://hneth.github.io/unikn/
     aria-label: View source code on GitHub
+
+
+## reference: ------
 
 reference:
 - title: Colors and color palettes
@@ -91,6 +104,9 @@ reference:
   desc: Other utility functions.
   contents: unikn.guide
 
+
+## figure settings: ------
+
 figures:
   dev: grDevices::png
   dpi: 96
@@ -101,4 +117,4 @@ figures:
   fig.asp: 0.85
   fig.retina: 2
 
-# eof. 
+## eof. ------
