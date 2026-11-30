@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9005
+# unikn 1.1.0.9006
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-11-xx] --> 
 
@@ -47,12 +47,16 @@ Changes since last release:
 
 ## Details 
 
-- Add a test suite (based on **testthat**) covering basic color definitions, key color functions (`usecol`, `seecol`, etc.), `plot_` functions, and internal utilities.
+- Add a test suite (based on **testthat**) covering 
+    - basic color definitions, 
+    - key color functions (`usecol`, `seecol`, etc.), 
+    - `plot_` functions, and 
+    - internal utilities.
 
 - Bug fixes to `demopal()`: 
-    - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot
-    - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle.
-    - Several plot types (e.g., `type = "all"`) now start a new page, rather than drawing over the current plot.
+    - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
+    - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle; 
+    - Several plot types (e.g., `type = "all"`) now start a new page, rather than drawing over the current plot. 
 
 - Update documentation and examples.
 
@@ -456,6 +460,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-11-28.]
+[File `NEWS.md` updated on 2026-11-30.]
 
 <!-- eof. -->
