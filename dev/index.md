@@ -772,4 +772,4 @@ remain with their original creators:
 
 ------------------------------------------------------------------------
 
-\[File `README.md` updated on 2026-11-30.\]
+\[File `README.md` updated on 2026-12-01.\]
