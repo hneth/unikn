@@ -358,7 +358,7 @@ plot_cube("tomato")                        # a single color
 plot_cube(c("red", "green", "blue"))       # primary RGB colors
 plot_cube(c("black", "grey50", "white"))   # grey diagonal
 
-# Using unikn colors:
+# Showing color palettes:
 plot_cube(pal_unikn)       # a bi-polar color palette
 plot_cube(pal_unikn_pref)  # a categorical color palette
 
@@ -376,11 +376,11 @@ plot_cube(col_4, labels = c("names", "hex", "rgb"))  # all 3 types
 plot_cube(col_4, labels = "no")                      # no labels
 
 # Connecting points by lines (type = "l" or "b"):
-plot_cube(c("grey", "white"), type = "l")          # line (grey diagonal)
+plot_cube(c("black", "white"), type = "l")          # line (grey diagonal)
 plot_cube(c("red", "blue"), type = "b")            # line with points (red-blue gradient)
 
 # Changing the viewing angle:
-plot_cube(pal_unikn, theta = 30, phi = 25)
+plot_cube(pal_unikn, theta = 40, phi = 40)
 
 # With >2 colors: All pairs, disjoint pairs, or a connecting path (default):
 plot_cube(col_4, type = "l", line_connect = "all")       # all pairs

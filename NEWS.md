@@ -1,7 +1,7 @@
 
 # unikn 1.1.0.9006
 
-<!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-11-xx] --> 
+<!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
 This is the development version of **unikn**, available at <https://github.com/hneth/unikn/>. 
 
@@ -460,6 +460,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-11-30.]
+[File `NEWS.md` updated on 2026-12-01.]
 
 <!-- eof. -->
