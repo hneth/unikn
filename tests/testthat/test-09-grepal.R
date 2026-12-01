@@ -6,7 +6,7 @@
 
 test_that("grepal() returns valid colors whose names match the pattern", {
 
-  g <- grepal("blue", plot = FALSE)
+  g <- grepal("green", plot = FALSE)
 
   expect_type(g, "character")
   expect_gt(length(g), 0)
