@@ -41,7 +41,8 @@ test_that("plot_col() / plot_grid() / plot_mar() run without error", {
 
 test_that("layout_y() returns one position per height", {
 
-  y <- layout_y(y_top = 1, y_bot = 0, height_seq = c(1, 1, 1), layout_type = "even")
+  expect_message(y <- layout_y(y_top = 1, y_bot = 0, height_seq = c(1, 1, 1), layout_type = "even"),
+                 "Minimum y of layout")
 
   expect_length(y, 3)
   expect_type(y, "double")

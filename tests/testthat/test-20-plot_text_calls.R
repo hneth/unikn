@@ -26,7 +26,9 @@ test_that("uline() runs without error", {
 
 test_that("post() runs without error", {
 
-  expect_no_error(post("hi"))
+  expect_no_error(post("hello", new_plot = "xbox")) # create new xbox
+  
+  expect_no_error(post("world!", y = .50, new_plot = "none"))  # add to same xbox
 
 })
 
@@ -35,8 +37,15 @@ test_that("post() runs without error", {
 
 test_that("heading() runs without error", {
 
-  expect_no_error(heading(c("Line 1", "Line 2", "Line 3")))
+  expect_no_error(heading(c("Line 01", "Line 2", "Line 003"))) # no step-wise titles
 
+})
+
+
+test_that("heading() provides a message for step-wise titles", {
+  
+  expect_message(heading(c("Line 1", "Line 02", "Line 003")), "Step-wise titles are discouraged")
+  
 })
 
 

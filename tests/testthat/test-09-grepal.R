@@ -6,7 +6,7 @@
 
 test_that("grepal() returns valid colors whose names match the pattern", {
 
-  g <- grepal("green", plot = FALSE)
+  expect_message(g <- grepal("green", plot = FALSE), "Searching the")
 
   expect_type(g, "character")
   expect_gt(length(g), 0)
@@ -17,8 +17,8 @@ test_that("grepal() returns valid colors whose names match the pattern", {
 
 test_that("grepal(ignore_case =) controls case sensitivity", {
 
-  n_any  <- length(grepal("BLUE", ignore_case = TRUE,  plot = FALSE))
-  n_case <- length(grepal("BLUE", ignore_case = FALSE, plot = FALSE))
+  expect_message(n_any  <- length(grepal("BLUE", ignore_case = TRUE,  plot = FALSE)), "Searching the")
+  expect_message(n_case <- length(grepal("BLUE", ignore_case = FALSE, plot = FALSE)), "Searching the")
 
   expect_gt(n_any, n_case)   # case-insensitive matches more
 
