@@ -460,6 +460,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-01.]
+[File `NEWS.md` updated on 2026-12-02.]
 
 <!-- eof. -->
