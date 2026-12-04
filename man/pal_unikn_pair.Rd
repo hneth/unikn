@@ -17,9 +17,9 @@ See \url{https://www.uni-konstanz.de/en/university/news-and-media/create-online-
 \examples{
 pal_unikn_pair
 dim(pal_unikn_pair)  # 1 16
-pal_unikn_pair[1]    # color "karpfenblau4" by position
-pal_unikn_pair[[1]]  # color value by position: #3E5496"
-pal_unikn_pair["karpfenblau4"]  # color value by name
+pal_unikn_pair[1]    # color "seeblau5" by position
+pal_unikn_pair[[1]]  # color value by position: "#008ECE"
+pal_unikn_pair["pinky4"]  # color value by name
 
 # Viewing/using color palette:
 seecol(pal_unikn_pair)
