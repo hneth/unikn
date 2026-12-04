@@ -9,8 +9,6 @@ status](https://www.r-pkg.org/badges/version/unikn)](https://CRAN.R-project.org/
 [![Downloads/month](https://cranlogs.r-pkg.org/badges/unikn?color=%2200a9e0%22)](https://www.r-pkg.org/pkg/unikn)
 [![Total
 downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn)](https://www.r-pkg.org/pkg/unikn)
-[![Codecov test
-coverage](https://codecov.io/gh/hneth/unikn/graph/badge.svg)](https://app.codecov.io/gh/hneth/unikn)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7096191.svg)](https://doi.org/10.5281/zenodo.7096191)
 <!-- Devel badges end. -->
 
@@ -31,7 +29,6 @@ coverage](https://codecov.io/gh/hneth/unikn/graph/badge.svg)](https://app.codeco
 [![Downloads/month](https://cranlogs.r-pkg.org/badges/unikn?color="00a9e0")](https://www.r-pkg.org/pkg/unikn)
 [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn?color="e0607e")](https://www.r-pkg.org/pkg/unikn)
 [![Rdoc](https://www.rdocumentation.org/badges/version/unikn/)](https://www.rdocumentation.org/packages/unikn/)
-[![Codecov test coverage](https://codecov.io/gh/hneth/unikn/graph/badge.svg)](https://app.codecov.io/gh/hneth/unikn)
 -->
 
 # unikn 1.1.0.9006 <img src = "./logo.png" align = "right" alt = "unikn" width = "160" />

@@ -36,7 +36,6 @@ url_unicol_github <- "https://github.com/hneth/unicol"
 [![R-CMD-check](https://github.com/hneth/unikn/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/hneth/unikn/actions/workflows/check-standard.yaml)
 [![Downloads/month](https://cranlogs.r-pkg.org/badges/unikn?color="00a9e0")](https://www.r-pkg.org/pkg/unikn)
 [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn)](https://www.r-pkg.org/pkg/unikn)
-[![Codecov test coverage](https://codecov.io/gh/hneth/unikn/graph/badge.svg)](https://app.codecov.io/gh/hneth/unikn)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.7096191.svg)](https://doi.org/10.5281/zenodo.7096191)
 <!-- Devel badges end. -->
 
@@ -53,7 +52,6 @@ url_unicol_github <- "https://github.com/hneth/unicol"
 [![Downloads/month](https://cranlogs.r-pkg.org/badges/unikn?color="00a9e0")](https://www.r-pkg.org/pkg/unikn)
 [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn?color="e0607e")](https://www.r-pkg.org/pkg/unikn)
 [![Rdoc](https://www.rdocumentation.org/badges/version/unikn/)](https://www.rdocumentation.org/packages/unikn/)
-[![Codecov test coverage](https://codecov.io/gh/hneth/unikn/graph/badge.svg)](https://app.codecov.io/gh/hneth/unikn)
 -->
 
 
