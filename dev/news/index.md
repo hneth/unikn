@@ -50,21 +50,60 @@ Changes since last release:
   - Label colors by their names, HEX, or RGB values (`labels`), placed
     below or in each shape (`label_pos`).
 
+&nbsp;
+
+- Re-order the `pal_unikn_pair` palette:
+  - definition now starts with the seeblau and pinky pairs (followed by
+    petrol, bordeaux, seegruen, peach, karpfenblau, and grau);
+  - [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
+    selects its first `n` colors (rather than using a separate,
+    hard-coded order), so that
+    [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
+    and
+    [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+    match the palette’s definition;
+  - The colors returned by
+    [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
+    and shown by
+    [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+    are unchanged, but positional access (e.g., `pal_unikn_pair[[1]]`)
+    now yields different colors.
+
 ### Details
 
 - Add a test suite (based on **testthat**) covering
+
   - basic color definitions,
   - key color functions (`usecol`, `seecol`, etc.),
   - `plot_` functions, and
   - internal utilities.
+
 - Bug fixes to
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md):
+
   - Bound the number of bar categories (in `plot_bar()`) so that a large
     `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
   - Truncate an over-long auto-generated `pal_name` so that it no longer
     overflows the plot subtitle;
   - Several plot types (e.g., `type = "all"`) now start a new page,
     rather than drawing over the current plot.
+
+- Bug fix to `plot_text()` (and thus
+  [`mark()`](https://hneth.github.io/unikn/dev/reference/mark.md) and
+  [`post()`](https://hneth.github.io/unikn/dev/reference/post.md)):
+  Marking 3 or more labels with a numeric or `"left"` `x_layout` no
+  longer throws an error (in R 4.3+).
+
+- Bug fixes to
+  [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md):
+
+  - Recognize reversed pre-defined palettes (e.g.,
+    `usecol(rev(pal_seeblau), n = 2)`), so that they yield the reversed
+    selection of `n` colors (rather than interpolating between their end
+    colors);  
+  - Name the actual input when a palette or color does not exist (rather
+    than reporting `Input "pal" does not exist`).
+
 - Update documentation and examples.
 
 The current development version of **unikn** is available at
@@ -500,4 +539,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-02.\]
+\[File `NEWS.md` updated on 2026-12-04.\]

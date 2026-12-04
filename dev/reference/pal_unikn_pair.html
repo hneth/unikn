@@ -85,20 +85,20 @@ as a data frame containing 16 colors (in 8 pairs).</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">pal_unikn_pair</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   karpfenblau4 karpfenblau2 seeblau5 seeblau3 petrol4 petrol2 seegruen4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      #3E5496      #8290BB  #008ECE  #59C7EB #077187 #6AAAB7   #0A9086</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   seegruen2 bordeaux4 bordeaux2  pinky4  pinky2  peach4  peach2   grau2   grau1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   #54BFB7   #8E2043   #BC7A8F #E0607E #ECA0B2 #FEA090 #FECFC7 #B8BCC1 #E1E2E5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seeblau5 seeblau3  pinky4  pinky2 petrol4 petrol2 bordeaux4 bordeaux2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  #008ECE  #59C7EB #E0607E #ECA0B2 #077187 #6AAAB7   #8E2043   #BC7A8F</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seegruen4 seegruen2  peach4  peach2 karpfenblau4 karpfenblau2   grau2   grau1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   #0A9086   #54BFB7 #FEA090 #FECFC7      #3E5496      #8290BB #B8BCC1 #E1E2E5</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">pal_unikn_pair</span><span class="op">)</span>  <span class="co"># 1 16</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  1 16</span>
-<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>    <span class="co"># color "karpfenblau4" by position</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   karpfenblau4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      #3E5496</span>
-<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>  <span class="co"># color value by position: #3E5496"</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "#3E5496"</span>
-<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[</span><span class="st">"karpfenblau4"</span><span class="op">]</span>  <span class="co"># color value by name</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   karpfenblau4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      #3E5496</span>
+<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>    <span class="co"># color "seeblau5" by position</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   seeblau5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  #008ECE</span>
+<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>  <span class="co"># color value by position: "#008ECE"</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "#008ECE"</span>
+<span class="r-in"><span><span class="va">pal_unikn_pair</span><span class="op">[</span><span class="st">"pinky4"</span><span class="op">]</span>  <span class="co"># color value by name</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    pinky4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 #E0607E</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Viewing/using color palette:</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="seecol.html">seecol</a></span><span class="op">(</span><span class="va">pal_unikn_pair</span><span class="op">)</span></span></span>

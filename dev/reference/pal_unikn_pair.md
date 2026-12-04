@@ -50,20 +50,20 @@ Other color palettes:
 
 ``` r
 pal_unikn_pair
-#>   karpfenblau4 karpfenblau2 seeblau5 seeblau3 petrol4 petrol2 seegruen4
-#> 1      #3E5496      #8290BB  #008ECE  #59C7EB #077187 #6AAAB7   #0A9086
-#>   seegruen2 bordeaux4 bordeaux2  pinky4  pinky2  peach4  peach2   grau2   grau1
-#> 1   #54BFB7   #8E2043   #BC7A8F #E0607E #ECA0B2 #FEA090 #FECFC7 #B8BCC1 #E1E2E5
+#>   seeblau5 seeblau3  pinky4  pinky2 petrol4 petrol2 bordeaux4 bordeaux2
+#> 1  #008ECE  #59C7EB #E0607E #ECA0B2 #077187 #6AAAB7   #8E2043   #BC7A8F
+#>   seegruen4 seegruen2  peach4  peach2 karpfenblau4 karpfenblau2   grau2   grau1
+#> 1   #0A9086   #54BFB7 #FEA090 #FECFC7      #3E5496      #8290BB #B8BCC1 #E1E2E5
 dim(pal_unikn_pair)  # 1 16
 #> [1]  1 16
-pal_unikn_pair[1]    # color "karpfenblau4" by position
-#>   karpfenblau4
-#> 1      #3E5496
-pal_unikn_pair[[1]]  # color value by position: #3E5496"
-#> [1] "#3E5496"
-pal_unikn_pair["karpfenblau4"]  # color value by name
-#>   karpfenblau4
-#> 1      #3E5496
+pal_unikn_pair[1]    # color "seeblau5" by position
+#>   seeblau5
+#> 1  #008ECE
+pal_unikn_pair[[1]]  # color value by position: "#008ECE"
+#> [1] "#008ECE"
+pal_unikn_pair["pinky4"]  # color value by name
+#>    pinky4
+#> 1 #E0607E
 
 # Viewing/using color palette:
 seecol(pal_unikn_pair)
