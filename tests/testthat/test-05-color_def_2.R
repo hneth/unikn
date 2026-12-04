@@ -50,4 +50,11 @@ test_that("pal_unikn includes the defined white and black poles", {
 
 })
 
+test_that("pal_unikn_pair starts with the seeblau and pinky pairs", {
+
+  expect_equal(names(pal_unikn_pair)[1:4], c("seeblau5", "seeblau3", "pinky4", "pinky2"))
+
+})
+
+
 ## eof. ------------------------------------------

@@ -148,4 +148,147 @@ test_that("seecol(cube = TRUE) falls back to the comparison view for a list", {
 })
 
 
+# D. Palette keywords ----------
+
+test_that("seecol() shows a list of palettes for every keyword", {
+
+  keys <- c("all", "all_unikn", "unikn_all",
+            "basic", "unikn_basic", "basic_unikn",
+            "pair", "all_pair", "pair_all",
+            "pref", "pref_all", "all_pref",
+            "grad", "grad_all", "all_grad")
+
+  for (k in keys) {
+    x <- seecol(k)
+    expect_type(x, "list")
+    expect_gt(length(x), 1)
+  }
+
+  # Keywords with n and alpha (which are added to the main title):
+  expect_length(seecol("grad", n = 3)[[1]], 3)
+  expect_true(all(grepl("^#[0-9A-Fa-f]{8}$", seecol("basic", alpha = .5)[[1]])))
+  expect_no_error(seecol("pair", n = 3, alpha = .5))
+
+})
+
+
+test_that("seecol('add') uses 'all' instead (with a message)", {
+
+  expect_message(x <- seecol("add"), "deprecated")
+  expect_equal(length(x), length(seecol("all")))
+
+})
+
+
+test_that("get_pal_key() handles all keywords and rejects invalid ones", {
+
+  for (k in c("all", "unikn_all", "basic", "pair", "pref", "grad")) {
+    expect_type(get_pal_key(k), "list")
+  }
+
+  expect_type(get_pal_key("grad", n = 3, alpha = .5), "list")
+  expect_error(get_pal_key("no_such_key"), "Invalid keyword")
+  expect_error(get_pal_key("add"), "No color palettes found")  # (no added palettes)
+
+})
+
+
+# E. Argument checks and messages ----------
+
+test_that("seecol(title =) is deprecated in favor of main", {
+
+  # (title silently replaces a missing main; a message only appears when both are set)
+  expect_no_error(seecol(pal_seeblau, title = "Old title"))
+  expect_message(seecol(pal_seeblau, main = "Main", title = "Old title"), "deprecated")
+
+})
+
+
+test_that("seecol() rejects invalid hex and rgb values", {
+
+  expect_error(seecol(pal_seeblau, hex = "yes"), "hex")
+  expect_error(seecol(pal_seeblau, rgb = "yes"), "rgb")
+
+})
+
+
+test_that("seecol() corrects the interplay of col_brd and lwd_brd", {
+
+  expect_message(seecol(pal_seeblau, lwd_brd = 0),           "lwd_brd <= 0")
+  expect_message(seecol(pal_seeblau, col_brd = "black"),     "requires lwd_brd")
+  expect_message(seecol(pal_seeblau, lwd_brd = 2),           "requires col_brd")
+  expect_no_message(seecol(pal_seeblau, col_brd = "black", lwd_brd = 2))
+
+})
+
+
+test_that("seecol() uses custom pal_names for single and several palettes", {
+
+  expect_no_error(seecol(c("red", "gold", "blue"), pal_names = c("a", "b", "c")))
+
+  y <- seecol(list(pal_seeblau, pal_pinky), pal_names = c("blue", "pink"))
+  expect_equal(names(y), c("blue", "pink"))
+
+})
+
+
+test_that("seecol() handles display options (hex, rgb, n, main, sub, mar_note)", {
+
+  expect_no_error(seecol(pal_unikn, hex = TRUE, rgb = TRUE))
+  expect_no_error(seecol(pal_unikn, hex = FALSE, rgb = FALSE))
+  expect_no_error(seecol(pal_seeblau, n = 15))   # many colors: thinned indices
+  expect_no_error(seecol(pal_seeblau, n = 25, hex = TRUE, rgb = TRUE))
+  expect_no_error(seecol(pal_seeblau, main = "Main", sub = "Sub", mar_note = "Note"))
+  expect_no_error(seecol(list(pal_seeblau, usecol(pal_pinky, n = 12)), sub = "Sub"))
+  expect_no_error(seecol(list(pal_seeblau, pal_pinky), scale_x = TRUE))
+
+})
+
+
+test_that("seecol(cube = TRUE) passes hex and rgb labels to plot_cube()", {
+
+  expect_no_error(seecol(pal_seeblau, cube = TRUE, hex = TRUE, rgb = TRUE))
+
+})
+
+
+# F. Targeted tests (for otherwise missed branches) ----------
+
+test_that("seecol(cube = list(...)) passes arguments on to plot_cube()", {
+
+  expect_message(seecol(pal_seeblau, cube = list(type = "plane", lwd_outline = 2)),
+                 "non-planar")  # (5 colors span a polygon that may be non-planar)
+  expect_no_error(seecol(pal_seeblau, cube = list(labels = "hex", main = "Custom")))
+
+})
+
+
+test_that("seecol() thins the color indices when comparing many colors", {
+
+  expect_no_error(seecol(list(pal_seeblau, usecol(pal_seeblau, n = 80))))
+
+})
+
+
+test_that("seecol() names a custom palette slot by pal_names or by its position", {
+
+  x <- seecol(list(pal_seeblau, c("red", "blue")), pal_names = "mine")  # 1 name for 1 custom slot
+  expect_equal(names(x), c("pal_seeblau", "mine"))
+
+  y <- seecol(list(a = pal_seeblau, c("red", "blue")))  # an empty list name
+  expect_false(any(is.na(names(y)) | names(y) == ""))
+
+})
+
+
+test_that("seecol() uses the current col.sub for its margin note", {
+
+  op <- par(col.sub = "red")
+  on.exit(par(op))
+
+  expect_no_error(seecol(pal_seeblau, mar_note = "A note"))
+
+})
+
+
 ## eof. ------------------------------------------

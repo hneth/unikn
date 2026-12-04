@@ -70,4 +70,78 @@ test_that("col_distinct() removes visual duplicate colors", {
 })
 
 
+# Targeted tests (for otherwise missed branches) --------------------------
+
+test_that("col2hex(use_alpha = TRUE) keeps or sets alpha values", {
+
+  expect_equal(col2hex("red", use_alpha = TRUE), "#FF0000FF")             # alpha of col
+  expect_equal(col2hex("#FF000080", use_alpha = TRUE), "#FF000080")
+  expect_equal(col2hex("red", alpha = .5, use_alpha = TRUE), "#FF00007F") # alpha provided (127/255)
+
+})
+
+
+test_that("is_col_pal() returns FALSE for objects that are neither vectors nor lists", {
+
+  expect_false(is_col_pal(matrix("red")))
+
+})
+
+
+test_that("col_distance() recycles the shorter color vector", {
+
+  d <- col_distance("red", c("red", "blue"))   # extend col_1
+  expect_equal(ncol(as.matrix(d)), 2)
+  expect_equal(unname(as.matrix(d)[, 1]), c(0, 0, 0))
+
+})
+
+
+test_that("col_distinct() rejects non-colors and can consider alpha values", {
+
+  expect_error(col_distinct(c("red", "no_such_color")), "non-colors")
+
+  x <- c("red", "#FF000080", "red")
+  expect_length(col_distinct(x), 1)                    # same HEX (ignoring alpha)
+  expect_length(col_distinct(x, use_alpha = TRUE), 2)  # alpha distinguishes
+
+})
+
+
+# Note: parse_pal() reads its input from the calling function's 'pal' argument,
+#       so it is tested via usecol() and seecol() (as used in the package):
+
+test_that("parse_pal() resolves palette names (with and without 'pal_') and colors", {
+
+  expect_equal(usecol("seeblau"), usecol(pal_seeblau))
+  expect_length(usecol(c("seeblau", "red")), length(pal_seeblau) + 1)
+  expect_length(seecol(c("pal_seeblau", "red")), length(pal_seeblau) + 1)
+
+})
+
+
+test_that("parse_pal() applies functions inside palette strings", {
+
+  x <- usecol(c("rev(seeblau)", "pinky"))
+  expect_equal(x[1:5], rev(usecol(pal_seeblau)), ignore_attr = TRUE)
+
+})
+
+
+test_that("parse_pal() reports inputs that do not exist", {
+
+  expect_error(seecol(c("nonsense", "red")), "Input \"nonsense\" does not exist")
+  expect_error(seecol(c("nonsense_1", "nonsense_2")), "Inputs .* do not exist")
+
+})
+
+
+test_that("parse_pal() works when called from the global environment", {
+
+  x <- eval(as.call(list(parse_pal, "seeblau")), envir = globalenv())
+  expect_equal(unname(unlist(x)), unname(unlist(pal_seeblau)))
+
+})
+
+
 ## eof. ------------------------------------------

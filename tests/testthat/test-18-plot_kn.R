@@ -13,4 +13,12 @@ test_that("plot_kn() runs without error", {
 })
 
 
+test_that("plot_kn() runs with axes and without parts", {
+
+  expect_no_error(plot_kn(axes = TRUE))
+  expect_no_error(plot_kn(city = FALSE, univ = FALSE))
+
+})
+
+
 ## eof. ------------------------------------------

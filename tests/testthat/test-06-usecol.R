@@ -129,4 +129,89 @@ test_that("usecol() resolves a palette passed by name (as a string)", {
 })
 
 
+# G. Selecting n colors from pre-defined palettes ----------
+
+is_hex <- function(x) all(grepl("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$", x))
+
+test_that("usecol(n =) selects n valid colors from every pre-defined palette", {
+
+  for (nm in all_pals) {
+
+    pal <- get(nm)
+
+    for (k in seq_along(pal)) {
+      x <- usecol(pal, n = k)
+      expect_length(x, k)
+      expect_true(is_hex(x), label = paste0(nm, ", n = ", k))
+    }
+  }
+
+})
+
+
+test_that("usecol(n =) selects n valid colors from reversed pre-defined palettes", {
+
+  for (nm in all_pals) {
+
+    pal <- get(nm)
+
+    for (k in seq_along(pal)) {
+      x <- usecol(rev(pal), n = k)
+      expect_length(x, k)
+      expect_true(is_hex(x), label = paste0("rev(", nm, "), n = ", k))
+      # A reversed palette yields the reversed selection (not an interpolation):
+      expect_equal(x, rev(usecol(pal, n = k)), ignore_attr = TRUE, label = paste0("rev(", nm, "), n = ", k))
+    }
+
+    # All colors of a reversed palette are the reversed colors of the palette:
+    expect_equal(usecol(rev(pal)), rev(usecol(pal)), ignore_attr = TRUE)
+  }
+
+})
+
+
+test_that("usecol(use_col_ramp = TRUE) interpolates instead of selecting colors", {
+
+  x <- usecol(pal_seeblau, n = 3, use_col_ramp = TRUE)
+
+  expect_length(x, 3)
+  expect_true(is_hex(x))
+
+})
+
+
+test_that("usecol(NA) returns NA", {
+
+  expect_true(is.na(usecol(NA)))
+
+})
+
+
+test_that("usecol() returns pre-defined palettes in their defined order", {
+
+  for (nm in setdiff(all_pals, "pal_signal")) {  # (pal_signal swaps colors 2 and 3 on purpose)
+    pal <- get(nm)
+    expect_equal(usecol(pal), unname(unlist(pal)), ignore_attr = TRUE, label = nm)
+  }
+
+})
+
+
+test_that("usecol(pal_unikn_pair, n =) selects the first n colors (seeblau and pinky pairs first)", {
+
+  expect_equal(usecol(pal_unikn_pair, n = 2), unname(unlist(pal_seeblau[c(5, 3)])), ignore_attr = TRUE)
+  expect_equal(usecol(pal_unikn_pair, n = 4), unname(unlist(c(pal_seeblau[c(5, 3)], pal_pinky[c(4, 2)]))),
+               ignore_attr = TRUE)
+
+})
+
+
+test_that("usecol() names the actual input in its error for unknown palettes", {
+
+  expect_error(usecol(c("nonsense", "red")), "Input \"nonsense\" does not exist")
+  expect_error(usecol(c("nonsense_1", "nonsense_2")), "Inputs .* do not exist")
+
+})
+
+
 ## eof. ------------------------------------------

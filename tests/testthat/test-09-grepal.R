@@ -25,4 +25,21 @@ test_that("grepal(ignore_case =) controls case sensitivity", {
 })
 
 
+test_that("grepal() searches the names of a named palette", {
+
+  expect_message(x <- grepal("pinky", x = pal_unikn_pref, plot = FALSE), "names")
+  expect_equal(names(x), "Pinky")  # (case is ignored by default)
+
+})
+
+
+test_that("grepal(plot = TRUE) shows matching colors (or none)", {
+
+  expect_no_error(suppressMessages(grepal("olive", plot = TRUE)))
+  expect_no_error(suppressMessages(grepal("^orchid$", plot = TRUE)))  # 1 color
+  expect_true(all(is.na(suppressMessages(grepal("no_such_name", plot = TRUE)))))
+
+})
+
+
 ## eof. ------------------------------------------

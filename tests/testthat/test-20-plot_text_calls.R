@@ -49,4 +49,29 @@ test_that("heading() provides a message for step-wise titles", {
 })
 
 
+# E. Layout options of the wrappers ----------
+
+test_that("mark(), uline(), and post() accept x_layout and new_plot options", {
+
+  for (xl in list("left", "center", "right", .05)) {
+    expect_no_error(suppressMessages(mark(labels = c("A", "BB"), x_layout = xl, new_plot = "blank")))
+    expect_no_error(suppressMessages(uline(labels = c("A", "BB"), x_layout = xl, new_plot = "blank")))
+    expect_no_error(suppressMessages(post(labels = c("A", "BB"), x_layout = xl, new_plot = "xbox")))
+  }
+
+})
+
+
+test_that("mark() handles 3+ labels with a numeric or 'left' x_layout", {
+
+  # (Bug fix: a length > 1 x_layout in an '&&' condition used to throw an error)
+  expect_no_error(mark(labels = c("A", "B", "C"), x_layout = "left", new_plot = "blank"))
+  expect_no_error(mark(labels = c("A", "B", "C"), x_layout = .1,     new_plot = "blank"))
+
+  # Step-wise marks without a given x_layout still yield a hint:
+  expect_message(mark(labels = c("A", "B", "C"), x = c(.1, .2, .3), new_plot = "blank"), "Step-wise")
+
+})
+
+
 ## eof. ------------------------------------------
