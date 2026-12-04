@@ -242,7 +242,7 @@ newpal <- function(col,                 # a vector of colors
     outpal <- unlist(outpal)  # as vector 
     
     if (!is.vector(outpal)) {
-      outpal <- as.vector(outpal)  # remove attributes other than names!
+      outpal <- as.vector(outpal)  # remove attributes other than names! # nocov (unreachable: unlist() yields a vector)
     }
     
   }
@@ -507,7 +507,7 @@ grepal <- function(pattern,
     if (n > 0){
       seecol(usecol(cv), main = caption)
     } else {
-      message(caption)
+      message(caption)  # nocov (unreachable: only plotted when colors were found)
     }
     
   } # if (plot).
@@ -700,7 +700,7 @@ simcol <- function(col_target,
     
   } else {
     
-    stop("tol is neither of length 1 nor length 3.")
+    stop("tol is neither of length 1 nor length 3.")  # nocov (unreachable: tol length is checked above)
     
   }
   
@@ -714,8 +714,10 @@ simcol <- function(col_target,
   sort_by_name <- FALSE
   
   if (sort_by_name){
+    # nocov start: unreachable (sort_by_name <- FALSE)
     outpal <- usecol(outpal, use_names = TRUE)  # use color names
     outpal <- outpal[sort(names(outpal))]  # sort by alphabetic names
+    # nocov end
   }
   
   outpal <- c(col_target, outpal)  # add col_target to front

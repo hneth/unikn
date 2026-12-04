@@ -125,11 +125,13 @@ url_unikn <- function(url = "https://www.uni-konstanz.de/"){
 
 # - kill_all: Clean/empty current environment ------
 
+# nocov start: interactive utility (clears the environment)
 kill_all <- function(){
   
   rm(list = ls())  # kill all (WITHOUT warning)
   
 } # kill_all().
+# nocov end
 
 ## Check: 
 # kill_all()

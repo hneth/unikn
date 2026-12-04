@@ -1117,7 +1117,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     } else if (line_connect == "pairs") { # disjoint consecutive pairs: (1,2),(3,4),...: floor(n/2) lines
       
       n_pairs <- n %/% 2  # (if n is odd, the last color remains unpaired)
-      pairs <- if (n_pairs >= 1) lapply(1:n_pairs, function(k) c(2 * k - 1, 2 * k)) else list()
+      pairs <- if (n_pairs >= 1) lapply(1:n_pairs, function(k) c(2 * k - 1, 2 * k)) else list()  # nocov (else: unreachable, as n >= 2)
       
     } else {  # "all" pairs (complete graph): n * (n - 1) / 2 lines
       
@@ -1346,7 +1346,7 @@ plot_cube <- function(x,                       # vector of colors to plot
         
         max_vis <- max(vapply(polys, function(p) p$vis, numeric(1)))
         
-        if (max_vis <= 0) { max_vis <- 1 }  # safety (degenerate view)
+        if (max_vis <= 0) { max_vis <- 1 }  # safety (degenerate view) # nocov (defensive)
         
         for (k in seq_along(polys)) {
           

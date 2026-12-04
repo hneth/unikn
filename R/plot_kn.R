@@ -92,6 +92,7 @@ plot_kn <- function(back = TRUE,
   
   # (c) Specific parts:
   if (use_colors){
+    # nocov start: unreachable (use_colors <- FALSE)
     
     # 1. Line colors: 
     line_pal <- usecol(c(pal_grau[[3]], Karpfenblau, pal_grau[[5]], Petrol, Bordeaux))
@@ -122,6 +123,7 @@ plot_kn <- function(back = TRUE,
     win_pal <- pal_signal
     if (rand_col) { win_pal <- sample(win_pal) }
     
+    # nocov end
   } else {
     
     # line colors:
@@ -190,6 +192,7 @@ plot_kn <- function(back = TRUE,
   # (1) Shapes (optional polygons, in background): ---- 
   
   if (use_areas){ 
+    # nocov start: unreachable (use_areas <- FALSE)
     
     if (back){
       
@@ -257,6 +260,7 @@ plot_kn <- function(back = TRUE,
       
     } # if (univ). 
     
+    # nocov end
   } # if (use_areas). 
   
   

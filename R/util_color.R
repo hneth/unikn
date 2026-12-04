@@ -182,6 +182,7 @@ is_col_pal <- function(x) {
 
 # Solution 1: Convert into RGB and correct manually: 
 
+# nocov start: unused internal helper
 col_asif_alpha <- function(col, alpha = NA, col_bg = "white"){
   
   # Assume: 
@@ -308,6 +309,7 @@ col_asif_alpha <- function(col, alpha = NA, col_bg = "white"){
   rgb(t(col_out), maxColorValue = 255)
   
 } # col_asif_alpha(). 
+# nocov end
 
 # Check:
 
@@ -332,6 +334,7 @@ col_asif_alpha <- function(col, alpha = NA, col_bg = "white"){
 
 # Solution 2: Mix a gradient with col_bg = "white" and then select by alpha value: 
 
+# nocov start: unused internal helper
 col_asif_alpha_mix <- function(col, alpha = 1, col_bg = "white"){
   
   n_bins <- 101  # granularity of gradient
@@ -342,6 +345,7 @@ col_asif_alpha_mix <- function(col, alpha = 1, col_bg = "white"){
   usecol(c(col, col_bg), n = n_bins)[alpha_bin]
   
 } # col_asif_alpha_mix(). 
+# nocov end
 
 # # Check:
 # # 1. baseline:
@@ -364,7 +368,9 @@ col_asif_alpha_mix <- function(col, alpha = 1, col_bg = "white"){
 
 # - v_col_asif_alpha(): Vectorized version of col_asif_alpha(): ----
 
+# nocov start: unused internal helper
 v_col_asif_alpha <- Vectorize(col_asif_alpha, vectorize.args = c("col", "alpha"))
+# nocov end
 
 # # Check: 
 # # (a) individual colors:
@@ -561,7 +567,7 @@ parse_pal <- function(pal) {
     
     error = function(e) {
       
-      return(FALSE)  # return FALSE if not all are colors. 
+      return(FALSE)  # return FALSE if not all are colors. # nocov (unreachable: usecol()/seecol() evaluate pal before)
       
     },
     

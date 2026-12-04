@@ -14,16 +14,19 @@
 #'
 #' @export
 
+# nocov start: opens vignettes (side effect)
 unikn.guide <- function() {
   
   # utils::vignette(topic = "User Guide", package = "unikn")
   utils::browseVignettes(package = "unikn")
   
 } # unikn.guide().
+# nocov end
 
 
 # - .onAttach: Initialize package ----
 
+# nocov start: startup message (random, at attach time)
 .onAttach <- function(libname, pkgname) {
   
   # Welcome message: ------
@@ -113,6 +116,7 @@ unikn.guide <- function() {
   
   
 } # .onAttach(). 
+# nocov end
 
 
 

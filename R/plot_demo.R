@@ -76,6 +76,7 @@ plot_bar <- function(pal,
   legend <- FALSE
   
   if (legend){
+    # nocov start: unreachable (legend <- FALSE)
     
     # Get x_max (for legend position): 
     if (beside & !horiz & !as_prop){
@@ -102,6 +103,7 @@ plot_bar <- function(pal,
     
     # print(x_max)  # 4debugging
     
+    # nocov end
   }
   
   # Titles:
@@ -667,6 +669,7 @@ plot_scatter <- function(pal,
   perspective_3d <- FALSE # TRUE
   
   if (perspective_3d){
+    # nocov start: unreachable (perspective_3d <- FALSE)
     
     # Reduce viewing level (horizon):
     # df$y  <- .25 * df$y
@@ -714,6 +717,7 @@ plot_scatter <- function(pal,
     # remove border:
     # col_par <- NA
     
+    # nocov end
   } # if (perspective_3d).
   
   

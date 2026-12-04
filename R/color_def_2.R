@@ -259,9 +259,9 @@ rownames(pal_unikn_dark) <- "1"  # fix/set rownames() of palette
 #' @examples
 #' pal_unikn_pair
 #' dim(pal_unikn_pair)  # 1 16
-#' pal_unikn_pair[1]    # color "karpfenblau4" by position
-#' pal_unikn_pair[[1]]  # color value by position: #3E5496"
-#' pal_unikn_pair["karpfenblau4"]  # color value by name
+#' pal_unikn_pair[1]    # color "seeblau5" by position
+#' pal_unikn_pair[[1]]  # color value by position: "#008ECE"
+#' pal_unikn_pair["pinky4"]  # color value by name
 #' 
 #' # Viewing/using color palette:
 #' seecol(pal_unikn_pair)
@@ -283,26 +283,26 @@ rownames(pal_unikn_dark) <- "1"  # fix/set rownames() of palette
 # darker/brighter pairs:
 
 pal_unikn_pair <- data.frame(
-  pal_karpfenblau[c(4, 2)],
   pal_seeblau[c(5, 3)],
-  pal_petrol[c(4, 2)],
-  pal_seegruen[c(4, 2)],
-  pal_bordeaux[c(4, 2)],
   pal_pinky[c(4, 2)],
+  pal_petrol[c(4, 2)],
+  pal_bordeaux[c(4, 2)],
+  pal_seegruen[c(4, 2)],
   pal_peach[c(4, 2)],
+  pal_karpfenblau[c(4, 2)],
   pal_grau[c(2, 1)],
   stringsAsFactors = FALSE)
 
 # # brighter/darker pairs:
 # 
 # pal_unikn_pair <- data.frame(
-#   pal_karpfenblau[c(2, 4)],
 #   pal_seeblau[c(3, 5)],
-#   pal_petrol[c(2, 4)],
-#   pal_seegruen[c(2, 4)],
-#   pal_bordeaux[c(2, 4)],
 #   pal_pinky[c(2, 4)],
+#   pal_petrol[c(2, 4)],
+#   pal_bordeaux[c(2, 4)],
+#   pal_seegruen[c(2, 4)],
 #   pal_peach[c(2, 4)],
+#   pal_karpfenblau[c(2, 4)],
 #   pal_grau[c(1, 2)],
 #   stringsAsFactors = FALSE)
 
@@ -375,6 +375,7 @@ in_karpfenblau <- cli::make_ansi_style(pal_karpfenblau[[4]], colors = 256)
 
 # - demo_ansi_styles: ------
 
+# nocov start: interactive demo (console styles)
 demo_ansi_styles <- function(){
   
   cat(# "cli ANSI style colors:",
@@ -390,6 +391,7 @@ demo_ansi_styles <- function(){
   )
   
 } # demo_ansi_styles().
+# nocov end
 
 
 

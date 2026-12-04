@@ -118,6 +118,10 @@ usecol <- function(pal = pal_unikn,
       
       # Get object name in parenv (always triggered by seecol):
       pal <- deparse(substitute(expr = pal, env = parenv))
+
+      # If the caller has no 'pal' argument of its own (e.g., usecol() called directly),
+      # there is nothing else to re-parse: Report the original error (naming the actual input):
+      if (identical(pal, "pal")) { stop(e) }
       
       # Remove slashes and quotes:
       pal <- gsub("\\\\", "", pal)
@@ -143,7 +147,7 @@ usecol <- function(pal = pal_unikn,
     
   } else { # not all current palettes are pre-defined:
     
-    val_all_pals_lst <- NA
+    val_all_pals_lst <- NA  # nocov (defensive: all_pals are always defined)
     
   }
   
@@ -161,7 +165,7 @@ usecol <- function(pal = pal_unikn,
     
     if (!any(pal_ix)) {
       
-      pal_ix <- sapply(X = val_all_pals_lst, FUN = function(x) isTRUE(all.equal(rev(pal_inp), x))) # check for reversed pal_inp
+      pal_ix <- sapply(X = val_all_pals_lst, FUN = function(x) isTRUE(all.equal(rev(pal_inp), unlist(x)))) # check for reversed pal_inp
       
       if (any(pal_ix)) { rev_pal <- TRUE }  # if palette is reversed, update pal_rev to TRUE.
     }
@@ -170,8 +174,10 @@ usecol <- function(pal = pal_unikn,
     #          => pal_ix contains 2 TRUE positions.   
     if (sum(pal_ix) > 1){ # HACK: If there are multiple TRUE in pal_ix: 
       
+      # nocov start: defensive (no 2 pre-defined palettes are currently identical)
       pos_true <- which(pal_ix)
       pal_ix[pos_true[-1]] <- FALSE  # set all but 1st to FALSE
+      # nocov end
       
     }
     
@@ -183,7 +189,11 @@ usecol <- function(pal = pal_unikn,
       pal_name <- all_pals[pal_ix]  # get palette name (from ALL pre-defined palettes)
       # print(pal_name)  # 4debugging
       
-      pal <- pal_inp  # redefine
+      if (rev_pal) {  # select from the original (un-reversed) palette, then reverse the result (below):
+        pal <- rev(pal_inp)
+      } else {
+        pal <- pal_inp  # redefine
+      }
       # print(pal)  # 4debugging
       
       # Define sets of known palettes:
@@ -196,14 +206,13 @@ usecol <- function(pal = pal_unikn,
       set2 <- pal_name %in% c("pal_grau", "pal_seeblau")
       set3 <- pal_name %in% c("pal_unikn_web", "pal_unikn_ppt") 
       set4 <- pal_name %in% c("pal_unikn")
-      set5 <- pal_name %in% c("pal_unikn_pair")
-      set6 <- pal_name %in% c("pal_unikn_dark", "pal_unikn_light", "pal_unikn_pref")  # categorical scales
-      set7 <- pal_name %in% c("pal_signal")  # categorical scale
+      set5 <- pal_name %in% c("pal_unikn_dark", "pal_unikn_light", "pal_unikn_pref", "pal_unikn_pair")  # categorical scales (first n colors)
+      set6 <- pal_name %in% c("pal_signal")  # categorical scale
       
-      # set8 <- pal_name %in% add_pals  # (8) all added/contributed palettes
+      # set7 <- pal_name %in% add_pals  # (7) all added/contributed palettes
       
       # Determine pal_set (as a number):
-      pal_set <- which(c(set1, set2, set3, set4, set5, set6, set7))  # , set8))
+      pal_set <- which(c(set1, set2, set3, set4, set5, set6))  # , set7))
       # print(paste0("pal_set = ", pal_set))  # 4debugging
       
       
@@ -307,19 +316,14 @@ usecol <- function(pal = pal_unikn,
                                pal  # all 11 colors of pal_unikn (previously: pal_unikn_plus) 
                         ),
                         
-                        # Set 5: "pal_unikn_pair" -----
-                        pal[c("seeblau5", "seeblau3", "pinky4", "pinky2", "petrol4", 
-                              "petrol2", "bordeaux4", "bordeaux2", "seegruen4", "seegruen2",
-                              "peach4", "peach2", "karpfenblau4", "karpfenblau2", "grau2", "grau1")[1:n]],
-                        
-                        # Set 6: In categorical uni.kn scales -----
+                        # Set 5: In categorical uni.kn scales (incl. "pal_unikn_pair") -----
                         pal[1:n],  # first n colors
                         
-                        # Set 7: "pal_signal" -----
+                        # Set 6: "pal_signal" -----
                         pal[c("signal1", "signal3", "signal2")[1:n]],  # first n of SWAPPED signal colors
                         
-                        # Set 8: In add_pals -----
-                        pal[1:n]  # first n colors
+                        # Set 7: In add_pals -----
+                        pal[1:n]  # nocov (unreachable: set7 is not defined)
                         
                         # etc. 
                         
@@ -722,7 +726,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
       all(pal %in% keys)
     },
     error = function(e) {
-      FALSE
+      FALSE  # nocov (defensive: inputs that break %in% fail earlier)
     },
     silent = TRUE
   )
@@ -732,7 +736,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     {
       is.list(pal) & any(lapply(pal, length) > 1)  # get length of each component. 
     },
-    error = function(e) {FALSE},
+    error = function(e) {FALSE},  # nocov (defensive: inputs that break lapply() fail earlier)
     silent = TRUE
   )
   
@@ -752,7 +756,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
       if (pal %in% c("pref", "pref_all", "all_pref")) main <- "See preferred uni.kn colors and gradients"
       if (pal %in% c("grad", "grad_all", "all_grad")) main <- "See uni.kn color gradients"
       # (c) added/contributed palettes:
-      if (pal %in% c("add") ) main <- "Additional unikn color palettes"      
+      if (pal %in% c("add") ) main <- "Additional unikn color palettes"  # nocov (unreachable: "add" is replaced by "all" above)
     }
     
     pal_tmp <- get_pal_key(pal = pal, n = n, alpha = alpha)  # get color palette by its key
@@ -777,7 +781,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
       
       if (is.null(names(pal_tmp))){ # no names exist: 
         
-        names(pal_tmp) <- paste0("pal_", 1:length(pal_tmp))  # use default names
+        names(pal_tmp) <- paste0("pal_", 1:length(pal_tmp))  # use default names # nocov (unreachable: names<- always yields names)
         
       } else if (any(names(pal_tmp) == "custom")) {
         
@@ -843,7 +847,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     comma <- ifelse(nchar(n_txt) == 0 | nchar(alp_txt) == 0, "", ", ")
     
     if (is.na(main)){
-      main <- paste0(main, " (", alp_txt, comma, n_txt, ")")  # assemble main title 
+      main <- paste0(main, " (", alp_txt, comma, n_txt, ")")  # assemble main title # nocov (unreachable: main is set above)
     }
   }
   

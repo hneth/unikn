@@ -602,7 +602,7 @@ plot_text <- function(labels = NA,        # labels of text element(s)
   
   # Check for step-function: ---- 
   
-  if (mark && (length(x_mid) > 2) && monotonic(x_mid) && is.na(x_layout)) {
+  if (mark && (length(x_mid) > 2) && monotonic(x_mid) && all(is.na(x_layout))) {
     
     # print(paste0("x_mid = ", x_mid))  # 4debugging 
     
