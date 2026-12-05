@@ -71,13 +71,6 @@ Changes since last release:
 
 ### Details
 
-- Add a test suite (based on **testthat**) covering
-
-  - basic color definitions,
-  - key color functions (`usecol`, `seecol`, etc.),
-  - `plot_` functions, and
-  - internal utilities.
-
 - Bug fixes to
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md):
 
@@ -103,6 +96,9 @@ Changes since last release:
     colors);  
   - Name the actual input when a palette or color does not exist (rather
     than reporting `Input "pal" does not exist`).
+
+- Add a test suite (based on **testthat**) with code coverage beyond
+  95%.
 
 - Update documentation and examples.
 

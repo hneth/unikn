@@ -76,14 +76,6 @@
 <div class="section level3">
 <h3 id="details-1-1-0-9006">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9006"></a></h3>
 <ul><li>
-<p>Add a test suite (based on <strong>testthat</strong>) covering</p>
-<ul><li>basic color definitions,</li>
-<li>key color functions (<code>usecol</code>, <code>seecol</code>, etc.),</li>
-<li>
-<code>plot_</code> functions, and</li>
-<li>internal utilities.</li>
-</ul></li>
-<li>
 <p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
 <ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
 <li>Truncate an over-long auto-generated <code>pal_name</code> so that it no longer overflows the plot subtitle;</li>
@@ -95,6 +87,7 @@
 <ul><li>Recognize reversed pre-defined palettes (e.g., <code>usecol(rev(pal_seeblau), n = 2)</code>), so that they yield the reversed selection of <code>n</code> colors (rather than interpolating between their end colors);<br></li>
 <li>Name the actual input when a palette or color does not exist (rather than reporting <code>Input "pal" does not exist</code>).</li>
 </ul></li>
+<li><p>Add a test suite (based on <strong>testthat</strong>) with code coverage beyond 95%.</p></li>
 <li><p>Update documentation and examples.</p></li>
 </ul><!-- Development version:  --><p>The current development version of <strong>unikn</strong> is available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Published versions: -->
