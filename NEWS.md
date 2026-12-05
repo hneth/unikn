@@ -54,12 +54,6 @@ Changes since last release:
 
 ## Details 
 
-- Add a test suite (based on **testthat**) covering 
-    - basic color definitions, 
-    - key color functions (`usecol`, `seecol`, etc.), 
-    - `plot_` functions, and 
-    - internal utilities.
-
 - Bug fixes to `demopal()`: 
     - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
     - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle; 
@@ -70,6 +64,8 @@ Changes since last release:
 - Bug fixes to `usecol()`: 
     - Recognize reversed pre-defined palettes (e.g., `usecol(rev(pal_seeblau), n = 2)`), so that they yield the reversed selection of `n` colors (rather than interpolating between their end colors);  
     - Name the actual input when a palette or color does not exist (rather than reporting `Input "pal" does not exist`). 
+
+- Add a test suite (based on **testthat**) with code coverage beyond 95%. 
 
 - Update documentation and examples.
 
