@@ -828,6 +828,6 @@ remain with their original creators:
 
 <!-- Footer: -->
 
-\[File `README.md` updated on 2026-12-04.\]
+\[File `README.md` updated on 2026-12-05.\]
 
 <!-- eof. -->
