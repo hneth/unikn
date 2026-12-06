@@ -1,5 +1,5 @@
 ## _pkgdown.yml | unikn
-## spds, uni.kn | 2026 12 01
+## spds, uni.kn | 2026 12 06
 ## -------------------------
 
 ## site info: ------
@@ -78,10 +78,11 @@ reference:
   contents:
   - seecol
   - usecol
-  - simcol
-  - grepal
-  - newpal
   - demopal
+  - newpal
+  - grepal
+  - simcol
+  - sortpal
   - shades_of
   - ac
   - get_col_names
