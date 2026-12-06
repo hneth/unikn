@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 01
+## spds | uni.kn | 2026 12 06
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -1274,8 +1274,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       
       if (!auto_brd) { return(col_brd) }  # honor an explicit col_brd
       
-      lum <- sum(c(.299, .587, .114) * grDevices::col2rgb(bcol)[, 1])  # compute luminance (0...255)
-      rlu <- lum / 255  # relative luminance (0...1)
+      rlu <- col_luminance(bcol, relative = TRUE)  # relative luminance (0...1), via shared helper
       
       # Map 'lum' to a CONTRASTING grey, but into a band that skips mid-grey, so that
       # intermediate (mid-luminance) boxes also get a clearly visible edge:

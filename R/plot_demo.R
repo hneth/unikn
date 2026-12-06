@@ -1,5 +1,5 @@
 ## plot_demo.R | unikn
-## spds | uni.kn | 2026 11 29
+## spds | uni.kn | 2026 12 06
 ## --------------------------
 
 ## Demo functions for color palettes.
@@ -958,8 +958,7 @@ plot_shapes <- function(pal,
       cex_hi  <- (0.80 * d_user) / (nl_i * h1_u)                     # fit its line(s) in the shape height
       cex_lbl <- pmin(cex_wi, cex_hi, 1.3)                           # per-label size (short names stay larger)
       
-      rgb_lum <- grDevices::col2rgb(col_pal)  # per-shape luminance (to pick text color):
-      lum     <- 0.299 * rgb_lum["red", ] + 0.587 * rgb_lum["green", ] + 0.114 * rgb_lum["blue", ]
+      lum     <- col_luminance(col_pal)  # per-shape luminance (0...255), to pick text color
       lbl_col <- ifelse(lum > 140, grDevices::grey(.10), "white")  # dark on light fills, light on dark
       
       text(x, y, labels = sh_lbls, col = lbl_col, cex = cex_lbl, xpd = TRUE)
