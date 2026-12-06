@@ -1,5 +1,5 @@
 ## color_fun_2.R | unikn
-## spds | uni.kn | 2026 11 09
+## spds | uni.kn | 2026 12 06
 ## --------------------------
 
 ## Define color-related functions 
@@ -779,7 +779,192 @@ simcol <- function(col_target,
 
 
 
-# 4. shades_of(): Get n lighter or darker versions of a given color ------ 
+
+# 4. sortcol(): Sort colors by a criterion -------
+
+# Goal: Sort (a vector or palette of) colors by some criterion
+#       (e.g., by luminance, RGB/HSV coordinates, transparency, name, or HEX code).
+
+# - Documentation: ------
+
+#' Sort colors by a criterion
+#'
+#' \code{sortcol} sorts (a vector or palette of) colors \code{x}
+#' by some criterion \code{by}.
+#'
+#' The default criterion \code{by = "lum"} sorts colors by their
+#' perceived luminance (i.e., brightness, from light to dark).
+#'
+#' Alternative criteria sort colors by their
+#' RGB coordinates (in a precedence order specified as
+#' \code{"rgb"}, \code{"rbg"}, \code{"grb"}, \code{"gbr"}, \code{"brg"}, or \code{"bgr"}),
+#' their HSV coordinates (\code{"hue"}, \code{"sat"}, or \code{"val"}),
+#' their transparency (\code{"alpha"}), or
+#' alphabetically by color name (\code{"name"}) or HEX code (\code{"hex"}).
+#'
+#' By default, numeric criteria sort from high to low (e.g., luminance from light to dark),
+#' whereas \code{"name"} and \code{"hex"} sort alphabetically (A to Z);
+#' setting \code{decreasing = FALSE} reverses either default order.
+#'
+#' If \code{plot = TRUE}, \code{sortcol} also visualizes the sorted colors
+#' (by passing its result to \code{\link{seecol}}, as a side-effect).
+#'
+#' @param x A vector of R color names or HEX codes, or a color palette
+#' (e.g., a named color vector or data frame of colors).
+#'
+#' @param by Criterion for sorting colors (as a character string).
+#' Options include:
+#' \itemize{
+#'   \item \code{"lum"}: perceived luminance (brightness), the default;
+#'   \item \code{"rgb"} (or \code{"rbg"}, \code{"grb"}, \code{"gbr"}, \code{"brg"}, \code{"bgr"}):
+#'   RGB coordinates, sorted by the 3 color channels in the order of the letters;
+#'   \item \code{"hue"}, \code{"sat"}, \code{"val"}: HSV coordinates;
+#'   \item \code{"alpha"}: color transparency;
+#'   \item \code{"name"}: color name (alphabetically);
+#'   \item \code{"hex"}: HEX code (alphabetically).
+#' }
+#' Default: \code{by = "lum"}.
+#'
+#' @param decreasing Boolean: Sort in decreasing order?
+#' Note: For \code{"name"} and \code{"hex"} the natural default is ascending (A to Z),
+#' so \code{decreasing} is inverted for these two criteria.
+#' Default: \code{decreasing = TRUE}.
+#'
+#' @param plot Boolean: Plot the output (using \code{\link{seecol}})?
+#' Default: \code{plot = FALSE}.
+#'
+#' @examples
+#' sortcol(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+#' sortcol(pal_unikn, by = "hue")                      # by hue (HSV)
+#' sortcol(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
+#'
+#' # Sort by RGB coordinates (with precedence order):
+#' sortcol(pal_unikn_pref, by = "gbr")
+#'
+#' # Visualize a sorted palette:
+#' sortcol(pal_unikn, by = "lum", plot = TRUE)
+#'
+#' @family color functions
+#'
+#' @seealso
+#' \code{\link{seecol}} for viewing and comparing color palettes;
+#' \code{\link{usecol}} for using color palettes;
+#' \code{\link{simcol}} for finding similar colors;
+#' \code{\link{grepal}} for finding colors by name;
+#' \code{\link{shades_of}} for defining shades of a given color;
+#' \code{\link{ac}} for adjusting color transparency;
+#' \code{\link{pal_unikn}} for the default uni.kn color palette.
+#'
+#' @import grDevices
+#'
+#' @export
+
+# - Definition: ------
+
+sortcol <- function(x,
+                    by = "lum",
+                    decreasing = TRUE,
+                    plot = FALSE
+                    # ...          # additional arguments passed to seecol().
+){
+
+  # Validate inputs: ----
+
+  choices <- c("lum",
+               "rgb", "rbg", "grb", "gbr", "brg", "bgr",
+               "hue", "sat", "val",
+               "alpha", "name", "hex")
+
+  by <- match.arg(by, choices)
+
+  if (is.data.frame(x)) { x <- usecol(x) }  # coerce a palette (data frame) to a named color vector
+
+  if (length(x) <= 1L) { return(x) }  # nothing to sort
+
+  # Sorting direction: numeric criteria sort high-to-low by default, but
+  # alphabetical criteria ('name'/'hex') read naturally A-to-Z, so invert
+  # 'decreasing' for them; 'decreasing = FALSE' reverses either default:
+  desc <- if (by %in% c("name", "hex")) !decreasing else decreasing
+
+
+  # Main: Compute a sorting index 'ix' by the criterion 'by': ----
+
+  if (by == "lum") {  # a. luminance:
+
+    ix <- order(col_luminance(x), decreasing = desc)
+
+  } else if (by %in% c("rgb", "rbg", "grb", "gbr", "brg", "bgr")) {  # b. RGB coordinates (in precedence order):
+
+    col_rgb <- grDevices::col2rgb(x)
+    
+    rows    <- c(r = "red", g = "green", b = "blue")[strsplit(by, "")[[1]]]  # map letters to RGB rows
+    
+    keys    <- lapply(rows, function(row) col_rgb[row, ])  # ordered list of sorting keys
+    
+    ix      <- do.call(order, c(keys, list(decreasing = desc)))
+
+  } else if (by %in% c("hue", "sat", "val")) {  # c. HSV coordinates:
+
+    col_hsv <- grDevices::rgb2hsv(grDevices::col2rgb(x))
+    
+    row     <- c(hue = "h", sat = "s", val = "v")[by]
+    
+    ix      <- order(col_hsv[row, ], decreasing = desc)
+
+  } else if (by == "alpha") {  # d. transparency:
+
+    ix <- order(col_alpha(x), decreasing = desc)
+
+  } else {  # e. by "name" or "hex" (alphabetically):
+
+    if (by == "name") {
+      
+      keys <- names(x)
+      
+      if (is.null(keys)) { keys <- as.character(x) }  # fall back to color values
+      
+    } else {  # by == "hex":
+      
+      keys <- col2hex(x)
+      
+    }
+
+    ix <- order(keys, decreasing = desc)
+
+  } # if (by).
+
+  cv <- x[ix]  # sorted colors (names/attributes preserved)
+
+
+  # Plot: ----
+
+  if (plot) {
+
+    n       <- length(cv)
+    qual    <- if (desc) "by decreasing" else "by"
+    caption <- paste0("Sorted ", n, " colors ", qual, " '", by, "'")
+
+    seecol(usecol(cv), main = caption)
+
+  } # if (plot).
+
+
+  # Output: ----
+
+  return(cv)
+
+} # sortcol().
+
+## Check:
+# sortcol(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+# sortcol(pal_unikn, by = "hue", plot = TRUE)
+# sortcol(pal_unikn, by = "lum", decreasing = TRUE, plot = TRUE)
+# sortcol(c("red", "green", "steelblue", "forestgreen", "red2", "blue"), by = "gbr", plot = TRUE)
+# sortcol(pal_unikn_pref, by = "gbr", plot = TRUE)
+# sortcol(grepal("blue"), by = "lum", plot = TRUE)
+
+
+# 5. shades_of(): Get n lighter or darker versions of a given color ------ 
 
 # - Documentation: ------ 
 
@@ -863,7 +1048,7 @@ shades_of <- function(n = 5,
 # seecol(shades_of(4, col_1 = Bordeaux, alpha = .5))
 
 
-# 5. ac(): A flexible wrapper of adjustcolor() ------ 
+# 6. ac(): A flexible wrapper of adjustcolor() ------ 
 
 # Goal: Wrap essentials of grDevices::adjustcolor 
 #       as a more convenient utility function:
@@ -1022,7 +1207,7 @@ ac <- function(col,
 
 
 
-# 6. all_colors(): Combine all colors from unikn palettes with default R colors() ------
+# 7. all_colors(): Combine all colors from unikn palettes with default R colors() ------
 
 #' Provide all unikn colors and base R colors 
 #' 
