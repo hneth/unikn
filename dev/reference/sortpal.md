@@ -18,19 +18,19 @@ sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE)
 
 - by:
 
-  Criterion for sorting colors (as a character string). Options include:
+  Criterion for sorting colors (as a character string). Options:
 
-  - `"lum"`: perceived luminance (brightness), the default;
+  - `"lum"`: perceived luminance / brightness (default);
 
   - `"rgb"` (or `"rbg"`, `"grb"`, `"gbr"`, `"brg"`, `"bgr"`): RGB
-    coordinates, sorted by the 3 color channels in the order of the
-    letters;
+    coordinates, sorted by the 3 color channels (in the order of the
+    letters);
 
   - `"hue"`, `"sat"`, `"val"`: HSV coordinates;
 
-  - `"alpha"`: color transparency;
+  - `"alpha"`: Color transparency;
 
-  - `"name"`: color name (alphabetically);
+  - `"name"`: Color name (alphabetically);
 
   - `"hex"`: HEX code (alphabetically).
 
@@ -99,7 +99,7 @@ Other color functions:
 ## Examples
 
 ``` r
-sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
 #> [1] "white"     "gold"      "steelblue" "black"    
 sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
 #>  [1] "#008ECE" "#59C7EB" "#00A9E0" "#CCEEF9" "#A6E1F4" "#FFFFFF" "#E5E5E5"
@@ -109,13 +109,13 @@ sortpal(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to ligh
 #>  [8] "#A6E1F4" "#E5E5E5" "#CCEEF9" "#FFFFFF"
 
 # Sort by RGB coordinates (with precedence order):
-sortpal(pal_unikn_pref, by = "gbr")
-#> [1] "#EFDC60" "#59C7EB" "#9AA0A7" "#FEA090" "#0A9086" "#077187" "#E0607E"
-#> [8] "#3E5496" "#8E2043"
+sortpal(c("red", "green", "blue", "firebrick", "green3", "navy"), by = "rgb", plot = TRUE)
+
+#> [1] "red"       "firebrick" "green"     "green3"    "blue"      "navy"     
 
 # Visualize a sorted palette:
-sortpal(pal_unikn, by = "lum", plot = TRUE)
+sortpal(pal_unikn_pref, by = "lum", plot = TRUE)
 
-#>  [1] "#FFFFFF" "#CCEEF9" "#E5E5E5" "#A6E1F4" "#CCCCCC" "#59C7EB" "#999999"
-#>  [8] "#00A9E0" "#008ECE" "#666666" "#000000"
+#> [1] "#EFDC60" "#FEA090" "#59C7EB" "#9AA0A7" "#E0607E" "#0A9086" "#3E5496"
+#> [8] "#077187" "#8E2043"
 ```
