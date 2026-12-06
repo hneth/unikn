@@ -12,14 +12,14 @@ sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE)
 (e.g., a named color vector or data frame of colors).}
 
 \item{by}{Criterion for sorting colors (as a character string).
-Options include:
+Options:
 \itemize{
-  \item \code{"lum"}: perceived luminance (brightness), the default;
+  \item \code{"lum"}: perceived luminance / brightness (default);
   \item \code{"rgb"} (or \code{"rbg"}, \code{"grb"}, \code{"gbr"}, \code{"brg"}, \code{"bgr"}):
-  RGB coordinates, sorted by the 3 color channels in the order of the letters;
+  RGB coordinates, sorted by the 3 color channels (in the order of the letters);
   \item \code{"hue"}, \code{"sat"}, \code{"val"}: HSV coordinates;
-  \item \code{"alpha"}: color transparency;
-  \item \code{"name"}: color name (alphabetically);
+  \item \code{"alpha"}: Color transparency;
+  \item \code{"name"}: Color name (alphabetically);
   \item \code{"hex"}: HEX code (alphabetically).
 }
 Default: \code{by = "lum"}.}
@@ -55,15 +55,15 @@ If \code{plot = TRUE}, \code{sortpal} also visualizes the sorted colors
 (by passing its result to \code{\link{seecol}}, as a side-effect).
 }
 \examples{
-sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
 sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
 sortpal(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
 
 # Sort by RGB coordinates (with precedence order):
-sortpal(pal_unikn_pref, by = "gbr")
+sortpal(c("red", "green", "blue", "firebrick", "green3", "navy"), by = "rgb", plot = TRUE)
 
 # Visualize a sorted palette:
-sortpal(pal_unikn, by = "lum", plot = TRUE)
+sortpal(pal_unikn_pref, by = "lum", plot = TRUE)
 
 }
 \seealso{
