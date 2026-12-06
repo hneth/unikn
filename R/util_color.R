@@ -1,5 +1,5 @@
 ## util_color.R  | unikn
-## spds | uni.kn | 2023 09 01
+## spds | uni.kn | 2026 12 06
 ## --------------------------
 
 # Color-related utility functions: 
@@ -21,18 +21,18 @@
 
 
 
-# - get_alpha(): Get color transparency / alpha values ------
+# - col_alpha(): Get color transparency / alpha values ------
 
-get_alpha <- function(pal){
+col_alpha <- function(pal){
   
   grDevices::col2rgb(pal, alpha = TRUE)["alpha", ] 
   
-} # get_alpha().
+} # col_alpha().
 
 ## Check:
-# get_alpha("red")
-# get_alpha(shades_of(10, "black"))  # all same alpha
-# get_alpha(ac(col = "black", alpha = seq(0, 1, by = 0.10)))  # 11 different alphas
+# col_alpha("red")
+# col_alpha(shades_of(10, "black"))  # all same alpha
+# col_alpha(ac(col = "black", alpha = seq(0, 1, by = 0.10)))  # 11 different alphas
 
 
 
@@ -58,7 +58,7 @@ col2hex <- function(col, alpha = NA, use_alpha = FALSE) {
     
     if (is.na(alpha)){ # Only get alpha values of col:
       
-      rgb(t(col2rgb(col)), alpha = get_alpha(col), maxColorValue = 255)
+      rgb(t(col2rgb(col)), alpha = col_alpha(col), maxColorValue = 255)
       
     } else { # Use the alpha value(s) provided:
       
@@ -437,6 +437,38 @@ col_distance <- function(col_1, col_2){
 
 
 
+# - col_luminance(): Perceived luminance (brightness) of colors ------
+
+# Goal: Compute the perceived luminance (brightness) of one or more colors,
+#       e.g., to pick a contrasting text or border color for a given background.
+#
+# Method: A weighted sum of the RGB channels (Rec. 601 / NTSC luma coefficients).
+#         By default, luminance is scaled from 0 (black) to 255 (white);
+#         setting relative = TRUE scales it from 0 to 1 instead.
+
+col_luminance <- function(col, relative = FALSE){
+
+  rgb <- grDevices::col2rgb(col)  # 3 x n matrix of RGB values (0...255)
+
+  lum <- (.299 * rgb["red", ]) + (.587 * rgb["green", ]) + (.114 * rgb["blue", ])  # Rec. 601 luma (0...255)
+
+  if (relative){ lum <- lum / 255 }  # relative luminance (0...1)
+
+  lum <- as.numeric(lum)      # drop stray RGB-row name
+  names(lum) <- names(col)    # name by input colors (NULL if unnamed)
+
+  lum  # (numeric: 1 value per input color)
+
+} # col_luminance().
+
+## Check:
+# col_luminance("black")  # 0
+# col_luminance("white")  # 255
+# col_luminance(c("red", "green", "blue"))
+# col_luminance(pal_unikn, relative = TRUE)
+
+
+
 # - col_distinct(): A unique() function for color values (using HEX codes) ------
 
 # Goal: Remove visual duplicate colors (using HEX values to judge the identiy of colors, 
@@ -483,7 +515,7 @@ col_distinct <- function(pal, use_hex = TRUE, use_alpha = FALSE, use_names = FAL
   if (use_alpha){
     
     # Get transparency values:
-    pal_alpha <- get_alpha(pal)
+    pal_alpha <- col_alpha(pal)
     
     alpha_dupes <- duplicated(pal_alpha)  # logical ix of duplicate alpha values
     
@@ -856,7 +888,7 @@ get_col_names <- function(col, custom_pals = all_pals){
 
 # - In `get_pal_key()`: Define FUN in `lapply()`` as a separate function `is_col_pal()`.
 
-# - Consider exporting utility functions `get_alpha()`, `col_distance()` and `col_distinct()`.
+# - Consider exporting utility functions `col_alpha()`, `col_distance()` and `col_distinct()`.
 
 # - `col2hex()`: Improve by vectorizing arguments and considering transparency/alpha values (see 2 ToDos above). 
 # - `plot_col()`: Add option for scaling multiple color palettes to fixed width rectangles. 
