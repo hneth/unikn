@@ -73,6 +73,7 @@ Other color functions:
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md),
 [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md),
+[`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md),
 [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
 
 ## Examples

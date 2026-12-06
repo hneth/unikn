@@ -64,14 +64,16 @@ color palettes.
   Plot color palettes (to see their colors)
 - [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md) :
   Use a color or color palette
-- [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md) :
-  Find similar colors
-- [`grepal()`](https://hneth.github.io/unikn/dev/reference/grepal.md) :
-  Get a vector of colors whose names match a regular expression
-- [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md) :
-  Define a new color palette
 - [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md)
   : Demonstrate a color palette (in a plot)
+- [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md) :
+  Define a new color palette
+- [`grepal()`](https://hneth.github.io/unikn/dev/reference/grepal.md) :
+  Get a vector of colors whose names match a regular expression
+- [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md) :
+  Find similar colors
+- [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
+  : Sort colors by a criterion
 - [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md)
   : Get n shades of a color
 - [`ac()`](https://hneth.github.io/unikn/dev/reference/ac.md) : Adjust

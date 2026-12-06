@@ -46,25 +46,25 @@
 <!-- Major changes: -->
 <div class="section level3">
 <h3 id="major-changes-1-1-0-9006">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9006"></a></h3>
-<ul><li>none yet</li>
+<ul><li>Add <code><a href="../reference/sortpal.html">sortpal()</a></code> function to sort (a vector or palette of) colors <code>by</code> a criterion (luminance, RGB/HSV coordinates, HEX code, transparency, or color name) with <code>decreasing</code> and <code>plot</code> options.</li>
 </ul><!-- Minor changes: --></div>
 <div class="section level3">
 <h3 id="minor-changes-1-1-0-9006">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9006"></a></h3>
 <ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
-<ul><li>Accept a <em>list</em> of color groups (via <code>x</code>): Each group is drawn as a point (1 color), line (2 colors), or plane (3+ colors), for direct control over which colors are linked.</li>
-<li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space, sized via <code>n_boxes</code> (cube side = 255 / <code>n_boxes</code>). Faces show each color’s value by default; <code>shade = TRUE</code> adds a 3D effect (keeping the visible face’s color faithful).<br></li>
-<li>Revise plane outlines: Draw only the outer edges of a plane (no longer the inner diagonals of polygons with 4+ colors), as thin color gradients (or in a solid <code>col_line</code>), with a new <code>lwd_outline</code> argument (default: 1; 0: no outline), so that <code>lwd_line</code> only affects connecting lines.</li>
+<ul><li>Accept a <em>list</em> of color groups (via <code>x</code>): each group is drawn as a point (1 color), line (2), or plane (3+).</li>
+<li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space (sized via <code>n_boxes</code>; <code>shade = TRUE</code> adds a 3D effect).</li>
+<li>Draw only a plane’s outer edges, via a new <code>lwd_outline</code> argument (so <code>lwd_line</code> affects only connecting lines).</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function:
 <ul><li>Add a <code>"shapes"</code> plot type;</li>
-<li>Support plotting several types at once (a vector, or <code>type = "all"</code>, arranged in a grid);<br></li>
-<li>Support passing a palette by its name (as a string), a <code>seed</code> argument (for reproducible randomness), and invisibly returning the plotted data;</li>
+<li>Plot several types at once (a vector, or <code>type = "all"</code>, in a grid);</li>
+<li>Accept a palette by name, add a <code>seed</code> (reproducible randomness), and invisibly return the plotted data.</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Revise <code>plot_shapes()</code> function:
 <ul><li>Arrange colors as auto-sized shapes on a near-square grid;</li>
-<li>Choose the shape symbol (<code>pch</code>) and border color (<code>col_par</code>);<br></li>
-<li>Vary color order (<code>order</code>: <code>"keep"</code>/<code>"shuffle"</code>/<code>"rev"</code>/custom);</li>
-<li>Label colors by their names, HEX, or RGB values (<code>labels</code>), placed below or in each shape (<code>label_pos</code>).</li>
+<li>Set the shape symbol (<code>pch</code>) and border color (<code>col_par</code>);</li>
+<li>Vary color <code>order</code> (<code>"keep"</code>/<code>"shuffle"</code>/<code>"rev"</code>/custom);</li>
+<li>Add color <code>labels</code> (names/HEX/RGB), placed in or below each shape (<code>label_pos</code>).</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Re-order the <code>pal_unikn_pair</code> palette:
 <ul><li>definition now starts with the seeblau and pinky pairs (followed by petrol, bordeaux, seegruen, peach, karpfenblau, and grau);</li>
@@ -87,6 +87,7 @@
 <ul><li>Recognize reversed pre-defined palettes (e.g., <code>usecol(rev(pal_seeblau), n = 2)</code>), so that they yield the reversed selection of <code>n</code> colors (rather than interpolating between their end colors);<br></li>
 <li>Name the actual input when a palette or color does not exist (rather than reporting <code>Input "pal" does not exist</code>).</li>
 </ul></li>
+<li><p>Add a <code>col_luminance()</code> utility (perceived luminance of colors), now used in <code><a href="../reference/plot_cube.html">plot_cube()</a></code> and <code><a href="../reference/demopal.html">demopal()</a></code>.</p></li>
 <li><p>Add a test suite (based on <strong>testthat</strong>) with code coverage beyond 95%.</p></li>
 <li><p>Update documentation and examples.</p></li>
 </ul><!-- Development version:  --><p>The current development version of <strong>unikn</strong> is available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
@@ -348,7 +349,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-04.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-06.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

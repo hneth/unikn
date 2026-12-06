@@ -67,6 +67,7 @@ Other color functions:
 [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md),
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
 [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md),
+[`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md),
 [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
 
 ## Examples
