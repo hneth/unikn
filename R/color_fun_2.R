@@ -780,7 +780,7 @@ simcol <- function(col_target,
 
 
 
-# 4. sortcol(): Sort colors by a criterion -------
+# 4. sortpal(): Sort colors by a criterion -------
 
 # Goal: Sort (a vector or palette of) colors by some criterion
 #       (e.g., by luminance, RGB/HSV coordinates, transparency, name, or HEX code).
@@ -789,7 +789,7 @@ simcol <- function(col_target,
 
 #' Sort colors by a criterion
 #'
-#' \code{sortcol} sorts (a vector or palette of) colors \code{x}
+#' \code{sortpal} sorts (a vector or palette of) colors \code{x}
 #' by some criterion \code{by}.
 #'
 #' The default criterion \code{by = "lum"} sorts colors by their
@@ -806,7 +806,7 @@ simcol <- function(col_target,
 #' whereas \code{"name"} and \code{"hex"} sort alphabetically (A to Z);
 #' setting \code{decreasing = FALSE} reverses either default order.
 #'
-#' If \code{plot = TRUE}, \code{sortcol} also visualizes the sorted colors
+#' If \code{plot = TRUE}, \code{sortpal} also visualizes the sorted colors
 #' (by passing its result to \code{\link{seecol}}, as a side-effect).
 #'
 #' @param x A vector of R color names or HEX codes, or a color palette
@@ -834,15 +834,15 @@ simcol <- function(col_target,
 #' Default: \code{plot = FALSE}.
 #'
 #' @examples
-#' sortcol(c("white", "black", "gold", "steelblue"))  # by luminance (default)
-#' sortcol(pal_unikn, by = "hue")                      # by hue (HSV)
-#' sortcol(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
+#' sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+#' sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
+#' sortpal(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
 #'
 #' # Sort by RGB coordinates (with precedence order):
-#' sortcol(pal_unikn_pref, by = "gbr")
+#' sortpal(pal_unikn_pref, by = "gbr")
 #'
 #' # Visualize a sorted palette:
-#' sortcol(pal_unikn, by = "lum", plot = TRUE)
+#' sortpal(pal_unikn, by = "lum", plot = TRUE)
 #'
 #' @family color functions
 #'
@@ -861,7 +861,7 @@ simcol <- function(col_target,
 
 # - Definition: ------
 
-sortcol <- function(x,
+sortpal <- function(x,
                     by = "lum",
                     decreasing = TRUE,
                     plot = FALSE
@@ -953,15 +953,15 @@ sortcol <- function(x,
 
   return(cv)
 
-} # sortcol().
+} # sortpal().
 
 ## Check:
-# sortcol(c("white", "black", "gold", "steelblue"))  # by luminance (default)
-# sortcol(pal_unikn, by = "hue", plot = TRUE)
-# sortcol(pal_unikn, by = "lum", decreasing = TRUE, plot = TRUE)
-# sortcol(c("red", "green", "steelblue", "forestgreen", "red2", "blue"), by = "gbr", plot = TRUE)
-# sortcol(pal_unikn_pref, by = "gbr", plot = TRUE)
-# sortcol(grepal("blue"), by = "lum", plot = TRUE)
+# sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+# sortpal(pal_unikn, by = "hue", plot = TRUE)
+# sortpal(pal_unikn, by = "lum", decreasing = TRUE, plot = TRUE)
+# sortpal(c("red", "green", "steelblue", "forestgreen", "red2", "blue"), by = "gbr", plot = TRUE)
+# sortpal(pal_unikn_pref, by = "gbr", plot = TRUE)
+# sortpal(grepal("blue"), by = "lum", plot = TRUE)
 
 
 # 5. shades_of(): Get n lighter or darker versions of a given color ------ 
