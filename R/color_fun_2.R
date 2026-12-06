@@ -780,7 +780,7 @@ simcol <- function(col_target,
 
 
 
-# 4. sortpal(): Sort colors by a criterion -------
+# 4. sortpal(): Sort color palettes by a criterion -------
 
 # Goal: Sort (a vector or palette of) colors by some criterion
 #       (e.g., by luminance, RGB/HSV coordinates, transparency, name, or HEX code).
@@ -813,14 +813,14 @@ simcol <- function(col_target,
 #' (e.g., a named color vector or data frame of colors).
 #'
 #' @param by Criterion for sorting colors (as a character string).
-#' Options include:
+#' Options:
 #' \itemize{
-#'   \item \code{"lum"}: perceived luminance (brightness), the default;
+#'   \item \code{"lum"}: perceived luminance / brightness (default);
 #'   \item \code{"rgb"} (or \code{"rbg"}, \code{"grb"}, \code{"gbr"}, \code{"brg"}, \code{"bgr"}):
-#'   RGB coordinates, sorted by the 3 color channels in the order of the letters;
+#'   RGB coordinates, sorted by the 3 color channels (in the order of the letters);
 #'   \item \code{"hue"}, \code{"sat"}, \code{"val"}: HSV coordinates;
-#'   \item \code{"alpha"}: color transparency;
-#'   \item \code{"name"}: color name (alphabetically);
+#'   \item \code{"alpha"}: Color transparency;
+#'   \item \code{"name"}: Color name (alphabetically);
 #'   \item \code{"hex"}: HEX code (alphabetically).
 #' }
 #' Default: \code{by = "lum"}.
@@ -834,15 +834,15 @@ simcol <- function(col_target,
 #' Default: \code{plot = FALSE}.
 #'
 #' @examples
-#' sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
+#' sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
 #' sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
 #' sortpal(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
 #'
 #' # Sort by RGB coordinates (with precedence order):
-#' sortpal(pal_unikn_pref, by = "gbr")
+#' sortpal(c("red", "green", "blue", "firebrick", "green3", "navy"), by = "rgb", plot = TRUE)
 #'
 #' # Visualize a sorted palette:
-#' sortpal(pal_unikn, by = "lum", plot = TRUE)
+#' sortpal(pal_unikn_pref, by = "lum", plot = TRUE)
 #'
 #' @family color functions
 #'
@@ -869,34 +869,35 @@ sortpal <- function(x,
                     plot = FALSE
                     # ...          # additional arguments passed to seecol().
 ){
-
+  
   # Validate inputs: ----
-
+  
   choices <- c("lum",
                "rgb", "rbg", "grb", "gbr", "brg", "bgr",
                "hue", "sat", "val",
                "alpha", "name", "hex")
-
+  
   by <- match.arg(by, choices)
-
+  
   if (is.data.frame(x)) { x <- usecol(x) }  # coerce a palette (data frame) to a named color vector
-
+  
   if (length(x) <= 1L) { return(x) }  # nothing to sort
-
+  
   # Sorting direction: numeric criteria sort high-to-low by default, but
   # alphabetical criteria ('name'/'hex') read naturally A-to-Z, so invert
   # 'decreasing' for them; 'decreasing = FALSE' reverses either default:
   desc <- if (by %in% c("name", "hex")) !decreasing else decreasing
-
-
+  
+  
   # Main: Compute a sorting index 'ix' by the criterion 'by': ----
-
+  
   if (by == "lum") {  # a. luminance:
-
+    
     ix <- order(col_luminance(x), decreasing = desc)
-
+    
+    
   } else if (by %in% c("rgb", "rbg", "grb", "gbr", "brg", "bgr")) {  # b. RGB coordinates (in precedence order):
-
+    
     col_rgb <- grDevices::col2rgb(x)
     
     rows    <- c(r = "red", g = "green", b = "blue")[strsplit(by, "")[[1]]]  # map letters to RGB rows
@@ -904,66 +905,73 @@ sortpal <- function(x,
     keys    <- lapply(rows, function(row) col_rgb[row, ])  # ordered list of sorting keys
     
     ix      <- do.call(order, c(keys, list(decreasing = desc)))
-
+    
+    
   } else if (by %in% c("hue", "sat", "val")) {  # c. HSV coordinates:
-
+    
     col_hsv <- grDevices::rgb2hsv(grDevices::col2rgb(x))
     
     row     <- c(hue = "h", sat = "s", val = "v")[by]
     
     ix      <- order(col_hsv[row, ], decreasing = desc)
-
+    
+    
   } else if (by == "alpha") {  # d. transparency:
-
+    
     ix <- order(col_alpha(x), decreasing = desc)
-
+    
+    
   } else {  # e. by "name" or "hex" (alphabetically):
-
+    
     if (by == "name") {
       
       keys <- names(x)
       
       if (is.null(keys)) { keys <- as.character(x) }  # fall back to color values
       
+      
     } else {  # by == "hex":
       
       keys <- col2hex(x)
       
     }
-
+    
+    
     ix <- order(keys, decreasing = desc)
-
+    
   } # if (by).
-
+  
   cv <- x[ix]  # sorted colors (names/attributes preserved)
-
-
+  
+  
   # Plot: ----
-
+  
   if (plot) {
-
+    
     n       <- length(cv)
-    qual    <- if (desc) "by decreasing" else "by"
+    qual    <- if (desc) {"by decreasing"} else {"by"}
     caption <- paste0("Sorted ", n, " colors ", qual, " '", by, "'")
-
+    
     seecol(usecol(cv), main = caption)
-
+    
   } # if (plot).
-
-
+  
+  
   # Output: ----
-
+  
   return(cv)
-
+  
 } # sortpal().
 
 ## Check:
 # sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
 # sortpal(pal_unikn, by = "hue", plot = TRUE)
 # sortpal(pal_unikn, by = "lum", decreasing = TRUE, plot = TRUE)
-# sortpal(c("red", "green", "steelblue", "forestgreen", "red2", "blue"), by = "gbr", plot = TRUE)
-# sortpal(pal_unikn_pref, by = "gbr", plot = TRUE)
-# sortpal(grepal("blue"), by = "lum", plot = TRUE)
+# sortpal(c("red", "green", "navy", "green3", "red2", "blue"), by = "rgb", plot = TRUE)
+# sortpal(pal_unikn_pref, by = "rgb", plot = TRUE)
+# sortpal(grepal("pale"), by = "lum", plot = TRUE)
+# sortpal(grepal("dark"), by = "hsv", plot = TRUE)
+
 
 
 # 5. shades_of(): Get n lighter or darker versions of a given color ------ 
