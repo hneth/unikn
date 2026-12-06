@@ -14,7 +14,9 @@ Changes since last release:
 
 ## Major changes 
 
-- none yet
+- Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
+(luminance, RGB/HSV coordinates, HEX code, transparency, or color name) 
+with `decreasing` and `plot` options. 
 
 
 <!-- Minor changes: --> 
@@ -22,25 +24,24 @@ Changes since last release:
 ## Minor changes 
 
 - Extend `plot_cube()` function: 
-   - Accept a _list_ of color groups (via `x`): Each group is drawn as a point (1 color), line (2 colors), or plane (3+ colors), for direct control over which colors are linked. 
-   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space, sized via `n_boxes` (cube side = 255 / `n_boxes`). 
-   Faces show each color's value by default; `shade = TRUE` adds a 3D effect (keeping the visible face's color faithful).  
-   - Revise plane outlines: Draw only the outer edges of a plane (no longer the inner diagonals of polygons with 4+ colors), as thin color gradients (or in a solid `col_line`), with a new `lwd_outline` argument (default: 1; 0: no outline), so that `lwd_line` only affects connecting lines.
+   - Accept a _list_ of color groups (via `x`): each group is drawn as a point (1 color), line (2), or plane (3+). 
+   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space (sized via `n_boxes`; `shade = TRUE` adds a 3D effect). 
+   - Draw only a plane's outer edges, via a new `lwd_outline` argument (so `lwd_line` affects only connecting lines).
 
 <!-- next: --> 
     
 - Extend `demopal()` function: 
    - Add a `"shapes"` plot type; 
-   - Support plotting several types at once (a vector, or `type = "all"`, arranged in a grid);   
-   - Support passing a palette by its name (as a string), a `seed` argument (for reproducible randomness), and invisibly returning the plotted data;  
+   - Plot several types at once (a vector, or `type = "all"`, in a grid); 
+   - Accept a palette by name, add a `seed` (reproducible randomness), and invisibly return the plotted data. 
 
 <!-- next: --> 
    
 - Revise `plot_shapes()` function: 
    - Arrange colors as auto-sized shapes on a near-square grid; 
-   - Choose the shape symbol (`pch`) and border color (`col_par`);  
-   - Vary color order (`order`: `"keep"`/`"shuffle"`/`"rev"`/custom); 
-   - Label colors by their names, HEX, or RGB values (`labels`), placed below or in each shape (`label_pos`). 
+   - Set the shape symbol (`pch`) and border color (`col_par`); 
+   - Vary color `order` (`"keep"`/`"shuffle"`/`"rev"`/custom); 
+   - Add color `labels` (names/HEX/RGB), placed in or below each shape (`label_pos`). 
 
 <!-- next: --> 
 
@@ -64,6 +65,8 @@ Changes since last release:
 - Bug fixes to `usecol()`: 
     - Recognize reversed pre-defined palettes (e.g., `usecol(rev(pal_seeblau), n = 2)`), so that they yield the reversed selection of `n` colors (rather than interpolating between their end colors);  
     - Name the actual input when a palette or color does not exist (rather than reporting `Input "pal" does not exist`). 
+
+- Add a `col_luminance()` utility (perceived luminance of colors), now used in `plot_cube()` and `demopal()`. 
 
 - Add a test suite (based on **testthat**) with code coverage beyond 95%. 
 
@@ -469,6 +472,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-04.]
+[File `NEWS.md` updated on 2026-12-06.]
 
 <!-- eof. -->
