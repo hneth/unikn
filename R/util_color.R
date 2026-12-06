@@ -442,28 +442,37 @@ col_distance <- function(col_1, col_2){
 # Goal: Compute the perceived luminance (brightness) of one or more colors,
 #       e.g., to pick a contrasting text or border color for a given background.
 #
+# 
 # Method: A weighted sum of the RGB channels (Rec. 601 / NTSC luma coefficients).
 #         By default, luminance is scaled from 0 (black) to 255 (white);
 #         setting relative = TRUE scales it from 0 to 1 instead.
+# Source: <https://www.w3.org/TR/AERT/#color-contrast>
+
 
 col_luminance <- function(col, relative = FALSE){
-
-  rgb <- grDevices::col2rgb(col)  # 3 x n matrix of RGB values (0...255)
-
-  lum <- (.299 * rgb["red", ]) + (.587 * rgb["green", ]) + (.114 * rgb["blue", ])  # Rec. 601 luma (0...255)
-
+  
+  # RGB values:
+  rgb <- grDevices::col2rgb(col)  # 3 x n matrix of RGB values (in 0...255)
+  
+  # Luminance: 
+  lum <- (.299 * rgb["red", ]) + (.587 * rgb["green", ]) + (.114 * rgb["blue", ])  # Rec. 601 luma (in 0...255)
+  
+  
   if (relative){ lum <- lum / 255 }  # relative luminance (0...1)
-
+  
   lum <- as.numeric(lum)      # drop stray RGB-row name
-  names(lum) <- names(col)    # name by input colors (NULL if unnamed)
-
+  names(lum) <- names(col)    # name by input colors (is NULL if unnamed)
+  
+  # Output: 
   lum  # (numeric: 1 value per input color)
-
+  
 } # col_luminance().
+
 
 ## Check:
 # col_luminance("black")  # 0
-# col_luminance("white")  # 255
+# col_luminance("white")  # 255 (max)
+# col_luminance(shades_of(11, "black"))
 # col_luminance(c("red", "green", "blue"))
 # col_luminance(pal_unikn, relative = TRUE)
 
