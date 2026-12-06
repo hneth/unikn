@@ -64,6 +64,7 @@ Other color functions:
 \code{\link[=plot_cube]{plot_cube()}},
 \code{\link[=seecol]{seecol()}},
 \code{\link[=simcol]{simcol()}},
+\code{\link[=sortpal]{sortpal()}},
 \code{\link[=usecol]{usecol()}}
 }
 \concept{color functions}

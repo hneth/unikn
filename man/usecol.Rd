@@ -89,6 +89,7 @@ Other color functions:
 \code{\link[=plot_cube]{plot_cube()}},
 \code{\link[=seecol]{seecol()}},
 \code{\link[=shades_of]{shades_of()}},
-\code{\link[=simcol]{simcol()}}
+\code{\link[=simcol]{simcol()}},
+\code{\link[=sortpal]{sortpal()}}
 }
 \concept{color functions}
