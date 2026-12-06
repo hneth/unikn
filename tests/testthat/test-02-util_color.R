@@ -2,8 +2,8 @@
 ## ----------------------------
 
 # Tests for the color utilities of util_color.R ---------------------------
-# (rgb2hex, col2hex, is_hex_col, is_col, is_col_pal, get_alpha,
-#  col_distance, col_distinct)
+# (rgb2hex, col2hex, is_hex_col, is_col, is_col_pal, col_alpha,
+#  col_luminance, col_distance, col_distinct)
 
 
 # A. Converting colors to HEX ----------
@@ -43,11 +43,21 @@ test_that("is_col_pal() recognizes color palettes", {
 })
 
 
-# C. Alpha and color distance ----------
+# C. Alpha, luminance, and color distance ----------
 
-test_that("get_alpha() extracts the alpha value of a color", {
+test_that("col_alpha() extracts the alpha value of a color", {
 
-  expect_equal(get_alpha(ac("red", 0.5)), 128)   # 0.5 * 255 (rounded)
+  expect_equal(col_alpha(ac("red", 0.5)), 128)   # 0.5 * 255 (rounded)
+
+})
+
+
+test_that("col_luminance() computes luminance on the 0-255 and relative scales", {
+
+  expect_equal(col_luminance("black"), 0)
+  expect_equal(col_luminance("white"), 255)
+  expect_equal(col_luminance("white", relative = TRUE), 1)
+  expect_length(col_luminance(c("red", "green", "blue")), 3)   # vectorized
 
 })
 
