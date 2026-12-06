@@ -846,6 +846,8 @@ simcol <- function(col_target,
 #'
 #' @family color functions
 #'
+#' @aliases sortcol
+#'
 #' @seealso
 #' \code{\link{seecol}} for viewing and comparing color palettes;
 #' \code{\link{usecol}} for using color palettes;
