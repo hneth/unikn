@@ -936,11 +936,13 @@ sortpal <- function(x,
       
     }
     
-    
+    # Order keys (to get ix): 
     ix <- order(keys, decreasing = desc)
     
   } # if (by).
   
+  
+  # Sort x by ix: 
   cv <- x[ix]  # sorted colors (names/attributes preserved)
   
   
@@ -949,10 +951,13 @@ sortpal <- function(x,
   if (plot) {
     
     n       <- length(cv)
-    qual    <- if (desc) {"by decreasing"} else {"by"}
+    
+    # RGB precedence sorts ('rgb', 'gbr', ...) are not simply increasing/decreasing, so omit "decreasing":
+    qual    <- if (desc && !(by %in% c("rgb", "rbg", "grb", "gbr", "brg", "bgr"))) {"by decreasing"} else {"by"}
     caption <- paste0("Sorted ", n, " colors ", qual, " '", by, "'")
     
-    seecol(usecol(cv), main = caption)
+    # Pass to seecol(): 
+    seecol(usecol(cv), main = caption)  # ToDo: Consider adding ... here.
     
   } # if (plot).
   
@@ -967,7 +972,7 @@ sortpal <- function(x,
 # sortpal(c("white", "black", "gold", "steelblue"))  # by luminance (default)
 # sortpal(pal_unikn, by = "hue", plot = TRUE)
 # sortpal(pal_unikn, by = "lum", decreasing = TRUE, plot = TRUE)
-# sortpal(c("red", "green", "navy", "green3", "red2", "blue"), by = "rgb", plot = TRUE)
+# sortpal(c("red", "green", "navy", "green3", "red2", "blue"), by = "bgr", plot = TRUE)
 # sortpal(pal_unikn_pref, by = "rgb", plot = TRUE)
 # sortpal(grepal("pale"), by = "lum", plot = TRUE)
 # sortpal(grepal("dark"), by = "hsv", plot = TRUE)
