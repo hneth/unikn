@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9006
+# unikn 1.1.0.9007
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -24,9 +24,11 @@ with `decreasing` and `plot` options.
 ## Minor changes 
 
 - Extend `plot_cube()` function: 
-   - Accept a _list_ of color groups (via `x`): each group is drawn as a point (1 color), line (2), or plane (3+). 
+   - Accept a _list_ of color groups (via `x`), drawn according to `type`: lines and points by default (or `"l"`/`"p"`/`"plane"`); `type = "auto"` sets each group's geometry by its size (point/line/plane). 
+   - Add connecting lines onto cube faces as shadow lines (when `shadows` are shown; honoring `col_shadow`). 
    - Add a `type = "box"` option to plot colors as 3D boxes in RGB space (sized via `n_boxes`; `shade = TRUE` adds a 3D effect). 
    - Draw only a plane's outer edges, via a new `lwd_outline` argument (so `lwd_line` affects only connecting lines).
+
 
 <!-- next: --> 
     
@@ -35,6 +37,7 @@ with `decreasing` and `plot` options.
    - Plot several types at once (a vector, or `type = "all"`, in a grid); 
    - Accept a palette by name, add a `seed` (reproducible randomness), and invisibly return the plotted data. 
 
+
 <!-- next: --> 
    
 - Revise `plot_shapes()` function: 
@@ -42,6 +45,7 @@ with `decreasing` and `plot` options.
    - Set the shape symbol (`pch`) and border color (`col_par`); 
    - Vary color `order` (`"keep"`/`"shuffle"`/`"rev"`/custom); 
    - Add color `labels` (names/HEX/RGB), placed in or below each shape (`label_pos`). 
+
 
 <!-- next: --> 
 
@@ -472,6 +476,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-06.]
+[File `NEWS.md` updated on 2026-12-07.]
 
 <!-- eof. -->

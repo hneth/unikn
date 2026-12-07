@@ -31,7 +31,7 @@ downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn)](https://www.r-p
 [![Rdoc](https://www.rdocumentation.org/badges/version/unikn/)](https://www.rdocumentation.org/packages/unikn/)
 -->
 
-# unikn 1.1.0.9006 <img src = "./logo.png" align = "right" alt = "unikn" width = "160" />
+# unikn 1.1.0.9007 <img src = "./logo.png" align = "right" alt = "unikn" width = "160" />
 
 <!-- unikn pkg logo and link (to CRAN): -->
 
@@ -828,6 +828,6 @@ remain with their original creators:
 
 <!-- Footer: -->
 
-\[File `README.md` updated on 2026-12-06.\]
+\[File `README.md` updated on 2026-12-07.\]
 
 <!-- eof. -->
