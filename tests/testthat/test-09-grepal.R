@@ -1,7 +1,9 @@
-## test-09-grepal.R | unikn
-## ------------------------
+## test-09-grepal.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for grepal() ------------------------------------------------------
+
+# Tests for grepal() ----------
 
 
 test_that("grepal() returns valid colors whose names match the pattern", {

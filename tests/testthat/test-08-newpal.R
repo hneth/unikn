@@ -1,7 +1,9 @@
-## test-08-newpal.R | unikn
-## ------------------------
+## test-08-newpal.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for newpal() ------------------------------------------------------
+
+# Tests for newpal() ----------
 
 
 test_that("newpal() returns a named vector of the given colors", {

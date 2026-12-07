@@ -1,7 +1,9 @@
-## test-11-sortpal.R | unikn
-## -------------------------
+## test-11-sortpal.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for sortpal() -----------------------------------------------------
+
+# Tests for sortpal() ----------
 
 
 test_that("sortpal() returns a reordered vector of the same colors", {

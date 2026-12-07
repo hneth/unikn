@@ -1,7 +1,9 @@
-## test-05-color_def_2.R | unikn
-## -----------------------------
+## test-05-color_def_2.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for the color definitions of color_def_2.R ------------------------
+
+# Tests for the color definitions of color_def_2.R ----------
 # (combined uni.kn color palettes)
 
 

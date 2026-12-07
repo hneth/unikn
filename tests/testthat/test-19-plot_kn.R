@@ -1,7 +1,9 @@
-## test-18-plot_kn.R | unikn
-## -------------------------
+## test-19-plot_kn.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for plot_kn() -----------------------------------------------
+
+# Basic tests for plot_kn() ----------
 
 
 test_that("plot_kn() runs without error", {

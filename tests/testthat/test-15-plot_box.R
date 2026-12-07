@@ -1,7 +1,9 @@
-## test-14-plot_box.R | unikn
-## --------------------------
+## test-15-plot_box.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for plot_box() ----------------------------------------------
+
+# Basic tests for plot_box() ----------
 
 
 test_that("plot_box() runs without error", {

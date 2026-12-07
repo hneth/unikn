@@ -1,7 +1,9 @@
-## test-02-util_color.R | unikn
-## ----------------------------
+## test-02-util_color.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for the color utilities of util_color.R ---------------------------
+
+# Tests for the color utilities of util_color.R ----------
 # (rgb2hex, col2hex, is_hex_col, is_col, is_col_pal, col_alpha,
 #  col_luminance, col_distance, col_distinct)
 
@@ -80,7 +82,7 @@ test_that("col_distinct() removes visual duplicate colors", {
 })
 
 
-# Targeted tests (for otherwise missed branches) --------------------------
+# Targeted tests (for otherwise missed branches) ----------
 
 test_that("col2hex(use_alpha = TRUE) keeps or sets alpha values", {
 

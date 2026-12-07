@@ -1,7 +1,9 @@
-## test-21-plot_themes.R | unikn
-## -----------------------------
+## test-22-plot_themes.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for the ggplot2 themes --------------------------------------
+
+# Basic tests for the ggplot2 themes ----------
 # (theme_unikn, theme_grau, theme_bwkn, theme_minikn)
 
 

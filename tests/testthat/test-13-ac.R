@@ -1,7 +1,9 @@
-## test-12-ac.R | unikn
-## --------------------
+## test-13-ac.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for ac() ----------------------------------------------------------
+
+# Tests for ac() ----------
 
 
 test_that("ac() adds an alpha channel (8-digit HEX)", {

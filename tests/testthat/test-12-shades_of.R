@@ -1,7 +1,9 @@
-## test-11-shades_of.R | unikn
-## ---------------------------
+## test-12-shades_of.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for shades_of() ---------------------------------------------------
+
+# Tests for shades_of() ----------
 
 
 test_that("shades_of(n) returns n colors", {

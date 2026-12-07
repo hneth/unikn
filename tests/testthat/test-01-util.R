@@ -1,7 +1,9 @@
-## test-01-util.R | unikn
-## ----------------------
+## test-01-util.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for the utility functions of util.R -------------------------------
+
+# Tests for the utility functions of util.R ----------
 # (add_quotes, monotonic, set_seed, url_unikn)
 
 

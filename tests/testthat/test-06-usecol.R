@@ -1,8 +1,9 @@
-## test-06-usecol.R | unikn
-## ------------------------
+## test-06-usecol.R
+## unikn | 2026 12 07
+## ------------------
 
 
-# Tests for usecol() ------------------------------------------------------
+# Tests for usecol() ----------
 
 # A. Basic usage and return type ----------
 

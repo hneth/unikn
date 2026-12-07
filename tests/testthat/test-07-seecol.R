@@ -1,8 +1,9 @@
-## test-07-seecol.R | unikn
-## ------------------------
+## test-07-seecol.R
+## unikn | 2026 12 07
+## ------------------
 
 
-# Tests for seecol() ------------------------------------------------------
+# Tests for seecol() ----------
 
 # A. Viewing a single palette ----------
 

@@ -1,7 +1,9 @@
-## test-10-simcol.R | unikn
-## ------------------------
+## test-10-simcol.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for simcol() ------------------------------------------------------
+
+# Tests for simcol() ----------
 
 
 test_that("simcol() returns valid colors similar to a target", {

@@ -1,7 +1,9 @@
-## test-04-color_def_1.R | unikn
-## -----------------------------
+## test-04-color_def_1.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for the color definitions of color_def_1.R ------------------------
+
+# Tests for the color definitions of color_def_1.R ----------
 # (preferred named colors and base color palettes)
 
 

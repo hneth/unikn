@@ -1,7 +1,9 @@
-## test-15-plot_box_calls.R | unikn
-## --------------------------------
+## test-16-plot_box_calls.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for xbox() and slide() --------------------------------------
+
+# Basic tests for xbox() and slide() ----------
 
 
 # A. xbox() ----------

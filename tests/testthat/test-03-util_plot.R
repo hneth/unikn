@@ -1,7 +1,9 @@
-## test-03-util_plot.R | unikn
-## ---------------------------
+## test-03-util_plot.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for the plotting utilities of util_plot.R -------------------------
+
+# Tests for the plotting utilities of util_plot.R ----------
 # (plot_axes, plot_exists, plot_col, plot_grid, plot_mar, layout_y)
 
 

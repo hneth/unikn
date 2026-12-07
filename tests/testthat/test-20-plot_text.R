@@ -1,7 +1,9 @@
-## test-19-plot_text.R | unikn
-## ---------------------------
+## test-20-plot_text.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for plot_text() ---------------------------------------------
+
+# Basic tests for plot_text() ----------
 
 
 test_that("plot_text() runs without error", {
@@ -13,7 +15,7 @@ test_that("plot_text() runs without error", {
 })
 
 
-# Layout options ----------------------------------------------------------
+# Layout options ----------
 
 test_that("plot_text() handles all x_layout options (with and without mark)", {
 

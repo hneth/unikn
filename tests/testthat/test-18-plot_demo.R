@@ -1,7 +1,9 @@
-## test-17-plot_demo.R | unikn
-## ---------------------------
+## test-18-plot_demo.R
+## unikn | 2026 12 07
+## ------------------
 
-# Basic tests for the demo plots and demopal() ----------------------------
+
+# Basic tests for the demo plots and demopal() ----------
 
 
 # A. Type-specific demo plots (return the plotted data) ----------

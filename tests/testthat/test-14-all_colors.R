@@ -1,7 +1,9 @@
-## test-13-all_colors.R | unikn
-## ----------------------------
+## test-14-all_colors.R
+## unikn | 2026 12 07
+## ------------------
 
-# Tests for all_colors() --------------------------------------------------
+
+# Tests for all_colors() ----------
 
 
 test_that("all_colors() returns a vector of valid colors", {
