@@ -1,5 +1,5 @@
 ## start_unikn.R | unikn
-## spds | uni.kn |  2022 12 31
+## spds | uni.kn |  2026 12 07
 ## ---------------------------
 
 ## Starting unikn: ------
@@ -45,19 +45,22 @@ unikn.guide <- function() {
   
   # 1. Probabilistic: ----
   
-  dice <- sample(1:12, 1)
+  n_option <- 13
+  dice     <- sample(1:n_option, 1)
   
   switch(dice,
          
-         # 01-08:
+         # 01-06:
          packageStartupMessage(in_grau(sapply("seecol()", FUN = pens[1]), " shows colors or color palettes.", sep = "")),
          packageStartupMessage(in_grau(sapply("usecol()", FUN = pens[1]), " allows changing and using color palettes.", sep = "")),
          packageStartupMessage(in_grau(sapply("simcol()", FUN = pens[1]), " searches for similar colors.", sep = "")), 
          packageStartupMessage(in_grau(sapply("grepal()", FUN = pens[1]), " searches for color names.", sep = "")),
          packageStartupMessage(in_grau(sapply("demopal()", FUN = pens[1]), " demonstrates a color palette.", sep = "")),
+         packageStartupMessage(in_grau(sapply("sortpal()", FUN = pens[1]), " sorts the colors of a palette.", sep = "")),
+         
+         # 07-08:
          packageStartupMessage(in_grau(sapply("ac()", FUN = pens[1]), " adjusts color transparency.", sep = "")),
          packageStartupMessage(in_grau(sapply("shades_of()", FUN = pens[1]), " creates color gradients.", sep = "")),
-         packageStartupMessage(in_grau(sapply("citation('unikn')", FUN = pens[1]), " provides citation information.", sep = "")),
          
          # 09:
          {
@@ -99,14 +102,16 @@ unikn.guide <- function() {
            ) 
          },
          
-         # 12:
+         # 12-13:
          packageStartupMessage(in_grau(sapply("unikn.guide()", FUN = pens[1]), " opens user guides.", sep = "")),
+         packageStartupMessage(in_grau(sapply("citation('unikn')", FUN = pens[1]), " provides citation information.", sep = "")),       
          
          # 99 (unused):
          {
            packageStartupMessage(in_grau(sapply("seecol()", FUN = pens[1]), " shows ", 
                                          sapply("shades_of(5, 'grey0')", FUN = pens[2]), ".", sep = ""))
          }
+         
   )
   
   
