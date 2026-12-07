@@ -345,8 +345,8 @@
 #' plot_cube(col_4, labels = "no")                      # no labels
 #'
 #' # Connecting points by lines (type = "l" or "b"):
-#' plot_cube(c("black", "white"), type = "l")          # line (grey diagonal)
-#' plot_cube(c("red", "blue"), type = "b")            # line with points (red-blue gradient)
+#' plot_cube(c("black", "white"), type = "l")  # line (grey diagonal)
+#' plot_cube(c("red", "blue"), type = "b")     # line with points (red-blue gradient)
 #'
 #' # Changing the viewing angle:
 #' plot_cube(pal_unikn, theta = 40, phi = 40)
@@ -378,7 +378,7 @@
 #' plot_cube(list(Seeblau, c(Pinky, Seegruen),   # 1 point, 1 line, and 
 #'                c("red", "green", "blue")))    # 1 plane
 #'
-#' # A lone point, a line, and a plane (with the defining points marked):
+#' # A point, a line, and a plane (with the defining points marked):
 #' plot_cube(list("gold",                                # unlinked point
 #'                c("black", "white"),                   # b/w diagonal (line)
 #'                c("cyan", "magenta", "yellow")))       # CMY gamut (plane)
