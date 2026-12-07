@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 06
+## spds | uni.kn | 2026 12 07
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -40,23 +40,26 @@
 #'
 #' Alternatively, \code{x} may be a \strong{list} of color groups,
 #' which provides control over \emph{which} colors are linked
-#' as lines or planes (\code{c()} structures list elements
-#' into groups). Each group is drawn according to its \emph{size}:
+#' as lines or planes (\code{c()} structures list elements into groups).
+#' The \code{type} argument sets the geometry drawn for \emph{each} group
+#' (just as for a flat vector), with a default of \code{type = "b"} for lists:
 #'   \itemize{
-#'   \item a group of 1 color is shown as an (unlinked) \emph{point};
-#'   \item a group of 2 colors is connected by a \emph{line};
-#'   \item a group of 3 or more colors spans a filled \emph{plane}.
+#'   \item \code{type = "b"} (the list \emph{default}) connects each group by
+#'   \emph{lines} and also marks its colors as \emph{points};
+#'   \item \code{type = "l"} connects each group by \emph{lines} only (no points);
+#'   \item \code{type = "plane"} spans each group (of 3+ colors) by a \emph{plane}
+#'   only (2 colors yield a line; no points);
+#'   \item \code{type = "p"} shows the colors as \emph{points} only;
+#'   \item \code{type = "auto"} lets each group's geometry follow its own \emph{size}
+#'   (1 color = point, 2 = line, 3 or more = plane), with all colors marked as points.
 #'   }
-#' For example, \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
-#' c("red", "green", "blue")))} shows 1 point, 1 line, and 1 plane
-#' in the same cube. In this \emph{grouped} mode, all defining colors
-#' are also marked as points (as for \code{type = "b"}), and the
-#' \code{type} and \code{line_connect} arguments are ignored
-#' (as the geometry follows from each group's size).
+#' For example, \code{plot_cube(list(pal_seeblau, pal_pinky), type = "l")} draws
+#' 2 lines, while \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
+#' c("red", "green", "blue")), type = "auto")} shows 1 point, 1 line, and 1 plane
+#' in the same cube. The \code{line_connect} argument governs how each group's
+#' colors are linked (for \code{type = "l"}/\code{"b"}).
 #' A single data frame palette (e.g., \code{pal_unikn}) is \emph{not}
 #' treated as a list of groups, but as one flat vector of colors.
-#' To connect 3 or more colors by lines (rather than a plane),
-#' use a (flat) vector \code{x} with \code{type = "l"}/\code{"b"} instead.
 #'
 #' @param type Type of geometric element to draw from the colors \code{x}:
 #'   \itemize{
@@ -73,7 +76,10 @@
 #' to illustrate the additive mixing of colors in RGB space.
 #' In all cases, only the colors \code{x} \emph{provided} (i.e., the points that
 #' define the line or plane) are labeled by default (see \code{labels}).
-#' Default: \code{type = "p"}.
+#' For \strong{grouped} input (a \code{list}), \code{type} sets the geometry of
+#' each group and defaults to \code{"b"}; the additional value \code{"auto"}
+#' lets each group's geometry follow its size (see the \code{x} argument above).
+#' Default: \code{type = "p"} (for a vector); \code{type = "b"} (for a list).
 #'
 #' @param col_points Color(s) used for the plotted points.
 #' Default: \code{col_points = NA} uses each point's own color
@@ -185,9 +191,12 @@
 #' Each shadow is a smaller marker on the corresponding face, linked to
 #' its point by a dotted connector. As a projection drops one color channel,
 #' a shadow also shows the color with that primary removed.
+#' When the colors are connected by \emph{lines} (e.g., \code{type = "l"} or
+#' \code{"b"}, or line groups), the lines are projected onto each face as
+#' \emph{shadow lines} as well (planes are \emph{not} projected).
 #' Default: \code{shadows = "none"}.
 #'
-#' @param col_shadow Color of the shadow markers.
+#' @param col_shadow Color of the shadow markers (and shadow lines).
 #' Default: \code{col_shadow = grey(.70, .9)} (a neutral grey).
 #'
 #' Setting \code{col_shadow = NA} shows each shadow in its own
@@ -373,28 +382,34 @@
 #' # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 #' # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 #' 
-#' # Grouped colors: Passing a list combines colors (by group size):
-#' # Each c() group becomes a point (1 color), line (2), or plane (3+):
-#' plot_cube(list(Seeblau, c(Pinky, Seegruen),   # 1 point, 1 line, and 
-#'                c("red", "green", "blue")))    # 1 plane
+#' # Grouped colors: Passing a list links colors within each c() group.
+#' # By default (type = "b"), each group is drawn as lines (and points):
+#' plot_cube(list(c("red", "cyan"), c("green", "magenta")),  # 2 lines (+ points)
+#'           lwd_line = 5, grid = TRUE)
 #'
-#' # A point, a line, and a plane (with the defining points marked):
-#' plot_cube(list("gold",                                # unlinked point
-#'                c("black", "white"),                   # b/w diagonal (line)
-#'                c("cyan", "magenta", "yellow")))       # CMY gamut (plane)
-#'
-#' # Two separate lines (e.g., 2 complementary RGB/CMY pairs):
-#' plot_cube(list(c("red", "cyan"), c("green", "magenta")), lwd_line = 5, grid = TRUE)
+#' # type = "auto" lets each group's geometry follow its size
+#' # (1 color = point, 2 = line, 3+ = plane):
+#' plot_cube(list("tomato",                         # unlinked point
+#'                c("black", "white"),              # b/w diagonal (line)
+#'                c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
+#'           type = "auto")
 #'
 #' # Groups may themselves be palettes (data frames are flattened per group):
-#' plot_cube(list(pal_seeblau, pal_pinky))              # 2 palette planes
+#' plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
+#' plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+#' plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 #'
 #' # Shadow points (projections onto cube faces):
 #' plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 #' plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
 #' plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
-#'           shadows = "all", col_shadow = NA) 
-#'           
+#'           shadows = "all", col_shadow = NA)
+#'
+#' # Shadow lines: Linked points also project their connecting lines:
+#' plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
+#' plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # shadows in projected colors (on all 3 faces)
+#' plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projected-color shadow line
+#'
 #' # Axis options (titles and value ticks):
 #' plot_cube(pal_unikn, axis_labels = "long")           # long axis titles
 #' plot_cube(pal_unikn, n_ticks = 11)                   # finer axis scale (0, 25.5, ...)
@@ -557,12 +572,9 @@ plot_cube <- function(x,                       # vector of colors to plot
     groups <- groups[vapply(groups, length, integer(1)) > 0]  # drop empty groups
     
     cols <- unlist(groups, use.names = TRUE)                   # all colors (in group order)
-    
-    # Note a conflicting (explicit) 'type' (ignored in grouped mode):
-    if (!missing(type) && tolower(type) != "p") {
-      message("plot_cube: 'x' is a list of groups; ignoring 'type' (geometry follows group size).")
-    }
-    
+
+    type_given <- !missing(type)  # was an explicit 'type' passed? (resolved into 'grp_type' below)
+
   } else {  # x is a (flat) vector or data frame palette:
     
     cols <- unlist(x, use.names = TRUE)
@@ -947,14 +959,37 @@ plot_cube <- function(x,                       # vector of colors to plot
   if (type %in% c("poly", "polygon", "plane", "fill", "tri", "triangle")) { type <- "plane" }
   if (type %in% c("point", "points"))                          { type <- "p" }
   if (type %in% c("box", "boxes", "voxel", "voxels"))          { type <- "box" }  # 3D cubes (note: NOT "cube", to avoid clash with seecol(cube=))
-  
-  if (!type %in% c("p", "l", "b", "plane", "box")) {
-    
+  if (type %in% c("auto", "size", "by_size", "bysize"))        { type <- "auto" } # grouped: geometry by group size
+
+  if (!type %in% c("p", "l", "b", "plane", "box", "auto")) {
+
     message("plot_cube: Invalid 'type'; using type = \"p\" (points).")
     type <- "p"
-    
+
   }
-  
+
+  # Resolve the geometry for grouped input: an explicit 'type' selects it,
+  # applied to EVERY group (as for a flat vector); the list default is "b":
+  #   "b" (default): connect each group by lines, and mark its colors as points;
+  #   "l": connect each group by lines only (no points);
+  #   "plane": span each group (of 3+ colors) by a plane only (2 colors = line; no points);
+  #   "p": show the colors as points only;
+  #   "auto": geometry follows each group's size (1 = point, 2 = line, 3+ = plane; with points).
+  if (grouped) {
+
+    grp_type <- if (type_given) type else "b"
+
+    if (grp_type == "box") {  # 'box' has no grouped geometry: fall back to size-based dispatch:
+      message("plot_cube: type = \"box\" is not supported for grouped 'x'; using geometry by group size (type = \"auto\").")
+      grp_type <- "auto"
+    }
+
+  } else if (type == "auto") {  # 'auto' applies to grouped input only: treat a flat 'auto' as points:
+
+    type <- "p"
+
+  }
+
   P <- cbind(R, G, B)  # n x 3 matrix of point coordinates (in RGB space)
   
   # For grouped input: Map each group to its row indices in P (in group order):
@@ -1055,9 +1090,80 @@ plot_cube <- function(x,                       # vector of colors to plot
     }
     
   } # draw_plane().
-  
-  
-  ## (5*) Grouped input: Draw each group by its size (point / line / plane): ------
+
+  # Helper: Enumerate the point-index pairs to connect for the row indices 'idx'
+  # (per 'line_connect'), ordered back-to-front for cleaner overplotting:
+  connect_pairs <- function(idx) {
+
+    ni <- length(idx)
+
+    if (ni < 2) { return(list()) }
+
+    if (line_connect == "path") {         # consecutive: ni - 1 lines (a path)
+
+      prs <- lapply(1:(ni - 1), function(k) c(idx[k], idx[k + 1]))
+
+    } else if (line_connect == "pairs") { # disjoint consecutive pairs: (1,2),(3,4),...
+
+      n_pairs <- ni %/% 2  # (if ni is odd, the last index remains unpaired)
+      prs <- if (n_pairs >= 1) lapply(1:n_pairs, function(k) c(idx[2 * k - 1], idx[2 * k])) else list()
+
+    } else {                              # "all" pairs (complete graph): ni * (ni - 1) / 2 lines
+
+      prs <- list()
+
+      for (i in 1:(ni - 1)) {
+        for (j in (i + 1):ni) { prs[[length(prs) + 1]] <- c(idx[i], idx[j]) }
+      }
+
+    }
+
+    # Order lines back-to-front (by mid-point depth):
+    if (length(prs) > 1) {
+
+      mid_depth <- vapply(prs, function(pr) {
+        mp <- (P[pr[1], ] + P[pr[2], ]) / 2
+        depth(mp[1], mp[2], mp[3])
+      }, numeric(1))
+
+      prs <- prs[order(mid_depth, decreasing = TRUE)]
+
+    }
+
+    prs
+
+  } # connect_pairs().
+
+  # Helper: Draw 1 shadow line between 2 already-projected points sp1 and sp2
+  # (grey by default, or a projected-color gradient when col_shadow = NA):
+  draw_shadow_line <- function(sp1, sp2) {
+
+    lwd_s <- max(1, lwd_line * .50)  # thinner than the main connecting lines
+
+    if (is.na(col_shadow)) {  # gradient: color each sub-segment by its projected mix
+
+      tt <- seq(0, 1, length.out = max(2, round(fill_res)) + 1)
+
+      for (s in 1:(length(tt) - 1)) {
+
+        a0  <- (1 - tt[s])     * sp1 + tt[s]     * sp2
+        a1  <- (1 - tt[s + 1]) * sp1 + tt[s + 1] * sp2
+        mid <- (a0 + a1) / 2
+
+        graphics::lines(tr(c(a0[1], a1[1]), c(a0[2], a1[2]), c(a0[3], a1[3])),
+                        col = coord_col(mid[1], mid[2], mid[3]), lwd = lwd_s, lend = 1)
+      }
+
+    } else {  # solid shadow color:
+
+      graphics::lines(tr(c(sp1[1], sp2[1]), c(sp1[2], sp2[2]), c(sp1[3], sp2[3])),
+                      col = col_shadow, lwd = lwd_s, lend = 1)
+    }
+
+  } # draw_shadow_line().
+
+
+  ## (5*) Grouped input: Draw each group by 'type' (or, by default, its size): ------
   
   if (grouped) {
     
@@ -1074,20 +1180,29 @@ plot_cube <- function(x,                       # vector of colors to plot
     }
     
     for (g in group_idx) {
-      
-      if (length(g) == 2) {              # 2 colors: A line
-        
+
+      if (length(g) < 2) { next }  # a single color: An unlinked point (drawn in step (6) below)
+
+      if (grp_type %in% c("l", "b")) {        # connect the group by lines (per 'line_connect'):
+
+        for (pr in connect_pairs(g)) { draw_line(P[pr[1], ], P[pr[2], ]) }
+
+      } else if (grp_type == "p") {           # points only: nothing to link (points drawn in step (6))
+
+        # (no lines or planes)
+
+      } else if (length(g) == 2) {            # "auto"/"plane", 2 colors: A line
+
         draw_line(P[g[1], ], P[g[2], ])
-        
-      } else if (length(g) >= 3) {       # 3+ colors: A plane
-        
+
+      } else {                                # "auto"/"plane", 3+ colors: A plane
+
         draw_plane(P[g, , drop = FALSE])
-        
+
       }
-      # (length 1: An unlinked point, drawn in step (6) below.)
-      
+
     }
-    
+
   } # if (grouped)
   
   
@@ -1174,26 +1289,44 @@ plot_cube <- function(x,                       # vector of colors to plot
   } # if (type == "plane")
   
   
-  ## (5c) Shadow points (project points onto cube faces): ------
-  
+  ## (5c) Shadow points and lines (project points onto cube faces): ------
+
   # Normalize 'shadows' (a vector of faces, or "all"/"none"):
   sh <- tolower(shadows)
-  
+
   if (any(sh == "all")) { sh <- c("floor", "back", "side") }
-  
+
   sh <- intersect(unique(sh), c("floor", "back", "side"))  # drop "none" and invalid entries
-  
+
   if (length(sh) > 0) { # Draw shadow points and lines:
-    
+
     # Projection of a point onto each face (by zeroing 1 coordinate):
     proj <- list(floor = function(p) c(p[1], p[2],    0),  # onto R-by-G plane (B = 0)
                  back  = function(p) c(p[1],    0, p[3]),  # onto R-by-B plane (G = 0)
                  side  = function(p) c(   0, p[2], p[3]))  # onto G-by-B plane (R = 0)
-    
+
+    # Connecting-line segments (as index pairs) to also cast as shadow lines
+    # (planes are not projected; a 2-color plane/auto group is a line, so it is):
+    link_pairs <- list()
+    if (grouped) {
+      if (grp_type %in% c("l", "b")) {
+        for (g in group_idx) { link_pairs <- c(link_pairs, connect_pairs(g)) }
+      } else if (grp_type %in% c("auto", "plane")) {
+        for (g in group_idx) { if (length(g) == 2) { link_pairs <- c(link_pairs, list(c(g[1], g[2]))) } }
+      }
+    } else if (type %in% c("l", "b")) {
+      link_pairs <- connect_pairs(seq_len(n))
+    } else if (type == "plane" && n == 2) {  # a 2-color 'plane' falls back to a line
+      link_pairs <- list(c(1L, 2L))
+    }
+
     for (face in sh) {
-      
+
       f <- proj[[face]]
-      
+
+      # Shadow lines (projections of the connecting lines), drawn under the markers:
+      for (pr in link_pairs) { draw_shadow_line(f(P[pr[1], ]), f(P[pr[2], ])) }
+
       for (i in 1:n) {
         
         p  <- P[i, ]
@@ -1225,7 +1358,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   ## (6) Add colors as boxes or points (sorted back-to-front): ------
   
   draw_boxes <- (!grouped && type == "box")                             # draw 3D boxes instead of points
-  draw_pts   <- if (grouped) TRUE else (type %in% c("p", "b", "plane")) # points for p/b/plane (not "l", not "box")
+  draw_pts   <- if (grouped) (grp_type %in% c("p", "b", "auto")) else (type %in% c("p", "b", "plane")) # grouped: points for p/b/auto (not l/plane); flat: p/b/plane
   ord <- order(depth(R, G, B), decreasing = TRUE)  # far points first
   
   # Optional reference lines (from each point down to the base plane z = 0):
