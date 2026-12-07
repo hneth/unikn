@@ -125,11 +125,15 @@ setting <code>decreasing = FALSE</code> reverses either default order.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">sortpal</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"black"</span>, <span class="st">"gold"</span>, <span class="st">"steelblue"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># by luminance (default)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "white"     "gold"      "steelblue" "black"    </span>
 <span class="r-in"><span><span class="fu">sortpal</span><span class="op">(</span><span class="va">pal_unikn</span>, by <span class="op">=</span> <span class="st">"hue"</span><span class="op">)</span>                      <span class="co"># by hue (HSV)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "#008ECE" "#59C7EB" "#00A9E0" "#CCEEF9" "#A6E1F4" "#FFFFFF" "#E5E5E5"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "#CCCCCC" "#999999" "#666666" "#000000"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  seeblau5  seeblau3  seeblau4  seeblau1  seeblau2     white  seegrau1  seegrau2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "#008ECE" "#59C7EB" "#00A9E0" "#CCEEF9" "#A6E1F4" "#FFFFFF" "#E5E5E5" "#CCCCCC" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  seegrau3  seegrau4     black </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "#999999" "#666666" "#000000" </span>
 <span class="r-in"><span><span class="fu">sortpal</span><span class="op">(</span><span class="va">pal_unikn</span>, by <span class="op">=</span> <span class="st">"lum"</span>, decreasing <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># by luminance (dark to light)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "#000000" "#666666" "#008ECE" "#00A9E0" "#999999" "#59C7EB" "#CCCCCC"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "#A6E1F4" "#E5E5E5" "#CCEEF9" "#FFFFFF"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     black  seegrau4  seeblau5  seeblau4  seegrau3  seeblau3  seegrau2  seeblau2 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "#000000" "#666666" "#008ECE" "#00A9E0" "#999999" "#59C7EB" "#CCCCCC" "#A6E1F4" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  seegrau1  seeblau1     white </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "#E5E5E5" "#CCEEF9" "#FFFFFF" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Sort by RGB coordinates (with precedence order):</span></span></span>
 <span class="r-in"><span><span class="fu">sortpal</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>, <span class="st">"firebrick"</span>, <span class="st">"green3"</span>, <span class="st">"navy"</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"rgb"</span>, plot <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -139,8 +143,10 @@ setting <code>decreasing = FALSE</code> reverses either default order.</p>
 <span class="r-in"><span><span class="co"># Visualize a sorted palette:</span></span></span>
 <span class="r-in"><span><span class="fu">sortpal</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, by <span class="op">=</span> <span class="st">"lum"</span>, plot <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="sortpal-2.png" alt="" width="672" height="571"></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "#EFDC60" "#FEA090" "#59C7EB" "#9AA0A7" "#E0607E" "#0A9086" "#3E5496"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [8] "#077187" "#8E2043"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      Signal       Peach     Seeblau        Grau       Pinky    Seegruen </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   "#EFDC60"   "#FEA090"   "#59C7EB"   "#9AA0A7"   "#E0607E"   "#0A9086" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Karpfenblau      Petrol    Bordeaux </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   "#3E5496"   "#077187"   "#8E2043" </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

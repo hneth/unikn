@@ -93,14 +93,14 @@ Changes since last release:
   - Name the actual input when a palette or color does not exist (rather
     than reporting `Input "pal" does not exist`).
 
-- Add a `col_luminance()` utility (perceived luminance of colors), now
-  used in
+- Add a `col_luminance()` function (perceived luminance of colors), used
+  in
   [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   and
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md).
 
 - Add a test suite (based on **testthat**) with code coverage beyond
-  95%.
+  90%.
 
 - Update documentation and examples.
 

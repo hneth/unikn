@@ -102,11 +102,15 @@ Other color functions:
 sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
 #> [1] "white"     "gold"      "steelblue" "black"    
 sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
-#>  [1] "#008ECE" "#59C7EB" "#00A9E0" "#CCEEF9" "#A6E1F4" "#FFFFFF" "#E5E5E5"
-#>  [8] "#CCCCCC" "#999999" "#666666" "#000000"
+#>  seeblau5  seeblau3  seeblau4  seeblau1  seeblau2     white  seegrau1  seegrau2 
+#> "#008ECE" "#59C7EB" "#00A9E0" "#CCEEF9" "#A6E1F4" "#FFFFFF" "#E5E5E5" "#CCCCCC" 
+#>  seegrau3  seegrau4     black 
+#> "#999999" "#666666" "#000000" 
 sortpal(pal_unikn, by = "lum", decreasing = FALSE)  # by luminance (dark to light)
-#>  [1] "#000000" "#666666" "#008ECE" "#00A9E0" "#999999" "#59C7EB" "#CCCCCC"
-#>  [8] "#A6E1F4" "#E5E5E5" "#CCEEF9" "#FFFFFF"
+#>     black  seegrau4  seeblau5  seeblau4  seegrau3  seeblau3  seegrau2  seeblau2 
+#> "#000000" "#666666" "#008ECE" "#00A9E0" "#999999" "#59C7EB" "#CCCCCC" "#A6E1F4" 
+#>  seegrau1  seeblau1     white 
+#> "#E5E5E5" "#CCEEF9" "#FFFFFF" 
 
 # Sort by RGB coordinates (with precedence order):
 sortpal(c("red", "green", "blue", "firebrick", "green3", "navy"), by = "rgb", plot = TRUE)
@@ -116,6 +120,8 @@ sortpal(c("red", "green", "blue", "firebrick", "green3", "navy"), by = "rgb", pl
 # Visualize a sorted palette:
 sortpal(pal_unikn_pref, by = "lum", plot = TRUE)
 
-#> [1] "#EFDC60" "#FEA090" "#59C7EB" "#9AA0A7" "#E0607E" "#0A9086" "#3E5496"
-#> [8] "#077187" "#8E2043"
+#>      Signal       Peach     Seeblau        Grau       Pinky    Seegruen 
+#>   "#EFDC60"   "#FEA090"   "#59C7EB"   "#9AA0A7"   "#E0607E"   "#0A9086" 
+#> Karpfenblau      Petrol    Bordeaux 
+#>   "#3E5496"   "#077187"   "#8E2043" 
 ```
