@@ -66,9 +66,9 @@ with `decreasing` and `plot` options.
     - Recognize reversed pre-defined palettes (e.g., `usecol(rev(pal_seeblau), n = 2)`), so that they yield the reversed selection of `n` colors (rather than interpolating between their end colors);  
     - Name the actual input when a palette or color does not exist (rather than reporting `Input "pal" does not exist`). 
 
-- Add a `col_luminance()` utility (perceived luminance of colors), now used in `plot_cube()` and `demopal()`. 
+- Add a `col_luminance()` function (perceived luminance of colors), used in `plot_cube()` and `demopal()`. 
 
-- Add a test suite (based on **testthat**) with code coverage beyond 95%. 
+- Add a test suite (based on **testthat**) with code coverage beyond 90%. 
 
 - Update documentation and examples.
 

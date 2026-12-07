@@ -1,5 +1,5 @@
 ## plot_demo.R | unikn
-## spds | uni.kn | 2026 12 06
+## spds | uni.kn | 2026 12 07
 ## --------------------------
 
 ## Demo functions for color palettes.
@@ -741,17 +741,26 @@ plot_scatter <- function(pal,
   
   # Titles:
   if (is.null(main)){ # default title:
+    
     plot_type <- "scatter"
     main <- paste("A", plot_type, "plot")
+    
   }
+  
   title(main = main)
   
   if (is.null(sub)){ # default subtitle:
+    
     if (is.null(pal_name)){
+      
       pal_name <- deparse(substitute(pal))  # get object name (of input pal)
+      
     }
+    
     sub <- paste("Illustrating color palette", pal_name)
+    
   }
+  
   mtext(sub, side = 1, line = 2, adj = 1, cex = .95)
   
   # Points:
@@ -810,6 +819,7 @@ plot_shapes <- function(pal,
   
   # color names (for labels): taken from the INPUT palette (usecol() drops names):
   pal_names <- names(unlist(pal, use.names = TRUE))
+  
   if (is.null(pal_names) || length(pal_names) != n_col) { pal_names <- NULL }
   
   # seed:
@@ -836,10 +846,12 @@ plot_shapes <- function(pal,
   }
   
   idx <- idx[!is.na(idx) & idx >= 1 & idx <= n_col]  # keep only valid indices
+  
   if (length(idx) < 1) { idx <- seq_len(n_col) }     # fall back to palette order
   
   col_pal <- col_pal[idx]
   n_col   <- length(col_pal)
+  
   if (!is.null(pal_names)) { pal_names <- pal_names[idx] }  # keep names aligned with colors
   
   # Resolve color labels (per shape), as in seecol() / plot_cube():
@@ -859,6 +871,7 @@ plot_shapes <- function(pal,
       Rv <- rgb_m["red", ]; Gv <- rgb_m["green", ]; Bv <- rgb_m["blue", ]
       hexv <- toupper(grDevices::rgb(Rv, Gv, Bv, maxColorValue = 255))
       nmv  <- pal_names
+      
       if (is.null(nmv)) { nmv <- hexv } else { nmv[is.na(nmv) | nmv == ""] <- hexv[is.na(nmv) | nmv == ""] }
       
       make_part <- function(ty) switch(ty,
@@ -867,6 +880,7 @@ plot_shapes <- function(pal,
                                        "hex"   = hexv)                                  # HEX value
       
       parts   <- lapply(types, make_part)
+      
       sh_lbls <- do.call(paste, c(parts, sep = "\n"))  # stack types on separate lines
       
     } else {  # a custom label vector (recycled):
@@ -880,21 +894,26 @@ plot_shapes <- function(pal,
   pos_below  <- show_lbls && (tolower(label_pos)[1] %in% c("below", "under", "bottom", "down", "b"))
   pos_center <- show_lbls && !pos_below  # "center"/"centre"/"mid"/"in" (anything not "below")
   
+  
   # par: ----
   
   opar <- par(no.readonly = TRUE)
   
   if (is.null(col_par)){ # set default:
+    
     col_par <- grDevices::grey(2/3, alpha = 1)  # NA hides border/subtitle
+    
   }
   
   if ((is.na(alpha) == FALSE) && (alpha < 1)){
+    
     col_par <- usecol(col_par, alpha = alpha)  # apply alpha
+    
   }
   
   par(col = col_par)
   
-  par(mar = c(4, 3, 3, 2) + 0.1) # default: c(5, 4, 4, 2) + 0.1
+  par(mar = c(4, 3, 3, 2) + .10) # default: c(5, 4, 4, 2) + .10
   
   # (Square cells are achieved via asp = 1 in the plot call below, not pty = "s".)
   
@@ -913,8 +932,8 @@ plot_shapes <- function(pal,
   y <- (nrow_g - y) + 1                 # flip to top-down order (row 1 on top)
   
   # Plot limits (with 1/2-cell padding, so shapes never touch the border):
-  x_min <- 0.5;  x_max <- ncol_g + 0.5
-  y_min <- 0.5;  y_max <- nrow_g + 0.5
+  x_min <- .50;  x_max <- ncol_g + .50
+  y_min <- .50;  y_max <- nrow_g + .50
   
   df <- data.frame(x = x, y = y)
   
@@ -930,10 +949,14 @@ plot_shapes <- function(pal,
   # (b) Cell size (inches) + auto-scale shape size (unless 'cex' was provided):
   cell_in <- min(abs(grconvertX(1, "user", "inches") - grconvertX(0, "user", "inches")),
                  abs(grconvertY(1, "user", "inches") - grconvertY(0, "user", "inches")))
+  
   if (auto_cex){
-    fill <- if (pos_below) 0.60 else 0.92  # "below" labels need room, so shapes are smaller
-    # A pch symbol at cex = 1 spans about 0.685 * par("cin")[2] inches (empirical, for pch 21:25):
-    cex <- (fill * cell_in) / (0.685 * par("cin")[2])
+    
+    fill <- if (pos_below) .60 else .92  # "below" labels need room, so shapes are smaller
+    
+    # A pch symbol at cex = 1 spans about .685 * par("cin")[2] inches (empirical, for pch 21:25):
+    cex <- (fill * cell_in) / (.685 * par("cin")[2])
+    
   }
   
   # (c) Draw the shapes (filled for pch 21:25):
@@ -945,20 +968,21 @@ plot_shapes <- function(pal,
     lab_lines <- unlist(strsplit(sh_lbls, "\n"))
     max_w  <- max(graphics::strwidth(lab_lines, units = "inches", cex = 1), na.rm = TRUE)
     n_line <- max(vapply(strsplit(sh_lbls, "\n"), length, integer(1)))
-    cex_w  <- (0.90 * cell_in) / max_w  # scale label to fit a cell's width
+    cex_w  <- (.90 * cell_in) / max_w  # scale label to fit a cell's width
     
     if (pos_center){  # label inside each shape (auto-contrast text color):
       
-      # Actual shape diameter in USER units (a pch 21:25 symbol spans ~0.375 * cex * cin inches):
-      d_user  <- (0.375 * cex * par("cin")[2]) / cell_in
+      # Actual shape diameter in USER units (a pch 21:25 symbol spans ~.375 * cex * cin inches):
+      d_user  <- (.375 * cex * par("cin")[2]) / cell_in
       w_i     <- vapply(strsplit(sh_lbls, "\n"), function(ls) max(graphics::strwidth(ls, units = "user", cex = 1)), numeric(1))
       nl_i    <- vapply(strsplit(sh_lbls, "\n"), length, integer(1))
-      h1_u    <- graphics::strheight("Mg", units = "user", cex = 1)  # 1-line height (user units)
-      cex_wi  <- (0.72 * d_user) / w_i                               # fit each label's width in its shape
-      cex_hi  <- (0.80 * d_user) / (nl_i * h1_u)                     # fit its line(s) in the shape height
-      cex_lbl <- pmin(cex_wi, cex_hi, 1.3)                           # per-label size (short names stay larger)
+      h1_u    <- graphics::strheight("Mg", units = "user", cex = 1)  # 1 - line height (user units)
+      cex_wi  <- (.72 * d_user) / w_i                                # fit label's width in its shape
+      cex_hi  <- (.80 * d_user) / (nl_i * h1_u)                      # fit line(s) in shape height
+      cex_lbl <- pmin(cex_wi, cex_hi, 1.30)                          # per-label size (short names stay larger)
       
-      lum     <- col_luminance(col_pal)  # per-shape luminance (0...255), to pick text color
+      # Luminance (to pick a contrasting text color): 
+      lum     <- col_luminance(col_pal)  # per-shape luminance (in 0...255)
       lbl_col <- ifelse(lum > 140, grDevices::grey(.10), "white")  # dark on light fills, light on dark
       
       text(x, y, labels = sh_lbls, col = lbl_col, cex = cex_lbl, xpd = TRUE)
@@ -966,7 +990,8 @@ plot_shapes <- function(pal,
     } else {  # label beneath each shape:
       
       cex_lbl <- min(cex_w, 1.0)
-      text(x, y - 0.42, labels = sh_lbls, col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
+      
+      text(x, (y - .42), labels = sh_lbls, col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
       
     }
     
@@ -974,17 +999,26 @@ plot_shapes <- function(pal,
   
   # Titles:
   if (is.null(main)){ # default title:
+    
     plot_type <- "shapes"
+    
     main <- paste("A", plot_type, "plot")
+    
   }
+  
   title(main = main)
   
   if (is.null(sub)){ # default subtitle:
+    
     if (is.null(pal_name)){
+      
       pal_name <- deparse(substitute(pal))  # get object name (of input pal)
+      
     }
+    
     sub <- paste("Illustrating color palette", pal_name)
   }
+  
   mtext(sub, side = 1, line = 2, adj = 1, cex = .95)
   
   
