@@ -51,23 +51,26 @@ Color palettes (e.g., \code{pal_unikn}) are also accepted.
 
 Alternatively, \code{x} may be a \strong{list} of color groups,
 which provides control over \emph{which} colors are linked
-as lines or planes (\code{c()} structures list elements
-into groups). Each group is drawn according to its \emph{size}:
+as lines or planes (\code{c()} structures list elements into groups).
+The \code{type} argument sets the geometry drawn for \emph{each} group
+(just as for a flat vector), with a default of \code{type = "b"} for lists:
   \itemize{
-  \item a group of 1 color is shown as an (unlinked) \emph{point};
-  \item a group of 2 colors is connected by a \emph{line};
-  \item a group of 3 or more colors spans a filled \emph{plane}.
+  \item \code{type = "b"} (the list \emph{default}) connects each group by
+  \emph{lines} and also marks its colors as \emph{points};
+  \item \code{type = "l"} connects each group by \emph{lines} only (no points);
+  \item \code{type = "plane"} spans each group (of 3+ colors) by a \emph{plane}
+  only (2 colors yield a line; no points);
+  \item \code{type = "p"} shows the colors as \emph{points} only;
+  \item \code{type = "auto"} lets each group's geometry follow its own \emph{size}
+  (1 color = point, 2 = line, 3 or more = plane), with all colors marked as points.
   }
-For example, \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
-c("red", "green", "blue")))} shows 1 point, 1 line, and 1 plane
-in the same cube. In this \emph{grouped} mode, all defining colors
-are also marked as points (as for \code{type = "b"}), and the
-\code{type} and \code{line_connect} arguments are ignored
-(as the geometry follows from each group's size).
+For example, \code{plot_cube(list(pal_seeblau, pal_pinky), type = "l")} draws
+2 lines, while \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
+c("red", "green", "blue")), type = "auto")} shows 1 point, 1 line, and 1 plane
+in the same cube. The \code{line_connect} argument governs how each group's
+colors are linked (for \code{type = "l"}/\code{"b"}).
 A single data frame palette (e.g., \code{pal_unikn}) is \emph{not}
-treated as a list of groups, but as one flat vector of colors.
-To connect 3 or more colors by lines (rather than a plane),
-use a (flat) vector \code{x} with \code{type = "l"}/\code{"b"} instead.}
+treated as a list of groups, but as one flat vector of colors.}
 
 \item{type}{Type of geometric element to draw from the colors \code{x}:
   \itemize{
@@ -84,7 +87,10 @@ By default, connecting lines and plane fills are shown as color \emph{gradients}
 to illustrate the additive mixing of colors in RGB space.
 In all cases, only the colors \code{x} \emph{provided} (i.e., the points that
 define the line or plane) are labeled by default (see \code{labels}).
-Default: \code{type = "p"}.}
+For \strong{grouped} input (a \code{list}), \code{type} sets the geometry of
+each group and defaults to \code{"b"}; the additional value \code{"auto"}
+lets each group's geometry follow its size (see the \code{x} argument above).
+Default: \code{type = "p"} (for a vector); \code{type = "b"} (for a list).}
 
 \item{col_points}{Color(s) used for the plotted points.
 Default: \code{col_points = NA} uses each point's own color
@@ -196,9 +202,12 @@ Default: \code{fill_res = 20}.}
 Each shadow is a smaller marker on the corresponding face, linked to
 its point by a dotted connector. As a projection drops one color channel,
 a shadow also shows the color with that primary removed.
+When the colors are connected by \emph{lines} (e.g., \code{type = "l"} or
+\code{"b"}, or line groups), the lines are projected onto each face as
+\emph{shadow lines} as well (planes are \emph{not} projected).
 Default: \code{shadows = "none"}.}
 
-\item{col_shadow}{Color of the shadow markers.
+\item{col_shadow}{Color of the shadow markers (and shadow lines).
 Default: \code{col_shadow = grey(.70, .9)} (a neutral grey).
 
 Setting \code{col_shadow = NA} shows each shadow in its own
@@ -376,8 +385,8 @@ plot_cube(col_4, labels = c("names", "hex", "rgb"))  # all 3 types
 plot_cube(col_4, labels = "no")                      # no labels
 
 # Connecting points by lines (type = "l" or "b"):
-plot_cube(c("black", "white"), type = "l")          # line (grey diagonal)
-plot_cube(c("red", "blue"), type = "b")            # line with points (red-blue gradient)
+plot_cube(c("black", "white"), type = "l")  # line (grey diagonal)
+plot_cube(c("red", "blue"), type = "b")     # line with points (red-blue gradient)
 
 # Changing the viewing angle:
 plot_cube(pal_unikn, theta = 40, phi = 40)
@@ -404,28 +413,34 @@ plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
 # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 
-# Grouped colors: Passing a list combines colors (by group size):
-# Each c() group becomes a point (1 color), line (2), or plane (3+):
-plot_cube(list(Seeblau, c(Pinky, Seegruen),   # 1 point, 1 line, and 
-               c("red", "green", "blue")))    # 1 plane
+# Grouped colors: Passing a list links colors within each c() group.
+# By default (type = "b"), each group is drawn as lines (and points):
+plot_cube(list(c("red", "cyan"), c("green", "magenta")),  # 2 lines (+ points)
+          lwd_line = 5, grid = TRUE)
 
-# A lone point, a line, and a plane (with the defining points marked):
-plot_cube(list("gold",                                # unlinked point
-               c("black", "white"),                   # b/w diagonal (line)
-               c("cyan", "magenta", "yellow")))       # CMY gamut (plane)
-
-# Two separate lines (e.g., 2 complementary RGB/CMY pairs):
-plot_cube(list(c("red", "cyan"), c("green", "magenta")), lwd_line = 5, grid = TRUE)
+# type = "auto" lets each group's geometry follow its size
+# (1 color = point, 2 = line, 3+ = plane):
+plot_cube(list("tomato",                         # unlinked point
+               c("black", "white"),              # b/w diagonal (line)
+               c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
+          type = "auto")
 
 # Groups may themselves be palettes (data frames are flattened per group):
-plot_cube(list(pal_seeblau, pal_pinky))              # 2 palette planes
+plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
+plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 
 # Shadow points (projections onto cube faces):
 plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
 plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
-          shadows = "all", col_shadow = NA) 
-          
+          shadows = "all", col_shadow = NA)
+
+# Shadow lines: Linked points also project their connecting lines:
+plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
+plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # shadows in projected colors (on all 3 faces)
+plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projected-color shadow line
+
 # Axis options (titles and value ticks):
 plot_cube(pal_unikn, axis_labels = "long")           # long axis titles
 plot_cube(pal_unikn, n_ticks = 11)                   # finer axis scale (0, 25.5, ...)
