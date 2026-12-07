@@ -1,5 +1,5 @@
 ## color_fun_2.R | unikn
-## spds | uni.kn | 2026 12 06
+## spds | uni.kn | 2026 12 07
 ## --------------------------
 
 ## Define color-related functions 
@@ -879,7 +879,11 @@ sortpal <- function(x,
   
   by <- match.arg(by, choices)
   
-  if (is.data.frame(x)) { x <- usecol(x) }  # coerce a palette (data frame) to a named color vector
+  if (is.data.frame(x)) {  # coerce a palette (data frame) to a color vector, keeping its names:
+    nms <- names(x)
+    x   <- usecol(x)
+    if (length(nms) == length(x)) { names(x) <- nms }
+  }
   
   if (length(x) <= 1L) { return(x) }  # nothing to sort
   
@@ -926,8 +930,11 @@ sortpal <- function(x,
     if (by == "name") {
       
       keys <- names(x)
-      
-      if (is.null(keys)) { keys <- as.character(x) }  # fall back to color values
+
+      if (is.null(keys)) {  # genuinely unnamed input: warn, then fall back to color values
+        warning('sortpal(by = "name"): x has no names; sorting by its color values instead.', call. = FALSE)
+        keys <- as.character(x)
+      }
       
       
     } else {  # by == "hex":
