@@ -50,7 +50,7 @@ test_that("sortpal() accepts all documented 'by' criteria", {
   x <- c("red", "green", "blue", "gold", "grey50")
 
   for (crit in c("lum", "rgb", "rbg", "grb", "gbr", "brg", "bgr",
-                 "hue", "sat", "val", "name", "hex")) {
+                 "hue", "sat", "val", "hex")) {  # 'name' covered by its own tests below
     expect_setequal(sortpal(x, by = crit), x)
   }
 
@@ -68,7 +68,7 @@ test_that("sortpal(by = 'rgb') sorts by the red channel first", {
 
 test_that("sortpal(by = 'alpha') sorts by transparency", {
 
-  x <- ac(rep("black", 3), alpha = c(1.0, 0.0, 0.5))
+  x <- ac(rep("black", 3), alpha = c(1.00, .00, .50))
   s <- sortpal(x, by = "alpha")
 
   expect_equal(col_alpha(s), sort(col_alpha(x), decreasing = TRUE))
@@ -76,12 +76,27 @@ test_that("sortpal(by = 'alpha') sorts by transparency", {
 })
 
 
-test_that("sortpal(by = 'name'/'hex') defaults to ascending (A-Z)", {
+test_that("sortpal(by = 'name') uses a palette's names (ascending A-Z)", {
+
+  p <- sortpal(pal_unikn_pref, by = "name")   # a data-frame palette
+
+  expect_equal(names(p), sort(names(pal_unikn_pref)))   # sorted by color name (A-Z)
+
+})
+
+
+test_that("sortpal(by = 'hex') sorts by HEX code (ascending)", {
 
   x <- c("red", "green", "blue")
 
-  expect_equal(sortpal(x, by = "name"), c("blue", "green", "red"))          # A-Z by default
-  expect_equal(col2hex(sortpal(x, by = "hex")), sort(col2hex(x)))           # HEX ascending
+  expect_equal(col2hex(sortpal(x, by = "hex")), sort(col2hex(x)))
+
+})
+
+
+test_that("sortpal(by = 'name') warns when x has no names", {
+
+  expect_warning(sortpal(c("#FF0000", "#00FF00"), by = "name"), "no names")
 
 })
 
