@@ -59,24 +59,31 @@ plot_cube(
   Alternatively, `x` may be a **list** of color groups, which provides
   control over *which* colors are linked as lines or planes
   ([`c()`](https://rdrr.io/r/base/c.html) structures list elements into
-  groups). Each group is drawn according to its *size*:
+  groups). The `type` argument sets the geometry drawn for *each* group
+  (just as for a flat vector), with a default of `type = "b"` for lists:
 
-  - a group of 1 color is shown as an (unlinked) *point*;
+  - `type = "b"` (the list *default*) connects each group by *lines* and
+    also marks its colors as *points*;
 
-  - a group of 2 colors is connected by a *line*;
+  - `type = "l"` connects each group by *lines* only (no points);
 
-  - a group of 3 or more colors spans a filled *plane*.
+  - `type = "plane"` spans each group (of 3+ colors) by a *plane* only
+    (2 colors yield a line; no points);
 
-  For example,
-  `plot_cube(list(Seeblau, c(Pinky, Seegruen), c("red", "green", "blue")))`
-  shows 1 point, 1 line, and 1 plane in the same cube. In this *grouped*
-  mode, all defining colors are also marked as points (as for
-  `type = "b"`), and the `type` and `line_connect` arguments are ignored
-  (as the geometry follows from each group's size). A single data frame
-  palette (e.g., `pal_unikn`) is *not* treated as a list of groups, but
-  as one flat vector of colors. To connect 3 or more colors by lines
-  (rather than a plane), use a (flat) vector `x` with `type = "l"`/`"b"`
-  instead.
+  - `type = "p"` shows the colors as *points* only;
+
+  - `type = "auto"` lets each group's geometry follow its own *size* (1
+    color = point, 2 = line, 3 or more = plane), with all colors marked
+    as points.
+
+  For example, `plot_cube(list(pal_seeblau, pal_pinky), type = "l")`
+  draws 2 lines, while
+  `plot_cube(list(Seeblau, c(Pinky, Seegruen), c("red", "green", "blue")), type = "auto")`
+  shows 1 point, 1 line, and 1 plane in the same cube. The
+  `line_connect` argument governs how each group's colors are linked
+  (for `type = "l"`/`"b"`). A single data frame palette (e.g.,
+  `pal_unikn`) is *not* treated as a list of groups, but as one flat
+  vector of colors.
 
 - type:
 
@@ -99,7 +106,11 @@ plot_cube(
   corresponding RGB mixture), to illustrate the additive mixing of
   colors in RGB space. In all cases, only the colors `x` *provided*
   (i.e., the points that define the line or plane) are labeled by
-  default (see `labels`). Default: `type = "p"`.
+  default (see `labels`). For **grouped** input (a `list`), `type` sets
+  the geometry of each group and defaults to `"b"`; the additional value
+  `"auto"` lets each group's geometry follow its size (see the `x`
+  argument above). Default: `type = "p"` (for a vector); `type = "b"`
+  (for a list).
 
 - col_points:
 
@@ -239,13 +250,15 @@ plot_cube(
 
   Each shadow is a smaller marker on the corresponding face, linked to
   its point by a dotted connector. As a projection drops one color
-  channel, a shadow also shows the color with that primary removed.
-  Default: `shadows = "none"`.
+  channel, a shadow also shows the color with that primary removed. When
+  the colors are connected by *lines* (e.g., `type = "l"` or `"b"`, or
+  line groups), the lines are projected onto each face as *shadow lines*
+  as well (planes are *not* projected). Default: `shadows = "none"`.
 
 - col_shadow:
 
-  Color of the shadow markers. Default: `col_shadow = grey(.70, .9)` (a
-  neutral grey).
+  Color of the shadow markers (and shadow lines). Default:
+  `col_shadow = grey(.70, .9)` (a neutral grey).
 
   Setting `col_shadow = NA` shows each shadow in its own *projected*
   color. Projecting a point onto a face sets the one color channel
@@ -493,9 +506,9 @@ plot_cube(col_4, labels = "no")                      # no labels
 
 
 # Connecting points by lines (type = "l" or "b"):
-plot_cube(c("black", "white"), type = "l")          # line (grey diagonal)
+plot_cube(c("black", "white"), type = "l")  # line (grey diagonal)
 
-plot_cube(c("red", "blue"), type = "b")            # line with points (red-blue gradient)
+plot_cube(c("red", "blue"), type = "b")     # line with points (red-blue gradient)
 
 
 # Changing the viewing angle:
@@ -532,24 +545,26 @@ plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
 # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 
-# Grouped colors: Passing a list combines colors (by group size):
-# Each c() group becomes a point (1 color), line (2), or plane (3+):
-plot_cube(list(Seeblau, c(Pinky, Seegruen),   # 1 point, 1 line, and 
-               c("red", "green", "blue")))    # 1 plane
+# Grouped colors: Passing a list links colors within each c() group.
+# By default (type = "b"), each group is drawn as lines (and points):
+plot_cube(list(c("red", "cyan"), c("green", "magenta")),  # 2 lines (+ points)
+          lwd_line = 5, grid = TRUE)
 
 
-# A lone point, a line, and a plane (with the defining points marked):
-plot_cube(list("gold",                                # unlinked point
-               c("black", "white"),                   # b/w diagonal (line)
-               c("cyan", "magenta", "yellow")))       # CMY gamut (plane)
-
-
-# Two separate lines (e.g., 2 complementary RGB/CMY pairs):
-plot_cube(list(c("red", "cyan"), c("green", "magenta")), lwd_line = 5, grid = TRUE)
+# type = "auto" lets each group's geometry follow its size
+# (1 color = point, 2 = line, 3+ = plane):
+plot_cube(list("tomato",                         # unlinked point
+               c("black", "white"),              # b/w diagonal (line)
+               c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
+          type = "auto")
 
 
 # Groups may themselves be palettes (data frames are flattened per group):
-plot_cube(list(pal_seeblau, pal_pinky))              # 2 palette planes
+plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
+
+plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+
+plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 
 
 # Shadow points (projections onto cube faces):
@@ -558,9 +573,17 @@ plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
 
 plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
-          shadows = "all", col_shadow = NA) 
+          shadows = "all", col_shadow = NA)
 
-          
+
+# Shadow lines: Linked points also project their connecting lines:
+plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
+
+plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # shadows in projected colors (on all 3 faces)
+
+plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projected-color shadow line
+
+
 # Axis options (titles and value ticks):
 plot_cube(pal_unikn, axis_labels = "long")           # long axis titles
 

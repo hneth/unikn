@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9006
+## unikn 1.1.0.9007
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -20,8 +20,12 @@ Changes since last release:
 - Extend
   [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   function:
-  - Accept a *list* of color groups (via `x`): each group is drawn as a
-    point (1 color), line (2), or plane (3+).
+  - Accept a *list* of color groups (via `x`), drawn according to
+    `type`: lines and points by default (or `"l"`/`"p"`/`"plane"`);
+    `type = "auto"` sets each group’s geometry by its size
+    (point/line/plane).
+  - Add connecting lines onto cube faces as shadow lines (when `shadows`
+    are shown; honoring `col_shadow`).
   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space
     (sized via `n_boxes`; `shade = TRUE` adds a 3D effect).
   - Draw only a plane’s outer edges, via a new `lwd_outline` argument
@@ -537,4 +541,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-06.\]
+\[File `NEWS.md` updated on 2026-12-07.\]
