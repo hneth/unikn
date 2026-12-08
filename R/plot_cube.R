@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 07
+## spds | uni.kn | 2026 12 08
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -466,34 +466,23 @@
 #' plot_cube(c("cyan", "yellow", "magenta"), type = "plane", main = "The CYK plane")
 #'
 #'
-#' # C. Illustrating colors and color palettes (unikn): ------
-#'
-#' # 0. Collect main unikn colors (as a vector):
-#' col_4 <- c(Seeblau, Pinky, Seegruen, Bordeaux)
-#' col_8 <- c(col_4, Petrol, Karpfenblau, Peach, Grau)
+#' # C. Illustrating (unikn) colors and color palettes: ------
 #' 
 #' # 1. Main unikn colors as (labeled) points:
-#' plot_cube(col_8, grid = TRUE, main = "The main unikn colors in RGB space")
+#' plot_cube(pal_unikn_pref, grid = TRUE, main = "The main unikn colors")
 #'
 #' # 2. The default unikn palette (black - Seeblau shades - white) as a path:
-#' plot_cube(pal_unikn, type = "b", line_connect = "path", lwd_line = 4,
-#'           main = "A bi-polar palette (pal_unikn)")
-#' plot_cube(pal_unikn_pref, type = "b", line_connect = "path", lwd_line = 4,
-#'           main = "A categorical color palette (pal_unikn_pref)")
+#' plot_cube(pal_unikn, type = "b", line_connect = "path", lwd_line = 5,
+#'           main = "A bi-polar default palette (pal_unikn)")
 #'           
-#' # 2. A color palette's shade ramp as a connecting path:
+#' # 3. A color palette's shade ramp as a connecting path:
 #' plot_cube(pal_pinky, type = "b", line_connect = "path", lwd_line = 5,
-#'           theta = -40, phi = 20, shadows = "all", main = "The path of pal_pinky")
-#' plot_cube(usecol(c(rev(pal_seegruen), "white", pal_bordeaux)), type = "b", 
-#'           line_connect = "path", lwd_line = 5, main = "A custom color gradient")
-#'           
-#' # 4. Pairwise relations among main colors:
-#' plot_cube(col_4, type = "plane", shadows = "floor", theta = 0, phi = 0, 
-#'           main = "Pairwise relations of 4 key colors")
-#'
-#' # 5. The gamut (plane) of mixtures spanned by 3 main colors:
+#'           shadows = "all", col_shadow = NA, theta = -40, phi = 20, 
+#'           main = "The path of pal_pinky (with colored shadows on projection planes)")
+#'                      
+#' # 4. The gamut (plane) of mixtures spanned by 3 key colors:
 #' plot_cube(c(Seeblau, Pinky, Seegruen), type = "plane",
-#'           theta = 10, phi = 20, main = "Gamut of 3 key colors")
+#'           theta = 0, phi = 20, main = "A gamut of 3 key colors")
 #'
 #'
 #' @family color functions
@@ -572,9 +561,9 @@ plot_cube <- function(x,                       # vector of colors to plot
     groups <- groups[vapply(groups, length, integer(1)) > 0]  # drop empty groups
     
     cols <- unlist(groups, use.names = TRUE)                   # all colors (in group order)
-
+    
     type_given <- !missing(type)  # was an explicit 'type' passed? (resolved into 'grp_type' below)
-
+    
   } else {  # x is a (flat) vector or data frame palette:
     
     cols <- unlist(x, use.names = TRUE)
@@ -960,14 +949,14 @@ plot_cube <- function(x,                       # vector of colors to plot
   if (type %in% c("point", "points"))                          { type <- "p" }
   if (type %in% c("box", "boxes", "voxel", "voxels"))          { type <- "box" }  # 3D cubes (note: NOT "cube", to avoid clash with seecol(cube=))
   if (type %in% c("auto", "size", "by_size", "bysize"))        { type <- "auto" } # grouped: geometry by group size
-
+  
   if (!type %in% c("p", "l", "b", "plane", "box", "auto")) {
-
+    
     message("plot_cube: Invalid 'type'; using type = \"p\" (points).")
     type <- "p"
-
+    
   }
-
+  
   # Resolve the geometry for grouped input: an explicit 'type' selects it,
   # applied to EVERY group (as for a flat vector); the list default is "b":
   #   "b" (default): connect each group by lines, and mark its colors as points;
@@ -976,20 +965,20 @@ plot_cube <- function(x,                       # vector of colors to plot
   #   "p": show the colors as points only;
   #   "auto": geometry follows each group's size (1 = point, 2 = line, 3+ = plane; with points).
   if (grouped) {
-
+    
     grp_type <- if (type_given) type else "b"
-
+    
     if (grp_type == "box") {  # 'box' has no grouped geometry: fall back to size-based dispatch:
       message("plot_cube: type = \"box\" is not supported for grouped 'x'; using geometry by group size (type = \"auto\").")
       grp_type <- "auto"
     }
-
+    
   } else if (type == "auto") {  # 'auto' applies to grouped input only: treat a flat 'auto' as points:
-
+    
     type <- "p"
-
+    
   }
-
+  
   P <- cbind(R, G, B)  # n x 3 matrix of point coordinates (in RGB space)
   
   # For grouped input: Map each group to its row indices in P (in group order):
@@ -1016,8 +1005,9 @@ plot_cube <- function(x,                       # vector of colors to plot
   # (uses round line ends (lend = 1) so that thick gradient lines join smoothly)
   draw_line <- function(p1, p2, lwd = lwd_line) {
     
-    if (is.na(col_line[1])) {  # gradient: Subdivide + color each sub-segment by its local mix
+    if (is.na(col_line[1])) {  # color gradient: 
       
+      # Subdivide & color each sub-segment by its local mix: 
       tt <- seq(0, 1, length.out = max(2, round(fill_res)) + 1)
       
       for (s in 1:(length(tt) - 1)) {
@@ -1027,15 +1017,19 @@ plot_cube <- function(x,                       # vector of colors to plot
         mid <- (a0 + a1) / 2
         
         graphics::lines(tr(c(a0[1], a1[1]), c(a0[2], a1[2]), c(a0[3], a1[3])),
-                        col = coord_col(mid[1], mid[2], mid[3]), lwd = lwd, lend = 1)
+                        col = coord_col(mid[1], mid[2], mid[3]), 
+                        lwd = lwd, lend = 1)
       }
       
     } else {  # solid line color:
       
       graphics::lines(tr(c(p1[1], p2[1]), c(p1[2], p2[2]), c(p1[3], p2[3])),
-                      col = col_line[1], lwd = lwd, lend = 1)
+                      col = col_line[1], 
+                      lwd = lwd, lend = 1)
     }
-  }
+    
+  } # draw_line(). 
+  
   
   # Helper: Draw a (gradient or solid) plane/polygon through the points in matrix 'Pg'
   # (>= 3 rows; triangulated as a single triangle for 3 points, else a fan from point 1):
@@ -1046,123 +1040,144 @@ plot_cube <- function(x,                       # vector of colors to plot
     
     # Barycentric position of weights (i/m, j/m) in a triangle A-B-C:
     bary <- function(A, B, C, i, j, m) {
+      
       wb <- i / m; wc <- j / m; wa <- 1 - wb - wc
+      
       wa * A + wb * B + wc * C
+      
     }
     
     # Fill 1 sub-triangle with the color at its centroid:
     fill_tri <- function(v1, v2, v3) {
+      
       cen <- (v1 + v2 + v3) / 3
+      
       graphics::polygon(tr(c(v1[1], v2[1], v3[1]), c(v1[2], v2[2], v3[2]), c(v1[3], v2[3], v3[3])),
-                        col = coord_col(cen[1], cen[2], cen[3], alpha = fill_alpha), border = NA)
-    }
+                        col = coord_col(cen[1], cen[2], cen[3], 
+                                        alpha = fill_alpha), border = NA)
+      
+    } # fill_tri().
     
     m <- max(1, round(fill_res))  # tessellation resolution
     
     for (tri in tris) {
+      
       # Triangle corners (named pa/pb/pc to avoid clobbering the R/G/B channels):
       pa <- Pg[tri[1], ]; pb <- Pg[tri[2], ]; pc <- Pg[tri[3], ]
       
       if (is.na(col_fill[1])) {  # gradient fill (via barycentric tessellation):
         
         for (i in 0:(m - 1)) {
+          
           for (j in 0:(m - 1 - i)) {
+            
             fill_tri(bary(pa, pb, pc, i, j, m), bary(pa, pb, pc, i + 1, j, m), bary(pa, pb, pc, i, j + 1, m))
+            
             if (i + j < m - 1) {  # inverted sub-triangle:
+              
               fill_tri(bary(pa, pb, pc, i + 1, j, m), bary(pa, pb, pc, i, j + 1, m), bary(pa, pb, pc, i + 1, j + 1, m))
             }
+            
           }
+          
         }
         
       } else {  # solid fill color:
         
         graphics::polygon(tr(c(pa[1], pb[1], pc[1]), c(pa[2], pb[2], pc[2]), c(pa[3], pb[3], pc[3])),
                           col = grDevices::adjustcolor(col_fill[1], alpha.f = fill_alpha), border = NA)
+        
       }
-    }
+      
+    } # for (tri).
     
     # Draw the plane outline: Only the outer edges (1 -> 2 -> ... -> ng -> 1), not the
     # inner diagonals of the fan; as gradient (or solid col_line) lines of width lwd_outline:
     if (!is.na(lwd_outline) && lwd_outline > 0) {
+      
       for (k in seq_len(ng)) {
+        
         draw_line(Pg[k, ], Pg[(k %% ng) + 1, ], lwd = lwd_outline)
+        
       }
     }
     
   } # draw_plane().
-
+  
+  
   # Helper: Enumerate the point-index pairs to connect for the row indices 'idx'
   # (per 'line_connect'), ordered back-to-front for cleaner overplotting:
   connect_pairs <- function(idx) {
-
+    
     ni <- length(idx)
-
+    
     if (ni < 2) { return(list()) }
-
+    
     if (line_connect == "path") {         # consecutive: ni - 1 lines (a path)
-
+      
       prs <- lapply(1:(ni - 1), function(k) c(idx[k], idx[k + 1]))
-
+      
     } else if (line_connect == "pairs") { # disjoint consecutive pairs: (1,2),(3,4),...
-
+      
       n_pairs <- ni %/% 2  # (if ni is odd, the last index remains unpaired)
       prs <- if (n_pairs >= 1) lapply(1:n_pairs, function(k) c(idx[2 * k - 1], idx[2 * k])) else list()
-
+      
     } else {                              # "all" pairs (complete graph): ni * (ni - 1) / 2 lines
-
+      
       prs <- list()
-
+      
       for (i in 1:(ni - 1)) {
         for (j in (i + 1):ni) { prs[[length(prs) + 1]] <- c(idx[i], idx[j]) }
       }
-
+      
     }
-
+    
     # Order lines back-to-front (by mid-point depth):
     if (length(prs) > 1) {
-
+      
       mid_depth <- vapply(prs, function(pr) {
         mp <- (P[pr[1], ] + P[pr[2], ]) / 2
         depth(mp[1], mp[2], mp[3])
       }, numeric(1))
-
+      
       prs <- prs[order(mid_depth, decreasing = TRUE)]
-
+      
     }
-
+    
     prs
-
+    
   } # connect_pairs().
-
+  
+  
   # Helper: Draw 1 shadow line between 2 already-projected points sp1 and sp2
   # (grey by default, or a projected-color gradient when col_shadow = NA):
   draw_shadow_line <- function(sp1, sp2) {
-
+    
     lwd_s <- max(1, lwd_line * .50)  # thinner than the main connecting lines
-
+    
     if (is.na(col_shadow)) {  # gradient: color each sub-segment by its projected mix
-
+      
       tt <- seq(0, 1, length.out = max(2, round(fill_res)) + 1)
-
+      
       for (s in 1:(length(tt) - 1)) {
-
+        
         a0  <- (1 - tt[s])     * sp1 + tt[s]     * sp2
         a1  <- (1 - tt[s + 1]) * sp1 + tt[s + 1] * sp2
         mid <- (a0 + a1) / 2
-
+        
         graphics::lines(tr(c(a0[1], a1[1]), c(a0[2], a1[2]), c(a0[3], a1[3])),
                         col = coord_col(mid[1], mid[2], mid[3]), lwd = lwd_s, lend = 1)
       }
-
+      
     } else {  # solid shadow color:
-
+      
       graphics::lines(tr(c(sp1[1], sp2[1]), c(sp1[2], sp2[2]), c(sp1[3], sp2[3])),
                       col = col_shadow, lwd = lwd_s, lend = 1)
     }
-
+    
   } # draw_shadow_line().
-
-
+  
+  
   ## (5*) Grouped input: Draw each group by 'type' (or, by default, its size): ------
   
   if (grouped) {
@@ -1180,30 +1195,30 @@ plot_cube <- function(x,                       # vector of colors to plot
     }
     
     for (g in group_idx) {
-
+      
       if (length(g) < 2) { next }  # a single color: An unlinked point (drawn in step (6) below)
-
+      
       if (grp_type %in% c("l", "b")) {        # connect the group by lines (per 'line_connect'):
-
+        
         for (pr in connect_pairs(g)) { draw_line(P[pr[1], ], P[pr[2], ]) }
-
+        
       } else if (grp_type == "p") {           # points only: nothing to link (points drawn in step (6))
-
+        
         # (no lines or planes)
-
+        
       } else if (length(g) == 2) {            # "auto"/"plane", 2 colors: A line
-
+        
         draw_line(P[g[1], ], P[g[2], ])
-
+        
       } else {                                # "auto"/"plane", 3+ colors: A plane
-
+        
         draw_plane(P[g, , drop = FALSE])
-
+        
       }
-
+      
     }
-
-  } # if (grouped)
+    
+  } # if (grouped).
   
   
   ## (5a) Lines (connect points: All pairs, disjoint pairs, or along a path): ------
@@ -1218,8 +1233,11 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Verify: 
   if (!line_connect %in% c("all", "pairs", "path")) {
+    
     message("plot_cube: Invalid 'line_connect' argument; using \"all\".")
+    
     line_connect <- "all"
+    
   }
   
   if (!grouped && type %in% c("l", "b") && n >= 2) {
@@ -1243,7 +1261,8 @@ plot_cube <- function(x,                       # vector of colors to plot
         for (j in (i + 1):n) { pairs[[length(pairs) + 1]] <- c(i, j) }
         
       }
-    }
+      
+    } # if (line_connect == "path").
     
     # Order lines back-to-front (by mid-point depth) for cleaner overplotting:
     if (length(pairs) > 1) {
@@ -1262,7 +1281,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     
     for (pr in pairs) { draw_line(P[pr[1], ], P[pr[2], ]) }
     
-  } # if (type ...)
+  } # if (type %in% c("l", "b") ...).
   
   
   ## (5b) Plane / polygon (span the points): ------
@@ -1286,47 +1305,57 @@ plot_cube <- function(x,                       # vector of colors to plot
       
     } # if (n ...)
     
-  } # if (type == "plane")
+  } # if (type == "plane").
   
   
   ## (5c) Shadow points and lines (project points onto cube faces): ------
-
+  
   # Normalize 'shadows' (a vector of faces, or "all"/"none"):
   sh <- tolower(shadows)
-
+  
   if (any(sh == "all")) { sh <- c("floor", "back", "side") }
-
+  
   sh <- intersect(unique(sh), c("floor", "back", "side"))  # drop "none" and invalid entries
-
+  
   if (length(sh) > 0) { # Draw shadow points and lines:
-
+    
     # Projection of a point onto each face (by zeroing 1 coordinate):
     proj <- list(floor = function(p) c(p[1], p[2],    0),  # onto R-by-G plane (B = 0)
                  back  = function(p) c(p[1],    0, p[3]),  # onto R-by-B plane (G = 0)
                  side  = function(p) c(   0, p[2], p[3]))  # onto G-by-B plane (R = 0)
-
+    
     # Connecting-line segments (as index pairs) to also cast as shadow lines
     # (planes are not projected; a 2-color plane/auto group is a line, so it is):
     link_pairs <- list()
+    
     if (grouped) {
+      
       if (grp_type %in% c("l", "b")) {
+        
         for (g in group_idx) { link_pairs <- c(link_pairs, connect_pairs(g)) }
+        
       } else if (grp_type %in% c("auto", "plane")) {
+        
         for (g in group_idx) { if (length(g) == 2) { link_pairs <- c(link_pairs, list(c(g[1], g[2]))) } }
+        
       }
+      
     } else if (type %in% c("l", "b")) {
+      
       link_pairs <- connect_pairs(seq_len(n))
+      
     } else if (type == "plane" && n == 2) {  # a 2-color 'plane' falls back to a line
+      
       link_pairs <- list(c(1L, 2L))
     }
-
+    
     for (face in sh) {
-
+      
       f <- proj[[face]]
-
+      
       # Shadow lines (projections of the connecting lines), drawn under the markers:
       for (pr in link_pairs) { draw_shadow_line(f(P[pr[1], ]), f(P[pr[2], ])) }
-
+      
       for (i in 1:n) {
         
         p  <- P[i, ]
@@ -1451,7 +1480,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       
       grDevices::rgb(cc[1] * f, cc[2] * f, cc[3] * f, cc[4], maxColorValue = 255)
       
-    }
+    } # shade_col(). 
     
     # Draw 1 box (centered at cen = c(R, G, B), in base color 'bcol'):
     draw_box <- function(cen, bcol) {
@@ -1504,7 +1533,7 @@ plot_cube <- function(x,                       # vector of colors to plot
         
       }
       
-    }
+    } # draw_box(). 
     
     # Draw boxes: farthest-first (Note: ord is nearest-first, so reverse it) for correct overlap:
     for (i in rev(ord)) { 
@@ -1513,7 +1542,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       
     } # for i.
     
-  }
+  } # if (draw_boxes).
   
   
   # (6b) Points: Draw the point coordinates: ---- 
@@ -1535,7 +1564,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       
     }
     
-  }
+  } # f (draw_pts). 
   
   
   # (6c) Point labels (slightly above each point / box):  ---- 
