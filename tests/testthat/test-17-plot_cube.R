@@ -151,6 +151,23 @@ test_that("plot_cube() draws shadows and reference lines", {
 })
 
 
+test_that("plot_cube() accepts axis-plane names for 'shadows' faces", {
+
+  for (sh in list("RG", "GR", "RB", "BR", "GB", "BG",   # any order / case
+                  "rg", c("RG", "GB"), c("rb", "side"))) {
+
+    expect_no_error(plot_cube(pal_seeblau, shadows = sh))
+
+  }
+
+  # An invalid 'shadows' value is tolerated, with a message:
+  expect_message(plot_cube(pal_seeblau, shadows = "xy"), "Ignoring invalid")
+  expect_message(plot_cube(pal_seeblau, shadows = "RR"), "Ignoring invalid")
+  expect_no_error(suppressMessages(plot_cube(pal_seeblau, shadows = c("RG", "xy"))))  # valid + invalid
+
+})
+
+
 test_that("plot_cube() casts shadow lines when points are linked by lines", {
 
   expect_no_error(plot_cube(pal_seeblau, type = "l", shadows = "all"))           # flat path
