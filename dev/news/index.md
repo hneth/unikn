@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9007
+## unikn 1.1.0.9008
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -26,6 +26,8 @@ Changes since last release:
     (point/line/plane).
   - Add connecting lines onto cube faces as shadow lines (when `shadows`
     are shown; honoring `col_shadow`).
+  - Also accept axis-plane names for `shadows` faces (e.g., `"RG"` for
+    `"floor"`, `"RB"` for `"back"`, `"GB"` for `"side"`).
   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space
     (sized via `n_boxes`; `shade = TRUE` adds a 3D effect).
   - Draw only a plane’s outer edges, via a new `lwd_outline` argument
@@ -541,4 +543,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-07.\]
+\[File `NEWS.md` updated on 2026-12-08.\]

@@ -1,4 +1,4 @@
-# unikn 1.1.0.9007
+# unikn 1.1.0.9008
 
 ## Enabling corporate design elements in R
 
@@ -772,4 +772,4 @@ remain with their original creators:
 
 ------------------------------------------------------------------------
 
-\[File `README.md` updated on 2026-12-07.\]
+\[File `README.md` updated on 2026-12-08.\]
