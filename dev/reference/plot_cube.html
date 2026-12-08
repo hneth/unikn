@@ -658,42 +658,27 @@ and requires no additional package dependencies.</p>
 <span class="r-plt img"><img src="plot_cube-49.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># C. Illustrating colors and color palettes (unikn): ------</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># 0. Collect main unikn colors (as a vector):</span></span></span>
-<span class="r-in"><span><span class="va">col_4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Seeblau</span>, <span class="va">Pinky</span>, <span class="va">Seegruen</span>, <span class="va">Bordeaux</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">col_8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">col_4</span>, <span class="va">Petrol</span>, <span class="va">Karpfenblau</span>, <span class="va">Peach</span>, <span class="va">Grau</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># C. Illustrating (unikn) colors and color palettes: ------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 1. Main unikn colors as (labeled) points:</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_8</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"The main unikn colors in RGB space"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"The main unikn colors"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-50.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 2. The default unikn palette (black - Seeblau shades - white) as a path:</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>          main <span class="op">=</span> <span class="st">"A bi-polar palette (pal_unikn)"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>,</span></span>
+<span class="r-in"><span>          main <span class="op">=</span> <span class="st">"A bi-polar default palette (pal_unikn)"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-51.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">4</span>,</span></span>
-<span class="r-in"><span>          main <span class="op">=</span> <span class="st">"A categorical color palette (pal_unikn_pref)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-52.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span>          </span></span>
-<span class="r-in"><span><span class="co"># 2. A color palette's shade ramp as a connecting path:</span></span></span>
+<span class="r-in"><span><span class="co"># 3. A color palette's shade ramp as a connecting path:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>,</span></span>
-<span class="r-in"><span>          theta <span class="op">=</span> <span class="op">-</span><span class="fl">40</span>, phi <span class="op">=</span> <span class="fl">20</span>, shadows <span class="op">=</span> <span class="st">"all"</span>, main <span class="op">=</span> <span class="st">"The path of pal_pinky"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-53.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="usecol.html">usecol</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">pal_seegruen</span><span class="op">)</span>, <span class="st">"white"</span>, <span class="va">pal_bordeaux</span><span class="op">)</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"b"</span>, </span></span>
-<span class="r-in"><span>          line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>, main <span class="op">=</span> <span class="st">"A custom color gradient"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-54.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span>          </span></span>
-<span class="r-in"><span><span class="co"># 4. Pairwise relations among main colors:</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_4</span>, type <span class="op">=</span> <span class="st">"plane"</span>, shadows <span class="op">=</span> <span class="st">"floor"</span>, theta <span class="op">=</span> <span class="fl">0</span>, phi <span class="op">=</span> <span class="fl">0</span>, </span></span>
-<span class="r-in"><span>          main <span class="op">=</span> <span class="st">"Pairwise relations of 4 key colors"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> plot_cube: &gt;3 colors connected as a filled polygon (may be non-planar).</span>
-<span class="r-plt img"><img src="plot_cube-55.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># 5. The gamut (plane) of mixtures spanned by 3 main colors:</span></span></span>
+<span class="r-in"><span>          shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span>, theta <span class="op">=</span> <span class="op">-</span><span class="fl">40</span>, phi <span class="op">=</span> <span class="fl">20</span>, </span></span>
+<span class="r-in"><span>          main <span class="op">=</span> <span class="st">"The path of pal_pinky (with colored shadows on projection planes)"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_cube-52.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span>                     </span></span>
+<span class="r-in"><span><span class="co"># 4. The gamut (plane) of mixtures spanned by 3 key colors:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Seeblau</span>, <span class="va">Pinky</span>, <span class="va">Seegruen</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>,</span></span>
-<span class="r-in"><span>          theta <span class="op">=</span> <span class="fl">10</span>, phi <span class="op">=</span> <span class="fl">20</span>, main <span class="op">=</span> <span class="st">"Gamut of 3 key colors"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-56.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span>          theta <span class="op">=</span> <span class="fl">0</span>, phi <span class="op">=</span> <span class="fl">20</span>, main <span class="op">=</span> <span class="st">"A gamut of 3 key colors"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_cube-53.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

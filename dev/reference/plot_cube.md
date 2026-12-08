@@ -655,41 +655,26 @@ plot_cube(c("cyan", "yellow", "magenta"), type = "plane", main = "The CYK plane"
 
 
 
-# C. Illustrating colors and color palettes (unikn): ------
-
-# 0. Collect main unikn colors (as a vector):
-col_4 <- c(Seeblau, Pinky, Seegruen, Bordeaux)
-col_8 <- c(col_4, Petrol, Karpfenblau, Peach, Grau)
+# C. Illustrating (unikn) colors and color palettes: ------
 
 # 1. Main unikn colors as (labeled) points:
-plot_cube(col_8, grid = TRUE, main = "The main unikn colors in RGB space")
+plot_cube(pal_unikn_pref, grid = TRUE, main = "The main unikn colors")
 
 
 # 2. The default unikn palette (black - Seeblau shades - white) as a path:
-plot_cube(pal_unikn, type = "b", line_connect = "path", lwd_line = 4,
-          main = "A bi-polar palette (pal_unikn)")
-
-plot_cube(pal_unikn_pref, type = "b", line_connect = "path", lwd_line = 4,
-          main = "A categorical color palette (pal_unikn_pref)")
+plot_cube(pal_unikn, type = "b", line_connect = "path", lwd_line = 5,
+          main = "A bi-polar default palette (pal_unikn)")
 
           
-# 2. A color palette's shade ramp as a connecting path:
+# 3. A color palette's shade ramp as a connecting path:
 plot_cube(pal_pinky, type = "b", line_connect = "path", lwd_line = 5,
-          theta = -40, phi = 20, shadows = "all", main = "The path of pal_pinky")
+          shadows = "all", col_shadow = NA, theta = -40, phi = 20, 
+          main = "The path of pal_pinky (with colored shadows on projection planes)")
 
-plot_cube(usecol(c(rev(pal_seegruen), "white", pal_bordeaux)), type = "b", 
-          line_connect = "path", lwd_line = 5, main = "A custom color gradient")
-
-          
-# 4. Pairwise relations among main colors:
-plot_cube(col_4, type = "plane", shadows = "floor", theta = 0, phi = 0, 
-          main = "Pairwise relations of 4 key colors")
-#> plot_cube: >3 colors connected as a filled polygon (may be non-planar).
-
-
-# 5. The gamut (plane) of mixtures spanned by 3 main colors:
+                     
+# 4. The gamut (plane) of mixtures spanned by 3 key colors:
 plot_cube(c(Seeblau, Pinky, Seegruen), type = "plane",
-          theta = 10, phi = 20, main = "Gamut of 3 key colors")
+          theta = 0, phi = 20, main = "A gamut of 3 key colors")
 
 
 ```
