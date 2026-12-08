@@ -1306,8 +1306,13 @@ plot_cube <- function(x,                       # vector of colors to plot
     } # if (n ...)
     
   } # if (type == "plane").
-  
-  
+
+
+  # Whether the colors are shown as markers (points or boxes): also gates shadow points below:
+  draw_boxes <- (!grouped && type == "box")                             # draw 3D boxes instead of points
+  draw_pts   <- if (grouped) (grp_type %in% c("p", "b", "auto")) else (type %in% c("p", "b", "plane")) # grouped: points for p/b/auto (not l/plane); flat: p/b/plane
+
+
   ## (5c) Shadow points and lines (project points onto cube faces): ------
   
   # Normalize 'shadows' (a vector of faces, or "all"/"none"):
@@ -1355,8 +1360,10 @@ plot_cube <- function(x,                       # vector of colors to plot
       
       # Shadow lines (projections of the connecting lines), drawn under the markers:
       for (pr in link_pairs) { draw_shadow_line(f(P[pr[1], ]), f(P[pr[2], ])) }
-      
-      for (i in 1:n) {
+
+      # Shadow points + connectors: only when the colors are shown as points/boxes,
+      # so type = "l"/"plane" (which draw no points) cast shadow lines only:
+      if (draw_pts || draw_boxes) for (i in 1:n) {
         
         p  <- P[i, ]
         
@@ -1385,9 +1392,8 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   
   ## (6) Add colors as boxes or points (sorted back-to-front): ------
-  
-  draw_boxes <- (!grouped && type == "box")                             # draw 3D boxes instead of points
-  draw_pts   <- if (grouped) (grp_type %in% c("p", "b", "auto")) else (type %in% c("p", "b", "plane")) # grouped: points for p/b/auto (not l/plane); flat: p/b/plane
+
+  # (draw_boxes and draw_pts are defined above, before the shadow section.)
   ord <- order(depth(R, G, B), decreasing = TRUE)  # far points first
   
   # Optional reference lines (from each point down to the base plane z = 0):
