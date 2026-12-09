@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9008</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9009</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,18 +38,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0.9008" id="unikn-1109008">unikn 1.1.0.9008<a class="anchor" aria-label="anchor" href="#unikn-1109008"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0.9009" id="unikn-1109009">unikn 1.1.0.9009<a class="anchor" aria-label="anchor" href="#unikn-1109009"></a></h2>
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] -->
 <p>This is the development version of <strong>unikn</strong>, available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Log of changes: -->
 <p>Changes since last release:</p>
 <!-- Major changes: -->
 <div class="section level3">
-<h3 id="major-changes-1-1-0-9008">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9008"></a></h3>
+<h3 id="major-changes-1-1-0-9009">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9009"></a></h3>
 <ul><li>Add <code><a href="../reference/sortpal.html">sortpal()</a></code> function to sort (a vector or palette of) colors <code>by</code> a criterion (luminance, RGB/HSV coordinates, HEX code, transparency, or color name) with <code>decreasing</code> and <code>plot</code> options.</li>
 </ul><!-- Minor changes: --></div>
 <div class="section level3">
-<h3 id="minor-changes-1-1-0-9008">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9008"></a></h3>
+<h3 id="minor-changes-1-1-0-9009">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9009"></a></h3>
 <ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
 <ul><li>Accept a <em>list</em> of color groups (via <code>x</code>), drawn according to <code>type</code>: lines and points by default (or <code>"l"</code>/<code>"p"</code>/<code>"plane"</code>); <code>type = "auto"</code> sets each group’s geometry by its size (point/line/plane).</li>
 <li>Add connecting lines onto cube faces as shadow lines (when <code>shadows</code> are shown; honoring <code>col_shadow</code>).</li>
@@ -63,10 +63,11 @@
 <li>Accept a palette by name, add a <code>seed</code> (reproducible randomness), and invisibly return the plotted data.</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Revise <code>plot_shapes()</code> function:
-<ul><li>Arrange colors as auto-sized shapes on a near-square grid;</li>
-<li>Set the shape symbol (<code>pch</code>) and border color (<code>col_par</code>);</li>
-<li>Vary color <code>order</code> (<code>"keep"</code>/<code>"shuffle"</code>/<code>"rev"</code>/custom);</li>
-<li>Add color <code>labels</code> (names/HEX/RGB), placed in or below each shape (<code>label_pos</code>).</li>
+<ul><li>Arrange colors as auto-sized shapes that fill most of the plotting area (on a grid whose shape adapts to the plot region);</li>
+<li>Set the shape symbol(s) (<code>pch</code>, default: a random symbol from <code>21:25</code>) and border color (<code>col_par</code>), with symbols scaled to fill the same share of their cell;</li>
+<li>Draw <code>n</code> shapes per color, or an icon array of <code>n</code> x <code>n</code> shapes for <code>n</code> colors (<code>n = NA</code>);</li>
+<li>Vary color <code>order</code> (<code>"keep"</code>/<code>"shuffle"</code>/<code>"rev"</code>/custom), with <code>"shuffle"</code> mixing all shapes when <code>n &gt; 1</code>;</li>
+<li>Add color <code>labels</code> (names/HEX/RGB), placed in or below each shape (<code>label_pos</code>), labeling only the first shape of each color when <code>n &gt; 1</code>.</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Re-order the <code>pal_unikn_pair</code> palette:
 <ul><li>definition now starts with the seeblau and pinky pairs (followed by petrol, bordeaux, seegruen, peach, karpfenblau, and grau);</li>
@@ -76,7 +77,7 @@
 </ul></li>
 </ul><!-- Details:  --></div>
 <div class="section level3">
-<h3 id="details-1-1-0-9008">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9008"></a></h3>
+<h3 id="details-1-1-0-9009">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9009"></a></h3>
 <ul><li>
 <p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
 <ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
@@ -351,7 +352,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-08.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-09.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
