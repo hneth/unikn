@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9008
+# unikn 1.1.0.9009
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -42,10 +42,11 @@ with `decreasing` and `plot` options.
 <!-- next: --> 
    
 - Revise `plot_shapes()` function: 
-   - Arrange colors as auto-sized shapes on a near-square grid; 
-   - Set the shape symbol (`pch`) and border color (`col_par`); 
-   - Vary color `order` (`"keep"`/`"shuffle"`/`"rev"`/custom); 
-   - Add color `labels` (names/HEX/RGB), placed in or below each shape (`label_pos`). 
+   - Arrange colors as auto-sized shapes that fill most of the plotting area (on a grid whose shape adapts to the plot region); 
+   - Set the shape symbol(s) (`pch`, default: a random symbol from `21:25`) and border color (`col_par`), with symbols scaled to fill the same share of their cell; 
+   - Draw `n` shapes per color, or an icon array of `n` x `n` shapes for `n` colors (`n = NA`); 
+   - Vary color `order` (`"keep"`/`"shuffle"`/`"rev"`/custom), with `"shuffle"` mixing all shapes when `n > 1`; 
+   - Add color `labels` (names/HEX/RGB), placed in or below each shape (`label_pos`), labeling only the first shape of each color when `n > 1`. 
 
 
 <!-- next: --> 
@@ -477,6 +478,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-08.]
+[File `NEWS.md` updated on 2026-12-09.]
 
 <!-- eof. -->

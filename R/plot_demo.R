@@ -1,5 +1,5 @@
 ## plot_demo.R | unikn
-## spds | uni.kn | 2026 12 07
+## spds | uni.kn | 2026 12 09
 ## --------------------------
 
 ## Demo functions for color palettes.
@@ -792,9 +792,9 @@ plot_scatter <- function(pal,
 plot_shapes <- function(pal, 
                         col_par = NULL, 
                         alpha = 1,        
-                        n = 1,           # scaling: number of shapes (per color in pal)
+                        n = 1,           # number of shapes per color (NA/"square": n = length(pal), an icon array of n x n shapes)
                         cex = NULL,      # type-specific parameter(s): shape size
-                        pch = 21,        # type-specific parameter(s): shape symbol (21:25 are fillable)
+                        pch = NA,        # shape symbol(s), recycled (NA: 1 random symbol from the fillable 21:25)
                         order = "keep",  # color order: "keep"/"shuffle"/"rev", a logical, or a custom index vector
                         labels = NA,         # color labels: NA/"no", "names"/"hex"/"rgb" (or combos), or a custom vector
                         label_pos = "below", # label position: "below" each shape, or in its "center"
@@ -812,6 +812,7 @@ plot_shapes <- function(pal,
   
   # Defaults:
   auto_cex <- is.null(cex)  # auto-scale shape size to the grid cell (below), unless cex is given
+  max_shapes <- 400         # cap on the total number of shapes (e.g., for a large shared n in demopal())
   
   # colors:
   col_pal <- usecol(pal = pal, alpha = alpha)
@@ -822,14 +823,29 @@ plot_shapes <- function(pal,
   
   if (is.null(pal_names) || length(pal_names) != n_col) { pal_names <- NULL }
   
+  # n: Number of shapes per color (NA/"square": n_col, for an icon array of n_col x n_col shapes):
+  icon_array <- (length(n) == 1) && (is.na(n) || (is.character(n) && tolower(n) %in% c("square", "icon", "array")))
+  
+  if (icon_array) {
+    n <- n_col
+  } else {
+    n <- max(1L, as.integer(round(as.numeric(n[1]))), na.rm = TRUE)
+  }
+  
+  n <- max(1L, min(n, floor(max_shapes / n_col)))  # cap the total number of shapes (silently)
+  icon_array <- icon_array && (n == n_col)         # (an icon array may be capped)
+  
   # seed:
   seed <- set_seed(seed)
   # print(seed)  # replicability / 4debugging
   
   # Color order (applied to col_pal; "shuffle" is reproducible via 'seed', set above):
+  shuffle <- FALSE  # (with n > 1, shuffling permutes the positions of ALL shapes, below)
+  
   if (is.logical(order)){
     
-    idx <- if (isTRUE(order)) sample.int(n_col) else seq_len(n_col)  # TRUE: shuffle; FALSE: keep
+    shuffle <- isTRUE(order)
+    idx <- if (shuffle) sample.int(n_col) else seq_len(n_col)  # TRUE: shuffle; FALSE: keep
     
   } else if (is.numeric(order)){
     
@@ -837,7 +853,10 @@ plot_shapes <- function(pal,
     
   } else {  # a character keyword:
     
-    idx <- switch(tolower(as.character(order)),
+    ord <- tolower(as.character(order))
+    shuffle <- ord %in% c("shuffle", "random")
+    
+    idx <- switch(ord,
                   "keep" = , "original" = , "none" = seq_len(n_col),  # palette order (default)
                   "shuffle" = , "random" = sample.int(n_col),         # randomized (reproducible via seed)
                   "rev" = , "reverse" = rev(seq_len(n_col)),          # reversed
@@ -894,6 +913,38 @@ plot_shapes <- function(pal,
   pos_below  <- show_lbls && (tolower(label_pos)[1] %in% c("below", "under", "bottom", "down", "b"))
   pos_center <- show_lbls && !pos_below  # "center"/"centre"/"mid"/"in" (anything not "below")
   
+  # Shapes: n per color (in color order, i.e., rows by color in an icon array):
+  ci <- rep(seq_len(n_col), each = n)  # color index of each shape
+  
+  if (shuffle && (n > 1)) { ci <- ci[sample.int(length(ci))] }  # shuffle the positions of all shapes
+  
+  n_sh   <- length(ci)
+  sh_col <- col_pal[ci]
+  
+  # pch: NA picks 1 random symbol (from the fillable 21:25); else recycle the given symbol(s):
+  if (all(is.na(pch))) {
+    pch <- sample(21:25, size = 1)
+  }
+  
+  sh_pch <- rep(pch, length.out = n_sh)
+  
+  # Size of each symbol (relative to a circle of the same cex), based on R's symbol constants:
+  # square (22): .886; diamond (23): 1.253; triangles (24, 25): 1.347 (width); other symbols: 1.
+  ext_tab  <- c("21" = 1, "22" = .886, "23" = 1.253, "24" = 1.347, "25" = 1.347)
+  sh_ext   <- unname(ext_tab[as.character(sh_pch)])
+  sh_ext[is.na(sh_ext)] <- 1
+  
+  # Share of each symbol that fits a (centered) label:
+  in_tab   <- c("21" = 1, "22" = 1, "23" = .70, "24" = .50, "25" = .50)
+  sh_inner <- unname(in_tab[as.character(sh_pch)])
+  sh_inner[is.na(sh_inner)] <- 1
+  
+  # Labels: Only label the first shape of each color (when n > 1):
+  if (show_lbls) {
+    lbl_sh <- sh_lbls[ci]
+    lbl_sh[duplicated(ci)] <- ""
+  }
+  
   
   # par: ----
   
@@ -913,20 +964,32 @@ plot_shapes <- function(pal,
   
   par(col = col_par)
   
-  par(mar = c(4, 3, 3, 2) + .10) # default: c(5, 4, 4, 2) + .10
+  par(mar = c(3, 1, 3, 1) + .10) # small margins (room for title and subtitle only)
   
   # (Square cells are achieved via asp = 1 in the plot call below, not pty = "s".)
   
   
   # Create data: ----
   
-  i <- 1:n_col  # i colors
+  # Grid: Choose the number of columns that yields the largest square cells in the
+  # current plot region (an icon array uses a square grid, i.e., 1 row per color):
+  if (icon_array) {
+    
+    ncol_g <- n
+    
+  } else {
+    
+    pin  <- par("pin")  # plot region (width, height), in inches (given mar)
+    nc_v <- seq_len(n_sh)
+    cell_v <- pmin(pin[1] / nc_v, pin[2] / ceiling(n_sh / nc_v))
+    ncol_g <- nc_v[which.max(cell_v)]  # (ties: fewest columns)
+    
+  }
   
-  # Arrange the n_col shapes on a near-square grid (filled left-to-right, top-down;
-  # a ragged final row is left-aligned):
-  ncol_g <- ceiling(sqrt(n_col))        # number of columns (near-square)
-  nrow_g <- ceiling(n_col / ncol_g)     # number of rows
+  nrow_g <- ceiling(n_sh / ncol_g)  # number of rows
   
+  # Positions (filled left-to-right, top-down; a ragged final row is left-aligned):
+  i <- seq_len(n_sh)
   x <- ((i - 1) %%  ncol_g) + 1         # column (1 ... ncol_g), in left-right order
   y <- ((i - 1) %/% ncol_g) + 1         # row from top
   y <- (nrow_g - y) + 1                 # flip to top-down order (row 1 on top)
@@ -935,7 +998,7 @@ plot_shapes <- function(pal,
   x_min <- .50;  x_max <- ncol_g + .50
   y_min <- .50;  y_max <- nrow_g + .50
   
-  df <- data.frame(x = x, y = y)
+  df <- data.frame(x = x, y = y, col = sh_col, pch = sh_pch)
   
   
   # Main plot: ----
@@ -950,48 +1013,53 @@ plot_shapes <- function(pal,
   cell_in <- min(abs(grconvertX(1, "user", "inches") - grconvertX(0, "user", "inches")),
                  abs(grconvertY(1, "user", "inches") - grconvertY(0, "user", "inches")))
   
+  # A circle (pch 21) at cex = 1 spans about .375 * par("cin")[2] inches; other symbols scale by sh_ext:
+  unit_in <- .375 * par("cin")[2]
+  
   if (auto_cex){
     
-    fill <- if (pos_below) .60 else .92  # "below" labels need room, so shapes are smaller
+    fill <- if (pos_below) .60 else .90  # share of a cell filled by each shape ("below" labels need room)
     
-    # A pch symbol at cex = 1 spans about .685 * par("cin")[2] inches (empirical, for pch 21:25):
-    cex <- (fill * cell_in) / (.685 * par("cin")[2])
+    cex <- (fill * cell_in) / (unit_in * sh_ext)  # per shape: all symbols fill the same share of their cell
     
   }
   
+  cex <- rep(cex, length.out = n_sh)
+  
   # (c) Draw the shapes (filled for pch 21:25):
-  points(x = x, y = y, pch = pch, bg = col_pal, col = col_par, cex = cex)
+  points(x = x, y = y, pch = sh_pch, bg = sh_col, col = col_par, cex = cex)
   
   # (d) Color labels (optional): "center" = inside each shape; "below" = beneath it:
   if (show_lbls){
     
-    lab_lines <- unlist(strsplit(sh_lbls, "\n"))
+    has_lbl <- nzchar(lbl_sh)
+    lab_lines <- unlist(strsplit(lbl_sh[has_lbl], "\n"))
     max_w  <- max(graphics::strwidth(lab_lines, units = "inches", cex = 1), na.rm = TRUE)
-    n_line <- max(vapply(strsplit(sh_lbls, "\n"), length, integer(1)))
     cex_w  <- (.90 * cell_in) / max_w  # scale label to fit a cell's width
     
     if (pos_center){  # label inside each shape (auto-contrast text color):
       
-      # Actual shape diameter in USER units (a pch 21:25 symbol spans ~.375 * cex * cin inches):
-      d_user  <- (.375 * cex * par("cin")[2]) / cell_in
-      w_i     <- vapply(strsplit(sh_lbls, "\n"), function(ls) max(graphics::strwidth(ls, units = "user", cex = 1)), numeric(1))
-      nl_i    <- vapply(strsplit(sh_lbls, "\n"), length, integer(1))
+      # Room for a label in each shape (in USER units; 1 user unit = 1 cell):
+      d_user  <- (unit_in * cex * sh_ext * sh_inner) / cell_in
+      lbl_l   <- strsplit(ifelse(has_lbl, lbl_sh, " "), "\n")
+      w_i     <- vapply(lbl_l, function(ls) max(graphics::strwidth(ls, units = "user", cex = 1)), numeric(1))
+      nl_i    <- vapply(lbl_l, length, integer(1))
       h1_u    <- graphics::strheight("Mg", units = "user", cex = 1)  # 1 - line height (user units)
       cex_wi  <- (.72 * d_user) / w_i                                # fit label's width in its shape
       cex_hi  <- (.80 * d_user) / (nl_i * h1_u)                      # fit line(s) in shape height
       cex_lbl <- pmin(cex_wi, cex_hi, 1.30)                          # per-label size (short names stay larger)
       
       # Luminance (to pick a contrasting text color): 
-      lum     <- col_luminance(col_pal)  # per-shape luminance (in 0...255)
+      lum     <- col_luminance(sh_col)  # per-shape luminance (in 0...255)
       lbl_col <- ifelse(lum > 140, grDevices::grey(.10), "white")  # dark on light fills, light on dark
       
-      text(x, y, labels = sh_lbls, col = lbl_col, cex = cex_lbl, xpd = TRUE)
+      text(x[has_lbl], y[has_lbl], labels = lbl_sh[has_lbl], col = lbl_col[has_lbl], cex = cex_lbl[has_lbl], xpd = TRUE)
       
     } else {  # label beneath each shape:
       
       cex_lbl <- min(cex_w, 1.0)
       
-      text(x, (y - .42), labels = sh_lbls, col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
+      text(x[has_lbl], (y[has_lbl] - .42), labels = lbl_sh[has_lbl], col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
       
     }
     
@@ -1034,6 +1102,9 @@ plot_shapes <- function(pal,
 
 # Check:
 # plot_shapes(usecol(c("gold", "deepskyblue", "deeppink"), n = 13), pch = 23)
+# plot_shapes(pal_seeblau, n = NA)                     # icon array (5 x 5 shapes, 1 row per color)
+# plot_shapes(pal_seeblau, n = NA, order = "shuffle")  # icon array (shuffled shapes)
+# plot_shapes(pal_unikn, pch = 21:25, labels = "names") # mixed symbols
 
 
 # (C) Wrapper function: --------
