@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 08
+## spds | uni.kn | 2026 12 09
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -409,10 +409,10 @@
 #' plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
 #'           shadows = "all", col_shadow = NA)
 #'
-#' # Shadow lines: Linked points also project their connecting lines:
+#' # Shadow lines: Linked points also project connecting lines:
 #' plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
-#' plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # shadows in projected colors (on all 3 faces)
-#' plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projected-color shadow line
+#' plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # projections in color
+#' plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projection in color
 #'
 #' # Axis options (titles and value ticks):
 #' plot_cube(pal_unikn, axis_labels = "long")           # long axis titles

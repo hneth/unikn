@@ -193,12 +193,15 @@ Default: \code{fill_res = 20}.}
 (as "shadow" points, to aid judging its 3D location). Options
 (one or more of which may be combined) are:
   \itemize{
-  \item \code{"floor"}: Project onto the R-by-G plane (i.e., set B = 0);
-  \item \code{"back"}: Project onto the R-by-B plane (i.e., set G = 0);
-  \item \code{"side"}: Project onto the G-by-B plane (i.e., set R = 0);
+  \item \code{"floor"} (or \code{"RG"}/\code{"GR"}): Project onto the R-by-G plane (i.e., set B = 0);
+  \item \code{"back"} (or \code{"RB"}/\code{"BR"}): Project onto the R-by-B plane (i.e., set G = 0);
+  \item \code{"side"} (or \code{"GB"}/\code{"BG"}): Project onto the G-by-B plane (i.e., set R = 0);
   \item \code{"all"}: Project onto all 3 faces;
   \item \code{"none"}: Show no shadows.
   }
+Each face may also be named by the 2 axes of the plane it lies in
+(the axes the shadow \emph{keeps}, in any order and case, matching the
+R/G/B axis labels): e.g., the floor is \code{"RG"} or \code{"GR"}.
 Each shadow is a smaller marker on the corresponding face, linked to
 its point by a dotted connector. As a projection drops one color channel,
 a shadow also shows the color with that primary removed.
@@ -214,9 +217,9 @@ Setting \code{col_shadow = NA} shows each shadow in its own
 \emph{projected} color. Projecting a point onto a face sets the
 one color channel perpendicular to that face (i.e., the RGB axis
 \emph{not} spanned by the face's plane) to zero:
-a \code{"floor"} shadow sets \code{B = 0},
-a \code{"back"} shadow sets \code{G = 0}, and
-a \code{"side"} shadow sets \code{R = 0} (see \code{shadows}).
+a \code{"floor"} (\code{"RG"}) shadow sets \code{B = 0},
+a \code{"back"} (\code{"RB"}) shadow sets \code{G = 0}, and
+a \code{"side"} (\code{"GB"}) shadow sets \code{R = 0} (see \code{shadows}).
 As one channel is dropped, a projected shadow color thus
 \emph{systematically differs} from its source color:
 e.g., \code{"violet"} (238, 130, 238) casts an
@@ -433,13 +436,14 @@ plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 # Shadow points (projections onto cube faces):
 plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
+plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by their axes (floor + side)
 plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
           shadows = "all", col_shadow = NA)
 
-# Shadow lines: Linked points also project their connecting lines:
+# Shadow lines: Linked points also project connecting lines:
 plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
-plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # shadows in projected colors (on all 3 faces)
-plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projected-color shadow line
+plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # projections in color
+plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projection in color
 
 # Axis options (titles and value ticks):
 plot_cube(pal_unikn, axis_labels = "long")           # long axis titles
