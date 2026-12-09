@@ -794,7 +794,7 @@ plot_shapes <- function(pal,
                         alpha = 1,        
                         n = 1,           # number of shapes per color (NA/"square": n = length(pal), an icon array of n x n shapes)
                         cex = NULL,      # type-specific parameter(s): shape size
-                        pch = NA,        # shape symbol(s), recycled (NA: 1 random symbol from the fillable 21:25)
+                        pch = NA,        # shape symbol(s), recycled (NA: A random symbol from fillable pch = 21:25)
                         order = "keep",  # color order: "keep"/"shuffle"/"rev", a logical, or a custom index vector
                         labels = NA,         # color labels: NA/"no", "names"/"hex"/"rgb" (or combos), or a custom vector
                         label_pos = "below", # label position: "below" each shape, or in its "center"
@@ -1100,16 +1100,16 @@ plot_shapes <- function(pal,
   
 } # plot_shapes().
 
-# Check:
-# plot_shapes(usecol(c("gold", "deepskyblue", "deeppink"), n = 13), pch = 23)
-# plot_shapes(pal_seeblau, n = NA)                     # icon array (5 x 5 shapes, 1 row per color)
-# plot_shapes(pal_seeblau, n = NA, order = "shuffle")  # icon array (shuffled shapes)
-# plot_shapes(pal_unikn, pch = 21:25, labels = "names") # mixed symbols
+# # Check:
+# plot_shapes(usecol(c("gold", "deepskyblue", "deeppink"), n = 13), pch = NA)  # random shape (in 21:25)
+# plot_shapes(pal_seeblau, n = NA)                       # icon array (5 x 5 shapes, 1 row per color)
+# plot_shapes(pal_seeblau, n = NA, order = "shuffle")    # icon array (shuffled shapes)
+# plot_shapes(pal_unikn, pch = 21:25, n = 5, labels = "names")  # mixed symbols, 4 per color, with labels
 
 
 # (C) Wrapper function: --------
 
-# 7. demopal(): A general function to call specific functions ------ 
+# 7. demopal(): A general wrapper calling the specific functions ------ 
 
 #' Demonstrate a color palette (in a plot) 
 #'
