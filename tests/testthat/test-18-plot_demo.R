@@ -1,5 +1,5 @@
 ## test-18-plot_demo.R
-## unikn | 2026 12 07
+## unikn | 2026 12 09
 ## ------------------
 
 
@@ -47,11 +47,17 @@ test_that("demopal(type = 'all') plots every type in a grid", {
 test_that("plot_bar() runs for all combinations of beside, horiz, and as_prop", {
 
   for (bs in c(TRUE, FALSE)) {
+    
     for (hz in c(TRUE, FALSE)) {
+      
       for (ap in c(TRUE, FALSE)) {
+        
         expect_no_error(plot_bar(pal_seeblau, beside = bs, horiz = hz, as_prop = ap, seed = 1))
+        
       }
+      
     }
+    
   }
 
 })
@@ -75,9 +81,13 @@ test_that("plot_shapes() handles all label types and positions", {
                c("names", "hex", "rgb"), c("A", "B"))
 
   for (lb in lbls) {
+    
     for (lp in c("below", "center")) {
+      
       expect_no_error(plot_shapes(pal_seeblau, labels = lb, label_pos = lp, seed = 1))
+      
     }
+    
   }
 
   # Unnamed colors: Name labels fall back to HEX values:
@@ -136,6 +146,62 @@ test_that("plot_table() and plot_polygon() handle a single color", {
 
   expect_no_error(plot_table("gold", seed = 1))
   expect_no_error(plot_polygon("gold", seed = 1))
+
+})
+
+
+# E. Symbols, shape numbers, and icon arrays in plot_shapes() ----------
+
+test_that("plot_shapes(pch = NA) uses 1 random fillable symbol (reproducibly)", {
+
+  x <- plot_shapes(pal_seeblau, seed = 1)
+  
+  expect_length(unique(x$pch), 1)
+  expect_true(x$pch[1] %in% 21:25)
+  expect_equal(plot_shapes(pal_seeblau, seed = 1)$pch, x$pch)  # same seed, same symbol
+
+  y <- plot_shapes(pal_unikn, pch = 21:25)  # given symbols are recycled
+  
+  expect_equal(y$pch, rep(21:25, length.out = length(pal_unikn)))
+  expect_no_error(plot_shapes(pal_seeblau, pch = 16))  # a non-fillable symbol
+
+})
+
+
+test_that("plot_shapes(n =) draws n shapes per color, and n = NA an icon array", {
+
+  expect_equal(nrow(plot_shapes(pal_seeblau)), 5)               # n = 1 (default)
+  expect_equal(nrow(plot_shapes(pal_seeblau, n = 3)), 15)       # 3 per color
+  
+  ia <- plot_shapes(pal_seeblau, n = NA)                        # icon array: 5 x 5
+  
+  expect_equal(nrow(ia), 25)
+  expect_equal(length(unique(ia$x)), 5)                         # a square grid
+  expect_equal(nrow(plot_shapes(pal_seeblau, n = "square")), 25)
+
+  # Icon array rows show 1 color each (unless shuffled):
+  expect_true(all(tapply(ia$col, ia$y, function(v) length(unique(v))) == 1))
+  
+  sh <- plot_shapes(pal_seeblau, n = NA, order = "shuffle", seed = 2)
+  
+  expect_equal(sort(table(sh$col)), sort(table(ia$col)))        # same colors, shuffled positions
+
+})
+
+
+test_that("plot_shapes() caps the total number of shapes", {
+
+  expect_lte(nrow(plot_shapes(pal_unikn, n = 500)), 400)
+  expect_lte(nrow(plot_shapes(usecol(pal_unikn, n = 30), n = NA)), 400)
+
+})
+
+
+test_that("plot_shapes() labels only the first shape of each color (for n > 1)", {
+
+  expect_no_error(plot_shapes(pal_seeblau, n = NA, labels = "names"))
+  expect_no_error(plot_shapes(pal_seeblau, n = NA, order = "shuffle", labels = "hex", label_pos = "center"))
+  expect_no_error(plot_shapes(pal_unikn_pref, pch = 24, labels = "names", label_pos = "center"))
 
 })
 
