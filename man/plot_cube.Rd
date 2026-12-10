@@ -124,9 +124,16 @@ Under the default \emph{perspective} projection of \code{\link{persp}}
 given axis direction projects to a slightly different 2D angle at different
 locations within the cube. As a result, boxes in the \emph{interior} may appear
 \emph{rotated} relative to the enclosing cube's outer edges (a projection effect). 
-To reduce it, pass a larger \code{d} (e.g., \code{d = 8}, via \code{...}) 
+To reduce it, pass a larger \code{d} (e.g., \code{d = 8}, via \code{...})
 for a (near-)\emph{orthographic} view, in which
-each box's edges run parallel to the enclosing cube (see \code{d} in \code{\link{persp}}).}
+each box's edges run parallel to the enclosing cube (see \code{d} in \code{\link{persp}}).
+
+Note: As base graphics provides no depth buffer, boxes are drawn back-to-front
+(a painter's algorithm) and their mutual occlusion (and that of the cube frame)
+is \emph{approximate}: at some viewing angles, boxes that overlap or sit on a cube
+edge may not be hidden perfectly. For cleaner overlaps, use a (near-)orthographic
+view (a larger \code{d}, e.g., \code{d = 8}) and/or fewer, smaller boxes (a larger
+\code{n_boxes}).}
 
 \item{shade}{Boolean: Shade the faces of each box (for \code{type = "box"})
 to enhance the 3D effect? When \code{shade = TRUE}, the most \emph{viewer-facing}
