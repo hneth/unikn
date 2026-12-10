@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 09
+## spds | uni.kn | 2026 12 10
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -381,7 +381,7 @@
 #' # Colors as 3D boxes (type = "box"): Box faces show each color's RGB value
 #' plot_cube(c("cyan3", "gold", "grey80", "grey20", "skyblue", "tomato"), type = "box") # point boxes
 #' plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
-#' # plot_cube(pal_unikn, type = "box", n_boxes = 10)    # fewer, larger boxes
+#' # plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes
 #' # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 #' # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 #' 
@@ -710,7 +710,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   # Local helper: Project 3D point(s) to the 2D plane:
   tr <- function(x, y, z) grDevices::trans3d(x, y, z, pmat)
   
-  # Local helper: Relative depth of 3D point(s) (larger = farther from viewer):
+  # Local helper: Relative depth of 3D point(s) (larger = nearer the viewer):
   depth <- function(x, y, z) {
     
     m <- cbind(x, y, z, 1) %*% pmat
@@ -721,7 +721,32 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Define the 8 corners of the cube:
   corners <- expand.grid(R = lim, G = lim, B = lim)
-  
+
+  # Classify the cube's faces and edges by viewer depth, so the wireframe (edges + face grid)
+  # can be drawn in 2 layers: a BACK layer (behind the content) and a FRONT layer (the 3 edges
+  # and 3 faces nearest the viewer). As base graphics has no depth buffer, the FRONT layer is
+  # drawn AFTER the markers / boxes (see Section 6), so that interior content correctly recedes
+  # behind the near frame (rather than overpainting it):
+  cnr_depth <- depth(corners$R, corners$G, corners$B)        # depth of each corner (larger = nearer)
+  near_cnr  <- as.numeric(corners[which.max(cnr_depth), ])   # the viewer-nearest corner c(R, G, B)
+
+  # A face (axis 'fix' in 1:3 held at value 'fv') is a FRONT face if it lies at the near
+  # corner's value on its fixed axis (i.e., the 3 faces meeting at the nearest corner):
+  face_is_front <- function(fix, fv) { fv == near_cnr[fix] }
+
+  # An edge (between corner rows i, j) is a FRONT edge if its 2 fixed coordinates (the axes it
+  # does NOT vary along) both match the near corner (i.e., it meets the nearest corner). These
+  # 3 edges are the only frame lines interior content can legitimately hide behind; the far-corner
+  # and silhouette edges never need to overdraw content (content projects inside the silhouette):
+  edge_is_front <- function(i, j) {
+
+    vary <- which(corners[i, ] != corners[j, ])  # the single axis this edge varies along
+    fixd <- setdiff(1:3, vary)                    # the 2 axes it is fixed on
+
+    all(as.numeric(corners[i, fixd]) == near_cnr[fixd])
+
+  }
+
   ## Optional: Draw an auxiliary reference grid (on cube faces and/or across the cube's volume): ------
   
   # Helper: Draw 1 (thin, solid) grid line between two 3D points p and q (each c(R, G, B)):
@@ -755,94 +780,180 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   at_pos <- at_pos[at_pos > 0 & at_pos < 255]
   
-  if (length(at_pos) > 0) {
-    
-    # (a) grid_faces: Grid lines ON the cube's faces ("base" = 3 near faces; "all" = all 6 faces):
-    if (!identical(grid_faces, FALSE)) {
-      
-      # Draw the grid on 1 face (the coordinate 'fix' in 1:3 (= R/G/B) is held at value 'fv'):
-      face_grid <- function(fix, fv) {
-        
-        oth <- setdiff(1:3, fix)  # the 2 axes spanning this face
-        
-        for (v in at_pos) {
-          
-          for (k in 1:2) {        # 2 line families (1 per spanning axis)
-            
-            p <- q <- numeric(3)
-            p[fix] <- fv;  q[fix] <- fv
-            p[oth[k]] <- v;          q[oth[k]] <- v          # held constant across this line
-            p[oth[3 - k]] <- 0;      q[oth[3 - k]] <- 255    # spans the face
-            
-            gline(p, q)
-            
-          }
-          
+  # (a) grid_faces helper: Draw the FACE grid for 1 layer ("back" / "front"), so front-face
+  # grid lines can be deferred until after the content. Only faces matching the layer are drawn:
+  draw_face_grid <- function(layer = "back") {
+
+    if (length(at_pos) == 0 || identical(grid_faces, FALSE)) { return(invisible()) }
+
+    # Draw the grid on 1 face (the coordinate 'fix' in 1:3 (= R/G/B) is held at value 'fv'):
+    face_grid <- function(fix, fv) {
+
+      oth <- setdiff(1:3, fix)  # the 2 axes spanning this face
+
+      for (v in at_pos) {
+
+        for (k in 1:2) {        # 2 line families (1 per spanning axis)
+
+          p <- q <- numeric(3)
+          p[fix] <- fv;  q[fix] <- fv
+          p[oth[k]] <- v;          q[oth[k]] <- v          # held constant across this line
+          p[oth[3 - k]] <- 0;      q[oth[3 - k]] <- 255    # spans the face
+
+          gline(p, q)
+
         }
-        
+
       }
-      
-      faces <- if (identical(tolower(grid_faces), "all")) {
-        
-        list(c(3, 0), c(3, 255), c(2, 0), c(2, 255), c(1, 0), c(1, 255))  # all 6 faces
-        
-      } else {
-        
-        list(c(3, 0), c(2, 0), c(1, 0))  # "base": Floor (B=0) + 2 walls (G=0, R=0)
-      }
-      
-      for (f in faces) { face_grid(f[1], f[2]) }
-      
+
     }
-    
-    # (b) grid_inner: Grid lines ACROSS the cube's volume (connecting opposite faces):
-    if (isTRUE(grid_inner)) {
-      
-      for (axis in 1:3) {         # each family of lines spans one axis (0 to 255) ...
-        
-        oth <- setdiff(1:3, axis)
-        
-        for (v1 in at_pos) {      # ... at a lattice of positions on the other 2 axes:
-          
-          for (v2 in at_pos) {
-            
-            p <- q <- numeric(3)
-            
-            p[oth[1]] <- v1; q[oth[1]] <-  v1
-            p[oth[2]] <- v2; q[oth[2]] <-  v2
-            p[axis]   <-  0;  q[axis]  <- 255
-            
-            gline(p, q, col = col_grid_inner)
-            
-          }
-          
+
+    faces <- if (identical(tolower(grid_faces), "all")) {
+
+      list(c(3, 0), c(3, 255), c(2, 0), c(2, 255), c(1, 0), c(1, 255))  # all 6 faces
+
+    } else {
+
+      list(c(3, 0), c(2, 0), c(1, 0))  # "base": Floor (B=0) + 2 walls (G=0, R=0)
+    }
+
+    for (f in faces) {  # draw only the faces belonging to this layer:
+
+      if ((layer == "front") == face_is_front(f[1], f[2])) { face_grid(f[1], f[2]) }
+
+    }
+
+  } # draw_face_grid().
+
+  # (b) grid_inner helper: Grid lines ACROSS the cube's volume (connecting opposite faces).
+  # These are kept in the BACK layer only, as volume lines interleave with content at all depths:
+  draw_inner_grid <- function() {
+
+    if (length(at_pos) == 0 || !isTRUE(grid_inner)) { return(invisible()) }
+
+    for (axis in 1:3) {         # each family of lines spans one axis (0 to 255) ...
+
+      oth <- setdiff(1:3, axis)
+
+      for (v1 in at_pos) {      # ... at a lattice of positions on the other 2 axes:
+
+        for (v2 in at_pos) {
+
+          p <- q <- numeric(3)
+
+          p[oth[1]] <- v1; q[oth[1]] <-  v1
+          p[oth[2]] <- v2; q[oth[2]] <-  v2
+          p[axis]   <-  0;  q[axis]  <- 255
+
+          gline(p, q, col = col_grid_inner)
+
         }
-        
+
       }
-      
+
     }
-    
-  }
-  
-  # The 12 edges connect corners that differ on exactly 1 dimension:
-  for (i in 1:(nrow(corners) - 1)) {
-    
-    for (j in (i + 1):nrow(corners)) {
-      
-      if (sum(corners[i, ] != corners[j, ]) == 1) {  # differ on 1 axis => edge
-        
-        seg <- tr(c(corners$R[i], corners$R[j]),
-                  c(corners$G[i], corners$G[j]),
-                  c(corners$B[i], corners$B[j]))
-        
-        graphics::lines(seg, col = col_cube, lwd = 1)
-        
+
+  } # draw_inner_grid().
+
+  # (c) Cube-edge helper: Draw the 12 edges for 1 layer ("back" / "front"). An edge connects 2
+  # corners differing on exactly 1 axis; only edges belonging to the requested layer are drawn.
+  # 'boxes' (a list of per-box 2D silhouettes {px, py, dmax}, or NULL) occludes FRONT edges: the
+  # part of an edge whose projection falls inside a box's outline AND lies behind that box (the
+  # box being nearer) is hidden. So a box centred on an edge (e.g., at a cube corner) hides the
+  # segment it covers, and the line stops at the box's outline (not its projected centre):
+  draw_cube_edges <- function(layer = "back", boxes = NULL) {
+
+    # Vectorized point-in-polygon (crossing-number) test for 2D points (px, py) vs polygon (vx, vy):
+    pts_in_poly <- function(px, py, vx, vy) {
+
+      nv <- length(vx);  inside <- logical(length(px));  jv <- nv
+
+      for (iv in seq_len(nv)) {
+        hit <- ((vy[iv] > py) != (vy[jv] > py)) &
+               (px < (vx[jv] - vx[iv]) * (py - vy[iv]) / (vy[jv] - vy[iv]) + vx[iv])
+        inside <- xor(inside, hit)
+        jv <- iv
       }
-      
+
+      inside
+
+    } # pts_in_poly().
+
+    for (i in 1:(nrow(corners) - 1)) {
+
+      for (j in (i + 1):nrow(corners)) {
+
+        if (sum(corners[i, ] != corners[j, ]) == 1) {  # differ on 1 axis => edge
+
+          front <- edge_is_front(i, j)
+
+          if ((layer == "front") == front) {  # draw only this layer's edges
+
+            ci <- as.numeric(corners[i, ]);  cj <- as.numeric(corners[j, ])
+
+            if (!is.null(boxes) && front) {  # occlude this front edge where boxes cover it:
+
+              # Sample the edge, project to 2D (with depth), and hide the samples that fall inside a
+              # box's outline while lying behind it (a nearer box occludes the edge at that point):
+              ns <- 128
+              tt <- seq(0, 1, length.out = ns)
+              ex <- ci[1] + tt * (cj[1] - ci[1])
+              ey <- ci[2] + tt * (cj[2] - ci[2])
+              ez <- ci[3] + tt * (cj[3] - ci[3])
+
+              xy <- tr(ex, ey, ez)
+              dp <- depth(ex, ey, ez)
+
+              hidden <- logical(ns)
+
+              for (b in boxes) {
+                hidden <- hidden | (pts_in_poly(xy$x, xy$y, b$px, b$py) & (dp < b$dmax))
+              }
+
+              # Draw the visible runs (maximal stretches of 2+ consecutive non-hidden samples):
+              vis <- !hidden;  k <- 1L
+
+              while (k <= ns) {
+
+                if (vis[k]) {
+
+                  k2 <- k
+                  while (k2 < ns && vis[k2 + 1]) { k2 <- k2 + 1 }
+                  if (k2 > k) { graphics::lines(xy$x[k:k2], xy$y[k:k2], col = col_cube, lwd = 1) }
+                  k <- k2 + 1L
+
+                } else {
+
+                  k <- k + 1L
+
+                }
+
+              }
+
+            } else {  # unclipped (back/silhouette edges, or no boxes): 1 line end-to-end:
+
+              seg <- tr(c(ci[1], cj[1]), c(ci[2], cj[2]), c(ci[3], cj[3]))
+
+              graphics::lines(seg, col = col_cube, lwd = 1)
+
+            }
+
+          }
+
+        }
+
+      }
+
     }
-    
-  }
-  
+
+  } # draw_cube_edges().
+
+  # Draw the BACK layer of the frame (face grid, inner grid, and the far-corner / silhouette edges);
+  # the FRONT layer (3 near edges + front-face grid) is drawn after the content (see Section 6):
+  draw_face_grid("back")
+  draw_inner_grid()
+  draw_cube_edges("back")
+
   ## Axis titles, tick marks, and numeric value labels: ------
   ## (along the 3 cube edges emanating from the black (0,0,0) corner)
   
@@ -1595,10 +1706,39 @@ plot_cube <- function(x,                       # vector of colors to plot
       
     }
     
-  } # f (draw_pts). 
-  
-  
-  # (6c) Point labels (slightly above each point / box):  ---- 
+  } # f (draw_pts).
+
+
+  # (6b*) FRONT layer of the cube frame: Re-draw the 3 near-corner edges (and any front-face
+  # grid lines) ON TOP of the markers / boxes, so that interior content recedes behind the
+  # near frame (the back-corner / silhouette edges were already drawn in Section 3).
+  # For boxes, occlude the near edges where a box covers them (so a box centred on an edge, e.g.,
+  # at a cube corner, hides the segment it covers, and the edge stops at the box's outline). Each
+  # box is reduced to its 2D silhouette (convex hull of the 8 projected corners) + nearest depth:
+  box_clip <- NULL
+
+  if (draw_boxes) {
+
+    hs_b <- (255 / max(1, n_boxes)) / 2
+    sgn  <- expand.grid(c(-1, 1), c(-1, 1), c(-1, 1))  # 8 corner sign-triples
+
+    box_clip <- lapply(seq_len(n), function(k) {
+
+      vx <- R[k] + hs_b * sgn[[1]];  vy <- G[k] + hs_b * sgn[[2]];  vz <- B[k] + hs_b * sgn[[3]]
+      xy <- tr(vx, vy, vz)
+      hh <- grDevices::chull(xy$x, xy$y)  # 2D outline (convex hull of projected corners)
+
+      list(px = xy$x[hh], py = xy$y[hh], dmax = max(depth(vx, vy, vz)))  # outline + nearest corner
+
+    })
+
+  }
+
+  draw_cube_edges("front", boxes = box_clip)
+  draw_face_grid("front")
+
+
+  # (6c) Point labels (slightly above each point / box):  ----
   
   if (!is.null(pt_lbls)) {
     

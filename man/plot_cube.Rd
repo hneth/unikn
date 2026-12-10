@@ -412,7 +412,7 @@ plot_cube(c("cyan", "yellow", "magenta"),             # gamut of 3 opposite RGB 
 # Colors as 3D boxes (type = "box"): Box faces show each color's RGB value
 plot_cube(c("cyan3", "gold", "grey80", "grey20", "skyblue", "tomato"), type = "box") # point boxes
 plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
-# plot_cube(pal_unikn, type = "box", n_boxes = 10)    # fewer, larger boxes
+# plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes
 # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 
