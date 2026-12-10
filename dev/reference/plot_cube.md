@@ -158,6 +158,13 @@ plot_cube(
   run parallel to the enclosing cube (see `d` in
   [`persp`](https://rdrr.io/r/graphics/persp.html)).
 
+  Note: As base graphics provides no depth buffer, boxes are drawn
+  back-to-front (a painter's algorithm) and their mutual occlusion (and
+  that of the cube frame) is *approximate*: at some viewing angles,
+  boxes that overlap or sit on a cube edge may not be hidden perfectly.
+  For cleaner overlaps, use a (near-)orthographic view (a larger `d`,
+  e.g., `d = 8`) and/or fewer, smaller boxes (a larger `n_boxes`).
+
 - shade:
 
   Boolean: Shade the faces of each box (for `type = "box"`) to enhance
@@ -548,7 +555,7 @@ plot_cube(c("cyan3", "gold", "grey80", "grey20", "skyblue", "tomato"), type = "b
 
 plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
 
-# plot_cube(pal_unikn, type = "box", n_boxes = 10)    # fewer, larger boxes
+# plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes
 # plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
 # plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
 

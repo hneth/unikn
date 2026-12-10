@@ -13,7 +13,7 @@ to the red, green, and blue values of the RGB color model
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9009</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9010</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -184,7 +184,13 @@ locations within the cube. As a result, boxes in the <em>interior</em> may appea
 <em>rotated</em> relative to the enclosing cube's outer edges (a projection effect).
 To reduce it, pass a larger <code>d</code> (e.g., <code>d = 8</code>, via <code>...</code>)
 for a (near-)<em>orthographic</em> view, in which
-each box's edges run parallel to the enclosing cube (see <code>d</code> in <code><a href="https://rdrr.io/r/graphics/persp.html" class="external-link">persp</a></code>).</p></dd>
+each box's edges run parallel to the enclosing cube (see <code>d</code> in <code><a href="https://rdrr.io/r/graphics/persp.html" class="external-link">persp</a></code>).</p>
+<p>Note: As base graphics provides no depth buffer, boxes are drawn back-to-front
+(a painter's algorithm) and their mutual occlusion (and that of the cube frame)
+is <em>approximate</em>: at some viewing angles, boxes that overlap or sit on a cube
+edge may not be hidden perfectly. For cleaner overlaps, use a (near-)orthographic
+view (a larger <code>d</code>, e.g., <code>d = 8</code>) and/or fewer, smaller boxes (a larger
+<code>n_boxes</code>).</p></dd>
 
 
 <dt id="arg-shade">shade<a class="anchor" aria-label="anchor" href="#arg-shade"></a></dt>
@@ -547,7 +553,7 @@ and requires no additional package dependencies.</p>
 <span class="r-plt img"><img src="plot_cube-22.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"box"</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>       <span class="co"># a palette as boxes</span></span></span>
 <span class="r-plt img"><img src="plot_cube-23.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", n_boxes = 10)    # fewer, larger boxes</span></span></span>
+<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes</span></span></span>
 <span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)</span></span></span>
 <span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)</span></span></span>
 <span class="r-in"><span></span></span>

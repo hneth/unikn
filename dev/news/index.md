@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9009
+## unikn 1.1.0.9010
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -30,6 +30,12 @@ Changes since last release:
     `"floor"`, `"RB"` for `"back"`, `"GB"` for `"side"`).
   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space
     (sized via `n_boxes`; `shade = TRUE` adds a 3D effect).
+  - Avoid overplotting: Draw the cube’s near (front) edges and
+    front-face grid lines *after* the boxes/markers, so that interior
+    content correctly recedes behind the front frame; the near edges are
+    occluded by the boxes’ 2D outlines, so a box covering an edge (e.g.,
+    at a cube corner) hides the segment behind it (the line stops at the
+    box’s outline).
   - Draw only a plane’s outer edges, via a new `lwd_outline` argument
     (so `lwd_line` affects only connecting lines).
 
@@ -550,4 +556,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-09.\]
+\[File `NEWS.md` updated on 2026-12-10.\]
