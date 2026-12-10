@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9009
+# unikn 1.1.0.9010
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -28,6 +28,7 @@ with `decreasing` and `plot` options.
    - Add connecting lines onto cube faces as shadow lines (when `shadows` are shown; honoring `col_shadow`). 
    - Also accept axis-plane names for `shadows` faces (e.g., `"RG"` for `"floor"`, `"RB"` for `"back"`, `"GB"` for `"side"`). 
    - Add a `type = "box"` option to plot colors as 3D boxes in RGB space (sized via `n_boxes`; `shade = TRUE` adds a 3D effect). 
+   - Avoid overplotting: Draw the cube's near (front) edges and front-face grid lines _after_ the boxes/markers, so that interior content correctly recedes behind the front frame; the near edges are occluded by the boxes' 2D outlines, so a box covering an edge (e.g., at a cube corner) hides the segment behind it (the line stops at the box's outline). 
    - Draw only a plane's outer edges, via a new `lwd_outline` argument (so `lwd_line` affects only connecting lines).
 
 
@@ -478,6 +479,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-09.]
+[File `NEWS.md` updated on 2026-12-10.]
 
 <!-- eof. -->
