@@ -1,5 +1,5 @@
 ## test-17-plot_cube.R
-## unikn | 2026 12 07
+## unikn | 2026 12 10
 ## ------------------
 
 
@@ -116,6 +116,25 @@ test_that("plot_cube(type = 'box') handles shading and border colors", {
   expect_no_error(plot_cube(pal_unikn, type = "box", shade = TRUE))
   expect_no_error(plot_cube(pal_unikn, type = "box", col_brd = "black", n_boxes = 10))
   expect_no_error(plot_cube(c("black", "white"), type = "box", shade = TRUE, theta = 0, phi = 0))
+
+})
+
+
+test_that("plot_cube() splits the cube frame into back/front layers at any angle", {
+
+  # The near corner (and thus which edges / face grid draw on top) varies with theta/phi;
+  # exercise several views (and grid on/off) to cover all front/back-layer code paths:
+  
+  for (th in c(-30, 0, 30, 150)) {
+    
+    for (ph in c(0, 15, 40)) {
+
+      expect_no_error(plot_cube(pal_unikn, type = "box", n_boxes = 10, theta = th, phi = ph))
+      expect_no_error(plot_cube(pal_unikn, type = "box", grid = TRUE,  theta = th, phi = ph))
+
+    }
+    
+  }
 
 })
 
