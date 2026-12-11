@@ -11,7 +11,6 @@ Changes since last release:
 
 <!-- Major changes: --> 
 
-
 ## Major changes 
 
 - Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
