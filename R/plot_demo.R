@@ -1,5 +1,5 @@
 ## plot_demo.R | unikn
-## spds | uni.kn | 2026 12 09
+## spds | uni.kn | 2026 12 11
 ## --------------------------
 
 ## Demo functions for color palettes.
@@ -909,6 +909,7 @@ plot_shapes <- function(pal,
     }
   }
   
+  # position markers:
   show_lbls  <- !is.null(sh_lbls)
   pos_below  <- show_lbls && (tolower(label_pos)[1] %in% c("below", "under", "bottom", "down", "b"))
   pos_center <- show_lbls && !pos_below  # "center"/"centre"/"mid"/"in" (anything not "below")
@@ -921,9 +922,11 @@ plot_shapes <- function(pal,
   n_sh   <- length(ci)
   sh_col <- col_pal[ci]
   
-  # pch: NA picks 1 random symbol (from the fillable 21:25); else recycle the given symbol(s):
+  # For pch = NA: pick 1 random symbol (from the fillable 21:25); else recycle the given symbol(s):
   if (all(is.na(pch))) {
+    
     pch <- sample(21:25, size = 1)
+    
   }
   
   sh_pch <- rep(pch, length.out = n_sh)
@@ -931,6 +934,7 @@ plot_shapes <- function(pal,
   # Size of each symbol (relative to a circle of the same cex), based on R's symbol constants:
   # square (22): .886; diamond (23): 1.253; triangles (24, 25): 1.347 (width); other symbols: 1.
   ext_tab  <- c("21" = 1, "22" = .886, "23" = 1.253, "24" = 1.347, "25" = 1.347)
+  
   sh_ext   <- unname(ext_tab[as.character(sh_pch)])
   sh_ext[is.na(sh_ext)] <- 1
   
@@ -941,8 +945,10 @@ plot_shapes <- function(pal,
   
   # Labels: Only label the first shape of each color (when n > 1):
   if (show_lbls) {
+    
     lbl_sh <- sh_lbls[ci]
     lbl_sh[duplicated(ci)] <- ""
+    
   }
   
   
@@ -973,6 +979,7 @@ plot_shapes <- function(pal,
   
   # Grid: Choose the number of columns that yields the largest square cells in the
   # current plot region (an icon array uses a square grid, i.e., 1 row per color):
+  
   if (icon_array) {
     
     ncol_g <- n
@@ -1059,7 +1066,7 @@ plot_shapes <- function(pal,
       
       cex_lbl <- min(cex_w, 1.0)
       
-      text(x[has_lbl], (y[has_lbl] - .42), labels = lbl_sh[has_lbl], col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
+      text(x[has_lbl], (y[has_lbl] - .45), labels = lbl_sh[has_lbl], col = grDevices::grey(.10), cex = cex_lbl, xpd = TRUE)
       
     }
     
@@ -1105,6 +1112,7 @@ plot_shapes <- function(pal,
 # plot_shapes(pal_seeblau, n = NA)                       # icon array (5 x 5 shapes, 1 row per color)
 # plot_shapes(pal_seeblau, n = NA, order = "shuffle")    # icon array (shuffled shapes)
 # plot_shapes(pal_unikn, pch = 21:25, n = 5, labels = "names")  # mixed symbols, 4 per color, with labels
+# plot_shapes(pal_unikn, pch = 21:25, n = 8, labels = "names") 
 
 
 # (C) Wrapper function: --------
