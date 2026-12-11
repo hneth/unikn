@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 10
+## spds | uni.kn | 2026 12 11
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -107,22 +107,22 @@
 #' so larger values yield smaller boxes (that overlap less often).
 #' Default: \code{n_boxes = 20} (i.e., box side \code{= 12.75}).
 #'
-#' Note: Boxes are \emph{axis-aligned} (their edges run parallel to the RGB axes). 
+#' Boxes are \emph{axis-aligned} (their edges run parallel to the RGB axes). 
 #' Under the default \emph{perspective} projection of \code{\link{persp}}
-#' (\code{d = 1}), however, parallel 3D lines converge toward vanishing points, so a
-#' given axis direction projects to a slightly different 2D angle at different
+#' (\code{d = 1}), however, parallel 3D lines converge toward vanishing points, 
+#' so a given axis direction projects to a slightly different 2D angle at different
 #' locations within the cube. As a result, boxes in the \emph{interior} may appear
 #' \emph{rotated} relative to the enclosing cube's outer edges (a projection effect). 
 #' To reduce it, pass a larger \code{d} (e.g., \code{d = 8}, via \code{...})
-#' for a (near-)\emph{orthographic} view, in which
-#' each box's edges run parallel to the enclosing cube (see \code{d} in \code{\link{persp}}).
+#' for a (near-)\emph{orthographic} view, in which each box's edges run parallel 
+#' to the enclosing cube (see \code{d} in \code{\link{persp}}).
 #'
-#' Note: As base graphics provides no depth buffer, boxes are drawn back-to-front
+#' As base graphics provides no depth buffer, boxes are drawn back-to-front
 #' (a painter's algorithm) and their mutual occlusion (and that of the cube frame)
-#' is \emph{approximate}: at some viewing angles, boxes that overlap or sit on a cube
-#' edge may not be hidden perfectly. For cleaner overlaps, use a (near-)orthographic
-#' view (a larger \code{d}, e.g., \code{d = 8}) and/or fewer, smaller boxes (a larger
-#' \code{n_boxes}).
+#' is \emph{approximate}: From some viewing angles, boxes that overlap or sit on a cube
+#' edge may not be hidden perfectly. Again, a (near-)orthographic view 
+#' (i.e., larger \code{d} values, e.g., \code{d = 8}) or fewer, smaller boxes 
+#' (i.e., larger \code{n_boxes} values) tend to yield cleaner overlaps.
 #'
 #' @param shade Boolean: Shade the faces of each box (for \code{type = "box"})
 #' to enhance the 3D effect? When \code{shade = TRUE}, the most \emph{viewer-facing}
@@ -382,8 +382,10 @@
 #'
 #' # Spanning a plane through 3 colors (type = "plane"):
 #' plot_cube(c("red", "green", "blue"), type = "plane")  # gamut of 3 primary RGB colors
-#' plot_cube(c("cyan", "yellow", "magenta"),             # gamut of 3 opposite RGB colors
-#'              type = "plane", labels = c("names", "rgb"))
+#' # plot_cube(c("cyan", "yellow", "magenta"),           # gamut of 3 opposite RGB colors
+#' #            type = "plane", labels = c("names", "rgb"))
+#' pts_3 <- c(rgb(1, 0, 0), rgb(1, 1, 0), rgb(0, .50, 1))  # 3 RGB points (in 0...1)
+#' plot_cube(pts_3, type = "plane", labels = c("rgb"), theta = 90, phi = 45) # gamut
 #'
 #' # Colors as 3D boxes (type = "box"): Box faces show each color's RGB value
 #' plot_cube(c("cyan3", "gold", "grey80", "grey20", "skyblue", "tomato"), type = "box") # point boxes
