@@ -13,7 +13,7 @@ to the red, green, and blue values of the RGB color model
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9010</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9011</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -176,21 +176,21 @@ specifying <code>col_brd</code> uses that one color for all box edges.</p></dd>
 Each box has a side length of <code>255 / n_boxes</code> (in RGB units),
 so larger values yield smaller boxes (that overlap less often).
 Default: <code>n_boxes = 20</code> (i.e., box side <code>= 12.75</code>).</p>
-<p>Note: Boxes are <em>axis-aligned</em> (their edges run parallel to the RGB axes).
+<p>Boxes are <em>axis-aligned</em> (their edges run parallel to the RGB axes).
 Under the default <em>perspective</em> projection of <code><a href="https://rdrr.io/r/graphics/persp.html" class="external-link">persp</a></code>
-(<code>d = 1</code>), however, parallel 3D lines converge toward vanishing points, so a
-given axis direction projects to a slightly different 2D angle at different
+(<code>d = 1</code>), however, parallel 3D lines converge toward vanishing points,
+so a given axis direction projects to a slightly different 2D angle at different
 locations within the cube. As a result, boxes in the <em>interior</em> may appear
 <em>rotated</em> relative to the enclosing cube's outer edges (a projection effect).
 To reduce it, pass a larger <code>d</code> (e.g., <code>d = 8</code>, via <code>...</code>)
-for a (near-)<em>orthographic</em> view, in which
-each box's edges run parallel to the enclosing cube (see <code>d</code> in <code><a href="https://rdrr.io/r/graphics/persp.html" class="external-link">persp</a></code>).</p>
-<p>Note: As base graphics provides no depth buffer, boxes are drawn back-to-front
+for a (near-)<em>orthographic</em> view, in which each box's edges run parallel
+to the enclosing cube (see <code>d</code> in <code><a href="https://rdrr.io/r/graphics/persp.html" class="external-link">persp</a></code>).</p>
+<p>As base graphics provides no depth buffer, boxes are drawn back-to-front
 (a painter's algorithm) and their mutual occlusion (and that of the cube frame)
-is <em>approximate</em>: at some viewing angles, boxes that overlap or sit on a cube
-edge may not be hidden perfectly. For cleaner overlaps, use a (near-)orthographic
-view (a larger <code>d</code>, e.g., <code>d = 8</code>) and/or fewer, smaller boxes (a larger
-<code>n_boxes</code>).</p></dd>
+is <em>approximate</em>: From some viewing angles, boxes that overlap or sit on a cube
+edge may not be hidden perfectly. Again, a (near-)orthographic view
+(i.e., larger <code>d</code> values, e.g., <code>d = 8</code>) or fewer, smaller boxes
+(i.e., larger <code>n_boxes</code> values) tend to yield cleaner overlaps.</p></dd>
 
 
 <dt id="arg-shade">shade<a class="anchor" aria-label="anchor" href="#arg-shade"></a></dt>
@@ -544,24 +544,30 @@ and requires no additional package dependencies.</p>
 <span class="r-in"><span><span class="co"># Spanning a plane through 3 colors (type = "plane"):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span><span class="op">)</span>  <span class="co"># gamut of 3 primary RGB colors</span></span></span>
 <span class="r-plt img"><img src="plot_cube-20.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan"</span>, <span class="st">"yellow"</span>, <span class="st">"magenta"</span><span class="op">)</span>,             <span class="co"># gamut of 3 opposite RGB colors</span></span></span>
-<span class="r-in"><span>             type <span class="op">=</span> <span class="st">"plane"</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"names"</span>, <span class="st">"rgb"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># plot_cube(c("cyan", "yellow", "magenta"),           # gamut of 3 opposite RGB colors</span></span></span>
+<span class="r-in"><span><span class="co">#            type = "plane", labels = c("names", "rgb"))</span></span></span>
+<span class="r-in"><span><span class="va">pts_3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/grDevices/rgb.html" class="external-link">rgb</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">.50</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>  <span class="co"># 3 RGB points (in 0...1)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pts_3</span>, type <span class="op">=</span> <span class="st">"plane"</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rgb"</span><span class="op">)</span>, theta <span class="op">=</span> <span class="fl">90</span>, phi <span class="op">=</span> <span class="fl">45</span><span class="op">)</span> <span class="co"># gamut</span></span></span>
 <span class="r-plt img"><img src="plot_cube-21.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Colors as 3D boxes (type = "box"): Box faces show each color's RGB value</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan3"</span>, <span class="st">"gold"</span>, <span class="st">"grey80"</span>, <span class="st">"grey20"</span>, <span class="st">"skyblue"</span>, <span class="st">"tomato"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"box"</span><span class="op">)</span> <span class="co"># point boxes</span></span></span>
 <span class="r-plt img"><img src="plot_cube-22.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"box"</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>       <span class="co"># a palette as boxes</span></span></span>
+<span class="r-in"><span><span class="co"># Boxes partially occlude axes:</span></span></span>
+<span class="r-in"><span><span class="va">col_8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"white"</span>, <span class="st">"red"</span>, <span class="st">"cyan"</span>, <span class="st">"blue"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>, <span class="st">"magenta"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_8</span>, type <span class="op">=</span> <span class="st">"box"</span>, n_boxes <span class="op">=</span> <span class="fl">5</span>, theta <span class="op">=</span> <span class="fl">0</span>, phi <span class="op">=</span> <span class="fl">40</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-23.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"box"</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>       <span class="co"># a palette as boxes</span></span></span>
+<span class="r-plt img"><img src="plot_cube-24.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes</span></span></span>
-<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)</span></span></span>
-<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)</span></span></span>
+<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", shade = TRUE)  # shaded faces (subtle 3D effect)</span></span></span>
+<span class="r-in"><span><span class="co"># plot_cube(pal_unikn, type = "box", d = 10)        # near-orthographic (edges parallel)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grouped colors: Passing a list links colors within each c() group.</span></span></span>
 <span class="r-in"><span><span class="co"># By default (type = "b"), each group is drawn as lines (and points):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"cyan"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"green"</span>, <span class="st">"magenta"</span><span class="op">)</span><span class="op">)</span>,  <span class="co"># 2 lines (+ points)</span></span></span>
 <span class="r-in"><span>          lwd_line <span class="op">=</span> <span class="fl">5</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-24.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-25.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># type = "auto" lets each group's geometry follow its size</span></span></span>
 <span class="r-in"><span><span class="co"># (1 color = point, 2 = line, 3+ = plane):</span></span></span>
@@ -569,66 +575,66 @@ and requires no additional package dependencies.</p>
 <span class="r-in"><span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"white"</span><span class="op">)</span>,              <span class="co"># b/w diagonal (line)</span></span></span>
 <span class="r-in"><span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan"</span>, <span class="st">"magenta"</span>, <span class="st">"yellow"</span><span class="op">)</span><span class="op">)</span>,  <span class="co"># CMY gamut (plane)</span></span></span>
 <span class="r-in"><span>          type <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-25.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-26.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Groups may themselves be palettes (data frames are flattened per group):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seegruen</span>, <span class="va">pal_bordeaux</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span>  <span class="co"># 2 palette points &amp; lines (default)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-26.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span>         <span class="co"># 2 palette lines</span></span></span>
 <span class="r-plt img"><img src="plot_cube-27.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_unikn</span>, <span class="va">pal_signal</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span><span class="op">)</span>      <span class="co"># 2 palette planes</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span>         <span class="co"># 2 palette lines</span></span></span>
 <span class="r-plt img"><img src="plot_cube-28.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_unikn</span>, <span class="va">pal_signal</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span><span class="op">)</span>      <span class="co"># 2 palette planes</span></span></span>
+<span class="r-plt img"><img src="plot_cube-29.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Shadow points (projections onto cube faces):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"tomato"</span>, <span class="st">"deepskyblue"</span><span class="op">)</span>, shadows <span class="op">=</span> <span class="st">"floor"</span><span class="op">)</span>  <span class="co"># on the floor (B = 0)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-29.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span>                   <span class="co"># on all 3 faces</span></span></span>
 <span class="r-plt img"><img src="plot_cube-30.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RG"</span>, <span class="st">"GB"</span><span class="op">)</span><span class="op">)</span>           <span class="co"># faces named by their axes (floor + side)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span>                   <span class="co"># on all 3 faces</span></span></span>
 <span class="r-plt img"><img src="plot_cube-31.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey20"</span>, <span class="st">"grey50"</span>, <span class="st">"grey80"</span><span class="op">)</span>,                <span class="co"># show shadows in projected colors</span></span></span>
-<span class="r-in"><span>          shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RG"</span>, <span class="st">"GB"</span><span class="op">)</span><span class="op">)</span>           <span class="co"># faces named by their axes (floor + side)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-32.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey20"</span>, <span class="st">"grey50"</span>, <span class="st">"grey80"</span><span class="op">)</span>,                <span class="co"># shadows in projected colors</span></span></span>
+<span class="r-in"><span>          shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_cube-33.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Shadow lines: Linked points also project connecting lines:</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span>                   <span class="co"># path + shadow lines</span></span></span>
-<span class="r-plt img"><img src="plot_cube-33.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>  <span class="co"># projections in color</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span>                   <span class="co"># shadow points &amp; lines</span></span></span>
 <span class="r-plt img"><img src="plot_cube-34.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, type <span class="op">=</span> <span class="st">"l"</span>, shadows <span class="op">=</span> <span class="st">"floor"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>  <span class="co"># projection in color</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>  <span class="co"># all projections in color</span></span></span>
 <span class="r-plt img"><img src="plot_cube-35.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, type <span class="op">=</span> <span class="st">"l"</span>, shadows <span class="op">=</span> <span class="st">"floor"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span>  <span class="co"># projection in color</span></span></span>
+<span class="r-plt img"><img src="plot_cube-36.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Axis options (titles and value ticks):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_labels <span class="op">=</span> <span class="st">"long"</span><span class="op">)</span>           <span class="co"># long axis titles</span></span></span>
-<span class="r-plt img"><img src="plot_cube-36.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, n_ticks <span class="op">=</span> <span class="fl">11</span><span class="op">)</span>                   <span class="co"># finer axis scale (0, 25.5, ...)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-37.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_ticks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">128</span>, <span class="fl">255</span><span class="op">)</span><span class="op">)</span>    <span class="co"># custom tick positions</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, n_ticks <span class="op">=</span> <span class="fl">11</span><span class="op">)</span>                   <span class="co"># finer axis scale (0, 25.5, ...)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-38.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_ticks <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>             <span class="co"># no ticks (titles only)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_ticks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">128</span>, <span class="fl">255</span><span class="op">)</span><span class="op">)</span>    <span class="co"># custom tick positions</span></span></span>
 <span class="r-plt img"><img src="plot_cube-39.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_labels <span class="op">=</span> <span class="st">"no"</span>, axis_ticks <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># bare cube</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_ticks <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>             <span class="co"># no ticks (titles only)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-40.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, axis_labels <span class="op">=</span> <span class="st">"no"</span>, axis_ticks <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># bare cube</span></span></span>
+<span class="r-plt img"><img src="plot_cube-41.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Grid options (to aid judging 3D locations): </span></span></span>
-<span class="r-in"><span><span class="co"># Both reference grids improve orientation, but only when used sparsely.</span></span></span>
+<span class="r-in"><span><span class="co"># Reference grids can improve orientation, but only when used sparsely:</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># a. Default of grid = TRUE (splits cube into octants): </span></span></span>
 <span class="r-in"><span><span class="va">col_mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey50"</span>, <span class="st">"deepskyblue"</span>, <span class="st">"forestgreen"</span>, <span class="st">"gold"</span>, <span class="st">"orchid"</span>, <span class="st">"tomato"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_mix</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-41.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-42.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># b. Both grids at thirds (more structure, but quickly gets dense): </span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_mix</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, grid_at <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-42.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-43.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># c. Both grids at rare axis ticks (to align grid with tick labels):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_mix</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, grid_at <span class="op">=</span> <span class="st">"ticks"</span>, n_ticks <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-43.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-44.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># d. Face grid only (often suffices, as inner grid may not be needed):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, grid_faces <span class="op">=</span> <span class="st">"base"</span>, n_ticks <span class="op">=</span> <span class="fl">5</span>, grid_at <span class="op">=</span> <span class="st">"ticks"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-44.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-45.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># B. Basic demonstrations of the 3D color cube (RGB/CMY): ------</span></span></span>
@@ -637,59 +643,60 @@ and requires no additional package dependencies.</p>
 <span class="r-in"><span><span class="va">col_8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"white"</span>, <span class="st">"red"</span>, <span class="st">"cyan"</span>, <span class="st">"blue"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>, <span class="st">"magenta"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_8</span>, theta <span class="op">=</span> <span class="op">-</span><span class="fl">30</span>, phi <span class="op">=</span> <span class="fl">30</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"names"</span>, <span class="st">"rgb"</span>, <span class="st">"hex"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>          main <span class="op">=</span> <span class="st">"The 6 corners of the RGB cube"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-45.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-46.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 2. The main black-grey-white diagonal of the cube (with all shades of grey):</span></span></span>
 <span class="r-in"><span><span class="va">greys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"grey"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span>, length.out <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span>  <span class="co"># 5 shades of grey (black to white)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">greys</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, </span></span>
 <span class="r-in"><span>          lwd_line <span class="op">=</span> <span class="fl">5</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"names"</span>, <span class="st">"hex"</span>, <span class="st">"rgb"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>          phi <span class="op">=</span> <span class="fl">20</span>, theta <span class="op">=</span> <span class="op">-</span><span class="fl">30</span>, main <span class="op">=</span> <span class="st">"5 shades of grey (on b/w diagonal)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-46.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-47.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 3. Complementarity of the RGB and CMY color systems:</span></span></span>
 <span class="r-in"><span><span class="co">#    Each CMY secondary (cyan, magenta, yellow) is the complement of an RGB</span></span></span>
 <span class="r-in"><span><span class="co">#    primary (red, green, blue): It occupies the opposite corner of the cube,</span></span></span>
 <span class="r-in"><span><span class="co">#    and a color and its complement mix to grey (at the cube's center).</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Show 6 color corners (RGB vs. CMY):</span></span></span>
+<span class="r-in"><span><span class="co"># 6 main color corners (RGB vs. CMY):</span></span></span>
 <span class="r-in"><span><span class="va">col_6</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"cyan"</span>, <span class="st">"blue"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>, <span class="st">"magenta"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_6</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"names"</span>, <span class="st">"rgb"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>          main <span class="op">=</span> <span class="st">"RGB vs CMY: 6 complementary corners of the cube"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-47.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-48.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span>          </span></span>
-<span class="r-in"><span><span class="co"># Show all 4 cube diagonals:</span></span></span>
+<span class="r-in"><span><span class="co"># All 4 cube diagonals:</span></span></span>
+<span class="r-in"><span><span class="va">col_8</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"white"</span>, <span class="st">"red"</span>, <span class="st">"cyan"</span>, <span class="st">"blue"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>, <span class="st">"magenta"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">col_8</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"pairs"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>,</span></span>
 <span class="r-in"><span>          grid <span class="op">=</span> <span class="cn">TRUE</span>, phi <span class="op">=</span> <span class="fl">30</span>, theta <span class="op">=</span> <span class="fl">0</span>, main <span class="op">=</span> <span class="st">"The 4 main diagonals"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-48.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span>            </span></span>
-<span class="r-in"><span><span class="co"># Show 2 triangular planes:</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>, main <span class="op">=</span> <span class="st">"The RGB plane"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-49.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan"</span>, <span class="st">"yellow"</span>, <span class="st">"magenta"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>, main <span class="op">=</span> <span class="st">"The CYK plane"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>            </span></span>
+<span class="r-in"><span><span class="co"># 2 triangular planes:</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"red"</span>, <span class="st">"blue"</span>, <span class="st">"green"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>, main <span class="op">=</span> <span class="st">"The RGB plane"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-50.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan"</span>, <span class="st">"yellow"</span>, <span class="st">"magenta"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>, main <span class="op">=</span> <span class="st">"The CYK plane"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_cube-51.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># C. Illustrating (unikn) colors and color palettes: ------</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 1. Main unikn colors as (labeled) points:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"The main unikn colors"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-51.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-52.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># 2. The default unikn palette (black - Seeblau shades - white) as a path:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_unikn</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>,</span></span>
 <span class="r-in"><span>          main <span class="op">=</span> <span class="st">"A bi-polar default palette (pal_unikn)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-52.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-53.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span>          </span></span>
 <span class="r-in"><span><span class="co"># 3. A color palette's shade ramp as a connecting path:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_pinky</span>, type <span class="op">=</span> <span class="st">"b"</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, lwd_line <span class="op">=</span> <span class="fl">5</span>,</span></span>
 <span class="r-in"><span>          shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span>, theta <span class="op">=</span> <span class="op">-</span><span class="fl">40</span>, phi <span class="op">=</span> <span class="fl">20</span>, </span></span>
 <span class="r-in"><span>          main <span class="op">=</span> <span class="st">"The path of pal_pinky (with colored shadows on projection planes)"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-53.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-54.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span>                     </span></span>
 <span class="r-in"><span><span class="co"># 4. The gamut (plane) of mixtures spanned by 3 key colors:</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Seeblau</span>, <span class="va">Pinky</span>, <span class="va">Seegruen</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span>,</span></span>
 <span class="r-in"><span>          theta <span class="op">=</span> <span class="fl">0</span>, phi <span class="op">=</span> <span class="fl">20</span>, main <span class="op">=</span> <span class="st">"A gamut of 3 key colors"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plot_cube-54.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_cube-55.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

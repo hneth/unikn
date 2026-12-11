@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9010
+## unikn 1.1.0.9011
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -31,11 +31,20 @@ Changes since last release:
   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space
     (sized via `n_boxes`; `shade = TRUE` adds a 3D effect).
   - Avoid overplotting: Draw the cube’s near (front) edges and
-    front-face grid lines *after* the boxes/markers, so that interior
-    content correctly recedes behind the front frame; the near edges are
-    occluded by the boxes’ 2D outlines, so a box covering an edge (e.g.,
-    at a cube corner) hides the segment behind it (the line stops at the
-    box’s outline).
+    front-face grid lines *after* lines, planes, and boxes, so that
+    interior content correctly recedes behind the front frame. Boxes
+    occlude these lines exactly: a box hides the parts of a line whose
+    line of sight to the viewer passes through it, so an edge running
+    into a box (e.g., at a cube corner) remains visible over the box’s
+    faces until it pierces the box. (For boxes, the entire cube frame
+    and grid are drawn after the boxes, so that this also holds for the
+    cube’s back edges.) Points act as small spheres: cube edges and grid
+    lines that pass in front of a point (from the viewer’s perspective,
+    e.g., in near edge-on views) are drawn over it, but lines running
+    into a point (e.g., at cube corners) stop at its outline; the corner
+    markers (of `show_corners`) stay behind all color points and boxes,
+    and follow the same rule (edges stop at their outlines, unless
+    passing in front of them).
   - Draw only a plane’s outer edges, via a new `lwd_outline` argument
     (so `lwd_line` affects only connecting lines).
 
@@ -556,4 +565,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-10.\]
+\[File `NEWS.md` updated on 2026-12-11.\]

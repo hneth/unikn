@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9010</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9011</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,24 +38,24 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0.9010" id="unikn-1109010">unikn 1.1.0.9010<a class="anchor" aria-label="anchor" href="#unikn-1109010"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.1.0.9011" id="unikn-1109011">unikn 1.1.0.9011<a class="anchor" aria-label="anchor" href="#unikn-1109011"></a></h2>
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] -->
 <p>This is the development version of <strong>unikn</strong>, available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Log of changes: -->
 <p>Changes since last release:</p>
 <!-- Major changes: -->
 <div class="section level3">
-<h3 id="major-changes-1-1-0-9010">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9010"></a></h3>
+<h3 id="major-changes-1-1-0-9011">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9011"></a></h3>
 <ul><li>Add <code><a href="../reference/sortpal.html">sortpal()</a></code> function to sort (a vector or palette of) colors <code>by</code> a criterion (luminance, RGB/HSV coordinates, HEX code, transparency, or color name) with <code>decreasing</code> and <code>plot</code> options.</li>
 </ul><!-- Minor changes: --></div>
 <div class="section level3">
-<h3 id="minor-changes-1-1-0-9010">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9010"></a></h3>
+<h3 id="minor-changes-1-1-0-9011">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9011"></a></h3>
 <ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
 <ul><li>Accept a <em>list</em> of color groups (via <code>x</code>), drawn according to <code>type</code>: lines and points by default (or <code>"l"</code>/<code>"p"</code>/<code>"plane"</code>); <code>type = "auto"</code> sets each group’s geometry by its size (point/line/plane).</li>
 <li>Add connecting lines onto cube faces as shadow lines (when <code>shadows</code> are shown; honoring <code>col_shadow</code>).</li>
 <li>Also accept axis-plane names for <code>shadows</code> faces (e.g., <code>"RG"</code> for <code>"floor"</code>, <code>"RB"</code> for <code>"back"</code>, <code>"GB"</code> for <code>"side"</code>).</li>
 <li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space (sized via <code>n_boxes</code>; <code>shade = TRUE</code> adds a 3D effect).</li>
-<li>Avoid overplotting: Draw the cube’s near (front) edges and front-face grid lines <em>after</em> the boxes/markers, so that interior content correctly recedes behind the front frame; the near edges are occluded by the boxes’ 2D outlines, so a box covering an edge (e.g., at a cube corner) hides the segment behind it (the line stops at the box’s outline).</li>
+<li>Avoid overplotting: Draw the cube’s near (front) edges and front-face grid lines <em>after</em> lines, planes, and boxes, so that interior content correctly recedes behind the front frame. Boxes occlude these lines exactly: a box hides the parts of a line whose line of sight to the viewer passes through it, so an edge running into a box (e.g., at a cube corner) remains visible over the box’s faces until it pierces the box. (For boxes, the entire cube frame and grid are drawn after the boxes, so that this also holds for the cube’s back edges.) Points act as small spheres: cube edges and grid lines that pass in front of a point (from the viewer’s perspective, e.g., in near edge-on views) are drawn over it, but lines running into a point (e.g., at cube corners) stop at its outline; the corner markers (of <code>show_corners</code>) stay behind all color points and boxes, and follow the same rule (edges stop at their outlines, unless passing in front of them).</li>
 <li>Draw only a plane’s outer edges, via a new <code>lwd_outline</code> argument (so <code>lwd_line</code> affects only connecting lines).</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function:
@@ -78,7 +78,7 @@
 </ul></li>
 </ul><!-- Details:  --></div>
 <div class="section level3">
-<h3 id="details-1-1-0-9010">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9010"></a></h3>
+<h3 id="details-1-1-0-9011">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9011"></a></h3>
 <ul><li>
 <p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
 <ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
@@ -353,7 +353,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-10.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-11.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
