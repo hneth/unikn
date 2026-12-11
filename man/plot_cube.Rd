@@ -420,10 +420,13 @@ plot_cube(pts_3, type = "plane", labels = c("rgb"), theta = 90, phi = 45) # gamu
 
 # Colors as 3D boxes (type = "box"): Box faces show each color's RGB value
 plot_cube(c("cyan3", "gold", "grey80", "grey20", "skyblue", "tomato"), type = "box") # point boxes
+# Boxes partially occlude axes:
+col_8 <- c("black", "white", "red", "cyan", "blue", "yellow", "green", "magenta")
+plot_cube(col_8, type = "box", n_boxes = 5, theta = 0, phi = 40)
 plot_cube(pal_unikn, type = "box", grid = TRUE)       # a palette as boxes
 # plot_cube(pal_unikn, type = "box", n_boxes = 10, phi = 15)    # fewer, larger boxes
-# plot_cube(pal_unikn, type = "box", shade = TRUE)    # shaded faces (subtle 3D effect)
-# plot_cube(pal_unikn, type = "box", d = 10)          # near-orthographic (edges parallel)
+# plot_cube(pal_unikn, type = "box", shade = TRUE)  # shaded faces (subtle 3D effect)
+# plot_cube(pal_unikn, type = "box", d = 10)        # near-orthographic (edges parallel)
 
 # Grouped colors: Passing a list links colors within each c() group.
 # By default (type = "b"), each group is drawn as lines (and points):
@@ -446,12 +449,12 @@ plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
 plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by their axes (floor + side)
-plot_cube(c("grey20", "grey50", "grey80"),                # show shadows in projected colors
+plot_cube(c("grey20", "grey50", "grey80"),                # shadows in projected colors
           shadows = "all", col_shadow = NA)
 
 # Shadow lines: Linked points also project connecting lines:
-plot_cube(pal_pinky, type = "b", shadows = "all")                   # path + shadow lines
-plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # projections in color
+plot_cube(pal_pinky, type = "b", shadows = "all")                   # shadow points & lines
+plot_cube(pal_pinky, type = "b", shadows = "all", col_shadow = NA)  # all projections in color
 plot_cube(pal_seeblau, type = "l", shadows = "floor", col_shadow = NA)  # projection in color
 
 # Axis options (titles and value ticks):
@@ -462,7 +465,7 @@ plot_cube(pal_unikn, axis_ticks = FALSE)             # no ticks (titles only)
 plot_cube(pal_unikn, axis_labels = "no", axis_ticks = FALSE)  # bare cube
 
 # Grid options (to aid judging 3D locations): 
-# Both reference grids improve orientation, but only when used sparsely.
+# Reference grids can improve orientation, but only when used sparsely:
 
 # a. Default of grid = TRUE (splits cube into octants): 
 col_mix <- c("grey50", "deepskyblue", "forestgreen", "gold", "orchid", "tomato")
@@ -496,16 +499,17 @@ plot_cube(greys, type = "b", line_connect = "path",
 #    primary (red, green, blue): It occupies the opposite corner of the cube,
 #    and a color and its complement mix to grey (at the cube's center).
 
-# Show 6 color corners (RGB vs. CMY):
+# 6 main color corners (RGB vs. CMY):
 col_6 <- c("red", "cyan", "blue", "yellow", "green", "magenta")
 plot_cube(col_6, labels = c("names", "rgb"),
           main = "RGB vs CMY: 6 complementary corners of the cube")
           
-# Show all 4 cube diagonals:
+# All 4 cube diagonals:
+col_8 <- c("black", "white", "red", "cyan", "blue", "yellow", "green", "magenta")
 plot_cube(col_8, type = "b", line_connect = "pairs", lwd_line = 5,
           grid = TRUE, phi = 30, theta = 0, main = "The 4 main diagonals")
             
-# Show 2 triangular planes:
+# 2 triangular planes:
 plot_cube(c("red", "blue", "green"), type = "plane", main = "The RGB plane")
 plot_cube(c("cyan", "yellow", "magenta"), type = "plane", main = "The CYK plane")
 
