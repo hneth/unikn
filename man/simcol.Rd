@@ -88,6 +88,7 @@ Other color functions:
 \code{\link[=grepal]{grepal()}},
 \code{\link[=newpal]{newpal()}},
 \code{\link[=plot_cube]{plot_cube()}},
+\code{\link[=plot_swatch]{plot_swatch()}},
 \code{\link[=seecol]{seecol()}},
 \code{\link[=shades_of]{shades_of()}},
 \code{\link[=sortpal]{sortpal()}},

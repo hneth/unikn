@@ -124,6 +124,7 @@ Other color functions:
 \code{\link[=demopal]{demopal()}},
 \code{\link[=grepal]{grepal()}},
 \code{\link[=plot_cube]{plot_cube()}},
+\code{\link[=plot_swatch]{plot_swatch()}},
 \code{\link[=seecol]{seecol()}},
 \code{\link[=shades_of]{shades_of()}},
 \code{\link[=simcol]{simcol()}},

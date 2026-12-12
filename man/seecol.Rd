@@ -22,6 +22,7 @@ seecol(
   mar_note = NA,
   pal_names = NA,
   cube = FALSE,
+  swatch = FALSE,
   ...
 )
 }
@@ -129,6 +130,20 @@ When multiple palettes are provided, the cube view is skipped
 (with a message) and the standard comparison view is shown.
 Default: \code{cube = FALSE}.}
 
+\item{swatch}{Render color palette(s) as a swatch
+(via \code{\link{plot_swatch}})?
+Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_swatch}}:
+\itemize{
+  \item \code{swatch = FALSE}: Show the standard view (default);
+  \item \code{swatch = TRUE}: Show a swatch (a grid/line/pie/donut of colors),
+  using \code{main}, \code{sub}, \code{mar_note}, and border/background settings;
+  \item \code{swatch = list(...)}: show a swatch, passing the named list
+  entries on to \code{\link{plot_swatch}} (e.g.,
+  \code{swatch = list(layout = "pie", shape = "none")}).
+  }
+Unlike the cube view, the swatch view supports both single and
+multiple palettes. Default: \code{swatch = FALSE}.}
+
 \item{...}{Other graphical parameters
 (passed to \code{plot}).}
 }
@@ -204,8 +219,12 @@ seecol(list(pal_mpg, pal_bdg, pal_unikn), scale_x = TRUE,
 # Viewing a single palette in a 3D RGB color cube (using plot_cube()):
 seecol(pal_unikn, cube = TRUE)                    # default cube view (with color names)
 seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)   # add HEX labels to points
-seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()    
-       cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))  
+seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
+       cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
+
+# Viewing palette(s) as a swatch (using plot_swatch()):
+seecol(pal_unikn, swatch = TRUE)                  # default swatch (a grid of squares)
+seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 
 ## Viewing palettes from other color packages:
 # library(RColorBrewer)
@@ -223,6 +242,7 @@ seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube(
 \code{\link{shades_of}} to defining shades of a given color;
 \code{\link{ac}} for adjusting color transparency;
 \code{\link{plot_cube}} for viewing colors in a 3D RGB color cube;
+\code{\link{plot_swatch}} for viewing colors as a swatch (grid/line/pie/donut);
 \code{\link{pal_unikn}} for the default uni.kn color palette.
 
 Other color functions:
@@ -231,6 +251,7 @@ Other color functions:
 \code{\link[=grepal]{grepal()}},
 \code{\link[=newpal]{newpal()}},
 \code{\link[=plot_cube]{plot_cube()}},
+\code{\link[=plot_swatch]{plot_swatch()}},
 \code{\link[=shades_of]{shades_of()}},
 \code{\link[=simcol]{simcol()}},
 \code{\link[=sortpal]{sortpal()}},
