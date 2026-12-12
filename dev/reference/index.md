@@ -91,6 +91,8 @@ Functions for plotting objects and themes.
   a box (with x)
 - [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   : Plot colors as points in a 3D RGB color cube
+- [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+  : Plot colors as a swatch (in various layouts and shapes)
 - [`theme_bwkn()`](https://hneth.github.io/unikn/dev/reference/theme_bwkn.md)
   : An alternative bw theme (for ggplot2)
 - [`theme_grau()`](https://hneth.github.io/unikn/dev/reference/theme_grau.md)

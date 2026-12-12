@@ -74,6 +74,7 @@ Other color functions:
 [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md),
 [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md),
 [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md),
+[`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md),
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md),
 [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md),

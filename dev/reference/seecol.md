@@ -23,6 +23,7 @@ seecol(
   mar_note = NA,
   pal_names = NA,
   cube = FALSE,
+  swatch = FALSE,
   ...
 )
 ```
@@ -160,6 +161,26 @@ seecol(
   skipped (with a message) and the standard comparison view is shown.
   Default: `cube = FALSE`.
 
+- swatch:
+
+  Render color palette(s) as a swatch (via
+  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))?
+  Either a logical/Boolean value, or a list of arguments passed to
+  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md):
+
+  - `swatch = FALSE`: Show the standard view (default);
+
+  - `swatch = TRUE`: Show a swatch (a grid/line/pie/donut of colors),
+    using `main`, `sub`, `mar_note`, and border/background settings;
+
+  - `swatch = list(...)`: show a swatch, passing the named list entries
+    on to
+    [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+    (e.g., `swatch = list(layout = "pie", shape = "none")`).
+
+  Unlike the `cube` view, the swatch view supports both single and
+  multiple palettes. Default: `swatch = FALSE`.
+
 - ...:
 
   Other graphical parameters (passed to `plot`).
@@ -204,6 +225,8 @@ to defining shades of a given color;
 color transparency;
 [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
 for viewing colors in a 3D RGB color cube;
+[`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+for viewing colors as a swatch (grid/line/pie/donut);
 [`pal_unikn`](https://hneth.github.io/unikn/dev/reference/pal_unikn.md)
 for the default uni.kn color palette.
 
@@ -213,6 +236,7 @@ Other color functions:
 [`grepal()`](https://hneth.github.io/unikn/dev/reference/grepal.md),
 [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md),
 [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md),
+[`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md),
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md),
 [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md),
 [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md),
@@ -280,8 +304,16 @@ seecol(pal_unikn, cube = TRUE)                    # default cube view (with colo
 
 seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)   # add HEX labels to points
 
-seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()    
-       cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))  
+seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
+       cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
+
+
+# Viewing palette(s) as a swatch (using plot_swatch()):
+seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
+
+seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
+
+seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 
 
 ## Viewing palettes from other color packages:
