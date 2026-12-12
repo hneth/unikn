@@ -11,6 +11,7 @@ plot_swatch(
   layout = "auto",
   shape = "square",
   labels = NULL,
+  label_pos = "auto",
   order = "keep",
   gap = NULL,
   ncol = NULL,
@@ -57,15 +58,23 @@ Default: \code{shape = "square"}.}
 \item{labels}{Which per-color labels to show: any of
 \code{"nr"} (color index), \code{"name"}, \code{"hex"},
 \code{"rgb"} (as a combination), a custom character vector,
-or \code{NA}/\code{"no"} (for none). In a \code{"line"} layout,
-labels are placed below each band (rotated 45 degrees when bands
-become too thin); in a \code{"grid"} or packed \code{"pie"} they
-are centered inside the marks; beside continuous \code{"pie"}/
-\code{"donut"} sectors they are placed radially outside.
+or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
+centered inside the marks of a \code{"grid"}, or on the sectors/marks
+of a \code{"pie"}/\code{"donut"} ring (with a contrasting text color);
+below each band in a \code{"line"} layout (rotated 45 degrees when
+bands become too thin). 
 Default: \code{labels = NULL} (i.e., context-aware:
-none in a \code{"grid"}; names in a \code{"line"} or \code{"donut"};
-color indices inside a packed \code{"pie"}, or names outside a
-continuous (\code{shape = "none"}) \code{"pie"}/\code{"donut"}).}
+none in a \code{"grid"}; names in a \code{"line"}, \code{"donut"},
+or continuous \code{"pie"}; color indices in a packed \code{"pie"}).}
+
+\item{label_pos}{Where to place labels (relative to each color mark):
+\code{"center"} (inside the mark, with contrasting text),
+\code{"below"} (in a strip beneath the mark), or \code{"outside"}
+(radially outside, for \code{"pie"}/\code{"donut"} rings).
+Positions that do not apply to a layout fall back to its default.
+Default: \code{label_pos = "auto"} (i.e., per layout: centered in a
+\code{"grid"}, below each band in a \code{"line"}, on the ring for
+\code{"pie"}/\code{"donut"}).}
 
 \item{order}{Color order: \code{"keep"} (default),
 \code{"rev"}, \code{"shuffle"}, a custom numeric index,
@@ -74,19 +83,20 @@ or any \code{\link{sortpal}} criterion
 Default: \code{order = "keep"}.}
 
 \item{gap}{Space between color marks (as a fraction of a cell
-or segment, in \code{[0, 1]}). Default: \code{gap = NULL}
-(i.e., a thin gap for discrete shapes, no gap for
-\code{shape = "none"}).}
+or segment, in \code{[0, 1]}). 
+Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes, 
+no gap for \code{shape = "none"}).}
 
 \item{ncol, nrow}{Number of columns/rows (for \code{layout = "grid"}).
 Default: \code{NULL} (i.e., derived to fill the plotting area).}
 
-\item{asp}{Aspect ratio of the plot. Default: \code{asp = NULL}
-(i.e., fill the plotting area for grids/lines; \code{asp = 1}
-is enforced for \code{"pie"}/\code{"donut"} and can be set to
-\code{1} for a square grid).}
+\item{asp}{Aspect ratio of the plot. 
+Default: \code{asp = NULL} (i.e., fill the plotting area for 
+grids/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
+and can be set to \code{1} for a square grid).}
 
-\item{col_bg}{Background color. Default: \code{col_bg = NULL}.}
+\item{col_bg}{Background color. 
+Default: \code{col_bg = NULL}.}
 
 \item{col_brd}{Border color of color marks.
 Default: \code{col_brd = NULL}.}
@@ -94,10 +104,12 @@ Default: \code{col_brd = NULL}.}
 \item{lwd_brd}{Line width of mark borders.
 Default: \code{lwd_brd = NULL}.}
 
-\item{main}{Main plot title. Default: \code{main = NA}
-(i.e., construct a default title).}
+\item{main}{Main plot title. 
+Default: \code{main = NA} (i.e., no title; 
+set a character string to show one).}
 
-\item{sub}{Plot subtitle (on bottom). Default: \code{sub = NULL}.}
+\item{sub}{Plot subtitle (on bottom). 
+Default: \code{sub = NULL}.}
 
 \item{mar_note}{Optional margin note (on bottom right).
 Default: \code{mar_note = NA} (i.e., no margin note).}
@@ -137,26 +149,36 @@ than as discrete marks.
 
 The default (\code{layout = "grid"}, \code{shape = "square"})
 fills the plotting area with a lattice of color squares
-separated by thin gaps --- evoking the color charts of
-Gerhard Richter and the square studies of Josef Albers.
+separated by thin gaps (a dense field of color patches).
 }
 \examples{
 # Basics:
-plot_swatch(pal_unikn)                          # default: a grid of squares
-plot_swatch(pal_seeblau, shape = "circle")      # circles
-plot_swatch(pal_unikn, layout = "line", labels = "name")
+plot_swatch(pal_unikn_pref)                    # default: A grid of squares (filling the canvas)
+plot_swatch(pal_unikn_pref, asp = 1)           # grid of squares
+plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
+plot_swatch(pal_unikn_pref, shape = "circle", labels = c("name", "hex"))  # grid of circles
+plot_swatch(pal_unikn, layout = "line", labels = c("name", "rgb"))
+
+# Grid variants (sampling random non-grey colors from colors()):
+set.seed(42)
+nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
+plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 grid (squares)
+plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless field
+plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
+plot_swatch(sample(nongrey, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 
 # Pie and donut layouts:
-plot_swatch(pal_unikn, layout = "pie")
-plot_swatch(pal_unikn, layout = "donut")
-plot_swatch(pal_seeblau, layout = "donut", shape = "circle")  # ring of circles
+plot_swatch(pal_unikn, layout = "pie", shape = NA)         # pie chart
+plot_swatch(pal_unikn, layout = "pie", shape = "circle")   # ring of circles
+plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)        # donut 
+plot_swatch(pal_unikn_pref, layout = "donut", shape = "square")  # donut of squares
 
 # Comparing palettes (as concentric rings / stacked lines):
-plot_swatch(list(pal_seeblau, pal_peach, pal_seegruen), layout = "donut")
-plot_swatch(list(pal_seeblau, pal_peach), layout = "line")
+plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
+plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
 # Ordering colors:
-plot_swatch(pal_unikn, order = "lum")           # sort by luminance
+plot_swatch(sample(nongrey, 36), order = "lum")  # sort by luminance
 
 }
 \seealso{
