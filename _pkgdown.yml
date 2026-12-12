@@ -1,5 +1,5 @@
 ## _pkgdown.yml | unikn
-## spds, uni.kn | 2026 12 06
+## spds, uni.kn | 2026 12 12
 ## -------------------------
 
 ## site info: ------
@@ -92,6 +92,7 @@ reference:
   - slide
   - xbox
   - plot_cube
+  - plot_swatch
   - starts_with("theme_")
 - title: Text decoration functions
   desc: Functions for decorating plotted text.
