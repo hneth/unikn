@@ -13,58 +13,40 @@ Changes since last release:
 
 ## Major changes 
 
-- Add `plot_swatch()` function to view one or more color palettes as a swatch, with arguments for  
-    - `layout` (`"grid"`/`"line"`/`"donut"`/`"pie"`),
-    - `shape` (`"square"`/`"rect"`/`"circle"`/a `pch` symbol, or `"none"` for continuous regions), plus 
-    - `labels` (`"nr"`/`"name"`/`"hex"`/`"rgb"`, context-aware to layouts), 
-    - `order` (via `sortpal()`), and 
-    - `gap` (width between symbols).
-    - `plot_swatch()` is also reachable via `seecol(pal, swatch = TRUE)`. 
+- Add `plot_swatch()` function to view one or more color palettes as a swatch, 
+in various `layout`s (`"grid"`/`"line"`/`"donut"`/`"pie"`) and `shape`s 
+(`"square"`/`"circle"`/a `pch` symbol, or `"none"` for continuous regions). 
+Also reachable via `seecol(pal, swatch = TRUE)`. 
 
 - Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
-(luminance, RGB/HSV coordinates, HEX code, transparency, or color name) 
-with `decreasing` and `plot` options. 
+(e.g., luminance, HEX code, or color name). 
 
 
 <!-- Minor changes: --> 
 
 ## Minor changes 
 
-- Extend `seecol()` function: Add a `swatch` argument to render palette(s) as a swatch (via `plot_swatch()`); either `TRUE`, or a list of `plot_swatch()` arguments (e.g., `swatch = list(layout = "pie")`). 
+- Extend `seecol()` function: Add a `swatch` argument to render palette(s) as a swatch (via `plot_swatch()`). 
 
 - Extend `plot_cube()` function: 
-   - Accept a _list_ of color groups (via `x`), drawn according to `type`: lines and points by default (or `"l"`/`"p"`/`"plane"`); `type = "auto"` sets each group's geometry by its size (point/line/plane). 
-   - Add connecting lines onto cube faces as shadow lines (when `shadows` are shown; honoring `col_shadow`). 
-   - Also accept axis-plane names for `shadows` faces (e.g., `"RG"` for `"floor"`, `"RB"` for `"back"`, `"GB"` for `"side"`). 
-   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space (sized via `n_boxes`; `shade = TRUE` adds a 3D effect). 
-   - Avoid overplotting: Draw the cube's near (front) edges and front-face grid lines _after_ lines, planes, and boxes, so that interior content correctly recedes behind the front frame. Boxes occlude these lines exactly: a box hides the parts of a line whose line of sight to the viewer passes through it, so an edge running into a box (e.g., at a cube corner) remains visible over the box's faces until it pierces the box. (For boxes, the entire cube frame and grid are drawn after the boxes, so that this also holds for the cube's back edges.) Points act as small spheres: cube edges and grid lines that pass in front of a point (from the viewer's perspective, e.g., in near edge-on views) are drawn over it, but lines running into a point (e.g., at cube corners) stop at its outline; the corner markers (of `show_corners`) stay behind all color points and boxes, and follow the same rule (edges stop at their outlines, unless passing in front of them). 
-   - Draw only a plane's outer edges, via a new `lwd_outline` argument (so `lwd_line` affects only connecting lines).
+   - Accept a _list_ of color groups (via `x`), with per-group geometry set by `type` (`"l"`/`"p"`/`"plane"`, or `"auto"` by group size); 
+   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space; 
+   - Improve occlusion, so that boxes, points, and the cube frame overlap correctly.
 
 
 <!-- next: --> 
     
-- Extend `demopal()` function: 
-   - Add a `"shapes"` plot type; 
-   - Plot several types at once (a vector, or `type = "all"`, in a grid); 
-   - Accept a palette by name, add a `seed` (reproducible randomness), and invisibly return the plotted data. 
+- Extend `demopal()` function: Add a `"shapes"` plot type, plot several types at once (`type = "all"`), and accept a palette by name (with a reproducible `seed`). 
 
 
 <!-- next: --> 
    
-- Revise `plot_shapes()` function: 
-   - Arrange colors as auto-sized shapes that fill most of the plotting area (on a grid whose shape adapts to the plot region); 
-   - Set the shape symbol(s) (`pch`, default: a random symbol from `21:25`) and border color (`col_par`), with symbols scaled to fill the same share of their cell; 
-   - Draw `n` shapes per color, or an icon array of `n` x `n` shapes for `n` colors (`n = NA`); 
-   - Vary color `order` (`"keep"`/`"shuffle"`/`"rev"`/custom), with `"shuffle"` mixing all shapes when `n > 1`; 
-   - Add color `labels` (names/HEX/RGB), placed in or below each shape (`label_pos`), labeling only the first shape of each color when `n > 1`. 
+- Revise `plot_shapes()` function: Arrange colors as auto-sized shapes that fill the plotting area, with options for the shape symbol (`pch`), number of shapes per color (`n`), `order`, and `labels` (`label_pos`). 
 
 
 <!-- next: --> 
 
-- Re-order the `pal_unikn_pair` palette: 
-   - definition now starts with the seeblau and pinky pairs (followed by petrol, bordeaux, seegruen, peach, karpfenblau, and grau); 
-   - `usecol()` selects its first `n` colors (rather than using a separate, hard-coded order), so that `usecol()` and `seecol()` match the palette's definition; 
-   - The colors returned by `usecol()` and shown by `seecol()` are unchanged, but positional access (e.g., `pal_unikn_pair[[1]]`) now yields different colors.
+- Re-order the `pal_unikn_pair` palette: Its definition now starts with the seeblau and pinky pairs. The colors returned by `usecol()` and shown by `seecol()` are unchanged, but positional access (e.g., `pal_unikn_pair[[1]]`) now yields different colors.
 
 
 <!-- Details:  --> 
