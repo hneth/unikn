@@ -1,0 +1,1030 @@
+## plot_swatch.R | unikn
+## spds | uni.kn | 2026 12 12
+## --------------------------
+
+## Plot R colors or color palettes as a traditional color swatch.
+
+## Goal: Show one or more color palettes as swatches,
+##       in a variety of arrangements (layouts) and shapes,
+##       with optional per-color labels (nr/name/hex/rgb).
+
+## This provides a swatch sibling of seecol() and plot_cube():
+## - seecol()    views/compares palettes as rows of boxes;
+## - plot_cube() views colors as points/paths in 3D RGB space;
+## - plot_swatch() views colors as a swatch (shapes in a grid/line/pie/donut layout).
+
+## Uses only base graphics (no additional package dependencies).
+
+
+# Utility: Resolve palette input (as in seecol) ------
+
+# plot_swatch_pals(): Resolve 'pal' (keyword/list/single) into a NAMED list of color vectors 
+#                     (each a resolved palette), mirroring seecol().
+
+plot_swatch_pals <- function(pal, n = "all", alpha = NA, pal_names = NA){
+  
+  keys <- c("all",
+            "all_unikn", "unikn_all",
+            "basic", "unikn_basic", "basic_unikn",
+            "pair", "all_pair", "pair_all",
+            "pref", "pref_all", "all_pref",
+            "grad", "grad_all", "all_grad",
+            "add")
+  
+  by_key <- tryCatch(all(pal %in% keys), error = function(e) FALSE, silent = TRUE)
+  
+  compare <- tryCatch(is.list(pal) & any(lapply(pal, length) > 1),
+                      error = function(e) FALSE, silent = TRUE)
+  
+  if (by_key) {
+    
+    pal_tmp <- get_pal_key(pal = pal, n = n, alpha = alpha)  # a named list
+    
+  } else if (compare) {
+    
+    pal_tmp <- lapply(X = pal, usecol, n = n, alpha = alpha, use_names = TRUE)
+    
+    # Names of palettes:
+    if ((!any(is.na(pal_names))) && (length(pal_names) == length(pal_tmp))) {
+      names(pal_tmp) <- pal_names
+    } else {
+      nms <- vapply(pal_tmp, function(p) {cm <- comment(p); if (is.null(cm)) "" else cm}, character(1))
+      el  <- names(pal)
+      if (!is.null(el)) { nms[(nms == "" | nms == "custom") & el != ""] <- el[(nms == "" | nms == "custom") & el != ""] }
+      nms[nms == "" | nms == "custom"] <- paste0("pal_", which(nms == "" | nms == "custom"))
+      names(pal_tmp) <- nms
+    }
+    
+  } else {  # a single palette:
+    
+    p1 <- usecol(pal = pal, n = n, alpha = alpha, use_names = TRUE)
+    
+    nm <- comment(p1)
+    if (is.null(nm) || nm == "custom" || nm == "") { nm <- "custom palette" }
+    if ((!any(is.na(pal_names))) && (length(pal_names) >= 1)) { nm <- pal_names[[1]] }
+    
+    pal_tmp <- list(p1)
+    names(pal_tmp) <- nm
+    
+  }
+  
+  pal_tmp
+  
+} # plot_swatch_pals().
+
+
+# Utility: Order a palette's colors ------
+
+# plot_swatch_order(): Re-order a color vector 'x' by 'order' ("keep"/"rev"/"shuffle", 
+#                      a custom numeric index, or a sortpal() 'by' key).
+
+plot_swatch_order <- function(x, order = "keep", seed = NULL){
+  
+  if (is.null(order) || (length(order) == 1 && (is.na(order)))) { return(x) }
+  
+  if (is.numeric(order)) {  # a custom index:
+    
+    ix <- as.integer(order)
+    ix <- ix[ix >= 1 & ix <= length(x)]
+    
+    return(x[ix])
+    
+  }
+  
+  ord <- tolower(as.character(order[1]))
+  
+  if (ord %in% c("keep", "none", "original")) { return(x) }
+  if (ord %in% c("rev", "reverse"))           { return(rev(x)) }
+  if (ord %in% c("shuffle", "random")) {
+    
+    if (!is.null(seed)) { set.seed(seed) }
+    
+    return(x[sample.int(length(x))])
+    
+  }
+  
+  # Else: treat 'order' as a sortpal() 'by' keyword:
+  sort_keys <- c("lum", "rgb", "rbg", "grb", "gbr", "brg", "bgr",
+                 "hue", "sat", "val", "alpha", "name", "hex")
+  if (ord %in% sort_keys) {
+    
+    return(sortpal(x, by = ord, decreasing = TRUE, plot = FALSE))
+    
+  }
+  
+  x  # fallback: keep order
+  
+} # plot_swatch_order().
+
+
+# Utility: Build per-color label strings ------
+
+# plot_swatch_labels(): Given a color vector 'x' and the requested 'labels'
+# (subset of "nr"/"name"/"hex"/"rgb", or a custom character vector),
+# return a list of character vectors (one vector of label lines per color).
+
+plot_swatch_labels <- function(x, labels){
+  
+  n <- length(x)
+  
+  # No labels:
+  if (is.null(labels) || (length(labels) == 1 && (isFALSE(labels) || is.na(labels) ||
+                                                  tolower(as.character(labels)) %in% c("no", "none", "")))) {
+    
+    return(vector("list", n))  # list of NULLs
+    
+  }
+  
+  # A custom vector of labels (one per color):
+  keys <- c("nr", "name", "names", "hex", "rgb")
+  if (!all(tolower(labels) %in% keys)) {
+    
+    lab <- rep(as.character(labels), length.out = n)
+    
+    return(lapply(lab, function(s) s))
+    
+  }
+  
+  labels <- tolower(labels)
+  
+  nms <- names(x)
+  
+  if (is.null(nms)) { nms <- rep("", n) }
+  
+  rgbm <- grDevices::col2rgb(x)
+  
+  hx   <- toupper(grDevices::rgb(rgbm[1, ], rgbm[2, ], rgbm[3, ], maxColorValue = 255))
+  
+  out <- vector("list", n)
+  
+  for (i in seq_len(n)) {
+    
+    lines <- character(0)
+    
+    if ("nr"   %in% labels)                       { lines <- c(lines, paste0(i)) }
+    if (any(c("name", "names") %in% labels))      { lines <- c(lines, ifelse(nms[i] == "" || is.na(nms[i]), hx[i], nms[i])) }
+    if ("hex"  %in% labels)                       { lines <- c(lines, hx[i]) }
+    if ("rgb"  %in% labels)                       { lines <- c(lines, paste0(rgbm[1, i], " ", rgbm[2, i], " ", rgbm[3, i])) }
+    
+    out[[i]] <- lines
+    
+  }
+  
+  out
+  
+} # plot_swatch_labels().
+
+
+# Utility: Unit circle / arc helpers (for pie/donut) ------
+
+# plot_swatch_arc(): Return x/y of an arc from angle a0 to a1 (radians) at radius r.
+
+plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
+  
+  a <- seq(a0, a1, length.out = max(2L, k))
+  
+  list(x = cx + r * cos(a), y = cy + r * sin(a))
+  
+} # plot_swatch_arc().
+
+
+# plot_swatch: Documentation ------
+
+#' Plot colors as a swatch (in various layouts and shapes)
+#'
+#' \code{plot_swatch} shows one or more color palettes as a
+#' traditional color swatch: each color is drawn as a shape
+#' (square, rectangle, circle, or \code{pch} symbol) and the
+#' colors are arranged in a \code{layout} (as a grid, line,
+#' donut, or pie).
+#'
+#' \code{plot_swatch} is a swatch-oriented sibling of
+#' \code{\link{seecol}} (which views and compares palettes
+#' as rows of boxes) and \code{\link{plot_cube}} (which views
+#' colors in a 3D RGB cube). Like both, it accepts either a
+#' single palette or a list of palettes (for comparison), and
+#' it can be reached via \code{seecol(pal, swatch = TRUE)}.
+#'
+#' Two arguments control the display and are fully orthogonal:
+#' \code{shape} sets how each color is \emph{marked}, and
+#' \code{layout} sets \emph{where} colors are placed.
+#' Setting \code{shape = "none"} draws colors as continuous
+#' regions (seamless cells, or solid pie/donut sectors) rather
+#' than as discrete marks.
+#'
+#' The default (\code{layout = "grid"}, \code{shape = "square"})
+#' fills the plotting area with a lattice of color squares
+#' separated by thin gaps --- evoking the color charts of
+#' Gerhard Richter and the square studies of Josef Albers.
+#'
+#' @param pal A color palette (as a vector of colors), a list of
+#' palettes (for comparison), or a palette keyword (e.g.,
+#' \code{"unikn_all"}), as in \code{\link{seecol}}.
+#' Default: \code{pal = "unikn_all"}.
+#'
+#' @param n Number of colors to use (per palette).
+#' Default: \code{n = "all"} (i.e., use all colors).
+#'
+#' @param alpha Opacity (in \code{[0, 1]}).
+#' Default: \code{alpha = NA} (i.e., no transparency).
+#'
+#' @param layout Arrangement of colors:
+#' \code{"grid"} (a 2D lattice filling the plotting area),
+#' \code{"line"} (one row per palette),
+#' \code{"donut"} (a ring, with a central hole), or
+#' \code{"pie"} (a disc, reaching the center).
+#' Default: \code{layout = "auto"} (i.e., \code{"grid"} for a single
+#' palette, \code{"line"} for multiple palettes).
+#'
+#' @param shape How each color is marked:
+#' \code{"square"} (default), \code{"rect"}, \code{"circle"},
+#' or a fillable \code{pch} symbol (21:25) --- drawn as discrete
+#' marks; or \code{"none"} (i.e., \code{NA}) for continuous
+#' regions (seamless cells, or solid pie/donut sectors).
+#' Default: \code{shape = "square"}.
+#'
+#' @param labels Which per-color labels to show: any of
+#' \code{"nr"} (color index), \code{"name"}, \code{"hex"},
+#' \code{"rgb"} (as a combination), a custom character vector,
+#' or \code{NA}/\code{"no"} (for none). In a \code{"line"} layout,
+#' labels are placed below each band (rotated 45 degrees when bands
+#' become too thin); in a \code{"grid"} or packed \code{"pie"} they
+#' are centered inside the marks; beside continuous \code{"pie"}/
+#' \code{"donut"} sectors they are placed radially outside.
+#' Default: \code{labels = NULL} (i.e., context-aware:
+#' none in a \code{"grid"}; names in a \code{"line"} or \code{"donut"};
+#' color indices inside a packed \code{"pie"}, or names outside a
+#' continuous (\code{shape = "none"}) \code{"pie"}/\code{"donut"}).
+#'
+#' @param order Color order: \code{"keep"} (default),
+#' \code{"rev"}, \code{"shuffle"}, a custom numeric index,
+#' or any \code{\link{sortpal}} criterion
+#' (e.g., \code{"lum"}, \code{"hue"}, \code{"hex"}).
+#' Default: \code{order = "keep"}.
+#'
+#' @param gap Space between color marks (as a fraction of a cell
+#' or segment, in \code{[0, 1]}). Default: \code{gap = NULL}
+#' (i.e., a thin gap for discrete shapes, no gap for
+#' \code{shape = "none"}).
+#'
+#' @param ncol,nrow Number of columns/rows (for \code{layout = "grid"}).
+#' Default: \code{NULL} (i.e., derived to fill the plotting area).
+#'
+#' @param asp Aspect ratio of the plot. Default: \code{asp = NULL}
+#' (i.e., fill the plotting area for grids/lines; \code{asp = 1}
+#' is enforced for \code{"pie"}/\code{"donut"} and can be set to
+#' \code{1} for a square grid).
+#'
+#' @param col_bg Background color. Default: \code{col_bg = NULL}.
+#'
+#' @param col_brd Border color of color marks.
+#' Default: \code{col_brd = NULL}.
+#'
+#' @param lwd_brd Line width of mark borders.
+#' Default: \code{lwd_brd = NULL}.
+#'
+#' @param main Main plot title. Default: \code{main = NA}
+#' (i.e., construct a default title).
+#'
+#' @param sub Plot subtitle (on bottom). Default: \code{sub = NULL}.
+#'
+#' @param mar_note Optional margin note (on bottom right).
+#' Default: \code{mar_note = NA} (i.e., no margin note).
+#'
+#' @param pal_names Names of color palettes (as a character vector).
+#' Default: \code{pal_names = NA}.
+#'
+#' @param seed Optional random seed (for \code{order = "shuffle"}).
+#' Default: \code{seed = NULL}.
+#'
+#' @param ... Additional arguments passed to \code{plot.default}.
+#'
+#' @return The resolved palette(s), invisibly (as a named list).
+#'
+#' @examples
+#' # Basics:
+#' plot_swatch(pal_unikn)                          # default: a grid of squares
+#' plot_swatch(pal_seeblau, shape = "circle")      # circles
+#' plot_swatch(pal_unikn, layout = "line", labels = "name")
+#'
+#' # Pie and donut layouts:
+#' plot_swatch(pal_unikn, layout = "pie")
+#' plot_swatch(pal_unikn, layout = "donut")
+#' plot_swatch(pal_seeblau, layout = "donut", shape = "circle")  # ring of circles
+#'
+#' # Comparing palettes (as concentric rings / stacked lines):
+#' plot_swatch(list(pal_seeblau, pal_peach, pal_seegruen), layout = "donut")
+#' plot_swatch(list(pal_seeblau, pal_peach), layout = "line")
+#'
+#' # Ordering colors:
+#' plot_swatch(pal_unikn, order = "lum")           # sort by luminance
+#'
+#' @family color functions
+#'
+#' @seealso
+#' \code{\link{seecol}} for viewing and comparing color palettes;
+#' \code{\link{plot_cube}} for viewing colors in a 3D RGB cube;
+#' \code{\link{usecol}} for using color palettes;
+#' \code{\link{sortpal}} for sorting colors;
+#' \code{\link{newpal}} for defining new color palettes.
+#'
+#' @importFrom graphics par plot rect polygon points text title mtext
+#' @importFrom grDevices col2rgb rgb
+#'
+#' @export
+
+
+# plot_swatch: Definition ------
+
+plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
+                        n = "all",          # n of colors
+                        alpha = NA,         # opacity
+                        layout = "auto",    # "grid"/"line"/"donut"/"pie" ("auto": grid for 1, line for many)
+                        shape = "square",   # "square"/"rect"/"circle"/pch, or "none"/NA (continuous)
+                        labels = NULL,      # NULL: context-aware; else subset of "nr"/"name"/"hex"/"rgb", custom vector, or NA
+                        order = "keep",     # "keep"/"rev"/"shuffle"/index/sortpal key
+                        gap = NULL,         # gap between marks (fraction of cell; NULL: auto)
+                        ncol = NULL,        # n of grid columns (NULL: auto)
+                        nrow = NULL,        # n of grid rows (NULL: auto)
+                        asp = NULL,         # aspect ratio (NULL: fill; 1 enforced for pie/donut)
+                        col_bg = NULL,      # background color
+                        col_brd = NULL,     # border color of marks
+                        lwd_brd = NULL,     # border line width
+                        main = NA,          # main title
+                        sub = NULL,         # subtitle (bottom)
+                        mar_note = NA,      # margin note (bottom right)
+                        pal_names = NA,     # palette names
+                        seed = NULL,        # seed (for order = "shuffle")
+                        ...                 # passed to plot.default()
+){
+  
+  
+  # 1. Preparations: ------
+  
+  if (all(is.na(pal))) { return(NA) }
+  
+  # Resolve palette(s) into a named list of color vectors:
+  pal_tmp <- plot_swatch_pals(pal, n = n, alpha = alpha, pal_names = pal_names)
+  
+  # Apply color order (within each palette):
+  pal_tmp <- lapply(pal_tmp, plot_swatch_order, order = order, seed = seed)
+  
+  n_pal <- length(pal_tmp)
+  multi <- (n_pal > 1)
+  
+  # Resolve layout ("auto"): grid for a single palette, line for multiple:
+  layout <- tolower(as.character(layout)[1])
+  
+  if (layout %in% c("auto", "default")) { layout <- if (multi) "line" else "grid" }
+  if (layout %in% c("ring"))            { layout <- "donut" }
+  if (layout %in% c("circle"))          { layout <- "donut" }
+  
+  layout <- match.arg(layout, c("grid", "line", "donut", "pie"))
+  
+  # Resolve shape ("none"/NA => continuous):
+  shape_none <- FALSE
+  
+  if (length(shape) == 1 && (is.na(shape) || (is.character(shape) &&
+                                              tolower(shape) %in% c("none", "fill", "no")))) {
+    
+    shape_none <- TRUE
+    
+    shape <- "none"
+    
+  } else if (is.character(shape)) {
+    
+    shape <- match.arg(tolower(shape), c("square", "rect", "circle"))
+    
+  }  # else: a numeric pch (used as-is)
+  
+  is_pch <- is.numeric(shape)
+  
+  # Default gap (a gutter for discrete marks; none for continuous):
+  # Base (square/rectangle grid): gap = 0.3695 - 0.1212 * log10(n), clamped to [0.20, 0.333]
+  # (rises for small n: n = 2 -> 0.333, n = 10 -> ~0.25,
+  # reaching the 0.20 floor by n ~ 25). Round marks (circle/pch) use a much smaller gap
+  # (they already show whitespace), and the 'line' layout is seamless (gap = 0) by default.
+  
+  if (is.null(gap)) {
+    
+    if (shape_none || layout == "line") {
+      
+      gap <- 0                                           # continuous fill / seamless line
+      
+    } else {
+      
+      n_col <- max(vapply(pal_tmp, length, integer(1)))
+      base  <- max(0.20, min(0.333, 0.3695 - 0.1212 * log10(n_col)))  # square/rectangle grid
+      
+      if (is_pch || identical(shape, "circle")) {
+        
+        gap <- base * 0.0333                             # round marks: much smaller gap
+        
+      } else {
+        
+        gap <- base                                      # square/rectangle grid
+        
+      }
+      
+    }
+    
+  }
+  
+  gap <- max(0, min(gap, 0.90))
+  
+  # Context-aware default labels:
+  if (is.null(labels)) {
+    
+    labels <- switch(layout,
+                     "grid"  = NA,        # none (dense)
+                     "line"  = "name",
+                     "donut" = "name",    # names placed outside the ring
+                     # pie: names outside for continuous wedges, but index ("nr")
+                     # inside the marks of a packed pie (names rarely fit there):
+                     "pie"   = if (shape_none) "name" else "nr")
+    
+  }
+  
+  # Whether labels resolve to "none" (used to keep basic plots clean):
+  labels_none <- (length(labels) == 1) &&
+    (isFALSE(labels) || all(is.na(labels)) ||
+       (is.character(labels) && tolower(labels) %in% c("no", "none", "")))
+  
+  # Default main title:
+  if (is.na(main)) {
+    
+    if (multi) {
+      
+      main <- "Compare color palettes"
+      
+    } else {
+      
+      nm <- names(pal_tmp)[1]
+      
+      main <- if (is.null(nm) || nm == "") "Color swatch" else paste0("Swatch of ", nm)
+      
+    }
+    
+  }
+  
+  # Border defaults:
+  if (!is.null(col_brd) && is.null(lwd_brd)) { lwd_brd <- 1 }
+  
+  brd <- if (is.null(col_brd)) NA else col_brd
+  lwd <- if (is.null(lwd_brd)) 1 else lwd_brd
+  bc  <- function(fc) if (is.na(brd)) fc else brd  # border: use the fill color when unset (closes anti-alias seams)
+  
+  
+  # 2. Canvas / par: ------
+  
+  # Save only the par settings we change (so the function composes with par(mfrow), etc.):
+  op <- par(c("mar", "bg"))
+  on.exit(par(op))
+  
+  has_sub  <- !is.null(sub)  && !all(is.na(sub))  && any(nchar(sub) > 0)
+  has_main <- !is.null(main) && !is.na(main)      && nchar(main) > 0
+  has_note <- !is.null(mar_note) && !all(is.na(mar_note)) && any(nchar(mar_note) > 0)
+  
+  mar_b <- if (has_sub || has_note) 4 else if (layout == "line" && !labels_none) 2 else 1
+  mar_t <- if (has_main) 2.5 else 1
+  
+  # Room at left for palette names (only when they will be shown):
+  mar_l <- if (layout == "line" && (multi || !labels_none)) 6 else 1
+  par(mar = c(mar_b, mar_l, mar_t, 1))
+  
+  if (!is.null(col_bg)) { par(bg = col_bg) }
+  bg_fill <- if (is.null(col_bg)) "white" else col_bg
+  
+  # Aspect: enforce asp = 1 for pie/donut; else honor 'asp' (NULL: fill):
+  use_asp <- if (layout %in% c("pie", "donut")) 1 else asp
+  
+  
+  # 3. Draw: ------
+  
+  # -- Helper: draw a vector of colors as a grid of cells in box [x0,x1] x [y0,y1]: ----
+  
+  draw_grid_cells <- function(cols, x0, x1, y0, y1, nc, nr, lab_list = NULL){
+    
+    k   <- length(cols)
+    cw  <- (x1 - x0) / nc
+    ch  <- (y1 - y0) / nr
+    gx  <- gap * cw / 2
+    gy  <- gap * ch / 2
+    
+    # User-unit -> inch scale (for round circles / pch sizing):
+    pin <- par("pin"); usr <- par("usr")
+    sx  <- pin[1] / (usr[2] - usr[1])
+    sy  <- pin[2] / (usr[4] - usr[3])
+    
+    for (i in seq_len(k)) {
+      
+      r  <- ceiling(i / nc)          # row (from top)
+      c  <- i - (r - 1) * nc         # column (from left)
+      xl <- x0 + (c - 1) * cw
+      yt <- y1 - (r - 1) * ch        # top of this cell
+      xc <- xl + cw / 2
+      yc <- yt - ch / 2
+      
+      if (shape_none || identical(shape, "square") || identical(shape, "rect")) {
+        
+        rect(xl + gx, yt - ch + gy, xl + cw - gx, yt - gy,
+             col = cols[i], border = bc(cols[i]), lwd = lwd)
+        
+      } else if (identical(shape, "circle")) {
+        
+        rr <- min(cw / 2 - gx, ch / 2 - gy)  # radius in smaller device direction
+        rx <- rr; ry <- rr
+        if (sx > 0 && sy > 0) {                    # equalize to a round circle (in inches):
+          rin <- min(rr * sx, rr * sy)
+          rx  <- rin / sx; ry <- rin / sy
+        }
+        a  <- seq(0, 2 * pi, length.out = 64)
+        polygon(xc + rx * cos(a), yc + ry * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
+        
+      } else if (is_pch) {
+        
+        cexp <- (min(cw, ch) * (1 - gap)) * min(sx, sy) / 0.12  # ~ size in cell
+        points(xc, yc, pch = shape, bg = cols[i], col = if (is.na(brd)) cols[i] else brd,
+               cex = max(0.3, cexp), lwd = lwd)
+        
+      }
+      
+      # Labels (centered in cell):
+      if (!is.null(lab_list) && !is.null(lab_list[[i]])) {
+        
+        text(xc, yc, paste(lab_list[[i]], collapse = "\n"),
+             cex = 0.7, col = col_luminance_contrast(cols[i]))
+        
+      }
+    }
+    
+  } # draw_grid_cells().
+  
+  
+  # -- Helper: pick a contrasting text color (black/white) for a fill: ----
+  
+  col_luminance_contrast <- function(col){
+    
+    cr <- grDevices::col2rgb(col)[, 1] / 255
+    
+    lum <- 0.2126 * cr[1] + 0.7152 * cr[2] + 0.0722 * cr[3]
+    
+    if (lum > 0.55) "black" else "white"
+    
+  }
+  
+  if (layout == "grid") {  # ---- GRID (single palette; or vertical bands for multiple) ----
+    
+    plot(0, type = "n", xlim = c(0, 1), ylim = c(0, 1), asp = use_asp,
+         xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
+    
+    if (!multi) {
+      
+      cols <- unlist(pal_tmp[[1]], use.names = TRUE)
+      k    <- length(cols)
+      
+      # Aspect-aware columns (fill the plotting area), unless user set ncol/nrow:
+      pin   <- par("pin")
+      a_dev <- if (pin[2] > 0) pin[1] / pin[2] else 1
+      
+      nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else
+        max(1L, round(sqrt(k * a_dev)))
+      nc <- max(1L, min(nc, k))
+      
+      nr <- if (!is.null(nrow)) nrow else ceiling(k / nc)
+      
+      lab_list <- plot_swatch_labels(cols, labels)
+      draw_grid_cells(cols, 0, 1, 0, 1, nc, nr, lab_list)
+      
+    } else {  # multiple palettes: stacked vertical bands, each a mini-grid:
+      
+      bh <- 1 / n_pal
+      pin   <- par("pin")
+      
+      for (j in seq_len(n_pal)) {
+        
+        cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+        
+        k    <- length(cols)
+        y1   <- 1 - (j - 1) * bh
+        y0   <- 1 - j * bh
+        
+        a_band <- if ((pin[2] * bh) > 0) (pin[1]) / (pin[2] * bh) else 1
+        
+        nc <- if (!is.null(ncol)) ncol else max(1L, round(sqrt(k * a_band)))
+        nc <- max(1L, min(nc, k))
+        nr <- ceiling(k / nc)
+        
+        draw_grid_cells(cols, 0, 1, y0 + .01, y1 - .01, nc, nr,
+                        plot_swatch_labels(cols, labels))
+        
+        text(-.02, (y0 + y1) / 2, names(pal_tmp)[j], xpd = TRUE, adj = 1, cex = .90)
+        
+      }
+      
+    }
+    
+  } else if (layout == "line") {  # ---- LINE (one row per palette) ----
+    
+    max_k <- max(vapply(pal_tmp, length, integer(1)))
+    
+    cex_lab <- 0.65
+    
+    # Assemble the label lines (nr/name/hex/rgb, in that order) shown BELOW each band.
+    # All labels stay below the band (the y-dimension carries little information here).
+    # If labels are too wide to fit a band horizontally, they rotate 45 degrees (as in
+    # seecol), and the band row is raised to open up a taller label zone below it.
+    
+    build_lines <- function(cols){
+      
+      if (labels_none) { return(vector("list", length(cols))) }
+      
+      want <- if (is.character(labels)) tolower(labels) else labels
+      kw   <- is.character(labels) && all(want %in% c("nr", "name", "names", "hex", "rgb"))
+      k    <- length(cols)
+      
+      if (!kw) { return(plot_swatch_labels(cols, labels)) }  # custom labels (one per color)
+      
+      nms  <- names(cols); if (is.null(nms)) nms <- rep("", k)
+      rgbm <- grDevices::col2rgb(cols)
+      hxv  <- toupper(grDevices::rgb(rgbm[1, ], rgbm[2, ], rgbm[3, ], maxColorValue = 255))
+      nmv  <- ifelse(nms == "" | is.na(nms), hxv, nms)
+      out  <- vector("list", k)
+      
+      for (i in seq_len(k)) {
+        
+        ln <- character(0)
+        if ("nr" %in% want)                    { ln <- c(ln, as.character(i)) }
+        if (any(c("name", "names") %in% want)) { ln <- c(ln, nmv[i]) }
+        if ("hex" %in% want)                   { ln <- c(ln, hxv[i]) }
+        if ("rgb" %in% want)                   { ln <- c(ln, paste0(rgbm[1, i], " ", rgbm[2, i], " ", rgbm[3, i])) }
+        
+        out[[i]] <- ln
+        
+      }
+      
+      out
+      
+    }
+    
+    lines_all <- lapply(pal_tmp, function(p) build_lines(unlist(p, use.names = TRUE)))
+    
+    n_lines  <- max(0L, vapply(lines_all, function(L) max(0L, vapply(L, length, integer(1))), integer(1)))
+    all_str  <- unlist(lines_all)
+    maxchars <- if (length(all_str)) max(nchar(all_str)) else 0L
+    
+    plot(0, type = "n", xlim = c(0, max_k), ylim = c(0, 1), asp = use_asp,
+         xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
+    
+    pin  <- par("pin"); cin <- par("cin")
+    in2x <- max_k / pin[1]        # x-units per inch
+    in2y <- 1 / pin[2]            # y-units (fraction) per inch
+    
+    band_w_in <- pin[1] / max_k   # one color band's width, in inches
+    ch_in <- cin[2] * cex_lab     # label character height, in inches
+    lh_in <- ch_in * 1.30         # label line height
+    
+    # Widest label line (measured), in inches:
+    maxw_in <- if (length(all_str)) max(graphics::strwidth(all_str, units = "inches", cex = cex_lab)) else 0
+    
+    # Rotate labels 45 degrees once the widest label no longer fits a band horizontally:
+    rot <- (n_lines > 0) && (maxw_in > band_w_in * .98)
+    
+    # Height of the label zone (inches -> y-fraction), capped so bands stay visible:
+    if (n_lines == 0) {
+      
+      lab_h <- 0
+      
+    } else if (!rot) {
+      
+      lab_h <- min((n_lines * lh_in + .06) * in2y, .55 / n_pal)
+      
+    } else {
+      
+      lab_h <- min((maxw_in * .72 + (n_lines - 1) * lh_in + .06) * in2y, .62 / n_pal)
+      
+    }
+    
+    for (j in seq_len(n_pal)) {
+      
+      cols    <- unlist(pal_tmp[[j]], use.names = TRUE)
+      k       <- length(cols)
+      lines_j <- lines_all[[j]]
+      gxx     <- gap / 2
+      
+      row_h     <- 1 / n_pal
+      y_top     <- 1 - (j - 1) * row_h
+      y_bot     <- 1 - j * row_h
+      band_top  <- y_top - 0.02 * row_h
+      band_bot  <- y_bot + lab_h
+      yc_band   <- (band_top + band_bot) / 2
+      band_h    <- band_top - band_bot
+      band_h_in <- band_h / in2y
+      vg        <- (gap / 2) * band_h
+      
+      for (i in seq_len(k)) {
+        
+        xl <- (i - 1)
+        
+        if (shape_none || identical(shape, "square") || identical(shape, "rect")) {
+          
+          rect(xl + gxx, band_bot + vg, xl + 1 - gxx, band_top - vg,
+               col = cols[i], border = bc(cols[i]), lwd = lwd)
+          
+        } else if (identical(shape, "circle")) {
+          
+          r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap)
+          rx <- r_in * in2x; ry <- r_in * in2y
+          a  <- seq(0, 2 * pi, length.out = 64)
+          
+          polygon(xl + .50 + rx * cos(a), yc_band + ry * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
+          
+        } else if (is_pch) {
+          
+          cexp <- (min(band_w_in, band_h_in) * (1 - gap)) / .10
+          
+          points(xl + .50, yc_band, pch = shape, bg = cols[i],
+                 col = if (is.na(brd)) cols[i] else brd, cex = max(.30, cexp), lwd = lwd)
+          
+        }
+        
+        # Labels below the band (horizontal if they fit, else rotated 45 degrees):
+        if (length(lines_j[[i]]) > 0) {
+          
+          lab <- paste(lines_j[[i]], collapse = "\n")
+          
+          if (!rot) {
+            
+            text(xl + .50, band_bot - .01, lab, adj = c(.50, 1), cex = cex_lab, xpd = TRUE)
+            
+          } else {
+            
+            text(xl + .50, band_bot - .01, lab, srt = 45, adj = c(1, 1), cex = cex_lab, xpd = TRUE)
+            
+          }
+          
+        }
+        
+      }
+      
+      # Palette name (at left): shown for comparisons, or when labels are requested:
+      nm_j <- names(pal_tmp)[j]
+      
+      if ((multi || !labels_none) && !is.null(nm_j) && nm_j != "" && !(nm_j == "custom palette" && labels_none)) {
+        
+        text(-0.15, yc_band, nm_j, xpd = TRUE, adj = 1, cex = .90)
+        
+      }
+      
+    }
+    
+  } else {  # ---- PIE / DONUT (concentric rings) ----
+    
+    R   <- 1
+    hole <- if (layout == "donut") .35 else 0
+    
+    plot(0, type = "n", xlim = c(-R, R), ylim = c(-R, R), asp = 1,
+         xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
+    
+    # Angle: start at 12 o'clock, go clockwise => theta(t) = pi/2 - 2*pi*t
+    ang <- function(t) { pi / 2 - 2 * pi * t }
+    
+    if (shape_none) {  # ---- continuous sectors (pure pie / donut) ----
+      
+      # Radial bands: one ring per palette (outer -> inner):
+      r_out <- R
+      band  <- (R - hole) / n_pal
+      
+      for (j in seq_len(n_pal)) {
+        
+        cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+        k    <- length(cols)
+        r1   <- r_out - (j - 1) * band
+        r0   <- r1 - band
+        lab_list <- plot_swatch_labels(cols, labels)
+        
+        for (i in seq_len(k)) {
+          
+          a0 <- ang((i - 1) / k); a1 <- ang(i / k)
+          gap_a <- gap * (a0 - a1)  # angular gap (a0 > a1 going clockwise)
+          aa0 <- a0 - gap_a / 2; aa1 <- a1 + gap_a / 2
+          out <- plot_swatch_arc(aa0, aa1, r1)
+          
+          if (r0 > 0) {
+            
+            inn <- plot_swatch_arc(aa1, aa0, r0)
+            
+            polygon(c(out$x, inn$x), c(out$y, inn$y), col = cols[i], border = bc(cols[i]), lwd = lwd)
+            
+          } else {
+            
+            polygon(c(0, out$x, 0), c(0, out$y, 0), col = cols[i], border = bc(cols[i]), lwd = lwd)
+            
+          }
+          
+          # Labels outside:
+          if (!is.null(lab_list[[i]])) {
+            
+            am <- (aa0 + aa1) / 2; rl <- r1 + .060
+            
+            text(rl * cos(am), rl * sin(am), paste(lab_list[[i]], collapse = "\n"),
+                 cex = .650, xpd = TRUE, adj = if (cos(am) >= 0) 0 else 1)
+            
+          }
+        }
+      }
+      
+    } else {  # ---- discrete marks on ring(s) ----
+      
+      pin <- par("pin"); usr <- par("usr")
+      sx  <- pin[1] / (usr[2] - usr[1]); sy <- pin[2] / (usr[4] - usr[3])
+      
+      draw_marks_on_ring <- function(cols, r, lab_list){
+        
+        k <- length(cols)
+        
+        # Marker radius: fit along ring circumference and within band:
+        circ <- 2 * pi * r
+        msz  <- min(circ / k, (R - hole) / max(1, n_pal)) * (1 - gap) / 2
+        msz  <- max(msz, 0.01)
+        a    <- seq(0, 2 * pi, length.out = 48)
+        
+        for (i in seq_len(k)) {
+          
+          t  <- (i - 0.5) / k
+          cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
+          
+          if (is_pch) {
+            
+            cexp <- msz * 2 * min(sx, sy) / .12
+            
+            points(cx, cy, pch = shape, bg = cols[i],
+                   col = if (is.na(brd)) cols[i] else brd, cex = max(.30, cexp), lwd = lwd)
+            
+          } else {  # a circle (default marker on a ring):
+            
+            polygon(cx + msz * cos(a), cy + msz * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
+            
+          }
+          
+          if (!is.null(lab_list[[i]])) {
+            
+            rl <- r + msz + .05
+            am <- ang(t)
+            
+            text(rl * cos(am), rl * sin(am), paste(lab_list[[i]], collapse = "\n"),
+                 cex = .60, xpd = TRUE, adj = if (cos(am) >= 0) 0 else 1)
+            
+          }
+          
+        }
+        
+      }
+      
+      if (multi) {  # one ring per palette (concentric):
+        
+        band <- (R - hole) / n_pal
+        
+        for (j in seq_len(n_pal)) {
+          
+          cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+          r    <- R - (j - .50) * band
+          
+          draw_marks_on_ring(cols, r, plot_swatch_labels(cols, labels))
+          
+        }
+        
+      } else {  # single palette:
+        
+        cols <- unlist(pal_tmp[[1]], use.names = TRUE)
+        k    <- length(cols)
+        
+        if (layout == "donut") {  # a single ring:
+          
+          r <- (R + hole) / 2
+          
+          draw_marks_on_ring(cols, r, plot_swatch_labels(cols, labels))
+          
+        } else {  # pie: pack into concentric rings (constant size, variable count):
+          
+          lab_list <- plot_swatch_labels(cols, labels)
+          
+          # Choose a constant marker size so that all colors fit the disc:
+          # Approx: total area of marks ~ fills the disc of radius R.
+          msz <- sqrt((R * R) / max(1, k)) * (1 - gap) / 1.60
+          msz <- max(min(msz, R / 3), .02)
+          a   <- seq(0, 2 * pi, length.out = 48)
+          
+          # Auto-fit a single label text size to the (constant) marker size; omit if too small:
+          lab_cex <- NA
+          
+          if (!labels_none) {
+            
+            n_ll <- max(0L, vapply(lab_list, length, integer(1)))
+            wmax <- 0
+            
+            for (i in seq_len(k)) {
+              
+              if (length(lab_list[[i]]) > 0) { wmax <- max(wmax, max(graphics::strwidth(lab_list[[i]], cex = 1))) }
+            }
+            
+            if (wmax > 0 && n_ll > 0) {
+              
+              hmax    <- n_ll * graphics::strheight("Mg", cex = 1)
+              cex_fit <- min((2 * msz * .80) / wmax, (2 * msz * .80) / hmax)
+              lab_cex <- min(.70, cex_fit)
+              
+              if (lab_cex < .40) { lab_cex <- NA }  # too small -> omit
+              
+            }
+          }
+          
+          idx <- 1
+          r   <- R - msz
+          
+          while (idx <= k && r > 0) {
+            
+            circ     <- 2 * pi * r
+            per_ring <- max(1L, floor(circ / (2 * msz)))
+            take     <- min(per_ring, k - idx + 1)
+            
+            for (m in seq_len(take)) {
+              
+              t  <- (m - .50) / take
+              cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
+              cl <- cols[idx]
+              
+              polygon(cx + msz * cos(a), cy + msz * sin(a), col = cl, border = bc(cl), lwd = lwd)
+              
+              if (!is.na(lab_cex) && length(lab_list[[idx]]) > 0) {
+                
+                text(cx, cy, paste(lab_list[[idx]], collapse = "\n"),
+                     cex = lab_cex, col = col_luminance_contrast(cl))
+                
+              }
+              
+              idx <- idx + 1
+            }
+            
+            r <- r - 2 * msz
+            
+          }
+          
+        }
+      }
+      
+    }
+  }
+  
+  
+  # 4. Titles and notes: ------
+  
+  if (has_main) { title(main = main, adj = 0, line = 1, font.main = 1, cex.main = 1.2) }
+  
+  if (has_sub)  { title(sub = sub, adj = 0, line = 2.5, font.sub = 1, cex.sub = 0.9) }
+  
+  if (has_note) {
+    
+    col_note <- if (par("col.sub") == "black") "grey50" else par("col.sub")
+    mtext(mar_note, side = 1, line = 1, adj = 1.0, cex = .90, col = col_note)
+    
+  }
+  
+  
+  # 5. Output: Invisibly return the resolved palette(s): ------
+  
+  invisible(pal_tmp)
+  
+  
+} # plot_swatch().
+
+
+## Check: ------
+
+# # Basics:
+# plot_swatch(pal_unikn)
+# plot_swatch(pal_seeblau, shape = "circle")
+# plot_swatch(pal_unikn, shape = "none")            # seamless field
+# plot_swatch(pal_unikn, layout = "line", labels = c("nr", "name"))
+#
+# # Pie / donut:
+# plot_swatch(pal_unikn, layout = "pie")
+# plot_swatch(pal_unikn, layout = "donut")
+# plot_swatch(pal_seeblau, layout = "donut", shape = "circle")
+# plot_swatch(pal_unikn, layout = "pie", shape = "circle")   # packed rings
+#
+# # Compare palettes:
+# plot_swatch(list(pal_seeblau, pal_peach, pal_seegruen))              # -> lines
+# plot_swatch(list(pal_seeblau, pal_peach, pal_seegruen), layout = "donut")  # concentric
+#
+# # Ordering:
+# plot_swatch(pal_unikn, order = "lum")
+
+
+## ToDo: ------
+
+# - Consider a 'scale_x' option (as in seecol) to normalize line widths.
+# - Richer label placement options (label_pos) for each layout.
+
+
+## eof. ------------------------------------------
