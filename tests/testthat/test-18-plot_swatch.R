@@ -1,4 +1,4 @@
-## test-23-plot_swatch.R
+## test-18-plot_swatch.R
 ## unikn | 2026 12 12
 ## ------------------
 
@@ -94,6 +94,91 @@ test_that("plot_swatch() places labels across layouts and sizes", {
 })
 
 
+# Label placement (label_pos) ----------
+
+
+test_that("plot_swatch() handles label_pos options across layouts", {
+
+  for (lp in c("auto", "center", "below", "outside")) {
+
+    expect_no_error(plot_swatch(pal_unikn, shape = "circle", labels = "name", label_pos = lp))
+    expect_no_error(plot_swatch(pal_unikn, layout = "donut", labels = "name", label_pos = lp))
+
+  }
+
+  # Placement is honored for line and pie layouts, too:
+  expect_no_error(plot_swatch(pal_unikn, layout = "line", labels = c("name", "hex"), label_pos = "center"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "pie",  labels = "name", label_pos = "outside"))
+
+})
+
+
+test_that("plot_swatch() normalizes label_pos synonyms", {
+
+  for (lp in c("under", "bottom", "down", "b")) {       # -> "below"
+    expect_no_error(plot_swatch(pal_unikn, shape = "circle", labels = "name", label_pos = lp))
+  }
+
+  for (lp in c("out", "radial")) {                       # -> "outside"
+    expect_no_error(plot_swatch(pal_unikn, layout = "donut", labels = "name", label_pos = lp))
+  }
+
+  for (lp in c("centre", "mid", "in", "on")) {           # -> "center"
+    expect_no_error(plot_swatch(pal_unikn, shape = "circle", labels = "name", label_pos = lp))
+  }
+
+  expect_no_error(plot_swatch(pal_unikn, labels = "name", label_pos = "whatever"))  # unknown -> "auto"
+
+})
+
+
+test_that("plot_swatch() labels concentric rings (multiple palettes)", {
+
+  pals <- list(pal_seeblau, pal_bordeaux, pal_petrol)
+
+  expect_no_error(plot_swatch(pals, layout = "donut", shape = "none",   labels = "name"))  # on-ring (continuous)
+  expect_no_error(plot_swatch(pals, layout = "donut", shape = "circle", labels = "nr"))    # on-mark (concentric)
+  expect_no_error(plot_swatch(pals, layout = "pie",   shape = "none",   labels = "hex"))
+
+})
+
+
+test_that("plot_swatch() builds line-layout label variants", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "line", labels = NA))                  # none
+  expect_no_error(plot_swatch(pal_unikn, layout = "line", labels = "rgb"))               # rgb lines
+  expect_no_error(plot_swatch(c("red", "blue"), layout = "line", labels = c("A", "B")))  # custom
+
+})
+
+
+test_that("plot_swatch() places outside labels and omits tiny ones", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "donut", shape = "none", labels = "name", label_pos = "outside"))
+  expect_no_error(plot_swatch(usecol(pal_unikn, n = 60), layout = "pie", shape = "circle", labels = "name"))  # tiny marks
+
+})
+
+
+# Shapes on pie / donut rings ----------
+
+
+test_that("plot_swatch() honors shape on pie and donut rings", {
+
+  for (lay in c("pie", "donut")) {
+    for (shp in list("square", "rect", "circle", 23)) {
+
+      expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = shp))
+
+    }
+  }
+
+  # Concentric marks honor shape, too:
+  expect_no_error(plot_swatch(list(pal_seeblau, pal_petrol), layout = "donut", shape = "square"))
+
+})
+
+
 # Ordering ----------
 
 
@@ -167,6 +252,39 @@ test_that("plot_swatch() accepts title/sub/note and style args", {
   expect_no_error(plot_swatch(pal_unikn, asp = 1))
   expect_no_error(plot_swatch(pal_unikn, gap = 0.2))
   expect_no_error(plot_swatch(pal_unikn, ncol = 4))
+
+})
+
+
+test_that("plot_swatch(asp = 1) draws regular (square-cell) grids", {
+
+  # Perfect-square counts tile as exact n x n grids (square cells):
+  for (k in c(16, 25, 36, 49)) {
+
+    cols <- grDevices::colors()[seq_len(k)]
+
+    expect_no_error(plot_swatch(cols, asp = 1))
+    expect_no_error(plot_swatch(cols, asp = 1, shape = "circle"))
+    expect_no_error(plot_swatch(cols, asp = 1, shape = "none"))
+
+  }
+
+})
+
+
+test_that("plot_swatch() shows a title only when 'main' is provided", {
+
+  expect_no_error(plot_swatch(pal_unikn))                     # no title by default
+  expect_no_error(plot_swatch(pal_unikn, main = NULL))        # explicit NULL: no title
+  expect_no_error(plot_swatch(pal_unikn, main = "My title"))  # explicit title
+
+})
+
+
+test_that("plot_swatch() accepts layout aliases and border defaults", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "ring"))    # alias of "donut"
+  expect_no_error(plot_swatch(pal_unikn, col_brd = "black"))  # border color, default line width
 
 })
 
