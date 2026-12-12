@@ -1,0 +1,189 @@
+## test-23-plot_swatch.R
+## unikn | 2026 12 12
+## ------------------
+
+
+# Basic tests for plot_swatch() ----------
+
+
+test_that("plot_swatch() returns the resolved palette(s) invisibly", {
+
+  expect_invisible(plot_swatch(pal_unikn))
+
+  out <- plot_swatch(pal_unikn)
+  expect_true(is.list(out))
+  expect_length(out, 1)
+
+})
+
+
+test_that("plot_swatch() returns NA for NA input", {
+
+  expect_true(is.na(plot_swatch(NA)))
+
+})
+
+
+test_that("plot_swatch() runs for all layouts", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "grid"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "line"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "pie"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "donut"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "auto"))
+
+})
+
+
+test_that("plot_swatch() runs for all shapes (incl. none and pch)", {
+
+  expect_no_error(plot_swatch(pal_unikn, shape = "square"))
+  expect_no_error(plot_swatch(pal_unikn, shape = "rect"))
+  expect_no_error(plot_swatch(pal_unikn, shape = "circle"))
+  expect_no_error(plot_swatch(pal_unikn, shape = "none"))
+  expect_no_error(plot_swatch(pal_unikn, shape = NA))
+  expect_no_error(plot_swatch(pal_unikn, shape = 22))  # a pch symbol
+
+})
+
+
+test_that("plot_swatch() runs for shape x layout combinations", {
+
+  for (lay in c("grid", "line", "pie", "donut")) {
+    for (shp in list("square", "circle", "none", 21)) {
+      expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = shp))
+    }
+  }
+
+})
+
+
+# Labels ----------
+
+
+test_that("plot_swatch() handles label options", {
+
+  expect_no_error(plot_swatch(pal_unikn, labels = "nr"))
+  expect_no_error(plot_swatch(pal_unikn, labels = "name"))
+  expect_no_error(plot_swatch(pal_unikn, labels = "hex"))
+  expect_no_error(plot_swatch(pal_unikn, labels = "rgb"))
+  expect_no_error(plot_swatch(pal_unikn, labels = c("nr", "name", "hex", "rgb")))
+  expect_no_error(plot_swatch(pal_unikn, labels = NA))    # none
+  expect_no_error(plot_swatch(pal_unikn, labels = "no"))  # none
+  expect_no_error(plot_swatch(c("red", "green"), labels = c("A", "B")))  # custom
+
+})
+
+
+test_that("plot_swatch() places labels across layouts and sizes", {
+
+  # Labels in each layout (single- and multi-line):
+  for (lay in c("grid", "line", "pie", "donut")) {
+    expect_no_error(plot_swatch(pal_unikn, layout = lay, labels = "name"))
+    expect_no_error(plot_swatch(pal_unikn, layout = lay, labels = c("nr", "name", "hex")))
+  }
+
+  # Line labels: horizontal for few colors, rotated (45) once bands get thin:
+  expect_no_error(plot_swatch(usecol(pal_unikn, n =  7), layout = "line", labels = c("name", "hex")))
+  expect_no_error(plot_swatch(usecol(pal_unikn, n = 40), layout = "line", labels = "hex"))
+
+  # Packed-pie labels (index fits even for many colors; names only when they fit):
+  expect_no_error(plot_swatch(usecol(pal_unikn, n = 40), layout = "pie", labels = "nr"))
+  expect_no_error(plot_swatch(usecol(pal_unikn, n = 40), layout = "pie", labels = "name"))
+
+})
+
+
+# Ordering ----------
+
+
+test_that("plot_swatch() handles order options", {
+
+  expect_no_error(plot_swatch(pal_unikn, order = "keep"))
+  expect_no_error(plot_swatch(pal_unikn, order = "rev"))
+  expect_no_error(plot_swatch(pal_unikn, order = "shuffle", seed = 101))
+  expect_no_error(plot_swatch(pal_unikn, order = "lum"))   # a sortpal() key
+  expect_no_error(plot_swatch(pal_unikn, order = "hue"))
+
+})
+
+
+test_that("plot_swatch(order = 'rev') reverses the colors", {
+
+  base <- unlist(plot_swatch(pal_unikn, order = "keep")[[1]], use.names = FALSE)
+  revd <- unlist(plot_swatch(pal_unikn, order = "rev")[[1]],  use.names = FALSE)
+
+  expect_equal(revd, rev(base))
+
+})
+
+
+test_that("plot_swatch() accepts a custom numeric order index", {
+
+  out <- plot_swatch(c("red", "green", "blue"), order = c(3, 1, 2))
+  cols <- unlist(out[[1]], use.names = FALSE)
+
+  expect_length(cols, 3)
+
+})
+
+
+# Multiple palettes ----------
+
+
+test_that("plot_swatch() handles multiple palettes (comparison)", {
+
+  pals <- list(pal_seeblau, pal_peach, pal_seegruen)
+
+  expect_no_error(plot_swatch(pals))                     # auto (line)
+  expect_no_error(plot_swatch(pals, layout = "grid"))    # small multiples
+  expect_no_error(plot_swatch(pals, layout = "line"))
+  expect_no_error(plot_swatch(pals, layout = "pie"))     # concentric rings
+  expect_no_error(plot_swatch(pals, layout = "donut"))   # concentric rings
+
+  out <- plot_swatch(pals)
+  expect_length(out, 3)
+
+})
+
+
+# Edge cases ----------
+
+
+test_that("plot_swatch() runs for single and few colors", {
+
+  expect_no_error(plot_swatch("red"))
+  expect_no_error(plot_swatch(c("red", "blue")))
+  expect_no_error(plot_swatch(pal_unikn, n = 5))
+  expect_no_error(plot_swatch(pal_unikn, n = 1))
+
+})
+
+
+test_that("plot_swatch() accepts title/sub/note and style args", {
+
+  expect_no_error(plot_swatch(pal_unikn, main = "Title", sub = "Subtitle", mar_note = "Note"))
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "grey90", col_brd = "black", lwd_brd = 2))
+  expect_no_error(plot_swatch(pal_unikn, asp = 1))
+  expect_no_error(plot_swatch(pal_unikn, gap = 0.2))
+  expect_no_error(plot_swatch(pal_unikn, ncol = 4))
+
+})
+
+
+# seecol() dispatch ----------
+
+
+test_that("seecol(swatch = ...) dispatches to plot_swatch()", {
+
+  expect_no_error(seecol(pal_unikn, swatch = TRUE))
+  expect_no_error(seecol(pal_unikn, swatch = list(layout = "pie", shape = "none")))
+  expect_no_error(seecol(list(pal_seeblau, pal_peach), swatch = TRUE))
+
+  out <- seecol(pal_unikn, swatch = TRUE)
+  expect_true(is.list(out))
+
+})
+
+
+## eof. ------------------------------------------
