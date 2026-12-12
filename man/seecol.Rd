@@ -132,7 +132,7 @@ Default: \code{cube = FALSE}.}
 
 \item{swatch}{Render color palette(s) as a swatch
 (via \code{\link{plot_swatch}})?
-Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_swatch}}:
+Either a logical/Boolean value, or a list of arguments passed to \code{\link{plot_swatch}}:
 \itemize{
   \item \code{swatch = FALSE}: Show the standard view (default);
   \item \code{swatch = TRUE}: Show a swatch (a grid/line/pie/donut of colors),
@@ -141,8 +141,9 @@ Either a logical value/Boolean, or a list of arguments passed to \code{\link{plo
   entries on to \code{\link{plot_swatch}} (e.g.,
   \code{swatch = list(layout = "pie", shape = "none")}).
   }
-Unlike the cube view, the swatch view supports both single and
-multiple palettes. Default: \code{swatch = FALSE}.}
+Unlike the \code{cube} view, the swatch view supports both single and
+multiple palettes. 
+Default: \code{swatch = FALSE}.}
 
 \item{...}{Other graphical parameters
 (passed to \code{plot}).}
@@ -223,7 +224,8 @@ seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube(
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
 # Viewing palette(s) as a swatch (using plot_swatch()):
-seecol(pal_unikn, swatch = TRUE)                  # default swatch (a grid of squares)
+seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
+seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 
 ## Viewing palettes from other color packages:

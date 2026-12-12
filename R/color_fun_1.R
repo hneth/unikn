@@ -1,5 +1,5 @@
 ## color_fun_1.R | unikn
-## spds | uni.kn | 2026 11 29
+## spds | uni.kn | 2026 12 12
 ## --------------------------
 
 ## Define color-related functions 
@@ -578,7 +578,7 @@ usecol <- function(pal = pal_unikn,
 #'
 #' @param swatch Render color palette(s) as a swatch
 #' (via \code{\link{plot_swatch}})?
-#' Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_swatch}}:
+#' Either a logical/Boolean value, or a list of arguments passed to \code{\link{plot_swatch}}:
 #' \itemize{
 #'   \item \code{swatch = FALSE}: Show the standard view (default);
 #'   \item \code{swatch = TRUE}: Show a swatch (a grid/line/pie/donut of colors),
@@ -587,8 +587,9 @@ usecol <- function(pal = pal_unikn,
 #'   entries on to \code{\link{plot_swatch}} (e.g.,
 #'   \code{swatch = list(layout = "pie", shape = "none")}).
 #'   }
-#' Unlike the cube view, the swatch view supports both single and
-#' multiple palettes. Default: \code{swatch = FALSE}.
+#' Unlike the \code{cube} view, the swatch view supports both single and
+#' multiple palettes. 
+#' Default: \code{swatch = FALSE}.
 #'
 #' @param ... Other graphical parameters
 #' (passed to \code{plot}).
@@ -642,7 +643,8 @@ usecol <- function(pal = pal_unikn,
 #'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 #'
 #' # Viewing palette(s) as a swatch (using plot_swatch()):
-#' seecol(pal_unikn, swatch = TRUE)                  # default swatch (a grid of squares)
+#' seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
+#' seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 #' seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 #'
 #' ## Viewing palettes from other color packages:
