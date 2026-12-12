@@ -13,6 +13,14 @@ Changes since last release:
 
 ## Major changes 
 
+- Add `plot_swatch()` function to view one or more color palettes as a swatch, with arguments for  
+    - `layout` (`"grid"`/`"line"`/`"donut"`/`"pie"`),
+    - `shape` (`"square"`/`"rect"`/`"circle"`/a `pch` symbol, or `"none"` for continuous regions), plus 
+    - `labels` (`"nr"`/`"name"`/`"hex"`/`"rgb"`, context-aware to layouts), 
+    - `order` (via `sortpal()`), and 
+    - `gap` (width between symbols).
+    - `plot_swatch()` is also reachable via `seecol(pal, swatch = TRUE)`. 
+
 - Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
 (luminance, RGB/HSV coordinates, HEX code, transparency, or color name) 
 with `decreasing` and `plot` options. 
@@ -21,6 +29,8 @@ with `decreasing` and `plot` options.
 <!-- Minor changes: --> 
 
 ## Minor changes 
+
+- Extend `seecol()` function: Add a `swatch` argument to render palette(s) as a swatch (via `plot_swatch()`); either `TRUE`, or a list of `plot_swatch()` arguments (e.g., `swatch = list(layout = "pie")`). 
 
 - Extend `plot_cube()` function: 
    - Accept a _list_ of color groups (via `x`), drawn according to `type`: lines and points by default (or `"l"`/`"p"`/`"plane"`); `type = "auto"` sets each group's geometry by its size (point/line/plane). 
@@ -478,6 +488,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-11.]
+[File `NEWS.md` updated on 2026-12-12.]
 
 <!-- eof. -->

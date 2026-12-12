@@ -32,6 +32,7 @@ export(pal_unikn_ppt)
 export(pal_unikn_pref)
 export(pal_unikn_web)
 export(plot_cube)
+export(plot_swatch)
 export(post)
 export(seecol)
 export(shades_of)
@@ -60,9 +61,13 @@ importFrom(grDevices,
 )
 importFrom(graphics,
   lines,
+  mtext,
+  par,
   persp,
+  plot,
   points,
   polygon,
+  rect,
   text,
   title
 )
