@@ -576,6 +576,20 @@ usecol <- function(pal = pal_unikn,
 #' (with a message) and the standard comparison view is shown.
 #' Default: \code{cube = FALSE}.
 #'
+#' @param swatch Render color palette(s) as a swatch
+#' (via \code{\link{plot_swatch}})?
+#' Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_swatch}}:
+#' \itemize{
+#'   \item \code{swatch = FALSE}: Show the standard view (default);
+#'   \item \code{swatch = TRUE}: Show a swatch (a grid/line/pie/donut of colors),
+#'   using \code{main}, \code{sub}, \code{mar_note}, and border/background settings;
+#'   \item \code{swatch = list(...)}: show a swatch, passing the named list
+#'   entries on to \code{\link{plot_swatch}} (e.g.,
+#'   \code{swatch = list(layout = "pie", shape = "none")}).
+#'   }
+#' Unlike the cube view, the swatch view supports both single and
+#' multiple palettes. Default: \code{swatch = FALSE}.
+#'
 #' @param ... Other graphical parameters
 #' (passed to \code{plot}).
 #' 
@@ -624,9 +638,13 @@ usecol <- function(pal = pal_unikn,
 #' # Viewing a single palette in a 3D RGB color cube (using plot_cube()):
 #' seecol(pal_unikn, cube = TRUE)                    # default cube view (with color names)
 #' seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)   # add HEX labels to points
-#' seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()    
-#'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))  
-#' 
+#' seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
+#'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
+#'
+#' # Viewing palette(s) as a swatch (using plot_swatch()):
+#' seecol(pal_unikn, swatch = TRUE)                  # default swatch (a grid of squares)
+#' seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
+#'
 #' ## Viewing palettes from other color packages:
 #' # library(RColorBrewer)
 #' # seecol(brewer.pal(name = "RdBu", n = 9))               # view color palette
@@ -646,9 +664,10 @@ usecol <- function(pal = pal_unikn,
 #' \code{\link{shades_of}} to defining shades of a given color;
 #' \code{\link{ac}} for adjusting color transparency;
 #' \code{\link{plot_cube}} for viewing colors in a 3D RGB color cube;
+#' \code{\link{plot_swatch}} for viewing colors as a swatch (grid/line/pie/donut);
 #' \code{\link{pal_unikn}} for the default uni.kn color palette.
 #'
-#' @import graphics 
+#' @import graphics
 #' @import grDevices 
 #' @import utils
 #' 
@@ -672,6 +691,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
                    mar_note = NA,      # optional margin note (on bottom right)
                    pal_names = NA,     # names of color palettes or colors (as character vector)
                    cube = FALSE,       # render a single palette in a 3D RGB cube (via plot_cube())? TRUE, or a list of plot_cube() arguments
+                   swatch = FALSE,     # render palette(s) as a swatch (via plot_swatch())? TRUE, or a list of plot_swatch() arguments
                    ...                 # additional arguments to plot.default()
 ) {
   
@@ -903,11 +923,32 @@ seecol <- function(pal = "unikn_all",  # which palette?
       do.call(plot_cube, c(list(cube_pal), cube_args))  # Main: Call plot_cube() with current pal and args
       
       return(invisible(cube_pal))  # invisibly return the plotted colors (as seecol())
-      
+
     }
   }
-  
-  
+
+
+  # Optional: Render palette(s) as a swatch (via plot_swatch()): ------
+
+  if (!identical(swatch, FALSE)) {  # 'swatch' is TRUE or a list of plot_swatch() arguments:
+
+    # Assemble plot_swatch() arguments (a list passed as 'swatch' overrides these defaults):
+    swatch_args <- if (is.list(swatch)) swatch else list()
+    if (is.null(swatch_args[["main"]])     && !is.na(main)) { swatch_args[["main"]]     <- main }
+    if (is.null(swatch_args[["sub"]]))      { swatch_args[["sub"]]      <- sub }
+    if (is.null(swatch_args[["mar_note"]])) { swatch_args[["mar_note"]] <- mar_note }
+    if (is.null(swatch_args[["col_bg"]]))   { swatch_args[["col_bg"]]   <- col_bg }
+    if (is.null(swatch_args[["col_brd"]]))  { swatch_args[["col_brd"]]  <- col_brd }
+    if (is.null(swatch_args[["lwd_brd"]]))  { swatch_args[["lwd_brd"]]  <- lwd_brd }
+
+    # Note: plot_swatch() resolves 'pal' itself (handling keyword/list/single + 'n'/'alpha'):
+    out <- do.call(plot_swatch, c(list(pal = pal, n = n, alpha = alpha), swatch_args))
+
+    return(invisible(out))  # invisibly return the resolved palette(s)
+
+  }
+
+
   # 2. Plotting parameters: --------
   
   distance <- 0   # distance of boxes
