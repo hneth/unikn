@@ -156,11 +156,10 @@ separated by thin gaps (a dense field of color patches).
 plot_swatch(pal_unikn_pref)                    # default: A grid of squares (filling the canvas)
 plot_swatch(pal_unikn_pref, asp = 1)           # grid of squares
 plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
-plot_swatch(pal_unikn_pref, shape = "circle", labels = c("name", "hex"))  # grid of circles
-plot_swatch(pal_unikn, layout = "line", labels = c("name", "rgb"))
+plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 
-# Grid variants (sampling random non-grey colors from colors()):
-set.seed(42)
+# Grid variants:
+set.seed(5)  # (sampling random non-grey colors from colors():
 nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
 plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 grid (squares)
 plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless field
@@ -168,17 +167,18 @@ plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 grid of circl
 plot_swatch(sample(nongrey, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 
 # Pie and donut layouts:
-plot_swatch(pal_unikn, layout = "pie", shape = NA)         # pie chart
-plot_swatch(pal_unikn, layout = "pie", shape = "circle")   # ring of circles
-plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)        # donut 
-plot_swatch(pal_unikn_pref, layout = "donut", shape = "square")  # donut of squares
+plot_swatch(sample(nongrey, 10), layout = "pie", shape = NA)          # pie chart
+plot_swatch(sample(nongrey, 10), layout = "pie", shape = "circle")    # ring of circles
+plot_swatch(sample(nongrey, 10), layout = "donut", shape = NA)        # donut 
+plot_swatch(sample(nongrey, 10), layout = "donut", shape = "square")  # donut of squares
 
 # Comparing palettes (as concentric rings / stacked lines):
 plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
 # Ordering colors:
-plot_swatch(sample(nongrey, 36), order = "lum")  # sort by luminance
+plot_swatch(sample(nongrey, 25), layout = "line", order = "hue")  # sort by hue
+plot_swatch(sample(nongrey, 36), order = "lum", asp = 1)          # sort by luminance
 
 }
 \seealso{
