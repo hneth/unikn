@@ -835,7 +835,8 @@ simcol <- function(col_target,
 #'
 #' @param index Boolean: Return the sorting index (a permutation of
 #' \code{seq_along(x)} into the original \code{x}) rather than the sorted
-#' colors? Default: \code{index = FALSE}.
+#' colors? 
+#' Default: \code{index = FALSE}.
 #'
 #' @examples
 #' sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
