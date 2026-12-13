@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 12
+## unikn | 2026 12 13
 ## ------------------
 
 
@@ -285,6 +285,37 @@ test_that("plot_swatch() accepts layout aliases and border defaults", {
 
   expect_no_error(plot_swatch(pal_unikn, layout = "ring"))    # alias of "donut"
   expect_no_error(plot_swatch(pal_unikn, col_brd = "black"))  # border color, default line width
+
+})
+
+
+# Small-n info case ----------
+
+
+test_that("plot_swatch() labels = 'all' expands to nr/name/hex/rgb", {
+
+  ll <- plot_swatch_labels(c("red", "blue"), "all")
+
+  expect_length(ll, 2)
+  expect_length(ll[[1]], 4)  # nr + name + hex + rgb (4 lines)
+
+  expect_no_error(plot_swatch(pal_unikn, labels = "all"))  # at any n
+  expect_no_error(plot_swatch(pal_unikn, layout = "line", labels = "all"))
+
+})
+
+
+test_that("plot_swatch() shows full labels for a few colors (info case)", {
+
+  expect_no_error(plot_swatch("gold"))               # a single color (valid R color)
+  expect_no_error(plot_swatch(c("green3", "red3")))  # two colors
+  expect_no_error(plot_swatch(pal_seeblau[1:3]))     # three colors
+  expect_no_error(plot_swatch(c(Seeblau, Pinky, "deepskyblue", "deeppink")))  # four colors (k = 4 threshold)
+
+  # Explicit labels / label_pos still override the info default:
+  expect_no_error(plot_swatch(pal_seeblau[1:3], labels = "name"))
+  expect_no_error(plot_swatch(pal_seeblau[1:3], labels = NA))
+  expect_no_error(plot_swatch(pal_seeblau[1:3], label_pos = "center"))
 
 })
 
