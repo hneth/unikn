@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 12
+## spds | uni.kn | 2026 12 13
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -79,41 +79,51 @@ plot_swatch_pals <- function(pal, n = "all", alpha = NA, pal_names = NA){
 #                      a custom numeric index, or a sortpal() 'by' key).
 
 plot_swatch_order <- function(x, order = "keep", seed = NULL){
-  
-  if (is.null(order) || (length(order) == 1 && (is.na(order)))) { return(x) }
-  
+
+  n <- length(x)
+
+  # Attach the original index (position in the unsorted x), reordered by 'perm',
+  # so that labels (e.g., "nr") can report a color's place in the input palette:
+  set_ix <- function(v, perm) { attr(v, "ix0") <- perm; v }
+
+  if (is.null(order) || (length(order) == 1 && (is.na(order)))) { return(set_ix(x, seq_len(n))) }
+
   if (is.numeric(order)) {  # a custom index:
-    
+
     ix <- as.integer(order)
-    ix <- ix[ix >= 1 & ix <= length(x)]
-    
-    return(x[ix])
-    
+    ix <- ix[ix >= 1 & ix <= n]
+
+    return(set_ix(x[ix], ix))
+
   }
-  
+
   ord <- tolower(as.character(order[1]))
-  
-  if (ord %in% c("keep", "none", "original")) { return(x) }
-  if (ord %in% c("rev", "reverse"))           { return(rev(x)) }
+
+  if (ord %in% c("keep", "none", "original")) { return(set_ix(x, seq_len(n))) }
+  if (ord %in% c("rev", "reverse"))           { return(set_ix(rev(x), rev(seq_len(n)))) }
   if (ord %in% c("shuffle", "random")) {
-    
+
     if (!is.null(seed)) { set.seed(seed) }
-    
-    return(x[sample.int(length(x))])
-    
+
+    perm <- sample.int(n)
+
+    return(set_ix(x[perm], perm))
+
   }
-  
+
   # Else: treat 'order' as a sortpal() 'by' keyword:
   sort_keys <- c("lum", "rgb", "rbg", "grb", "gbr", "brg", "bgr",
                  "hue", "sat", "val", "alpha", "name", "hex")
   if (ord %in% sort_keys) {
-    
-    return(sortpal(x, by = ord, decreasing = TRUE, plot = FALSE))
-    
+
+    perm <- sortpal(x, by = ord, decreasing = TRUE, plot = FALSE, index = TRUE)
+
+    return(set_ix(x[perm], perm))
+
   }
-  
-  x  # fallback: keep order
-  
+
+  set_ix(x, seq_len(n))  # fallback: keep order
+
 } # plot_swatch_order().
 
 
@@ -126,6 +136,10 @@ plot_swatch_order <- function(x, order = "keep", seed = NULL){
 plot_swatch_labels <- function(x, labels){
 
   n <- length(x)
+
+  # Original indices (position in the unsorted palette), for the "nr" label:
+  ix0 <- attr(x, "ix0")
+  if (is.null(ix0) || length(ix0) != n) { ix0 <- seq_len(n) }
 
   # Expand the "all" shortcut to the full label set:
   if (is.character(labels) && any(tolower(labels) == "all")) { labels <- c("nr", "name", "hex", "rgb") }
@@ -164,7 +178,7 @@ plot_swatch_labels <- function(x, labels){
     
     lines <- character(0)
     
-    if ("nr"   %in% labels)                       { lines <- c(lines, paste0(i)) }
+    if ("nr"   %in% labels)                       { lines <- c(lines, paste0(ix0[i])) }
     if (any(c("name", "names") %in% labels))      { lines <- c(lines, ifelse(nms[i] == "" || is.na(nms[i]), hx[i], nms[i])) }
     if ("hex"  %in% labels)                       { lines <- c(lines, hx[i]) }
     if ("rgb"  %in% labels)                       { lines <- c(lines, paste0(rgbm[1, i], " ", rgbm[2, i], " ", rgbm[3, i])) }
@@ -174,8 +188,22 @@ plot_swatch_labels <- function(x, labels){
   }
   
   out
-  
+
 } # plot_swatch_labels().
+
+
+# plot_swatch_cols(): Extract a palette's color vector, preserving its 'ix0'
+#                     attribute (original indices), which unlist() would drop.
+
+plot_swatch_cols <- function(p){
+
+  v <- unlist(p, use.names = TRUE)
+
+  attr(v, "ix0") <- attr(p, "ix0")
+
+  v
+
+} # plot_swatch_cols().
 
 
 # Utility: Unit circle / arc helpers (for pie/donut) ------
@@ -246,7 +274,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' Default: \code{shape = "square"}.
 #'
 #' @param labels Which per-color labels to show: any of
-#' \code{"nr"} (color index), \code{"name"}, \code{"hex"},
+#' \code{"nr"} (the color's index in the original, unsorted palette ---
+#' so it tracks each color when \code{order} re-arranges them),
+#' \code{"name"}, \code{"hex"},
 #' \code{"rgb"} (as a combination), \code{"all"} (a shortcut for
 #' \code{"nr"}, \code{"name"}, \code{"hex"}, and \code{"rgb"}), a custom
 #' character vector, or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
@@ -325,7 +355,7 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 #'
 #' # Special case: A few colors (up to 4) are shown large, with full labels:
-#' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R
+#' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 #'
 #' # Grid variants:
 #' set.seed(42)  # (sampling vivid R colors from colors():
@@ -345,9 +375,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 #' plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 #'
-#' # Ordering colors:
-#' plot_swatch(sample(vivcol, 25), layout = "line", order = "hue")  # sort by hue
-#' plot_swatch(sample(vivcol, 36), order = "lum", asp = 1)          # sort by luminance
+#' # Ordering colors (with "nr" referring to index in original/unsorted palette):
+#' plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
+#' plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 #' 
 #' @family color functions
 #'
@@ -667,7 +697,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     
     if (!multi) {
       
-      cols <- unlist(pal_tmp[[1]], use.names = TRUE)
+      cols <- plot_swatch_cols(pal_tmp[[1]])
       k    <- length(cols)
       
       if (!is.null(asp)) {  # fixed aspect (e.g., asp = 1): integer lattice -> square cells (centered)
@@ -712,7 +742,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       
       for (j in seq_len(n_pal)) {
         
-        cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+        cols <- plot_swatch_cols(pal_tmp[[j]])
         
         k    <- length(cols)
         y1   <- 1 - (j - 1) * bh
@@ -758,12 +788,13 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       rgbm <- grDevices::col2rgb(cols)
       hxv  <- toupper(grDevices::rgb(rgbm[1, ], rgbm[2, ], rgbm[3, ], maxColorValue = 255))
       nmv  <- ifelse(nms == "" | is.na(nms), hxv, nms)
+      ix0  <- attr(cols, "ix0"); if (is.null(ix0) || length(ix0) != k) { ix0 <- seq_len(k) }
       out  <- vector("list", k)
-      
+
       for (i in seq_len(k)) {
-        
+
         ln <- character(0)
-        if ("nr" %in% want)                    { ln <- c(ln, as.character(i)) }
+        if ("nr" %in% want)                    { ln <- c(ln, as.character(ix0[i])) }
         if (any(c("name", "names") %in% want)) { ln <- c(ln, nmv[i]) }
         if ("hex" %in% want)                   { ln <- c(ln, hxv[i]) }
         if ("rgb" %in% want)                   { ln <- c(ln, paste0(rgbm[1, i], " ", rgbm[2, i], " ", rgbm[3, i])) }
@@ -819,7 +850,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     
     for (j in seq_len(n_pal)) {
       
-      cols    <- unlist(pal_tmp[[j]], use.names = TRUE)
+      cols    <- plot_swatch_cols(pal_tmp[[j]])
       k       <- length(cols)
       lines_j <- lines_all[[j]]
       gxx     <- gap / 2
@@ -913,7 +944,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       
       for (j in seq_len(n_pal)) {
         
-        cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+        cols <- plot_swatch_cols(pal_tmp[[j]])
         k    <- length(cols)
         r1   <- r_out - (j - 1) * band
         r0   <- r1 - band
@@ -1027,7 +1058,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
         
         for (j in seq_len(n_pal)) {
           
-          cols <- unlist(pal_tmp[[j]], use.names = TRUE)
+          cols <- plot_swatch_cols(pal_tmp[[j]])
           r    <- R - (j - .50) * band
           
           draw_marks_on_ring(cols, r, plot_swatch_labels(cols, labels))
@@ -1036,7 +1067,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
         
       } else {  # single palette:
         
-        cols <- unlist(pal_tmp[[1]], use.names = TRUE)
+        cols <- plot_swatch_cols(pal_tmp[[1]])
         k    <- length(cols)
         
         if (layout == "donut") {  # a single ring:
@@ -1145,9 +1176,9 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   }
   
   
-  # 5. Output: Invisibly return the resolved palette(s): ------
-  
-  invisible(pal_tmp)
+  # 5. Output: Invisibly return the resolved palette(s) (without the internal 'ix0' attribute): ------
+
+  invisible(lapply(pal_tmp, function(p) { attr(p, "ix0") <- NULL; p }))
   
   
 } # plot_swatch().
