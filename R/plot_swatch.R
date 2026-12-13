@@ -124,9 +124,12 @@ plot_swatch_order <- function(x, order = "keep", seed = NULL){
 # return a list of character vectors (one vector of label lines per color).
 
 plot_swatch_labels <- function(x, labels){
-  
+
   n <- length(x)
-  
+
+  # Expand the "all" shortcut to the full label set:
+  if (is.character(labels) && any(tolower(labels) == "all")) { labels <- c("nr", "name", "hex", "rgb") }
+
   # No labels:
   if (is.null(labels) || (length(labels) == 1 && (isFALSE(labels) || is.na(labels) ||
                                                   tolower(as.character(labels)) %in% c("no", "none", "")))) {
@@ -244,15 +247,18 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #'
 #' @param labels Which per-color labels to show: any of
 #' \code{"nr"} (color index), \code{"name"}, \code{"hex"},
-#' \code{"rgb"} (as a combination), a custom character vector,
-#' or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
+#' \code{"rgb"} (as a combination), \code{"all"} (a shortcut for
+#' \code{"nr"}, \code{"name"}, \code{"hex"}, and \code{"rgb"}), a custom
+#' character vector, or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
 #' centered inside the marks of a \code{"grid"}, or on the sectors/marks
 #' of a \code{"pie"}/\code{"donut"} ring (with a contrasting text color);
 #' below each band in a \code{"line"} layout (rotated 45 degrees when
-#' bands become too thin). 
+#' bands become too thin).
 #' Default: \code{labels = NULL} (i.e., context-aware:
 #' none in a \code{"grid"}; names in a \code{"line"}, \code{"donut"},
 #' or continuous \code{"pie"}; color indices in a packed \code{"pie"}).
+#' As a special case, a \code{"grid"} of only a few colors (up to 4)
+#' shows each color large with its full labels (nr/name/hex/rgb) below.
 #'
 #' @param label_pos Where to place labels (relative to each color mark):
 #' \code{"center"} (inside the mark, with contrasting text),
@@ -318,27 +324,30 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
 #' plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 #'
+#' # Special case: A few colors (up to 4) are shown large, with full labels:
+#' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R
+#'
 #' # Grid variants:
-#' set.seed(5)  # (sampling random non-grey colors from colors():
-#' nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
-#' plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 grid (squares)
-#' plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless field
-#' plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
-#' plot_swatch(sample(nongrey, 49), asp = 1, shape = "square")  # 7x7 grid of squares
+#' set.seed(42)  # (sampling vivid R colors from colors():
+#' vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+#' plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 grid (squares)
+#' plot_swatch(sample(vivcol, 25), asp = 1, shape = "none")    # 5x5 seamless field
+#' plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
+#' plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 #'
 #' # Pie and donut layouts:
-#' plot_swatch(sample(nongrey, 10), layout = "pie", shape = NA)          # pie chart
-#' plot_swatch(sample(nongrey, 10), layout = "pie", shape = "circle")    # ring of circles
-#' plot_swatch(sample(nongrey, 10), layout = "donut", shape = NA)        # donut 
-#' plot_swatch(sample(nongrey, 10), layout = "donut", shape = "square")  # donut of squares
+#' plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)          # pie chart
+#' plot_swatch(sample(vivcol, 10), layout = "pie", shape = "circle")    # ring of circles
+#' plot_swatch(sample(vivcol, 10), layout = "donut", shape = NA)        # donut 
+#' plot_swatch(sample(vivcol, 10), layout = "donut", shape = "square")  # donut of squares
 #' 
 #' # Comparing palettes (as concentric rings / stacked lines):
 #' plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 #' plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 #'
 #' # Ordering colors:
-#' plot_swatch(sample(nongrey, 25), layout = "line", order = "hue")  # sort by hue
-#' plot_swatch(sample(nongrey, 36), order = "lum", asp = 1)          # sort by luminance
+#' plot_swatch(sample(vivcol, 25), layout = "line", order = "hue")  # sort by hue
+#' plot_swatch(sample(vivcol, 36), order = "lum", asp = 1)          # sort by luminance
 #' 
 #' @family color functions
 #'
@@ -402,7 +411,12 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   if (layout %in% c("circle"))          { layout <- "donut" }
   
   layout <- match.arg(layout, c("grid", "line", "donut", "pie"))
-  
+
+  # Small-n "info" case: a few colors in a grid are shown large, with their full
+  # labels (name/hex/rgb) below each swatch (in a single row):
+  k1         <- if (!multi) length(unlist(pal_tmp[[1]], use.names = FALSE)) else NA_integer_
+  info_small <- (layout == "grid") && !multi && !is.na(k1) && (k1 <= 4L)
+
   # Resolve shape ("none"/NA => continuous):
   shape_none <- FALSE
   
@@ -428,28 +442,28 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   # so that they read as distinct dots; the 'line' layout is seamless (gap = 0) by default.
   
   if (is.null(gap)) {
-    
+
     if (shape_none || layout == "line") {
-      
+
       gap <- 0                                           # continuous fill / seamless line
-      
+
+    } else if (is_pch || identical(shape, "circle")) {
+
+      gap <- .15                                         # round marks: fixed gap (so circles read as distinct dots)
+
+    } else if (info_small) {
+
+      gap <- .05                                         # few colors (info case): tight gutter -> larger swatches
+
     } else {
-      
+
       n_col <- max(vapply(pal_tmp, length, integer(1)))
       base  <- max(0.20, min(0.333, 0.3695 - 0.1212 * log10(n_col)))  # square/rectangle grid
-      
-      if (is_pch || identical(shape, "circle")) {
-        
-        gap <- .15                                       # round marks: fixed gap (so circles read as distinct dots)
-        
-      } else {
-        
-        gap <- base                                      # square/rectangle grid
-        
-      }
-      
+
+      gap <- base                                        # square/rectangle grid
+
     }
-    
+
   }
   
   gap <- max(0, min(gap, 0.90))
@@ -458,14 +472,18 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   if (is.null(labels)) {
     
     labels <- switch(layout,
-                     "grid"  = NA,        # none (dense)
+                     # grid: none (dense), but full labels for a few colors (info case):
+                     "grid"  = if (info_small) c("nr", "name", "hex", "rgb") else NA,
                      "line"  = "name",
                      "donut" = "name",    # names placed outside the ring
                      # pie: names outside for continuous wedges, but index ("nr")
                      # inside the marks of a packed pie (names rarely fit there):
                      "pie"   = if (shape_none) "name" else "nr")
-    
+
   }
+
+  # Expand the "all" label shortcut to the full set:
+  if (is.character(labels) && any(tolower(labels) == "all")) { labels <- c("nr", "name", "hex", "rgb") }
   
   # Whether labels resolve to "none" (used to keep basic plots clean):
   labels_none <- (length(labels) == 1) &&
@@ -488,11 +506,14 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     label_pos <- "center"
     
   } else {
-    
+
     label_pos <- "auto"
-    
+
   }
-  
+
+  # Small-n info grids read best with labels below each (large) swatch:
+  if (info_small && label_pos == "auto") { label_pos <- "below" }
+
   # Title: Only shown when explicitly provided (via 'main'); no automatic default.
   
   # Border defaults:
@@ -547,7 +568,26 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     # Label strip beneath each mark (for label_pos = "below"); 0 otherwise:
     n_ll  <- if (!is.null(lab_list)) max(0L, vapply(lab_list, length, integer(1))) else 0L
     below <- (label_pos == "below") && (n_ll > 0)
-    lab_h <- if (below) min(.40, .12 * n_ll + .04) * ch else 0
+    lab_h     <- 0
+    lab_y_off <- 0  # offset (from cell bottom + gap) to the label block's vertical center
+
+    if (below) {
+
+      if (info_small) {  # strip sized to the label lines; extra whitespace goes above (not below) them:
+
+        lh        <- graphics::strheight("Ag", cex = .70)
+        bot_pad   <- .25 * lh                            # small margin below the labels
+        lab_h     <- min((n_ll + 1.9) * lh, .62 * ch)    # the rest is whitespace above the labels
+        lab_y_off <- bot_pad + n_ll * lh / 2             # anchor the block near the strip bottom
+
+      } else {
+
+        lab_h     <- min(.40, .12 * n_ll + .04) * ch
+        lab_y_off <- lab_h / 2
+
+      }
+
+    }
     
     for (i in seq_len(k)) {
       
@@ -595,7 +635,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
         
         if (below) {
           
-          text(xc, cb + gy + lab_h / 2, paste(lab_list[[i]], collapse = "\n"),
+          text(xc, cb + gy + lab_y_off, paste(lab_list[[i]], collapse = "\n"),
                cex = .70, xpd = TRUE)
           
         } else {
@@ -632,10 +672,10 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       
       if (!is.null(asp)) {  # fixed aspect (e.g., asp = 1): integer lattice -> square cells (centered)
         
-        nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else max(1L, ceiling(sqrt(k)))
+        nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else if (info_small) k else max(1L, ceiling(sqrt(k)))
         nc <- max(1L, min(nc, k))
         nr <- if (!is.null(nrow)) nrow else ceiling(k / nc)
-        
+
         plot(0, type = "n", xlim = c(0, nc), ylim = c(0, nr), asp = use_asp,
              xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
         
@@ -651,7 +691,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
         pin   <- par("pin")
         a_dev <- if (pin[2] > 0) pin[1] / pin[2] else 1
         
-        nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else
+        nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else if (info_small) k else
           max(1L, round(sqrt(k * a_dev)))
         nc <- max(1L, min(nc, k))
         
@@ -1132,11 +1172,11 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 # plot_swatch(list(pal_seeblau, pal_peach, pal_seegruen), layout = "donut")  # concentric
 #
 # # Grid variants (random non-grey colors, Gerhard Richter / Josef Albers style):
-# nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
-# plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 squares
-# plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless
-# plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 circles
-# plot_swatch(sample(nongrey, 49), asp = 1)                    # 7x7 squares
+# vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+# plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 squares
+# plot_swatch(sample(vivcol, 25), asp = 1, shape = "none")    # 5x5 seamless
+# plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 circles
+# plot_swatch(sample(vivcol, 49), asp = 1)                    # 7x7 squares
 #
 # # Ordering:
 # plot_swatch(pal_unikn, order = "lum")
