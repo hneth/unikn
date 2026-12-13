@@ -57,15 +57,18 @@ Default: \code{shape = "square"}.}
 
 \item{labels}{Which per-color labels to show: any of
 \code{"nr"} (color index), \code{"name"}, \code{"hex"},
-\code{"rgb"} (as a combination), a custom character vector,
-or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
+\code{"rgb"} (as a combination), \code{"all"} (a shortcut for
+\code{"nr"}, \code{"name"}, \code{"hex"}, and \code{"rgb"}), a custom
+character vector, or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
 centered inside the marks of a \code{"grid"}, or on the sectors/marks
 of a \code{"pie"}/\code{"donut"} ring (with a contrasting text color);
 below each band in a \code{"line"} layout (rotated 45 degrees when
-bands become too thin). 
+bands become too thin).
 Default: \code{labels = NULL} (i.e., context-aware:
 none in a \code{"grid"}; names in a \code{"line"}, \code{"donut"},
-or continuous \code{"pie"}; color indices in a packed \code{"pie"}).}
+or continuous \code{"pie"}; color indices in a packed \code{"pie"}).
+As a special case, a \code{"grid"} of only a few colors (up to 4)
+shows each color large with its full labels (nr/name/hex/rgb) below.}
 
 \item{label_pos}{Where to place labels (relative to each color mark):
 \code{"center"} (inside the mark, with contrasting text),
@@ -158,27 +161,30 @@ plot_swatch(pal_unikn_pref, asp = 1)           # grid of squares
 plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
 plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 
+# Special case: A few colors (up to 4) are shown large, with full labels:
+plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R
+
 # Grid variants:
-set.seed(5)  # (sampling random non-grey colors from colors():
-nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
-plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 grid (squares)
-plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless field
-plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
-plot_swatch(sample(nongrey, 49), asp = 1, shape = "square")  # 7x7 grid of squares
+set.seed(42)  # (sampling vivid R colors from colors():
+vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 grid (squares)
+plot_swatch(sample(vivcol, 25), asp = 1, shape = "none")    # 5x5 seamless field
+plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
+plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 
 # Pie and donut layouts:
-plot_swatch(sample(nongrey, 10), layout = "pie", shape = NA)          # pie chart
-plot_swatch(sample(nongrey, 10), layout = "pie", shape = "circle")    # ring of circles
-plot_swatch(sample(nongrey, 10), layout = "donut", shape = NA)        # donut 
-plot_swatch(sample(nongrey, 10), layout = "donut", shape = "square")  # donut of squares
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)          # pie chart
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = "circle")    # ring of circles
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = NA)        # donut 
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = "square")  # donut of squares
 
 # Comparing palettes (as concentric rings / stacked lines):
 plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
 # Ordering colors:
-plot_swatch(sample(nongrey, 25), layout = "line", order = "hue")  # sort by hue
-plot_swatch(sample(nongrey, 36), order = "lum", asp = 1)          # sort by luminance
+plot_swatch(sample(vivcol, 25), layout = "line", order = "hue")  # sort by hue
+plot_swatch(sample(vivcol, 36), order = "lum", asp = 1)          # sort by luminance
 
 }
 \seealso{
