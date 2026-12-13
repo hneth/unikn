@@ -6,7 +6,7 @@
 ## Usage
 
 ``` r
-sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE)
+sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE, index = FALSE)
 ```
 
 ## Arguments
@@ -47,6 +47,12 @@ sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE)
   Boolean: Plot the output (using
   [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md))?
   Default: `plot = FALSE`.
+
+- index:
+
+  Boolean: Return the sorting index (a permutation of `seq_along(x)`
+  into the original `x`) rather than the sorted colors? Default:
+  `index = FALSE`.
 
 ## Details
 

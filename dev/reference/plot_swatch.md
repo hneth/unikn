@@ -68,15 +68,19 @@ plot_swatch(
 
 - labels:
 
-  Which per-color labels to show: any of `"nr"` (color index), `"name"`,
-  `"hex"`, `"rgb"` (as a combination), a custom character vector, or
-  `NA`/`"no"` (for none). Placement adapts to the layout: centered
-  inside the marks of a `"grid"`, or on the sectors/marks of a
-  `"pie"`/`"donut"` ring (with a contrasting text color); below each
-  band in a `"line"` layout (rotated 45 degrees when bands become too
-  thin). Default: `labels = NULL` (i.e., context-aware: none in a
-  `"grid"`; names in a `"line"`, `"donut"`, or continuous `"pie"`; color
-  indices in a packed `"pie"`).
+  Which per-color labels to show: any of `"nr"` (the color's index in
+  the original, unsorted palette — so it tracks each color when `order`
+  re-arranges them), `"name"`, `"hex"`, `"rgb"` (as a combination),
+  `"all"` (a shortcut for `"nr"`, `"name"`, `"hex"`, and `"rgb"`), a
+  custom character vector, or `NA`/`"no"` (for none). Placement adapts
+  to the layout: centered inside the marks of a `"grid"`, or on the
+  sectors/marks of a `"pie"`/`"donut"` ring (with a contrasting text
+  color); below each band in a `"line"` layout (rotated 45 degrees when
+  bands become too thin). Default: `labels = NULL` (i.e., context-aware:
+  none in a `"grid"`; names in a `"line"`, `"donut"`, or continuous
+  `"pie"`; color indices in a packed `"pie"`). As a special case, a
+  `"grid"` of only a few colors (up to 4) shows each color large with
+  its full labels (nr/name/hex/rgb) below.
 
 - label_pos:
 
@@ -211,31 +215,33 @@ plot_swatch(pal_unikn_pref, asp = 1)           # grid of squares
 
 plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
 
-plot_swatch(pal_unikn_pref, shape = "circle", labels = c("name", "hex"))  # grid of circles
-
-plot_swatch(pal_unikn, layout = "line", labels = c("name", "rgb"))
+plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 
 
-# Grid variants (sampling random non-grey colors from colors()):
-set.seed(42)
-nongrey <- grep("gray|grey", colors(), value = TRUE, invert = TRUE)
-plot_swatch(sample(nongrey, 16), asp = 1)                    # 4x4 grid (squares)
+# Special case: A few colors (up to 4) are shown large, with full labels:
+plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 
-plot_swatch(sample(nongrey, 25), asp = 1, shape = "none")    # 5x5 seamless field
 
-plot_swatch(sample(nongrey, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
+# Grid variants:
+set.seed(42)  # (sampling vivid R colors from colors():
+vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 grid (squares)
 
-plot_swatch(sample(nongrey, 49), asp = 1, shape = "square")  # 7x7 grid of squares
+plot_swatch(sample(vivcol, 25), asp = 1, shape = "none")    # 5x5 seamless field
+
+plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
+
+plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 
 
 # Pie and donut layouts:
-plot_swatch(pal_unikn, layout = "pie", shape = NA)         # pie chart
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)          # pie chart
 
-plot_swatch(pal_unikn, layout = "pie", shape = "circle")   # ring of circles
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = "circle")    # ring of circles
 
-plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)        # donut 
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = NA)        # donut 
 
-plot_swatch(pal_unikn_pref, layout = "donut", shape = "square")  # donut of squares
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = "square")  # donut of squares
 
 
 # Comparing palettes (as concentric rings / stacked lines):
@@ -244,7 +250,9 @@ plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
 
-# Ordering colors:
-plot_swatch(sample(nongrey, 36), order = "lum")  # sort by luminance
+# Ordering colors (with "nr" referring to index in original/unsorted palette):
+plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
+
+plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 
 ```

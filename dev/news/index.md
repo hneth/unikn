@@ -14,7 +14,9 @@ Changes since last release:
   function to view one or more color palettes as a swatch, in various
   `layout`s (`"grid"`/`"line"`/`"donut"`/`"pie"`) and `shape`s
   (`"square"`/`"circle"`/a `pch` symbol, or `"none"` for continuous
-  regions). Also reachable via `seecol(pal, swatch = TRUE)`.
+  regions). A grid of only a few colors is shown large, with full
+  `labels` (`"all"`: nr/name/hex/rgb). Also reachable via
+  `seecol(pal, swatch = TRUE)`.
 
 - Add
   [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
@@ -536,4 +538,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-12.\]
+\[File `NEWS.md` updated on 2026-12-13.\]
