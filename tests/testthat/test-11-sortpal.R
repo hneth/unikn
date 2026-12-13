@@ -1,5 +1,5 @@
 ## test-11-sortpal.R
-## unikn | 2026 12 07
+## unikn | 2026 12 13
 ## ------------------
 
 
@@ -115,6 +115,20 @@ test_that("sortpal(plot = TRUE) runs without error", {
 
   expect_no_error(sortpal(c("red", "green", "blue"), plot = TRUE))
   expect_no_error(sortpal(pal_unikn, by = "hue", plot = TRUE))
+
+})
+
+
+test_that("sortpal(index = TRUE) returns the sorting index", {
+
+  x  <- usecol(pal_unikn)
+  ix <- sortpal(pal_unikn, by = "lum", index = TRUE)
+
+  expect_true(is.numeric(ix))
+  expect_setequal(ix, seq_along(x))                          # a permutation of 1..n
+  expect_equal(unname(x[ix]), unname(sortpal(pal_unikn, by = "lum")))  # reproduces the sort
+
+  expect_equal(sortpal("red", index = TRUE), 1L)             # single color: index 1
 
 })
 

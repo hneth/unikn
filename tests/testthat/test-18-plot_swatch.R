@@ -213,6 +213,29 @@ test_that("plot_swatch() accepts a custom numeric order index", {
 })
 
 
+test_that("plot_swatch() 'nr' labels use the original (pre-sort) index", {
+
+  n <- length(pal_unikn)
+
+  # order = "rev": the first swatch's nr is the last original index, and vice versa:
+  rev_lab <- plot_swatch_labels(plot_swatch_order(pal_unikn, order = "rev"), "nr")
+  expect_equal(rev_lab[[1]], as.character(n))
+  expect_equal(rev_lab[[n]], "1")
+
+  # order = "lum": nr tracks each color's original position (matching sortpal()'s index):
+  lum_lab <- plot_swatch_labels(plot_swatch_order(pal_unikn, order = "lum"), "nr")
+  expect_equal(as.integer(unlist(lum_lab)), sortpal(pal_unikn, by = "lum", index = TRUE))
+
+  # order = "keep": nr is just 1..n (unchanged):
+  keep_lab <- plot_swatch_labels(plot_swatch_order(pal_unikn, order = "keep"), "nr")
+  expect_equal(as.integer(unlist(keep_lab)), seq_len(n))
+
+  # The returned palette carries no internal 'ix0' attribute:
+  expect_null(attr(plot_swatch(pal_unikn, order = "lum")[[1]], "ix0"))
+
+})
+
+
 # Multiple palettes ----------
 
 
