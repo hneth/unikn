@@ -16,6 +16,7 @@ Changes since last release:
 - Add `plot_swatch()` function to view one or more color palettes as a swatch, 
 in various `layout`s (`"grid"`/`"line"`/`"donut"`/`"pie"`) and `shape`s 
 (`"square"`/`"circle"`/a `pch` symbol, or `"none"` for continuous regions). 
+A grid of only a few colors is shown large, with full `labels` (`"all"`: nr/name/hex/rgb). 
 Also reachable via `seecol(pal, swatch = TRUE)`. 
 
 - Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
@@ -470,6 +471,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-12.]
+[File `NEWS.md` updated on 2026-12-13.]
 
 <!-- eof. -->
