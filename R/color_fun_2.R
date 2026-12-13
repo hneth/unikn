@@ -1,5 +1,5 @@
 ## color_fun_2.R | unikn
-## spds | uni.kn | 2026 12 07
+## spds | uni.kn | 2026 12 13
 ## --------------------------
 
 ## Define color-related functions 
@@ -833,6 +833,10 @@ simcol <- function(col_target,
 #' @param plot Boolean: Plot the output (using \code{\link{seecol}})?
 #' Default: \code{plot = FALSE}.
 #'
+#' @param index Boolean: Return the sorting index (a permutation of
+#' \code{seq_along(x)} into the original \code{x}) rather than the sorted
+#' colors? Default: \code{index = FALSE}.
+#'
 #' @examples
 #' sortpal(c("white", "black", "gold", "steelblue"))   # by luminance (default)
 #' sortpal(pal_unikn, by = "hue")                      # by hue (HSV)
@@ -866,7 +870,8 @@ simcol <- function(col_target,
 sortpal <- function(x,
                     by = "lum",
                     decreasing = TRUE,
-                    plot = FALSE
+                    plot = FALSE,
+                    index = FALSE
                     # ...          # additional arguments passed to seecol().
 ){
   
@@ -885,7 +890,7 @@ sortpal <- function(x,
     if (length(nms) == length(x)) { names(x) <- nms }
   }
   
-  if (length(x) <= 1L) { return(x) }  # nothing to sort
+  if (length(x) <= 1L) { return(if (index) seq_along(x) else x) }  # nothing to sort
   
   # Sorting direction: numeric criteria sort high-to-low by default, but
   # alphabetical criteria ('name'/'hex') read naturally A-to-Z, so invert
@@ -949,10 +954,13 @@ sortpal <- function(x,
   } # if (by).
   
   
-  # Sort x by ix: 
+  # Return the sorting index (into the original x), if requested:
+  if (index) { return(ix) }
+
+  # Sort x by ix:
   cv <- x[ix]  # sorted colors (names/attributes preserved)
-  
-  
+
+
   # Plot: ----
   
   if (plot) {
