@@ -158,12 +158,12 @@ separated by thin gaps (a dense field of color patches).
 }
 \examples{
 # Basics:
-plot_swatch(pal_unikn_pref)                    # default: A grid of squares (filling the canvas)
-plot_swatch(pal_unikn_pref, asp = 1)           # grid of squares
-plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
+plot_swatch(pal_unikn_pref)  # default: A grid of squares (filling the canvas)
+plot_swatch(pal_unikn_pref, asp = 1)                    # grid of squares
+plot_swatch(pal_unikn_pref, shape = "circle", asp = 1)  # grid of circles
 plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 
-# Special case: A few colors (up to 4) are shown large, with full labels:
+# Special case: A few colors (< 5) are shown larger, with full labels:
 plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 
 # Grid variants:
@@ -175,13 +175,13 @@ plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 grid of circle
 plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 grid of squares
 
 # Pie and donut layouts:
-plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)          # pie chart
-plot_swatch(sample(vivcol, 10), layout = "pie", shape = "circle")    # ring of circles
-plot_swatch(sample(vivcol, 10), layout = "donut", shape = NA)        # donut 
-plot_swatch(sample(vivcol, 10), layout = "donut", shape = "square")  # donut of squares
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)        # pie chart
+plot_swatch(sample(vivcol, 10), layout = "pie", shape = "circle")  # ring of circles
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = NA)      # donut 
+plot_swatch(sample(vivcol, 10), layout = "donut", shape = 23)      # donut of symbols
 
-# Comparing palettes (as concentric rings / stacked lines):
-plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
+# Comparing palettes (as stacked lines / concentric rings):
+plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen),  layout = "line")
 plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
 # Ordering colors (with "nr" referring to index in original/unsorted palette):
