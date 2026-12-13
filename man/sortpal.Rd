@@ -5,7 +5,7 @@
 \alias{sortcol}
 \title{Sort colors by a criterion}
 \usage{
-sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE)
+sortpal(x, by = "lum", decreasing = TRUE, plot = FALSE, index = FALSE)
 }
 \arguments{
 \item{x}{A vector of R color names or HEX codes, or a color palette
@@ -31,6 +31,11 @@ Default: \code{decreasing = TRUE}.}
 
 \item{plot}{Boolean: Plot the output (using \code{\link{seecol}})?
 Default: \code{plot = FALSE}.}
+
+\item{index}{Boolean: Return the sorting index (a permutation of
+\code{seq_along(x)} into the original \code{x}) rather than the sorted
+colors? 
+Default: \code{index = FALSE}.}
 }
 \description{
 \code{sortpal} sorts (a vector or palette of) colors \code{x}

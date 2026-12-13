@@ -56,7 +56,9 @@ regions (seamless cells, or solid pie/donut sectors).
 Default: \code{shape = "square"}.}
 
 \item{labels}{Which per-color labels to show: any of
-\code{"nr"} (color index), \code{"name"}, \code{"hex"},
+\code{"nr"} (the color's index in the original, unsorted palette ---
+so it tracks each color when \code{order} re-arranges them),
+\code{"name"}, \code{"hex"},
 \code{"rgb"} (as a combination), \code{"all"} (a shortcut for
 \code{"nr"}, \code{"name"}, \code{"hex"}, and \code{"rgb"}), a custom
 character vector, or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
@@ -162,7 +164,7 @@ plot_swatch(pal_unikn_pref, shape = "circle")  # grid of circles
 plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
 
 # Special case: A few colors (up to 4) are shown large, with full labels:
-plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R
+plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 
 # Grid variants:
 set.seed(42)  # (sampling vivid R colors from colors():
@@ -182,9 +184,9 @@ plot_swatch(sample(vivcol, 10), layout = "donut", shape = "square")  # donut of 
 plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), layout = "line")
 plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape = NA)
 
-# Ordering colors:
-plot_swatch(sample(vivcol, 25), layout = "line", order = "hue")  # sort by hue
-plot_swatch(sample(vivcol, 36), order = "lum", asp = 1)          # sort by luminance
+# Ordering colors (with "nr" referring to index in original/unsorted palette):
+plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
+plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 
 }
 \seealso{
