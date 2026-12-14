@@ -109,6 +109,10 @@
 #' and of box edges (for \code{type = "box"}).
 #' Default: \code{lwd_brd = NULL} (i.e., 1 for fillable point symbols,
 #' 2 for other symbols, and box edges scaled to the box size via \code{n_boxes}).
+#' Setting only \code{col_brd} uses \code{lwd_brd = 1};
+#' setting only \code{lwd_brd} keeps the automatic border colors (see \code{col_brd});
+#' an invalid \code{lwd_brd} (not a positive number) is ignored
+#' (each with a message, as in \code{\link{seecol}} and \code{\link{plot_swatch}}).
 #'
 #' @param n_boxes Number of boxes per axis (for \code{type = "box"}):
 #' Each box has a side length of \code{255 / n_boxes} (in RGB units),
@@ -710,6 +714,12 @@ plot_cube <- function(x,                       # vector of colors to plot
   opar <- graphics::par(no.readonly = TRUE)  # store graphics settings
   on.exit({opar[["new"]] <- FALSE; graphics::par(opar)})  # restore on exit (but never leave 'new = TRUE')
   
+  # Resolve the interplay of col_brd and lwd_brd (as in seecol() and plot_swatch()),
+  # but keep automatic border colors when only lwd_brd is set:
+  brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = NULL)
+  col_brd <- brd_set$col_brd
+  lwd_brd <- brd_set$lwd_brd
+
   graphics::par(new = FALSE)                  # always start a fresh frame (so persp() never overplots a prior plot)
   if (!is.null(col_bg)) { graphics::par(bg = col_bg) }  # background color (restored on exit)
   graphics::par(mar = c(2.5, 2, 3, 2) + 0.1) # margins (room for title + axis labels)

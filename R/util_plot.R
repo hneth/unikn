@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn |  2026 11 29
+## spds | uni.kn | 2026 12 14
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -104,6 +104,62 @@ plot_col <- function(x,         # a *vector* of colors to be plotted.
   
 } # plot_col().
 
+
+
+# - resolve_brd: Resolve the interplay of border color (col_brd) and border width (lwd_brd) ------
+#              consistently for seecol(), plot_swatch(), and plot_cube():
+#
+# Rules (each correction is reported by a message):
+# 1. An invalid lwd_brd (not a positive number) is ignored (lwd_brd = NULL).
+# 2. Setting only col_brd uses lwd_brd = 1.
+# 3. Setting only lwd_brd uses col_brd = col_default
+#    (or automatic border colors, if col_default = NULL).
+#
+# Returns a list of the resolved col_brd and lwd_brd (each possibly NULL).
+
+resolve_brd <- function(col_brd = NULL, lwd_brd = NULL, col_default = "white"){
+
+  # 1. Invalid lwd_brd:
+  if (!is.null(lwd_brd)) {
+
+    if (is.numeric(lwd_brd) && length(lwd_brd) == 1 && !is.na(lwd_brd) && (lwd_brd <= 0)) {
+      message("Setting (lwd_brd <= 0) is not allowed: Using lwd_brd = NULL.")
+      lwd_brd <- NULL
+    } else if (!is.numeric(lwd_brd) || length(lwd_brd) != 1 || is.na(lwd_brd)) {
+      message("Invalid lwd_brd (must be a positive number): Using lwd_brd = NULL.")
+      lwd_brd <- NULL
+    }
+
+  }
+
+  # 2. Only col_brd set:
+  if (!is.null(col_brd) && is.null(lwd_brd)) {
+    message("Setting col_brd requires lwd_brd: Using lwd_brd = 1.")
+    lwd_brd <- 1
+  }
+
+  # 3. Only lwd_brd set:
+  if (!is.null(lwd_brd) && is.null(col_brd)) {
+
+    if (is.null(col_default)) {
+      message("Setting lwd_brd without col_brd: Using automatic border colors.")
+    } else {
+      message(paste0("Setting lwd_brd requires col_brd: Using col_brd = '", col_default, "'."))
+      col_brd <- col_default
+    }
+
+  }
+
+  list(col_brd = col_brd, lwd_brd = lwd_brd)
+
+} # resolve_brd().
+
+## Check:
+# resolve_brd()                          # (NULL, NULL)
+# resolve_brd(col_brd = "black")         # lwd_brd = 1
+# resolve_brd(lwd_brd = 2)               # col_brd = "white"
+# resolve_brd(lwd_brd = 2, col_default = NULL)  # automatic colors
+# resolve_brd(lwd_brd = 0)               # lwd_brd = NULL
 
 
 # - plot_exists: Check whether a plot exists ------ 

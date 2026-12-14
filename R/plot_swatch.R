@@ -322,13 +322,17 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' tiles/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
 #' and can be set to \code{1} for square tiles).
 #'
-#' @param col_bg Background color. 
+#' @param col_bg Color of plot background. 
 #' Default: \code{col_bg = NULL}.
 #'
-#' @param col_brd Border color of color marks.
+#' @param col_brd Color of shape borders (i.e., of the color marks).
 #' Default: \code{col_brd = NULL}.
 #'
-#' @param lwd_brd Line width of mark borders.
+#' @param lwd_brd Line width of shape borders (i.e., of the color marks).
+#' Setting only \code{col_brd} uses \code{lwd_brd = 1};
+#' setting only \code{lwd_brd} uses \code{col_brd = "white"};
+#' an invalid \code{lwd_brd} (not a positive number) is ignored
+#' (each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
 #' Default: \code{lwd_brd = NULL}.
 #'
 #' @param grid Show a reference grid (drawn behind the color marks)?
@@ -375,13 +379,6 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' # Special case: A few colors (< 5) are shown larger, with full labels:
 #' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 #'
-#' # Reference grids (fitting each layout):
-#' plot_swatch(pal_unikn_pref, asp = 1, grid = TRUE)                        # through mark centers
-#' plot_swatch(pal_unikn_pref, asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
-#' plot_swatch(list(pal_seeblau, pal_peach, pal_petrol), grid = TRUE)       # ticks below bands
-#' plot_swatch(list(pal_seeblau, pal_peach, pal_petrol), layout = "donut",
-#'             shape = "circle", grid = TRUE)                               # rings
-#'
 #' # Tile variants:
 #' set.seed(42)  # (sampling vivid R colors from colors():
 #' vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
@@ -403,6 +400,13 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' # Ordering colors (with "nr" referring to index in original/unsorted palette):
 #' plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 #' plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
+#' 
+#' # Reference grids (by layout):
+#' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                        # through mark centers
+#' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
+#' plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), grid = TRUE)       # ticks below bands
+#' plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), layout = "pie",    # rings 
+#'             shape = 23, grid = TRUE)      
 #' 
 #' @family color functions
 #'
@@ -580,8 +584,10 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 
   # Title: Only shown when explicitly provided (via 'main'); no automatic default.
   
-  # Border defaults:
-  if (!is.null(col_brd) && is.null(lwd_brd)) { lwd_brd <- 1 }
+  # Border defaults: Resolve the interplay of col_brd and lwd_brd (as in seecol() and plot_cube()):
+  brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = "white")
+  col_brd <- brd_set$col_brd
+  lwd_brd <- brd_set$lwd_brd
   
   brd <- if (is.null(col_brd)) NA else col_brd
   lwd <- if (is.null(lwd_brd)) 1 else lwd_brd

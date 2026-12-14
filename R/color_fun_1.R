@@ -528,6 +528,10 @@ usecol <- function(pal = pal_unikn,
 #' Default: \code{col_brd = NULL}. 
 #' 
 #' @param lwd_brd Line width of shape borders (if shown). 
+#' Setting only \code{col_brd} uses \code{lwd_brd = 1};
+#' setting only \code{lwd_brd} uses \code{col_brd = "white"};
+#' an invalid \code{lwd_brd} (not a positive number) is ignored
+#' (each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
 #' Default: \code{lwd_brd = NULL}. 
 #' 
 #' @param grid Show a reference grid in the color plot?
@@ -556,12 +560,15 @@ usecol <- function(pal = pal_unikn,
 #' (as a character vector).
 #' Default: \code{pal_names = NA} (for default names).
 #'
-#' @param cube Render a \emph{single} color palette as points in a
+#' @param cube Render color palette(s) in a
 #' 3D RGB color cube (via \code{\link{plot_cube}})?
+#' A single palette is shown as points, several palettes are shown as
+#' paths (each palette as points connected by lines, i.e., \code{type = "b"}).
 #' Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_cube}}:
 #' \itemize{
 #'   \item \code{cube = FALSE}: Show the standard (swatch) view (default);
-#'   \item \code{cube = TRUE}: Show the color cube, using \code{main} as its title
+#'   \item \code{cube = TRUE}: Show the color cube, using \code{main} as its title,
+#'   the background and border settings (\code{col_bg}, \code{col_brd}, \code{lwd_brd}),
 #'   and deriving point labels from the current \code{hex} and \code{rgb} settings
 #'   (color names are always shown; \code{hex} and/or \code{rgb} values are
 #'   added when set to \code{TRUE});
@@ -572,8 +579,6 @@ usecol <- function(pal = pal_unikn,
 #' The cube also inherits the current \code{grid} setting (passed to
 #' \code{\link{plot_cube}}), unless the \code{cube} list specifies a grid
 #' (via \code{grid}, \code{grid_faces}, or \code{grid_inner}).
-#' When multiple palettes are provided, the cube view is skipped
-#' (with a message) and the standard comparison view is shown.
 #' Default: \code{cube = FALSE}.
 #'
 #' @param swatch Render color palette(s) as a swatch
@@ -581,14 +586,17 @@ usecol <- function(pal = pal_unikn,
 #' Either a logical/Boolean value, or a list of arguments passed to \code{\link{plot_swatch}}:
 #' \itemize{
 #'   \item \code{swatch = FALSE}: Show the standard view (default);
-#'   \item \code{swatch = TRUE}: Show a swatch (a grid/line/pie/donut of colors),
+#'   \item \code{swatch = TRUE}: Show a swatch (a tile/line/pie/donut layout of colors),
 #'   using \code{main}, \code{sub}, \code{mar_note}, and border/background settings;
 #'   \item \code{swatch = list(...)}: show a swatch, passing the named list
 #'   entries on to \code{\link{plot_swatch}} (e.g.,
 #'   \code{swatch = list(layout = "pie", shape = "none")}).
 #'   }
-#' Unlike the \code{cube} view, the swatch view supports both single and
-#' multiple palettes. 
+#' Like the \code{cube} view, the swatch view supports both single and
+#' multiple palettes.
+#' The swatch shows a reference grid only if \code{grid} is set explicitly
+#' (e.g., \code{seecol(pal_unikn, swatch = TRUE, grid = TRUE)}),
+#' as swatches show no grid by default. 
 #' Default: \code{swatch = FALSE}.
 #'
 #' @param ... Other graphical parameters
@@ -636,23 +644,24 @@ usecol <- function(pal = pal_unikn,
 #'        pal_names = c("Max Planck", "Bordeaux-Gold", "Uni Konstanz"), 
 #'        main = "Comparing and labeling custom color palettes")
 #' 
-#' # Viewing a single palette in a 3D RGB color cube (using plot_cube()):
-#' seecol(pal_unikn, cube = TRUE)                    # default cube view (with color names)
-#' seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)   # add HEX labels to points
-#' seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
+#' # Viewing palettes in a 3D RGB color cube (using plot_cube()):
+#' seecol(pal_unikn, cube = TRUE)                     # default cube view (with names)
+#' seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)    # add HEX labels to points
+#' seecol(list(pal_seeblau, pal_pinky), cube = TRUE)  # several palettes as paths
+#' seecol(pal_pinky, grid = FALSE,                    # pass arguments to plot_cube()
 #'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 #'
 #' # Viewing palette(s) as a color swatch (using plot_swatch()):
-#' seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
+#' seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
 #' seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 #' seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 #' seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
 #' 
 #' ## Viewing palettes from other color packages:
-#' library(RColorBrewer)
-#' seecol(brewer.pal(name = "RdBu", n = 9))                 # view color palette
-#' seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)    # view in 3D color cube
-#' seecol(brewer.pal(name = "RdBu", n = 9), swatch = TRUE)  # view color swatch
+#' # library(RColorBrewer)
+#' # seecol(brewer.pal(name = "RdBu", n = 9))                 # view color palette
+#' # seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)    # view in 3D color cube
+#' # seecol(brewer.pal(name = "RdBu", n = 9), swatch = TRUE)  # view color swatch
 #'
 #'
 #' @family color functions
@@ -667,7 +676,7 @@ usecol <- function(pal = pal_unikn,
 #' \code{\link{shades_of}} to defining shades of a given color;
 #' \code{\link{ac}} for adjusting color transparency;
 #' \code{\link{plot_cube}} for viewing colors in a 3D RGB color cube;
-#' \code{\link{plot_swatch}} for viewing colors as a swatch (grid/line/pie/donut);
+#' \code{\link{plot_swatch}} for viewing colors as a swatch (tile/line/pie/donut);
 #' \code{\link{pal_unikn}} for the default uni.kn color palette.
 #'
 #' @import graphics
@@ -693,7 +702,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
                    title = NULL,       # Deprecated: plot title (replaced by main)
                    mar_note = NA,      # optional margin note (on bottom right)
                    pal_names = NA,     # names of color palettes or colors (as character vector)
-                   cube = FALSE,       # render a single palette in a 3D RGB cube (via plot_cube())? TRUE, or a list of plot_cube() arguments
+                   cube = FALSE,       # render palette(s) in a 3D RGB cube (via plot_cube())? TRUE, or a list of plot_cube() arguments
                    swatch = FALSE,     # render palette(s) as a swatch (via plot_swatch())? TRUE, or a list of plot_swatch() arguments
                    ...                 # additional arguments to plot.default()
 ) {
@@ -874,60 +883,55 @@ seecol <- function(pal = "unikn_all",  # which palette?
     }
   }
   
-  # Check interplay of col_brd and lwd_brd:
-  if (!is.null(lwd_brd) && (lwd_brd <= 0)){
-    message("Setting (lwd_brd <= 0) is not allowed: Using lwd_brd = NULL.")
-    lwd_brd <- NULL  # correct to default
-  }
-  
-  if (!is.null(col_brd) && is.null(lwd_brd)){
-    message("Setting col_brd requires lwd_brd: Using lwd_brd = 1.")
-    lwd_brd <- 1   # correct to sensible value
-  }
-  
-  if (!is.null(lwd_brd) && is.null(col_brd)){
-    message("Setting lwd_brd requires col_brd: Using col_brd = 'white'.")
-    col_brd <- "white"   # correct to sensible value
-  }
+  # (Border settings are passed on to the cube and swatch views as given, which resolve them
+  #  via resolve_brd() themselves; they are resolved for the standard view below.)
   
   
-  # Optional: Render a single palette as a 3D RGB cube (via plot_cube()): ------
+  # Optional: Render palette(s) as a 3D RGB cube (via plot_cube()): ------
   
   if (!identical(cube, FALSE)) {  # 'cube' is TRUE or a list of plot_cube() arguments:
     
-    if (length(pal_tmp) > 1) {  # cube view is intended for a single palette only:
-      
-      message('seecol: The "cube" view shows a single palette; using the standard comparison view instead.')
-      
-    } else {  # single palette: Dispatch to plot_cube():
-      
-      cube_pal <- unlist(pal_tmp, use.names = TRUE)  # the resolved vector of colors
-      
-      # Derive point labels from seecol's label flags
-      # (names are always shown; add hex and/or rgb values only if explicitly set to TRUE):
-      cube_lbls <- "names"
-      if (isTRUE(hex)) { cube_lbls <- c(cube_lbls, "hex") }
-      if (isTRUE(rgb)) { cube_lbls <- c(cube_lbls, "rgb") }
-      
-      # Assemble plot_cube() arguments (a list passed as 'cube' overrides these defaults):
-      cube_args <- if (is.list(cube)) cube else list()
-      if (is.null(cube_args[["labels"]])) { cube_args[["labels"]] <- cube_lbls }
-      if (is.null(cube_args[["main"]]) && !is.na(main)) { cube_args[["main"]] <- main }
-      
-      # Pass seecol's 'grid' through to plot_cube()'s grid switch (TRUE => both grids at mid-points),
-      # unless the cube list already specifies a grid (grid / grid_faces / grid_inner):
-      if (!any(c("grid", "grid_faces", "grid_inner") %in% names(cube_args))) {
-        cube_args[["grid"]] <- isTRUE(grid)
-      }
-      
-      # Note: No par(op) here, as it would set par("new") = TRUE (causing persp() to overplot);
-      #       plot_cube() manages (and resets) its own par settings.
-      
-      do.call(plot_cube, c(list(cube_pal), cube_args))  # Main: Call plot_cube() with current pal and args
-      
-      return(invisible(cube_pal))  # invisibly return the plotted colors (as seecol())
-
+    # Dispatch to plot_cube(): A single palette as points, several palettes as paths (one per palette):
+    
+    if (length(pal_tmp) > 1) {  # several palettes: a list of groups (plot_cube() default: type = "b")
+      cube_pal <- lapply(pal_tmp, function(p) unlist(p, use.names = TRUE))
+    } else {                    # a single palette: the resolved vector of colors
+      cube_pal <- unlist(pal_tmp, use.names = TRUE)
     }
+    
+    # Derive point labels from seecol's label flags
+    # (names are always shown; add hex and/or rgb values only if explicitly set to TRUE):
+    cube_lbls <- "names"
+    if (isTRUE(hex)) { cube_lbls <- c(cube_lbls, "hex") }
+    if (isTRUE(rgb)) { cube_lbls <- c(cube_lbls, "rgb") }
+    
+    # Assemble plot_cube() arguments (a list passed as 'cube' overrides these defaults):
+    cube_args <- if (is.list(cube)) cube else list()
+    if (is.null(cube_args[["labels"]])) { cube_args[["labels"]] <- cube_lbls }
+    if (is.null(cube_args[["main"]]) && !is.na(main)) { cube_args[["main"]] <- main }
+    
+    # Pass seecol's background and border settings on (unless set in the 'cube' list):
+    if (is.null(cube_args[["col_bg"]]))  { cube_args[["col_bg"]]  <- col_bg }
+    if (is.null(cube_args[["col_brd"]])) { cube_args[["col_brd"]] <- col_brd }
+    if (is.null(cube_args[["lwd_brd"]])) { cube_args[["lwd_brd"]] <- lwd_brd }
+    
+    # Pass seecol's 'grid' through to plot_cube()'s grid switch (TRUE => both grids at mid-points),
+    # unless the cube list already specifies a grid (grid / grid_faces / grid_inner):
+    if (!any(c("grid", "grid_faces", "grid_inner") %in% names(cube_args))) {
+      cube_args[["grid"]] <- isTRUE(grid)
+    }
+    
+    # Note: No par(op) here, as it would set par("new") = TRUE (causing persp() to overplot);
+    #       plot_cube() manages (and resets) its own par settings.
+    
+    # (Several palettes are passed as an unnamed list, so that points are labeled by color names only,
+    #  rather than by "palette.color" names):
+    cube_x <- if (is.list(cube_pal)) unname(cube_pal) else cube_pal
+
+    do.call(plot_cube, c(list(cube_x), cube_args))  # Main: Call plot_cube() with current pal and args
+    
+    return(invisible(cube_pal))  # invisibly return the plotted colors (a vector, or a list of palettes)
+
   }
 
 
@@ -943,6 +947,8 @@ seecol <- function(pal = "unikn_all",  # which palette?
     if (is.null(swatch_args[["col_bg"]]))   { swatch_args[["col_bg"]]   <- col_bg }
     if (is.null(swatch_args[["col_brd"]]))  { swatch_args[["col_brd"]]  <- col_brd }
     if (is.null(swatch_args[["lwd_brd"]]))  { swatch_args[["lwd_brd"]]  <- lwd_brd }
+    # Pass seecol's 'grid' on only if it was set explicitly (as swatches default to grid = FALSE):
+    if (!missing(grid) && is.null(swatch_args[["grid"]])) { swatch_args[["grid"]] <- isTRUE(grid) }
 
     # Note: plot_swatch() resolves 'pal' itself (handling keyword/list/single + 'n'/'alpha'):
     out <- do.call(plot_swatch, c(list(pal = pal, n = n, alpha = alpha), swatch_args))
@@ -952,6 +958,12 @@ seecol <- function(pal = "unikn_all",  # which palette?
   }
 
 
+  # Check interplay of col_brd and lwd_brd (for the standard view; as in plot_swatch() and plot_cube()):
+  brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = "white")
+  col_brd <- brd_set$col_brd
+  lwd_brd <- brd_set$lwd_brd
+  
+  
   # 2. Plotting parameters: --------
   
   distance <- 0   # distance of boxes
@@ -1366,17 +1378,22 @@ seecol <- function(pal = "unikn_all",  # which palette?
 # par(op)
 
 
+## Done: ------
+
+# - Aligned plot_cube() and plot_swatch() options with seecol() options and descriptions: [2026-12-14]
+#   A - All 3 functions provide the same options for setting a background color (col_bg),
+#       border colors (col_brd), and border line width (lwd_brd), with aligned descriptions
+#       (plot_cube() gained col_bg and lwd_brd; its col_brd now defaults to NULL);
+#       seecol(cube = ...) and seecol(swatch = ...) pass these settings on.
+#   B - plot_swatch() provides grid options (grid, grid_position, col_grid).
+#   C - seecol(cube = TRUE) shows several palettes as paths (type = "b"), as plot_cube() supports
+#       comparisons between multiple palettes.
+
+
 ## ToDo: ------
 
 
 # ToDo next: ---- 
-
-# - ToDo 1: Align plot_cube() and plot_swatch() options with seecol() options and descriptions:
-#           A - all 3 functions should provide the same options for setting a background color (col_bg), 
-#               border colors (col_brd), and border line width (lwd_brd): Currently, 
-#               seecol() and plot_swatch() support the same arguments, but plot_cube() does not.
-#           B - plot_swatch() should also provide grid options
-#           C - plot_cube() now supports comparisons between multiple palettes (as distinct paths with type "b")
 
 # +++ here now +++ 
 
@@ -1411,5 +1428,6 @@ seecol <- function(pal = "unikn_all",  # which palette?
 # - `seecol()`: Add options for showing HCL values (see HCL_color_exploration.Rmd).
 # - `seecol()`: Add options for printing multiple palettes with fixed width and as continuous color palettes.
 # - `seecol()` and `newpal()`: Add option for margin notes/crediting color sources.
+
 
 ## eof. ----------
