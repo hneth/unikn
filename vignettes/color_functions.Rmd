@@ -62,11 +62,17 @@ The `seecol()` function takes two main arguments:
     - `pal` provides either one or multiple color palettes (with a default of `pal = "unikn_all"`);  
     - `n` specifies the number of desired colors (with a default of `n = "all"`).  
 
-Based on the input of `pal`, the `seecol()` function distinguishes between two modes:
+Based on the input of `pal`, the `seecol()` function distinguishes between two main modes:
 
   - A. _viewing the details_ of a _single_ color palette (when providing only one color palette); 
   - B. _comparing multiple_ color palettes (when providing a keyword or `list`-object).   
-   
+
+
+<!-- Distinguish 3 alternative views: standard / cube / swatch:  -->
+
+In addition to the standard view, setting the `cube` and `swatch` arguments of `seecol()` invoke alternative views 
+(by passing color inputs to the `plot_cube()` and `plot_swatch()` functions). 
+
 
 2. `usecol()` allows **using colors or color palettes** (e.g., when creating visualizations) without showing its details. 
 The `usecol()` function also takes arguments for conveniently manipulating color palettes:
@@ -78,7 +84,7 @@ The `usecol()` function also takes arguments for conveniently manipulating color
 
 <!-- B. Secondary functions: Finding colors and defining color palettes -->
 
-Two additional functions allow **finding colors** by similarity or name:
+Two additional functions allow **finding colors** by similarity or by name:
 
 1. `simcol()` allows **finding similar colors** (given a target color, a set of candidate colors, and some tolerance threshold(s));  
 
@@ -97,6 +103,8 @@ Finally, some **auxiliary functions** support specific color functions:
 
 - `demopal()` allows **illustrating color palettes** for different types of visualizations. 
 
+- `sortpal()` allows **sorting color palettes** by some criterion (e.g., hue, luminance, name). 
+ 
  
 <!-- Transition: -->
 
@@ -156,11 +164,25 @@ but the following would both plot and assign the palette to `my_pal`:
 my_pal <- seecol(pal_bordeaux)
 ```
 
-Finally, setting `cube = TRUE` will locate the colors of a palette as points in a 3D RGB color space (see `plot_cube()` for details):
+Beyond this _standard view_, `seecol()` offers two alternative views of colors. 
+Each of the three views answers a different question: 
+
+1. The **standard view** (default) shows _what_ each color is (its name, HEX and RGB values, and position). 
+
+2. The **swatch view** (`swatch = TRUE`, via `plot_swatch()`) shows _how_ colors look together, as a traditional swatch in various layouts and shapes: 
+
+```{r seecol-swatch, fig.width = 5, fig.asp = 1, fig.align = 'center'}
+seecol(pal_unikn_pref, swatch = TRUE, main = "A color palette as a swatch")
+```
+
+3. The **cube view** (`cube = TRUE`, via `plot_cube()`) shows _where_ colors lie relative to each other, by locating them as points in a 3D RGB color space: 
 
 ```{r seecol-cube, fig.width = 5, fig.asp = 1, fig.align = 'center'}
 seecol(pal_unikn_pref, cube = TRUE, main = "A color palette in RGB space")
 ```
+
+All three views provide options for viewing an individual color palette or for comparing multiple palettes. 
+(See the documentations of `seecol()`, `plot_swatch()` and `plot_cube()` for details.) 
 
 
 ### B. Viewing and comparing multiple color palettes
