@@ -21,6 +21,16 @@
 #' to the red, green, and blue values of the RGB color model
 #' (ranging from 0 to 255).
 #'
+#' \code{plot_cube} provides the \strong{cube view} of colors,
+#' showing \emph{where} colors lie relative to each other
+#' (e.g., their distances, gradients, and gamuts).
+#' It complements the \strong{standard view} of \code{\link{seecol}}
+#' (showing \emph{what} each color is: its name, HEX and RGB values, and position)
+#' and the \strong{swatch view} of \code{\link{plot_swatch}}
+#' (showing \emph{how} colors look together).
+#' It accepts single colors, palettes, or a list of color groups or palettes
+#' (for comparison), and it can be reached via \code{seecol(pal, cube = TRUE)}.
+#'
 #' Each color is converted into its RGB coordinates
 #' (via \code{\link{col2rgb}}) and shown as a point
 #' at the corresponding location in the color cube.
@@ -520,7 +530,8 @@
 #' @family color functions
 #'
 #' @seealso
-#' \code{\link{seecol}} for viewing and comparing color palettes;
+#' \code{\link{seecol}} for the standard view (what each color is: names, HEX and RGB values);
+#' \code{\link{plot_swatch}} for the swatch view (how colors look together, in tile/line/pie/donut layouts);
 #' \code{\link{usecol}} for using color palettes;
 #' \code{\link{newpal}} for defining new color palettes;
 #' \code{\link{col2rgb}} for converting colors to RGB values.
