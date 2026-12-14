@@ -1,4 +1,4 @@
-# unikn 1.1.0.9012
+# unikn 1.1.0.9014
 
 ## Enabling corporate design elements in R
 
@@ -106,7 +106,7 @@ palettes of the [University of Konstanz](https://www.uni-konstanz.de/):
 seecol("all_unikn")
 ```
 
-![](inst/pix/README-pal-all-1.png)
+![](inst/pix/README-pal-all-1.svg)
 
 In 2014, the [University of Konstanz](https://www.uni-konstanz.de/)
 introduced a highly recognizable CD. Its key component is the ubiquitous
@@ -125,7 +125,7 @@ into a diverging, symmetrical palette (of 11 colors):
 seecol(pal_unikn)
 ```
 
-![](inst/pix/README-pal-unikn-1.png)
+![](inst/pix/README-pal-unikn-1.svg)
 
 A shorter version (with 10 colors) and an alternative (with more muted
 colors for PowerPoint presentations) are provided as `pal_unikn_web`
@@ -145,7 +145,7 @@ palette `pal_unikn_pref`:
 seecol(pal_unikn_pref)
 ```
 
-![](inst/pix/README-pal-unikn-pref-1.png)
+![](inst/pix/README-pal-unikn-pref-1.svg)
 
 Each distinct hue is exported as a named color (e.g., `Pinky`) and a
 corresponding gradient color palette (e.g., `pal_pinky`). (Inspect
@@ -254,7 +254,7 @@ seecol(pal = pal_pinky,                    # a color palette / list of palettes 
        main = "Pinky colors of the University of Konstanz")  # plot title 
 ```
 
-![](inst/pix/README-seecol-pref-1.png)
+![](inst/pix/README-seecol-pref-1.svg)
 
 #### Comparing color palettes
 
@@ -274,7 +274,7 @@ seecol(pal = "grad_all", n = 3,
        main = "Color gradient palettes (scaled to n = 3)")
 ```
 
-![](inst/pix/README-pal-n-1.png)
+![](inst/pix/README-pal-n-1.svg)
 
 ### Using color palettes with `usecol()`
 
@@ -299,7 +299,7 @@ my_pal <- usecol(c(Seeblau, "white", Pinky), n = 9)
 barplot(1/sqrt(1:9),  col = my_pal)
 ```
 
-![](inst/pix/README-usecol-1-1.png)
+![](inst/pix/README-usecol-1-1.svg)
 
 - the [`image()`](https://rdrr.io/r/graphics/image.html) function of the
   **graphics** package (for geometric transformations of a vector `r`):
@@ -318,7 +318,7 @@ image(z = cos(r^2) * exp(-r/10),
       col = my_col, axes = FALSE)
 ```
 
-![](inst/pix/README-usecol-2-1.png)
+![](inst/pix/README-usecol-2-1.svg)
 
 - the [`ggplot()`](https://ggplot2.tidyverse.org/reference/ggplot.html)
   function of the **ggplot2** package (for a data frame `df`):
@@ -361,7 +361,7 @@ ggplot(df, aes(x = x, y = y, fill = group)) +
   theme(legend.position = "none")
 ```
 
-![](inst/pix/README-usecol-ggplot2-1.png)
+![](inst/pix/README-usecol-ggplot2-1.svg)
 
 #### Illustrating color palettes
 
@@ -376,7 +376,7 @@ demopal(usecol(pal_unikn_light, n = 7),  # use a modified color palette
         type = "curve", seed = 2)        # reproducible randomness
 ```
 
-![](inst/pix/README-demopal-1.png)
+![](inst/pix/README-demopal-1.svg)
 
 ### Creating color palettes with `newpal()`
 
@@ -421,7 +421,7 @@ seecol(pal_google,
        main = "Colors of Google")
 ```
 
-![](inst/pix/README-newpal-google-1.png)
+![](inst/pix/README-newpal-google-1.svg)
 
 See the vignette on [Institutional
 colors](https://hneth.github.io/unikn/articles/inst_colors.html) for
@@ -448,7 +448,7 @@ functions of **unikn** address both situations.
 simcol(col_target = Pinky, tol = 30)
 ```
 
-![](inst/pix/README-simcol-example-1.png)
+![](inst/pix/README-simcol-example-1.svg)
 
 ``` R
 #>            Pinky         hotpink3       indianred2    palevioletred 
@@ -493,7 +493,7 @@ seecol(deep_purple,
        main = "Finding 'deep' or 'purple' colors")
 ```
 
-![](inst/pix/README-grepal-example-1-1.png)
+![](inst/pix/README-grepal-example-1-1.svg)
 
 Providing a list of color palettes to the `pal` argument of
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
@@ -511,7 +511,7 @@ seecol(pal = list(olives, oranges),
        main = "Comparing olives with oranges")
 ```
 
-![](inst/pix/README-grepal-example-2-1.png)
+![](inst/pix/README-grepal-example-2-1.svg)
 
 See the vignette on [Colors and color
 functions](https://hneth.github.io/unikn/articles/color_functions.html)
@@ -543,7 +543,7 @@ mark(labels = c("Markieren", "ist ein Bestandteil", "von Studieren."),
      x = 0, y = .8, y_layout = .03, cex = 1.5, new_plot = "slide")
 ```
 
-![](inst/pix/README-mark-new-plot-1.png)
+![](inst/pix/README-mark-new-plot-1.svg)
 
 ### Underline
 
@@ -557,7 +557,7 @@ uline(labels = c("Linear", "Authentic", "Flexible", "Open", "Practical"),
       x = .05, y = .9, y_layout = "even", cex = 1.1, font = 2, new_plot = "slide")
 ```
 
-![](inst/pix/README-uline-demo-1.png)
+![](inst/pix/README-uline-demo-1.svg)
 
 ### Post
 
@@ -571,7 +571,7 @@ xbox(col = usecol(pal_seeblau[[5]]), dim = c(2, 2))
 post(labels = c("Für eine", "Kultur der", "Kreativität"), x = .1, y = .8, cex = 1.4, font = 2)
 ```
 
-![](inst/pix/README-post-demo-1-1.png)
+![](inst/pix/README-post-demo-1-1.svg)
 
 The color and font parameters can be adjusted to obtain different looks:
 
@@ -582,7 +582,7 @@ post(labels = c("creative.", "together"), new_plot = "xbox",
      col_bg = pal_seegruen[[1]], col = c(Petrol, Pinky))
 ```
 
-![](inst/pix/README-post-demo-2-1.png)
+![](inst/pix/README-post-demo-2-1.svg)
 
 ### Headings
 
@@ -595,7 +595,7 @@ function is a convenient wrapper around `mark`:
 heading(labels = c("pa-", "ra-", "die-", "sisch"))
 ```
 
-![](inst/pix/README-heading-demo-1-1.png)
+![](inst/pix/README-heading-demo-1-1.svg)
 
 ### URLs
 
@@ -610,7 +610,7 @@ my_url <- url_unikn("https://www.uni-konstanz.de/")  # input URL as copied from 
 post(labels = my_url, x = .2, y = .1, font = 4, new_plot = "xbox")
 ```
 
-![](inst/pix/README-url-post-1.png)
+![](inst/pix/README-url-post-1.svg)
 
 ### Using custom color palettes
 
@@ -622,7 +622,7 @@ be used for graphical annotations. For example:
 
 - Using the color palette `pal_google` (defined above):
 
-![](inst/pix/README-others-google-1.png)
+![](inst/pix/README-others-google-1.svg)
 
 See the vignette on [Text boxes and
 decorations](https://hneth.github.io/unikn/articles/text_decorations.html)
@@ -772,4 +772,4 @@ remain with their original creators:
 
 ------------------------------------------------------------------------
 
-\[File `README.md` updated on 2026-12-12.\]
+\[File `README.md` updated on 2026-12-14.\]

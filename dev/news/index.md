@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9012
+## unikn 1.1.0.9014
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -9,14 +9,16 @@ Changes since last release:
 
 ### Major changes
 
+- Add `swatch = TRUE` option to
+  [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md) to
+  view a color palette or multiple palettes in a color swatch view
+  (using
+  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)).
+
 - Add
   [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
-  function to view one or more color palettes as a swatch, in various
-  `layout`s (`"grid"`/`"line"`/`"donut"`/`"pie"`) and `shape`s
-  (`"square"`/`"circle"`/a `pch` symbol, or `"none"` for continuous
-  regions). A grid of only a few colors is shown large, with full
-  `labels` (`"all"`: nr/name/hex/rgb). Also reachable via
-  `seecol(pal, swatch = TRUE)`.
+  function to view one or more color palettes as a swatch (in various
+  `layout`s and `shape`s).
 
 - Add
   [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
@@ -25,18 +27,39 @@ Changes since last release:
 
 ### Minor changes
 
-- Extend
+- Align
   [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
-  function: Add a `swatch` argument to render palette(s) as a swatch
-  (via
-  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)).
+  function with the
+  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
+  and
+  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+  functions:
+  - All three accept individual colors, a color palette, or multiple
+    color palettes (as a list or a keyword like `"grad"`);
+  - `seecol(pal, swatch = TRUE)` and `seecol(pal, cube = TRUE)` show the
+    swatch and cube views of the same palette(s), and pass further
+    arguments (as a list, e.g., `cube = list(type = "b")`) on to
+    [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+    and
+    [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md);
+  - `seecol(cube = TRUE)` now also shows multiple palettes (as paths in
+    the cube), rather than falling back to the standard view;
+  - Shared options for a reference `grid` (passed on to swatches only
+    when set explicitly, as default shows no grid), the plot background
+    color (`col_bg`), and the color and width of borders (`col_brd`,
+    `lwd_brd`).
+
+&nbsp;
 
 - Extend
   [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   function:
-
+  - Add `col_bg` and `lwd_brd` arguments (`col_brd` now defaults to
+    `NULL`, i.e., automatic);
   - Accept a *list* of color groups (via `x`), with per-group geometry
-    set by `type` (`"l"`/`"p"`/`"plane"`, or `"auto"` by group size);
+    set by `type` (`"l"`/`"p"`/`"plane"`, or `"auto"` by group size: 1
+    color = point, 2 = line, 3 = plane, 4+ = path of points and lines,
+    e.g., for palettes);
   - Add a `type = "box"` option to plot colors as 3D boxes in RGB space;
   - Improve occlusion, so that boxes, points, and the cube frame overlap
     correctly.
@@ -68,6 +91,30 @@ Changes since last release:
 
 ### Details
 
+- Differentiate the three views of colors in documentation (and the
+  “Colors and color functions” vignette):
+  - the standard view of
+    [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+    shows *what* each color is;
+  - the swatch view
+    ([`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
+    *how* colors look together;  
+  - the cube view
+    ([`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
+    *where* colors lie relative to each other.
+
+&nbsp;
+
+- Border rules (in
+  [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
+  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md),
+  and
+  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)):
+  Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses
+  `col_brd = "white"` (or automatic colors in
+  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)),
+  and invalid `lwd_brd` values are ignored, each with a message.
+
 - Bug fixes to
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md):
 
@@ -77,6 +124,8 @@ Changes since last release:
     overflows the plot subtitle;
   - Several plot types (e.g., `type = "all"`) now start a new page,
     rather than drawing over the current plot.
+
+&nbsp;
 
 - Bug fix to `plot_text()` (and thus
   [`mark()`](https://hneth.github.io/unikn/dev/reference/mark.md) and
@@ -93,6 +142,8 @@ Changes since last release:
     colors);  
   - Name the actual input when a palette or color does not exist (rather
     than reporting `Input "pal" does not exist`).
+
+&nbsp;
 
 - Add a `col_luminance()` function (perceived luminance of colors), used
   in
@@ -538,4 +589,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-13.\]
+\[File `NEWS.md` updated on 2026-12-14.\]

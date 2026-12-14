@@ -13,7 +13,7 @@ to the red, green, and blue values of the RGB color model
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9012</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9014</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,8 @@ to the red, green, and blue values of the RGB color model
 <span>  col_points <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  cex_points <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  pch <span class="op">=</span> <span class="fl">21</span>,</span>
-<span>  col_brd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">grey</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  col_brd <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  lwd_brd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  n_boxes <span class="op">=</span> <span class="fl">20</span>,</span>
 <span>  shade <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  ref_lines <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -74,6 +75,7 @@ to the red, green, and blue values of the RGB color model
 <span>  col_shadow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">grey</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.9</span><span class="op">)</span>,</span>
 <span>  show_corners <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  col_cube <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">grey</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>  col_bg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  grid <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  grid_faces <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  grid_inner <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -113,7 +115,10 @@ The <code>type</code> argument sets the geometry drawn for <em>each</em> group
   only (2 colors yield a line; no points);</p></li>
 <li><p><code>type = "p"</code> shows the colors as <em>points</em> only;</p></li>
 <li><p><code>type = "auto"</code> lets each group's geometry follow its own <em>size</em>
-  (1 color = point, 2 = line, 3 or more = plane), with all colors marked as points.</p></li>
+  (1 color = point, 2 = line, 3 = plane, 4 or more = a path of points and lines,
+  as for <code>type = "b"</code>), with all colors marked as points.
+  (As 4 or more colors generally do not lie in a plane, longer groups,
+  e.g., color palettes, are shown as paths.)</p></li>
 </ul><p>For example, <code>plot_cube(list(pal_seeblau, pal_pinky), type = "l")</code> draws
 2 lines, while <code>plot_cube(list(Seeblau, c(Pinky, Seegruen),
 c("red", "green", "blue")), type = "auto")</code> shows 1 point, 1 line, and 1 plane
@@ -161,14 +166,25 @@ Default: <code>pch = 21</code> (a fillable circle).</p></dd>
 
 
 <dt id="arg-col-brd">col_brd<a class="anchor" aria-label="anchor" href="#arg-col-brd"></a></dt>
-<dd><p>Border color of points
+<dd><p>Color of shape borders, i.e., of points
 (for fillable symbols, i.e., <code>pch</code> in <code>21:25</code>)
 and of box edges (for <code>type = "box"</code>).
-Default: <code>col_brd = grey(.25, 1)</code> (dark grey).
-For <code>type = "box"</code>, if <code>col_brd</code> is <em>not</em> specified, each box's
-edge grey is chosen automatically to <em>contrast</em> with its own color
-(dark colors get a light grey edge, bright colors a dark grey edge);
-specifying <code>col_brd</code> uses that one color for all box edges.</p></dd>
+Default: <code>col_brd = NULL</code> (i.e., a dark grey for points;
+for <code>type = "box"</code>, each box's edge grey is chosen automatically
+to <em>contrast</em> with its own color: dark colors get a light grey edge,
+bright colors a dark grey edge).
+Specifying <code>col_brd</code> uses that one color for all point borders or box edges.</p></dd>
+
+
+<dt id="arg-lwd-brd">lwd_brd<a class="anchor" aria-label="anchor" href="#arg-lwd-brd"></a></dt>
+<dd><p>Line width of shape borders, i.e., of points
+and of box edges (for <code>type = "box"</code>).
+Default: <code>lwd_brd = NULL</code> (i.e., 1 for fillable point symbols,
+2 for other symbols, and box edges scaled to the box size via <code>n_boxes</code>).
+Setting only <code>col_brd</code> uses <code>lwd_brd = 1</code>;
+setting only <code>lwd_brd</code> keeps the automatic border colors (see <code>col_brd</code>);
+an invalid <code>lwd_brd</code> (not a positive number) is ignored
+(each with a message, as in <code><a href="seecol.html">seecol</a></code> and <code><a href="plot_swatch.html">plot_swatch</a></code>).</p></dd>
 
 
 <dt id="arg-n-boxes">n_boxes<a class="anchor" aria-label="anchor" href="#arg-n-boxes"></a></dt>
@@ -319,6 +335,11 @@ Default: <code>show_corners = TRUE</code>.</p></dd>
 Default: <code>col_cube = grey(.50, 1)</code>.</p></dd>
 
 
+<dt id="arg-col-bg">col_bg<a class="anchor" aria-label="anchor" href="#arg-col-bg"></a></dt>
+<dd><p>Color of plot background.
+Default: <code>col_bg = NULL</code> (i.e., the current background color).</p></dd>
+
+
 <dt id="arg-grid">grid<a class="anchor" aria-label="anchor" href="#arg-grid"></a></dt>
 <dd><p>Boolean convenience switch to
 enable a default reference-grid combination
@@ -451,7 +472,16 @@ that maps 3D coordinates to the 2D plotting plane (returned invisibly).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Each color is converted into its RGB coordinates
+    <p><code>plot_cube</code> provides the <strong>cube view</strong> of colors,
+showing <em>where</em> colors lie relative to each other
+(e.g., their distances, gradients, and gamuts).
+It complements the <strong>standard view</strong> of <code><a href="seecol.html">seecol</a></code>
+(showing <em>what</em> each color is: its name, HEX and RGB values, and position)
+and the <strong>swatch view</strong> of <code><a href="plot_swatch.html">plot_swatch</a></code>
+(showing <em>how</em> colors look together).
+It accepts single colors, palettes, or a list of color groups or palettes
+(for comparison), and it can be reached via <code>seecol(pal, cube = TRUE)</code>.</p>
+<p>Each color is converted into its RGB coordinates
 (via <code><a href="https://rdrr.io/r/grDevices/col2rgb.html" class="external-link">col2rgb</a></code>) and shown as a point
 at the corresponding location in the color cube.
 Points are filled with the color they represent, so that
@@ -464,7 +494,8 @@ and requires no additional package dependencies.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="seecol.html">seecol</a></code> for viewing and comparing color palettes;
+    <div class="dont-index"><p><code><a href="seecol.html">seecol</a></code> for the standard view (what each color is: names, HEX and RGB values);
+<code><a href="plot_swatch.html">plot_swatch</a></code> for the swatch view (how colors look together, in tile/line/pie/donut layouts);
 <code><a href="usecol.html">usecol</a></code> for using color palettes;
 <code><a href="newpal.html">newpal</a></code> for defining new color palettes;
 <code><a href="https://rdrr.io/r/grDevices/col2rgb.html" class="external-link">col2rgb</a></code> for converting colors to RGB values.</p>
@@ -571,19 +602,19 @@ and requires no additional package dependencies.</p>
 <span class="r-plt img"><img src="plot_cube-25.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># type = "auto" lets each group's geometry follow its size</span></span></span>
-<span class="r-in"><span><span class="co"># (1 color = point, 2 = line, 3+ = plane):</span></span></span>
+<span class="r-in"><span><span class="co"># (1 color = point, 2 = line, 3 = plane, 4+ = path):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"tomato"</span>,                         <span class="co"># unlinked point</span></span></span>
 <span class="r-in"><span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"white"</span><span class="op">)</span>,              <span class="co"># b/w diagonal (line)</span></span></span>
 <span class="r-in"><span>               <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cyan"</span>, <span class="st">"magenta"</span>, <span class="st">"yellow"</span><span class="op">)</span><span class="op">)</span>,  <span class="co"># CMY gamut (plane)</span></span></span>
 <span class="r-in"><span>          type <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-26.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Groups may themselves be palettes (data frames are flattened per group):</span></span></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seegruen</span>, <span class="va">pal_bordeaux</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span>  <span class="co"># 2 palette points &amp; lines (default)</span></span></span>
+<span class="r-in"><span><span class="co"># Groups may be palettes (and data frames are flattened per group):</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seegruen</span>, <span class="va">pal_bordeaux</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span>            <span class="co"># 2 paths (points &amp; lines)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-27.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span>         <span class="co"># 2 palette lines</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span>, <span class="va">pal_seegruen</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"line"</span><span class="op">)</span>  <span class="co"># 3 lines (no points)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-28.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_unikn</span>, <span class="va">pal_signal</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span><span class="op">)</span>      <span class="co"># 2 palette planes</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_unikn</span>, <span class="va">pal_signal</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"plane"</span><span class="op">)</span>                <span class="co"># 2 planes</span></span></span>
 <span class="r-plt img"><img src="plot_cube-29.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Shadow points (projections onto cube faces):</span></span></span>
@@ -591,7 +622,7 @@ and requires no additional package dependencies.</p>
 <span class="r-plt img"><img src="plot_cube-30.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span>                   <span class="co"># on all 3 faces</span></span></span>
 <span class="r-plt img"><img src="plot_cube-31.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RG"</span>, <span class="st">"GB"</span><span class="op">)</span><span class="op">)</span>           <span class="co"># faces named by their axes (floor + side)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="va">pal_seeblau</span>, shadows <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"RG"</span>, <span class="st">"GB"</span><span class="op">)</span><span class="op">)</span>           <span class="co"># faces named by axes (floor + side)</span></span></span>
 <span class="r-plt img"><img src="plot_cube-32.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_cube</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"grey20"</span>, <span class="st">"grey50"</span>, <span class="st">"grey80"</span><span class="op">)</span>,                <span class="co"># shadows in projected colors</span></span></span>
 <span class="r-in"><span>          shadows <span class="op">=</span> <span class="st">"all"</span>, col_shadow <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>

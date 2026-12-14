@@ -422,6 +422,8 @@ heading(labels = c("Ich bin", "eine alternative", "Headline."))
 
 ![](text_decorations_files/figure-html/heading-warn-2-2.png)
 
+    #> Some x-values are beyond current plot dimensions.
+
 When colors are left unspecified,
 [`heading()`](https://hneth.github.io/unikn/dev/reference/heading.md)
 selects colors that are appropriate for the number of elements in

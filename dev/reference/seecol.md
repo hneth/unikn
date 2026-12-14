@@ -94,13 +94,20 @@ seecol(
 
 - lwd_brd:
 
-  Line width of shape borders (if shown). Default: `lwd_brd = NULL`.
+  Line width of shape borders (if shown). Setting only `col_brd` uses
+  `lwd_brd = 1`; setting only `lwd_brd` uses `col_brd = "white"`; an
+  invalid `lwd_brd` (not a positive number) is ignored (each with a
+  message, as in `seecol`,
+  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md),
+  and
+  [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)).
+  Default: `lwd_brd = NULL`.
 
 - grid:
 
-  Show a reference grid in the color plot? In the standard (swatch)
-  view, this shows a background grid; in the cube view (see `cube`), it
-  is passed to
+  Show a reference grid in the color plot? In the default view (a
+  labeled swatch), this shows a background grid; in the cube view (see
+  `cube`), it is passed to
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   as its `grid` switch (so `grid = TRUE` shows both the face and inner
   grids at their mid-points). Default: `grid = TRUE`.
@@ -136,14 +143,19 @@ seecol(
 
 - cube:
 
-  Render a *single* color palette as points in a 3D RGB color cube (via
+  Render color palette(s) in a 3D RGB color cube (via
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))?
-  Either a logical value/Boolean, or a list of arguments passed to
+  The cube view shows *where* colors lie relative to each other in RGB
+  space. A single palette is shown as points, several palettes are shown
+  as paths (each palette as points connected by lines, i.e.,
+  `type = "b"`). Either a logical value/Boolean, or a list of arguments
+  passed to
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md):
 
-  - `cube = FALSE`: Show the standard (swatch) view (default);
+  - `cube = FALSE`: Show the standard view (default);
 
-  - `cube = TRUE`: Show the color cube, using `main` as its title and
+  - `cube = TRUE`: Show the color cube, using `main` as its title, the
+    background and border settings (`col_bg`, `col_brd`, `lwd_brd`), and
     deriving point labels from the current `hex` and `rgb` settings
     (color names are always shown; `hex` and/or `rgb` values are added
     when set to `TRUE`);
@@ -157,29 +169,32 @@ seecol(
   The cube also inherits the current `grid` setting (passed to
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)),
   unless the `cube` list specifies a grid (via `grid`, `grid_faces`, or
-  `grid_inner`). When multiple palettes are provided, the cube view is
-  skipped (with a message) and the standard comparison view is shown.
-  Default: `cube = FALSE`.
+  `grid_inner`). Default: `cube = FALSE`.
 
 - swatch:
 
   Render color palette(s) as a swatch (via
   [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))?
-  Either a logical/Boolean value, or a list of arguments passed to
+  The swatch view shows *how* colors look together. Either a
+  logical/Boolean value, or a list of arguments passed to
   [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md):
 
   - `swatch = FALSE`: Show the standard view (default);
 
-  - `swatch = TRUE`: Show a swatch (a grid/line/pie/donut of colors),
-    using `main`, `sub`, `mar_note`, and border/background settings;
+  - `swatch = TRUE`: Show a swatch (a tile/line/pie/donut layout of
+    colors), using `main`, `sub`, `mar_note`, and border/background
+    settings;
 
   - `swatch = list(...)`: show a swatch, passing the named list entries
     on to
     [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
     (e.g., `swatch = list(layout = "pie", shape = "none")`).
 
-  Unlike the `cube` view, the swatch view supports both single and
-  multiple palettes. Default: `swatch = FALSE`.
+  Like the `cube` view, the swatch view supports both single and
+  multiple palettes. The swatch shows a reference grid only if `grid` is
+  set explicitly (e.g.,
+  `seecol(pal_unikn, swatch = TRUE, grid = TRUE)`), as swatches show no
+  grid by default. Default: `swatch = FALSE`.
 
 - ...:
 
@@ -187,7 +202,24 @@ seecol(
 
 ## Details
 
-`seecol` has two main modes, based on the contents of its `pal`
+`seecol` offers three views of colors, each answering a different
+question:
+
+- the **standard view** (default) shows *what* each color is (its name,
+  HEX and RGB values, and position), for a single palette or a
+  comparison of several palettes (see below);
+
+- the **swatch view** (`swatch = TRUE`, via
+  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
+  shows *how* colors look together, as a traditional swatch in various
+  layouts and shapes;
+
+- the **cube view** (`cube = TRUE`, via
+  [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
+  shows *where* colors lie relative to each other in 3D RGB space (e.g.,
+  their distances, gradients, and gamuts).
+
+The standard view has two main modes, based on the contents of the `pal`
 argument:
 
 1.  if `pal` is set to a *specific* color palette (or a vector of
@@ -224,9 +256,10 @@ to defining shades of a given color;
 [`ac`](https://hneth.github.io/unikn/dev/reference/ac.md) for adjusting
 color transparency;
 [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
-for viewing colors in a 3D RGB color cube;
+for the cube view (where colors lie in 3D RGB space);
 [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
-for viewing colors as a swatch (grid/line/pie/donut);
+for the swatch view (how colors look together, in tile/line/pie/donut
+layouts);
 [`pal_unikn`](https://hneth.github.io/unikn/dev/reference/pal_unikn.md)
 for the default uni.kn color palette.
 
@@ -286,8 +319,7 @@ seecol(c(rev(pal_seeblau), "white", pal_bordeaux), n = 17,
 # Defining custom color palettes:
 pal_mpg <- c("#007367", "white", "#D0D3D4")  # mixing hex values and color names
 names(pal_mpg) <- c("mpg green", "mpg white", "mpg grey")  # color names
-
-pal_bdg <- usecol(c(Bordeaux, "gold"), n = 5)  # using usecol
+pal_bdg        <- usecol(c(Bordeaux, "gold"), n = 5)       # using usecol
 
 # Viewing extended color palette: 
 seecol(pal_mpg, n = 9, main = "Custom color palette of the Max Planck Society")
@@ -299,27 +331,31 @@ seecol(list(pal_mpg, pal_bdg, pal_unikn), scale_x = TRUE,
        main = "Comparing and labeling custom color palettes")
 
 
-# Viewing a single palette in a 3D RGB color cube (using plot_cube()):
-seecol(pal_unikn, cube = TRUE)                    # default cube view (with color names)
+# Viewing palettes in a 3D RGB color cube (using plot_cube()):
+seecol(pal_unikn, cube = TRUE)                     # default cube view (with names)
 
-seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)   # add HEX labels to points
+seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)    # add HEX labels to points
 
-seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
+seecol(list(pal_seeblau, pal_pinky), cube = TRUE)  # several palettes as paths
+
+seecol(pal_pinky, grid = FALSE,                    # pass arguments to plot_cube()
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
 
-# Viewing palette(s) as a swatch (using plot_swatch()):
-seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
+# Viewing palette(s) as a color swatch (using plot_swatch()):
+seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
 
 seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 
 seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
 
+seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
+
 
 ## Viewing palettes from other color packages:
 # library(RColorBrewer)
-# seecol(brewer.pal(name = "RdBu", n = 9))               # view color palette
-# seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)  # view in 3D color cube
-# seecol(brewer.pal(name = "RdBu", n = 9), n = 15)       # extend to 15 colors
+# seecol(brewer.pal(name = "RdBu", n = 9))                 # view color palette
+# seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)    # view in 3D color cube
+# seecol(brewer.pal(name = "RdBu", n = 9), swatch = TRUE)  # view color swatch
 
 ```

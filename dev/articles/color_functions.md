@@ -45,12 +45,21 @@ palettes:
 
 Based on the input of `pal`, the
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
-function distinguishes between two modes:
+function distinguishes between two main modes:
 
 - A. *viewing the details* of a *single* color palette (when providing
   only one color palette);
 - B. *comparing multiple* color palettes (when providing a keyword or
   `list`-object).
+
+In addition to the standard view, setting the `cube` and `swatch`
+arguments of
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+invoke alternative views (by passing color inputs to the
+[`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
+and
+[`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+functions).
 
 2.  [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
     allows **using colors or color palettes** (e.g., when creating
@@ -66,7 +75,8 @@ function distinguishes between two modes:
     - `alpha` adjusts the opacity of all colors in `pal` (e.g.,
       `alpha = .50` for medium transparency).
 
-Two additional functions allow **finding colors** by similarity or name:
+Two additional functions allow **finding colors** by similarity or by
+name:
 
 1.  [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md)
     allows **finding similar colors** (given a target color, a set of
@@ -91,6 +101,10 @@ Finally, some **auxiliary functions** support specific color functions:
 - [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md)
   allows **illustrating color palettes** for different types of
   visualizations.
+
+- [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
+  allows **sorting color palettes** by some criterion (e.g., hue,
+  luminance, name).
 
 The rest of this vignette provides examples of and some details on using
 these functions. (See the [Color
@@ -174,10 +188,30 @@ but the following would both plot and assign the palette to `my_pal`:
 my_pal <- seecol(pal_bordeaux)
 ```
 
-Finally, setting `cube = TRUE` will locate the colors of a palette as
-points in a 3D RGB color space (see
-[`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
-for details):
+Beyond this *standard view*,
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+offers two alternative views of colors. Each of the three views answers
+a different question:
+
+1.  The **standard view** (default) shows *what* each color is (its
+    name, HEX and RGB values, and position).
+
+2.  The **swatch view** (`swatch = TRUE`, via
+    [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
+    shows *how* colors look together, as a traditional swatch in various
+    layouts and shapes:
+
+``` r
+
+seecol(pal_unikn_pref, swatch = TRUE, main = "A color palette as a swatch")
+```
+
+![](color_functions_files/figure-html/seecol-swatch-1.png)
+
+3.  The **cube view** (`cube = TRUE`, via
+    [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
+    shows *where* colors lie relative to each other, by locating them as
+    points in a 3D RGB color space:
 
 ``` r
 
@@ -185,6 +219,14 @@ seecol(pal_unikn_pref, cube = TRUE, main = "A color palette in RGB space")
 ```
 
 ![](color_functions_files/figure-html/seecol-cube-1.png)
+
+All three views provide options for viewing an individual color palette
+or for comparing multiple palettes. (See the documentations of
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
+[`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+and
+[`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
+for details.)
 
 ### B. Viewing and comparing multiple color palettes
 

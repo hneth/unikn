@@ -13,7 +13,8 @@ plot_cube(
   col_points = NA,
   cex_points = 2,
   pch = 21,
-  col_brd = grey(0.25, 1),
+  col_brd = NULL,
+  lwd_brd = NULL,
   n_boxes = 20,
   shade = FALSE,
   ref_lines = FALSE,
@@ -28,6 +29,7 @@ plot_cube(
   col_shadow = grey(0.7, 0.9),
   show_corners = TRUE,
   col_cube = grey(0.5, 1),
+  col_bg = NULL,
   grid = FALSE,
   grid_faces = FALSE,
   grid_inner = FALSE,
@@ -73,8 +75,10 @@ plot_cube(
   - `type = "p"` shows the colors as *points* only;
 
   - `type = "auto"` lets each group's geometry follow its own *size* (1
-    color = point, 2 = line, 3 or more = plane), with all colors marked
-    as points.
+    color = point, 2 = line, 3 = plane, 4 or more = a path of points and
+    lines, as for `type = "b"`), with all colors marked as points. (As 4
+    or more colors generally do not lie in a plane, longer groups, e.g.,
+    color palettes, are shown as paths.)
 
   For example, `plot_cube(list(pal_seeblau, pal_pinky), type = "l")`
   draws 2 lines, while
@@ -131,13 +135,25 @@ plot_cube(
 
 - col_brd:
 
-  Border color of points (for fillable symbols, i.e., `pch` in `21:25`)
-  and of box edges (for `type = "box"`). Default:
-  `col_brd = grey(.25, 1)` (dark grey). For `type = "box"`, if `col_brd`
-  is *not* specified, each box's edge grey is chosen automatically to
-  *contrast* with its own color (dark colors get a light grey edge,
-  bright colors a dark grey edge); specifying `col_brd` uses that one
-  color for all box edges.
+  Color of shape borders, i.e., of points (for fillable symbols, i.e.,
+  `pch` in `21:25`) and of box edges (for `type = "box"`). Default:
+  `col_brd = NULL` (i.e., a dark grey for points; for `type = "box"`,
+  each box's edge grey is chosen automatically to *contrast* with its
+  own color: dark colors get a light grey edge, bright colors a dark
+  grey edge). Specifying `col_brd` uses that one color for all point
+  borders or box edges.
+
+- lwd_brd:
+
+  Line width of shape borders, i.e., of points and of box edges (for
+  `type = "box"`). Default: `lwd_brd = NULL` (i.e., 1 for fillable point
+  symbols, 2 for other symbols, and box edges scaled to the box size via
+  `n_boxes`). Setting only `col_brd` uses `lwd_brd = 1`; setting only
+  `lwd_brd` keeps the automatic border colors (see `col_brd`); an
+  invalid `lwd_brd` (not a positive number) is ignored (each with a
+  message, as in
+  [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md) and
+  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)).
 
 - n_boxes:
 
@@ -296,6 +312,11 @@ plot_cube(
   Color for the edges and axes of the cube. Default:
   `col_cube = grey(.50, 1)`.
 
+- col_bg:
+
+  Color of plot background. Default: `col_bg = NULL` (i.e., the current
+  background color).
+
 - grid:
 
   Boolean convenience switch to enable a default reference-grid
@@ -448,6 +469,17 @@ coordinates to the 2D plotting plane (returned invisibly).
 
 ## Details
 
+`plot_cube` provides the **cube view** of colors, showing *where* colors
+lie relative to each other (e.g., their distances, gradients, and
+gamuts). It complements the **standard view** of
+[`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+(showing *what* each color is: its name, HEX and RGB values, and
+position) and the **swatch view** of
+[`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+(showing *how* colors look together). It accepts single colors,
+palettes, or a list of color groups or palettes (for comparison), and it
+can be reached via `seecol(pal, cube = TRUE)`.
+
 Each color is converted into its RGB coordinates (via
 [`col2rgb`](https://rdrr.io/r/grDevices/col2rgb.html)) and shown as a
 point at the corresponding location in the color cube. Points are filled
@@ -463,7 +495,10 @@ additional package dependencies.
 ## See also
 
 [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md) for
-viewing and comparing color palettes;
+the standard view (what each color is: names, HEX and RGB values);
+[`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+for the swatch view (how colors look together, in tile/line/pie/donut
+layouts);
 [`usecol`](https://hneth.github.io/unikn/dev/reference/usecol.md) for
 using color palettes;
 [`newpal`](https://hneth.github.io/unikn/dev/reference/newpal.md) for
@@ -574,19 +609,19 @@ plot_cube(list(c("red", "cyan"), c("green", "magenta")),  # 2 lines (+ points)
 
 
 # type = "auto" lets each group's geometry follow its size
-# (1 color = point, 2 = line, 3+ = plane):
+# (1 color = point, 2 = line, 3 = plane, 4+ = path):
 plot_cube(list("tomato",                         # unlinked point
                c("black", "white"),              # b/w diagonal (line)
                c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
           type = "auto")
 
 
-# Groups may themselves be palettes (data frames are flattened per group):
-plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
+# Groups may be palettes (and data frames are flattened per group):
+plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")            # 2 paths (points & lines)
 
-plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+plot_cube(list(pal_seeblau, pal_pinky, pal_seegruen), type = "line")  # 3 lines (no points)
 
-plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
+plot_cube(list(pal_unikn, pal_signal), type = "plane")                # 2 planes
 
 
 # Shadow points (projections onto cube faces):
@@ -594,7 +629,7 @@ plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
 
-plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by their axes (floor + side)
+plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by axes (floor + side)
 
 plot_cube(c("grey20", "grey50", "grey80"),                # shadows in projected colors
           shadows = "all", col_shadow = NA)
