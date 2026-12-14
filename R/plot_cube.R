@@ -51,7 +51,10 @@
 #'   only (2 colors yield a line; no points);
 #'   \item \code{type = "p"} shows the colors as \emph{points} only;
 #'   \item \code{type = "auto"} lets each group's geometry follow its own \emph{size}
-#'   (1 color = point, 2 = line, 3 or more = plane), with all colors marked as points.
+#'   (1 color = point, 2 = line, 3 = plane, 4 or more = a path of points and lines,
+#'   as for \code{type = "b"}), with all colors marked as points.
+#'   (As 4 or more colors generally do not lie in a plane, longer groups,
+#'   e.g., color palettes, are shown as paths.)
 #'   }
 #' For example, \code{plot_cube(list(pal_seeblau, pal_pinky), type = "l")} draws
 #' 2 lines, while \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
@@ -93,14 +96,19 @@
 #' @param pch Plotting symbol for points (see \code{\link{points}}).
 #' Default: \code{pch = 21} (a fillable circle).
 #'
-#' @param col_brd Border color of points
+#' @param col_brd Color of shape borders, i.e., of points
 #' (for fillable symbols, i.e., \code{pch} in \code{21:25})
 #' and of box edges (for \code{type = "box"}).
-#' Default: \code{col_brd = grey(.25, 1)} (dark grey).
-#' For \code{type = "box"}, if \code{col_brd} is \emph{not} specified, each box's
-#' edge grey is chosen automatically to \emph{contrast} with its own color
-#' (dark colors get a light grey edge, bright colors a dark grey edge);
-#' specifying \code{col_brd} uses that one color for all box edges.
+#' Default: \code{col_brd = NULL} (i.e., a dark grey for points;
+#' for \code{type = "box"}, each box's edge grey is chosen automatically
+#' to \emph{contrast} with its own color: dark colors get a light grey edge,
+#' bright colors a dark grey edge).
+#' Specifying \code{col_brd} uses that one color for all point borders or box edges.
+#'
+#' @param lwd_brd Line width of shape borders, i.e., of points
+#' and of box edges (for \code{type = "box"}).
+#' Default: \code{lwd_brd = NULL} (i.e., 1 for fillable point symbols,
+#' 2 for other symbols, and box edges scaled to the box size via \code{n_boxes}).
 #'
 #' @param n_boxes Number of boxes per axis (for \code{type = "box"}):
 #' Each box has a side length of \code{255 / n_boxes} (in RGB units),
@@ -326,6 +334,9 @@
 #' @param cex_lbl Scaling factor for text labels (axes, titles, point labels).
 #' Default: \code{cex_lbl = .85}.
 #'
+#' @param col_bg Color of plot background.
+#' Default: \code{col_bg = NULL} (i.e., the current background color).
+#'
 #' @param col_cube Color for the edges and axes of the cube.
 #' Default: \code{col_cube = grey(.50, 1)}.
 #'
@@ -403,14 +414,14 @@
 #'           lwd_line = 5, grid = TRUE)
 #'
 #' # type = "auto" lets each group's geometry follow its size
-#' # (1 color = point, 2 = line, 3+ = plane):
+#' # (1 color = point, 2 = line, 3 = plane, 4+ = path):
 #' plot_cube(list("tomato",                         # unlinked point
 #'                c("black", "white"),              # b/w diagonal (line)
 #'                c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
 #'           type = "auto")
 #'
 #' # Groups may themselves be palettes (data frames are flattened per group):
-#' plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default) # ToDo: Why showing planes, instead of type "p"?
+#' plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette paths (4+ colors: points & lines)
 #' plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines (no points)
 #' plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 #'
@@ -525,7 +536,8 @@ plot_cube <- function(x,                       # vector of colors to plot
                       col_points = NA,         # NA: Use each point's own color
                       cex_points = 2,          # point size
                       pch = 21,                # point symbol (fillable)
-                      col_brd = grey(.25, 1),  # point (and box-edge) border color
+                      col_brd = NULL,          # border color of points and box edges (NULL: dark grey for points, contrasting grey for boxes)
+                      lwd_brd = NULL,          # border line width of points and box edges (NULL: automatic)
                       # Box options (type "box"):
                       n_boxes = 20,            # number of boxes per axis: Box side = 255 / n_boxes
                       shade = FALSE,           # shade cube faces for a 3D effect? FALSE: Flat (true point color on every face)
@@ -545,6 +557,7 @@ plot_cube <- function(x,                       # vector of colors to plot
                       # Cube options:
                       show_corners = TRUE,     # Mark the 8 cube corners (in their own colors)? 
                       col_cube = grey(.50, 1), # color of cube edges/axes
+                      col_bg = NULL,           # color of plot background (NULL: current background)
                       # Grid options: 
                       grid = FALSE,            # Switch: Enable a default grid_faces + grid_inner combination? 
                       grid_faces = FALSE,      # grid lines ON the cube's FACES: FALSE, "base" (3 near faces), or "all" (6 faces)
@@ -698,6 +711,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   on.exit({opar[["new"]] <- FALSE; graphics::par(opar)})  # restore on exit (but never leave 'new = TRUE')
   
   graphics::par(new = FALSE)                  # always start a fresh frame (so persp() never overplots a prior plot)
+  if (!is.null(col_bg)) { graphics::par(bg = col_bg) }  # background color (restored on exit)
   graphics::par(mar = c(2.5, 2, 3, 2) + 0.1) # margins (room for title + axis labels)
   graphics::par(xpd = TRUE)                   # allow axis labels to extend beyond the box
   
@@ -1226,7 +1240,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   #   "l": connect each group by lines only (no points);
   #   "plane": span each group (of 3+ colors) by a plane only (2 colors = line; no points);
   #   "p": show the colors as points only;
-  #   "auto": geometry follows each group's size (1 = point, 2 = line, 3+ = plane; with points).
+  #   "auto": geometry follows each group's size (1 = point, 2 = line, 3 = plane, 4+ = path; with points).
   
   if (grouped) {
     
@@ -1497,7 +1511,11 @@ plot_cube <- function(x,                       # vector of colors to plot
         
         draw_line(P[g[1], ], P[g[2], ])
         
-      } else {                                # "auto"/"plane", 3+ colors: A plane
+      } else if (grp_type == "auto" && length(g) >= 4) {  # "auto", 4+ colors (e.g., a palette): A path (as "b")
+        
+        for (pr in connect_pairs(g)) { draw_line(P[pr[1], ], P[pr[2], ]) }
+        
+      } else {                                # "auto", 3 colors / "plane", 3+ colors: A plane
         
         draw_plane(P[g, , drop = FALSE])
         
@@ -1647,7 +1665,7 @@ plot_cube <- function(x,                       # vector of colors to plot
                  side  = function(p) c(   0, p[2], p[3]))  # onto G-by-B plane (R = 0)
     
     # Connecting-line segments (as index pairs) to also cast as shadow lines
-    # (planes are not projected; a 2-color plane/auto group is a line, so it is):
+    # (planes are not projected; a 2-color plane/auto group is a line, and a 4+ color auto group a path):
     link_pairs <- list()
     
     if (grouped) {
@@ -1658,7 +1676,10 @@ plot_cube <- function(x,                       # vector of colors to plot
         
       } else if (grp_type %in% c("auto", "plane")) {
         
-        for (g in group_idx) { if (length(g) == 2) { link_pairs <- c(link_pairs, list(c(g[1], g[2]))) } }
+        for (g in group_idx) {
+          if (length(g) == 2) { link_pairs <- c(link_pairs, list(c(g[1], g[2]))) }
+          if (grp_type == "auto" && length(g) >= 4) { link_pairs <- c(link_pairs, connect_pairs(g)) }  # "auto" paths
+        }
         
       }
       
@@ -1743,7 +1764,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     # The current range [.50, 1.0] can be adjusted later (e.g., raise the upper bound to
     # 1.50 for bolder edges) by changing the two "1.0" constants (and the slope) below:
     
-    lwd_box <- NULL  # set to a numeric value to override the n_boxes-based scaling below
+    lwd_box <- lwd_brd  # a numeric lwd_brd overrides the n_boxes-based scaling below
     
     if (is.null(lwd_box)) {
       
@@ -1753,7 +1774,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     
     # Box-edge color: If 'col_brd' was not set, auto-pick a grey that CONTRASTS with
     # each box's own color (dark colors get a light grey edge, bright colors a dark grey):
-    auto_brd <- missing(col_brd)
+    auto_brd <- is.null(col_brd)
     
     edge_col <- function(bcol) {
       
@@ -1875,16 +1896,18 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   if (draw_pts) {
     
+    pt_brd <- if (is.null(col_brd)) grey(.25, 1) else col_brd  # point border color (default: dark grey)
+    
     if (pch %in% 21:25) {  # fillable symbols: Use bg for fill, col for border
       
       graphics::points(pts$x[ord], pts$y[ord], pch = pch,
-                       bg = pt_cols[ord], col = col_brd,
-                       cex = cex_points, lwd = 1)
+                       bg = pt_cols[ord], col = pt_brd,
+                       cex = cex_points, lwd = if (is.null(lwd_brd)) 1 else lwd_brd)
       
     } else {               # non-fillable symbols: Use col for the color
       
       graphics::points(pts$x[ord], pts$y[ord], pch = pch,
-                       col = pt_cols[ord], cex = cex_points, lwd = 2)
+                       col = pt_cols[ord], cex = cex_points, lwd = if (is.null(lwd_brd)) 2 else lwd_brd)
       
     }
     
@@ -2078,7 +2101,7 @@ plot_cube <- function(x,                       # vector of colors to plot
 #          thickness (lwd_line) and "all" (all pairs) / "pairs" (disjoint pairs) / "path" connections.
 # - Planes: Span a (gradient-filled) plane through >= 3 colors (type = "plane").
 # - Grouped: Pass x as a list of groups to control WHICH colors link: Each group
-#            is drawn by size (1 = point, 2 = line, 3+ = plane); defining points shown.
+#            is drawn by size (1 = point, 2 = line, 3 = plane, 4+ = path); defining points shown.
 # - Shadows: Project points onto cube faces (shadows = "floor"/"back"/"side"/"all").
 # - Boxes: Plot colors as 3D boxes (type = "box"); box side = 255 / n_boxes.
 #          Faces show the true color (flat) by default; shade = TRUE adds a 3D light effect.
@@ -2091,13 +2114,14 @@ plot_cube <- function(x,                       # vector of colors to plot
 # ToDo next: ------
 
 # - ToDo 1: Fix bug: 
-#           A - Why does example in line 413 (default view of 2 pals) show 2 planes rather than type "p"?
-#           B - Note in seecol() that plot_cube() now supports comparisons between multiple palettes (as paths with type "b")
+#           A - done: type = "auto" now draws groups of 4+ colors (e.g., palettes) as paths (as type = "b"),
+#               rather than as (generally non-planar) planes: 1 = point, 2 = line, 3 = plane, 4+ = path. [2026-12-14]
+#           B - done: seecol(cube = TRUE) now shows several palettes as paths (type = "b"), rather than
+#               falling back to the comparison view. [2026-12-14]
 
 # - ToDo 2: Align plot_cube() with seecol() options and descriptions:
-#           A - All 3 functions should provide the same options for setting a background color (col_bg), 
-#               border colors (col_brd), and border line width (lwd_brd): Currently, 
-#               seecol() and plot_swatch() support the same arguments, but plot_cube() does not.
+#           A - done: plot_cube() now provides col_bg, col_brd (default NULL: automatic), and lwd_brd
+#               (as seecol() and plot_swatch()); seecol(cube = ...) passes them on. [2026-12-14]
 
 
 # ToDo in future: ------
