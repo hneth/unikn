@@ -25,6 +25,7 @@ knitr::opts_chunk$set(echo = TRUE,
                       message = FALSE,
                       warning = FALSE,
                       # Default figure options:
+                      dev = "svglite",  # vector graphics (smaller and sharper than PNG; requires svglite)
                       # fig.width = 6, 
                       # fig.asp = .8 # .618, # golden ratio
                       fig.align = "center",

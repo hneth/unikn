@@ -16,6 +16,7 @@ Suggests:
     knitr,
     rmarkdown,
     spelling,
+    svglite,
     testthat (>= 3.0.0)
 Collate: 'util.R'
          'util_color.R'

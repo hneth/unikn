@@ -11,6 +11,7 @@ knitr::opts_chunk$set(collapse = TRUE,
                       message = FALSE,
                       warning = FALSE, 
                       # Default figure options:
+                      dev = "svglite",  # vector graphics (smaller and sharper than PNG; requires svglite)
                       fig.align = "center", 
                       fig.path = "inst/pix/README-",
                       out.width = "600")
