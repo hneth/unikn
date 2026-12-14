@@ -18,3 +18,7 @@
 ^CRAN-SUBMISSION$
 ^CITATION.cff$
 ^codecov\.yml$
+^inst/pix/logo_unicol_old\.png$
+^inst/pix/logo_princeton\.jpg$
+^inst/pix/logo_freiburg\.png$
+^inst/pix/unikn_box\.png$
