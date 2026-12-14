@@ -20,6 +20,9 @@ plot_swatch(
   col_bg = NULL,
   col_brd = NULL,
   lwd_brd = NULL,
+  grid = FALSE,
+  grid_position = "center",
+  col_grid = grey(0.5, 0.5),
   main = NA,
   sub = NULL,
   mar_note = NA,
@@ -41,11 +44,11 @@ Default: \code{n = "all"} (i.e., use all colors).}
 Default: \code{alpha = NA} (i.e., no transparency).}
 
 \item{layout}{Arrangement of colors:
-\code{"grid"} (a 2D lattice filling the plotting area),
+\code{"tile"} (a 2D lattice of tiles filling the plotting area),
 \code{"line"} (one row per palette),
 \code{"donut"} (a ring, with a central hole), or
 \code{"pie"} (a disc, reaching the center).
-Default: \code{layout = "auto"} (i.e., \code{"grid"} for a single
+Default: \code{layout = "auto"} (i.e., \code{"tile"} for a single
 palette, \code{"line"} for multiple palettes).}
 
 \item{shape}{How each color is marked:
@@ -62,14 +65,14 @@ so it tracks each color when \code{order} re-arranges them),
 \code{"rgb"} (as a combination), \code{"all"} (a shortcut for
 \code{"nr"}, \code{"name"}, \code{"hex"}, and \code{"rgb"}), a custom
 character vector, or \code{NA}/\code{"no"} (for none). Placement adapts to the layout:
-centered inside the marks of a \code{"grid"}, or on the sectors/marks
+centered inside the marks of a \code{"tile"} layout, or on the sectors/marks
 of a \code{"pie"}/\code{"donut"} ring (with a contrasting text color);
 below each band in a \code{"line"} layout (rotated 45 degrees when
 bands become too thin).
 Default: \code{labels = NULL} (i.e., context-aware:
-none in a \code{"grid"}; names in a \code{"line"}, \code{"donut"},
+none in a \code{"tile"} layout; names in a \code{"line"}, \code{"donut"},
 or continuous \code{"pie"}; color indices in a packed \code{"pie"}).
-As a special case, a \code{"grid"} of only a few colors (up to 4)
+As a special case, a \code{"tile"} layout of only a few colors (up to 4)
 shows each color large with its full labels (nr/name/hex/rgb) below.}
 
 \item{label_pos}{Where to place labels (relative to each color mark):
@@ -78,7 +81,7 @@ shows each color large with its full labels (nr/name/hex/rgb) below.}
 (radially outside, for \code{"pie"}/\code{"donut"} rings).
 Positions that do not apply to a layout fall back to its default.
 Default: \code{label_pos = "auto"} (i.e., per layout: centered in a
-\code{"grid"}, below each band in a \code{"line"}, on the ring for
+\code{"tile"} layout, below each band in a \code{"line"}, on the ring for
 \code{"pie"}/\code{"donut"}).}
 
 \item{order}{Color order: \code{"keep"} (default),
@@ -92,22 +95,41 @@ or segment, in \code{[0, 1]}).
 Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes, 
 no gap for \code{shape = "none"}).}
 
-\item{ncol, nrow}{Number of columns/rows (for \code{layout = "grid"}).
+\item{ncol, nrow}{Number of columns/rows (for \code{layout = "tile"}).
 Default: \code{NULL} (i.e., derived to fill the plotting area).}
 
 \item{asp}{Aspect ratio of the plot. 
 Default: \code{asp = NULL} (i.e., fill the plotting area for 
-grids/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
-and can be set to \code{1} for a square grid).}
+tiles/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
+and can be set to \code{1} for square tiles).}
 
-\item{col_bg}{Background color. 
+\item{col_bg}{Color of plot background. 
 Default: \code{col_bg = NULL}.}
 
-\item{col_brd}{Border color of color marks.
+\item{col_brd}{Color of shape borders (i.e., of the color marks).
 Default: \code{col_brd = NULL}.}
 
-\item{lwd_brd}{Line width of mark borders.
+\item{lwd_brd}{Line width of shape borders (i.e., of the color marks).
+Setting only \code{col_brd} uses \code{lwd_brd = 1};
+setting only \code{lwd_brd} uses \code{col_brd = "white"};
+an invalid \code{lwd_brd} (not a positive number) is ignored
+(each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
 Default: \code{lwd_brd = NULL}.}
+
+\item{grid}{Show a reference grid (drawn behind the color marks)?
+The grid fits each \code{layout}: Grid lines for a \code{"tile"} layout,
+short tick marks below each band of a \code{"line"}, and
+rings for \code{"pie"}/\code{"donut"} layouts with marks
+(but no grid for continuous sectors, i.e., \code{shape = "none"}).
+Default: \code{grid = FALSE}.}
+
+\item{grid_position}{Position of grid lines (if \code{grid = TRUE}):
+\code{"center"} (through the centers of the color marks, as in \code{\link{seecol}})
+or \code{"boundary"} (along the boundaries between marks).
+Default: \code{grid_position = "center"}.}
+
+\item{col_grid}{Color of grid lines.
+Default: \code{col_grid = grey(.50, .50)}.}
 
 \item{main}{Main plot title. 
 Default: \code{main = NA} (i.e., no title; 
@@ -134,16 +156,18 @@ The resolved palette(s), invisibly (as a named list).
 \code{plot_swatch} shows one or more color palettes as a
 traditional color swatch: each color is drawn as a shape
 (square, rectangle, circle, or \code{pch} symbol) and the
-colors are arranged in a \code{layout} (as a grid, line,
+colors are arranged in a \code{layout} (as tiles, a line,
 donut, or pie).
 }
 \details{
-\code{plot_swatch} is a swatch-oriented sibling of
-\code{\link{seecol}} (which views and compares palettes
-as rows of boxes) and \code{\link{plot_cube}} (which views
-colors in a 3D RGB cube). Like both, it accepts either a
-single palette or a list of palettes (for comparison), and
-it can be reached via \code{seecol(pal, swatch = TRUE)}.
+\code{plot_swatch} provides the \strong{swatch view} of colors,
+showing \emph{how} colors look together.
+It complements the \strong{standard view} of \code{\link{seecol}}
+(showing \emph{what} each color is: its name, HEX and RGB values, and position)
+and the \strong{cube view} of \code{\link{plot_cube}}
+(showing \emph{where} colors lie relative to each other in 3D RGB space).
+Like both, it accepts either a single palette or a list of palettes
+(for comparison), and it can be reached via \code{seecol(pal, swatch = TRUE)}.
 
 Two arguments control the display and are fully orthogonal:
 \code{shape} sets how each color is \emph{marked}, and
@@ -152,27 +176,26 @@ Setting \code{shape = "none"} draws colors as continuous
 regions (seamless cells, or solid pie/donut sectors) rather
 than as discrete marks.
 
-The default (\code{layout = "grid"}, \code{shape = "square"})
+The default (\code{layout = "tile"}, \code{shape = "square"})
 fills the plotting area with a lattice of color squares
 separated by thin gaps (a dense field of color patches).
 }
 \examples{
 # Basics:
-plot_swatch(pal_unikn_pref)  # default: A grid of squares (filling the canvas)
-plot_swatch(pal_unikn_pref, asp = 1)                    # grid of squares
-plot_swatch(pal_unikn_pref, shape = "circle", asp = 1)  # grid of circles
-plot_swatch(pal_seeblau, layout = "line", labels = c("name", "rgb"))  # line (with labels)
+plot_swatch(pal_unikn_pref)  # default: Tiles of squares (filling the canvas)
+plot_swatch(pal_unikn_pref, asp = 1)                    # square tiles
+plot_swatch(pal_unikn_pref, shape = "circle", asp = 1)  # tiles of circles
 
 # Special case: A few colors (< 5) are shown larger, with full labels:
 plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
 
-# Grid variants:
+# Tile variants:
 set.seed(42)  # (sampling vivid R colors from colors():
 vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
-plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 grid (squares)
+plot_swatch(sample(vivcol, 16), asp = 1)                    # 4x4 tiles (squares)
 plot_swatch(sample(vivcol, 25), asp = 1, shape = "none")    # 5x5 seamless field
-plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 grid of circles
-plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 grid of squares
+plot_swatch(sample(vivcol, 36), asp = 1, shape = "circle")  # 6x6 tiles of circles
+plot_swatch(sample(vivcol, 49), asp = 1, shape = "square")  # 7x7 tiles of squares
 
 # Pie and donut layouts:
 plot_swatch(sample(vivcol, 10), layout = "pie", shape = NA)        # pie chart
@@ -188,10 +211,17 @@ plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape
 plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 
+# Reference grids (by layout):
+plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                        # through mark centers
+plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
+plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), grid = TRUE)       # ticks below bands
+plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), layout = "pie",    # rings 
+            shape = 23, grid = TRUE)      
+
 }
 \seealso{
-\code{\link{seecol}} for viewing and comparing color palettes;
-\code{\link{plot_cube}} for viewing colors in a 3D RGB cube;
+\code{\link{seecol}} for the standard view (what each color is: names, HEX and RGB values);
+\code{\link{plot_cube}} for the cube view (where colors lie in 3D RGB space);
 \code{\link{usecol}} for using color palettes;
 \code{\link{sortpal}} for sorting colors;
 \code{\link{newpal}} for defining new color palettes.

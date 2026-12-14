@@ -10,7 +10,8 @@ plot_cube(
   col_points = NA,
   cex_points = 2,
   pch = 21,
-  col_brd = grey(0.25, 1),
+  col_brd = NULL,
+  lwd_brd = NULL,
   n_boxes = 20,
   shade = FALSE,
   ref_lines = FALSE,
@@ -25,6 +26,7 @@ plot_cube(
   col_shadow = grey(0.7, 0.9),
   show_corners = TRUE,
   col_cube = grey(0.5, 1),
+  col_bg = NULL,
   grid = FALSE,
   grid_faces = FALSE,
   grid_inner = FALSE,
@@ -62,7 +64,10 @@ The \code{type} argument sets the geometry drawn for \emph{each} group
   only (2 colors yield a line; no points);
   \item \code{type = "p"} shows the colors as \emph{points} only;
   \item \code{type = "auto"} lets each group's geometry follow its own \emph{size}
-  (1 color = point, 2 = line, 3 or more = plane), with all colors marked as points.
+  (1 color = point, 2 = line, 3 = plane, 4 or more = a path of points and lines,
+  as for \code{type = "b"}), with all colors marked as points.
+  (As 4 or more colors generally do not lie in a plane, longer groups,
+  e.g., color palettes, are shown as paths.)
   }
 For example, \code{plot_cube(list(pal_seeblau, pal_pinky), type = "l")} draws
 2 lines, while \code{plot_cube(list(Seeblau, c(Pinky, Seegruen),
@@ -104,14 +109,23 @@ Default: \code{cex_points = 2}.}
 \item{pch}{Plotting symbol for points (see \code{\link{points}}).
 Default: \code{pch = 21} (a fillable circle).}
 
-\item{col_brd}{Border color of points
+\item{col_brd}{Color of shape borders, i.e., of points
 (for fillable symbols, i.e., \code{pch} in \code{21:25})
 and of box edges (for \code{type = "box"}).
-Default: \code{col_brd = grey(.25, 1)} (dark grey).
-For \code{type = "box"}, if \code{col_brd} is \emph{not} specified, each box's
-edge grey is chosen automatically to \emph{contrast} with its own color
-(dark colors get a light grey edge, bright colors a dark grey edge);
-specifying \code{col_brd} uses that one color for all box edges.}
+Default: \code{col_brd = NULL} (i.e., a dark grey for points;
+for \code{type = "box"}, each box's edge grey is chosen automatically
+to \emph{contrast} with its own color: dark colors get a light grey edge,
+bright colors a dark grey edge).
+Specifying \code{col_brd} uses that one color for all point borders or box edges.}
+
+\item{lwd_brd}{Line width of shape borders, i.e., of points
+and of box edges (for \code{type = "box"}).
+Default: \code{lwd_brd = NULL} (i.e., 1 for fillable point symbols,
+2 for other symbols, and box edges scaled to the box size via \code{n_boxes}).
+Setting only \code{col_brd} uses \code{lwd_brd = 1};
+setting only \code{lwd_brd} keeps the automatic border colors (see \code{col_brd});
+an invalid \code{lwd_brd} (not a positive number) is ignored
+(each with a message, as in \code{\link{seecol}} and \code{\link{plot_swatch}}).}
 
 \item{n_boxes}{Number of boxes per axis (for \code{type = "box"}):
 Each box has a side length of \code{255 / n_boxes} (in RGB units),
@@ -242,6 +256,9 @@ Default: \code{show_corners = TRUE}.}
 \item{col_cube}{Color for the edges and axes of the cube.
 Default: \code{col_cube = grey(.50, 1)}.}
 
+\item{col_bg}{Color of plot background.
+Default: \code{col_bg = NULL} (i.e., the current background color).}
+
 \item{grid}{Boolean convenience switch to
 enable a default reference-grid combination 
 (akin to the \code{grid} of \code{\link{seecol}}).  
@@ -358,6 +375,16 @@ to the red, green, and blue values of the RGB color model
 (ranging from 0 to 255).
 }
 \details{
+\code{plot_cube} provides the \strong{cube view} of colors,
+showing \emph{where} colors lie relative to each other
+(e.g., their distances, gradients, and gamuts).
+It complements the \strong{standard view} of \code{\link{seecol}}
+(showing \emph{what} each color is: its name, HEX and RGB values, and position)
+and the \strong{swatch view} of \code{\link{plot_swatch}}
+(showing \emph{how} colors look together).
+It accepts single colors, palettes, or a list of color groups or palettes
+(for comparison), and it can be reached via \code{seecol(pal, cube = TRUE)}.
+
 Each color is converted into its RGB coordinates
 (via \code{\link{col2rgb}}) and shown as a point
 at the corresponding location in the color cube.
@@ -434,15 +461,15 @@ plot_cube(list(c("red", "cyan"), c("green", "magenta")),  # 2 lines (+ points)
           lwd_line = 5, grid = TRUE)
 
 # type = "auto" lets each group's geometry follow its size
-# (1 color = point, 2 = line, 3+ = plane):
+# (1 color = point, 2 = line, 3 = plane, 4+ = path):
 plot_cube(list("tomato",                         # unlinked point
                c("black", "white"),              # b/w diagonal (line)
                c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
           type = "auto")
 
 # Groups may themselves be palettes (data frames are flattened per group):
-plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
-plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette paths (4+ colors: points & lines)
+plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines (no points)
 plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 
 # Shadow points (projections onto cube faces):
@@ -535,7 +562,8 @@ plot_cube(c(Seeblau, Pinky, Seegruen), type = "plane",
 
 }
 \seealso{
-\code{\link{seecol}} for viewing and comparing color palettes;
+\code{\link{seecol}} for the standard view (what each color is: names, HEX and RGB values);
+\code{\link{plot_swatch}} for the swatch view (how colors look together, in tile/line/pie/donut layouts);
 \code{\link{usecol}} for using color palettes;
 \code{\link{newpal}} for defining new color palettes;
 \code{\link{col2rgb}} for converting colors to RGB values.
