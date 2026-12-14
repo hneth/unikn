@@ -233,12 +233,14 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' colors are arranged in a \code{layout} (as tiles, a line,
 #' donut, or pie).
 #'
-#' \code{plot_swatch} is a swatch-oriented sibling of
-#' \code{\link{seecol}} (which views and compares palettes
-#' as rows of boxes) and \code{\link{plot_cube}} (which views
-#' colors in a 3D RGB cube). Like both, it accepts either a
-#' single palette or a list of palettes (for comparison), and
-#' it can be reached via \code{seecol(pal, swatch = TRUE)}.
+#' \code{plot_swatch} provides the \strong{swatch view} of colors,
+#' showing \emph{how} colors look together.
+#' It complements the \strong{standard view} of \code{\link{seecol}}
+#' (showing \emph{what} each color is: its name, HEX and RGB values, and position)
+#' and the \strong{cube view} of \code{\link{plot_cube}}
+#' (showing \emph{where} colors lie relative to each other in 3D RGB space).
+#' Like both, it accepts either a single palette or a list of palettes
+#' (for comparison), and it can be reached via \code{seecol(pal, swatch = TRUE)}.
 #'
 #' Two arguments control the display and are fully orthogonal:
 #' \code{shape} sets how each color is \emph{marked}, and
@@ -411,8 +413,8 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' @family color functions
 #'
 #' @seealso
-#' \code{\link{seecol}} for viewing and comparing color palettes;
-#' \code{\link{plot_cube}} for viewing colors in a 3D RGB cube;
+#' \code{\link{seecol}} for the standard view (what each color is: names, HEX and RGB values);
+#' \code{\link{plot_cube}} for the cube view (where colors lie in 3D RGB space);
 #' \code{\link{usecol}} for using color palettes;
 #' \code{\link{sortpal}} for sorting colors;
 #' \code{\link{newpal}} for defining new color palettes.
