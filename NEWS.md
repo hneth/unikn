@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9012
+# unikn 1.1.0.9014
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -9,30 +9,32 @@ This is the development version of **unikn**, available at <https://github.com/h
 
 Changes since last release: 
 
+
 <!-- Major changes: --> 
 
 ## Major changes 
 
-- Add `plot_swatch()` function to view one or more color palettes as a swatch, 
-in various `layout`s (`"tile"`/`"line"`/`"donut"`/`"pie"`) and `shape`s 
-(`"square"`/`"circle"`/a `pch` symbol, or `"none"` for continuous regions). 
-A tile layout of only a few colors is shown large, with full `labels` (`"all"`: nr/name/hex/rgb). 
-Optional reference grids (`grid = TRUE`) fit each layout (grid lines, tick marks below bands, or rings), 
-with lines through the marks' centers or along their boundaries (`grid_position`). 
-Also reachable via `seecol(pal, swatch = TRUE)`. 
+- Add `swatch = TRUE` option to `seecol()` to view a color palette or multiple palettes in a color swatch view (using `plot_swatch()`).
 
-- Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion 
-(e.g., luminance, HEX code, or color name). 
+- Add `plot_swatch()` function to view one or more color palettes as a swatch (in various `layout`s and `shape`s). 
+
+- Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion (e.g., luminance, HEX code, or color name). 
 
 
 <!-- Minor changes: --> 
 
 ## Minor changes 
 
-- Extend `seecol()` function: Add a `swatch` argument to render palette(s) as a swatch (via `plot_swatch()`). A `grid` set explicitly in `seecol()` is passed on to the swatch. With `cube = TRUE`, several palettes are now shown as paths in the 3D color cube (via `plot_cube()`), rather than falling back to the comparison view. 
+- Align `seecol()` function with the `plot_cube()` and `plot_swatch()` functions: 
+   - All three accept individual colors, a color palette, or multiple color palettes (as a list or a keyword like `"grad"`); 
+   - `seecol(pal, swatch = TRUE)` and `seecol(pal, cube = TRUE)` show the swatch and cube views of the same palette(s), and pass further arguments (as a list, e.g., `cube = list(type = "b")`) on to `plot_swatch()` and `plot_cube()`; 
+   - `seecol(cube = TRUE)` now also shows multiple palettes (as paths in the cube), rather than falling back to the standard view; 
+   - Shared options for a reference `grid` (passed on to swatches only when set explicitly, as default shows no grid), the plot background color (`col_bg`), and the color and width of borders (`col_brd`, `lwd_brd`). 
+   
+<!-- next: -->    
 
 - Extend `plot_cube()` function: 
-   - Add `col_bg` and `lwd_brd` arguments, and let `col_brd` default to `NULL` (automatic), so that `plot_cube()` provides the same background and border options as `seecol()` and `plot_swatch()` (and `seecol(cube = TRUE)` passes them on); 
+   - Add `col_bg` and `lwd_brd` arguments (`col_brd` now defaults to `NULL`, i.e., automatic); 
    - Accept a _list_ of color groups (via `x`), with per-group geometry set by `type` (`"l"`/`"p"`/`"plane"`, or `"auto"` by group size: 1 color = point, 2 = line, 3 = plane, 4+ = path of points and lines, e.g., for palettes); 
    - Add a `type = "box"` option to plot colors as 3D boxes in RGB space; 
    - Improve occlusion, so that boxes, points, and the cube frame overlap correctly.
@@ -57,20 +59,29 @@ Also reachable via `seecol(pal, swatch = TRUE)`.
 
 ## Details 
 
-- Differentiate the three views of colors in all documentation (and the "Colors and color functions" vignette): The standard view of `seecol()` shows _what_ each color is, the swatch view (`plot_swatch()`) _how_ colors look together, and the cube view (`plot_cube()`) _where_ colors lie relative to each other. 
+- Differentiate the three views of colors in documentation (and the "Colors and color functions" vignette): 
+    - the standard view of `seecol()` shows _what_ each color is; 
+    - the swatch view (`plot_swatch()`) _how_ colors look together;  
+    - the cube view (`plot_cube()`) _where_ colors lie relative to each other. 
 
-- Align the interplay of border colors (`col_brd`) and widths (`lwd_brd`) in `seecol()`, `plot_swatch()`, and `plot_cube()` (via a shared internal helper): Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses `col_brd = "white"` (or automatic colors in `plot_cube()`), and invalid `lwd_brd` values are ignored, each with a message. The cube and swatch views of `seecol()` now behave exactly like `plot_cube()` and `plot_swatch()`. 
+<!-- next: --> 
+
+- Border rules (in `seecol()`, `plot_swatch()`, and `plot_cube()`): Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses `col_brd = "white"` (or automatic colors in `plot_cube()`), and invalid `lwd_brd` values are ignored, each with a message. 
 
 - Bug fixes to `demopal()`: 
     - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
     - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle; 
     - Several plot types (e.g., `type = "all"`) now start a new page, rather than drawing over the current plot. 
 
+<!-- next: --> 
+
 - Bug fix to `plot_text()` (and thus `mark()` and `post()`): Marking 3 or more labels with a numeric or `"left"` `x_layout` no longer throws an error (in R 4.3+). 
 
 - Bug fixes to `usecol()`: 
     - Recognize reversed pre-defined palettes (e.g., `usecol(rev(pal_seeblau), n = 2)`), so that they yield the reversed selection of `n` colors (rather than interpolating between their end colors);  
     - Name the actual input when a palette or color does not exist (rather than reporting `Input "pal" does not exist`). 
+
+<!-- next: --> 
 
 - Add a `col_luminance()` function (perceived luminance of colors), used in `plot_cube()` and `demopal()`. 
 
