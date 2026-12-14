@@ -451,7 +451,20 @@ usecol <- function(pal = pal_unikn,
 #' \code{seecol} provides an interface to plotting (or "seeing") 
 #' the colors of a palette or comparing multiple color palettes. 
 #' 
-#' \code{seecol} has two main modes, based on the contents of its \code{pal} argument:
+#' \code{seecol} offers three views of colors, each answering a different question:
+#' 
+#' \itemize{
+#'   \item the \strong{standard view} (default) shows \emph{what} each color is
+#'   (its name, HEX and RGB values, and position), for a single palette
+#'   or a comparison of several palettes (see below);
+#'   \item the \strong{swatch view} (\code{swatch = TRUE}, via \code{\link{plot_swatch}})
+#'   shows \emph{how} colors look together, as a traditional swatch in various layouts and shapes;
+#'   \item the \strong{cube view} (\code{cube = TRUE}, via \code{\link{plot_cube}})
+#'   shows \emph{where} colors lie relative to each other in 3D RGB space
+#'   (e.g., their distances, gradients, and gamuts).
+#' }
+#' 
+#' The standard view has two main modes, based on the contents of the \code{pal} argument:
 #' 
 #' \enumerate{
 #' 
@@ -562,11 +575,12 @@ usecol <- function(pal = pal_unikn,
 #'
 #' @param cube Render color palette(s) in a
 #' 3D RGB color cube (via \code{\link{plot_cube}})?
+#' The cube view shows \emph{where} colors lie relative to each other in RGB space.
 #' A single palette is shown as points, several palettes are shown as
 #' paths (each palette as points connected by lines, i.e., \code{type = "b"}).
 #' Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_cube}}:
 #' \itemize{
-#'   \item \code{cube = FALSE}: Show the standard (swatch) view (default);
+#'   \item \code{cube = FALSE}: Show the standard view (default);
 #'   \item \code{cube = TRUE}: Show the color cube, using \code{main} as its title,
 #'   the background and border settings (\code{col_bg}, \code{col_brd}, \code{lwd_brd}),
 #'   and deriving point labels from the current \code{hex} and \code{rgb} settings
@@ -583,6 +597,7 @@ usecol <- function(pal = pal_unikn,
 #'
 #' @param swatch Render color palette(s) as a swatch
 #' (via \code{\link{plot_swatch}})?
+#' The swatch view shows \emph{how} colors look together.
 #' Either a logical/Boolean value, or a list of arguments passed to \code{\link{plot_swatch}}:
 #' \itemize{
 #'   \item \code{swatch = FALSE}: Show the standard view (default);
@@ -633,8 +648,7 @@ usecol <- function(pal = pal_unikn,
 #' # Defining custom color palettes:
 #' pal_mpg <- c("#007367", "white", "#D0D3D4")  # mixing hex values and color names
 #' names(pal_mpg) <- c("mpg green", "mpg white", "mpg grey")  # color names
-#' 
-#' pal_bdg <- usecol(c(Bordeaux, "gold"), n = 5)  # using usecol
+#' pal_bdg        <- usecol(c(Bordeaux, "gold"), n = 5)       # using usecol
 #' 
 #' # Viewing extended color palette: 
 #' seecol(pal_mpg, n = 9, main = "Custom color palette of the Max Planck Society")
@@ -675,8 +689,8 @@ usecol <- function(pal = pal_unikn,
 #' \code{\link{grepal}} for finding named colors;
 #' \code{\link{shades_of}} to defining shades of a given color;
 #' \code{\link{ac}} for adjusting color transparency;
-#' \code{\link{plot_cube}} for viewing colors in a 3D RGB color cube;
-#' \code{\link{plot_swatch}} for viewing colors as a swatch (tile/line/pie/donut);
+#' \code{\link{plot_cube}} for the cube view (where colors lie in 3D RGB space);
+#' \code{\link{plot_swatch}} for the swatch view (how colors look together, in tile/line/pie/donut layouts);
 #' \code{\link{pal_unikn}} for the default uni.kn color palette.
 #'
 #' @import graphics
@@ -1389,20 +1403,21 @@ seecol <- function(pal = "unikn_all",  # which palette?
 #   C - seecol(cube = TRUE) shows several palettes as paths (type = "b"), as plot_cube() supports
 #       comparisons between multiple palettes.
 
+# - Differentiated the 3 views of colors in all descriptions and documentations (seecol(), plot_swatch(),
+#   plot_cube(), and the 'Colors and color functions' vignette), each answering a different question: [2026-12-14]
+#   - the standard view of seecol() shows WHAT each color is (names, HEX and RGB values, positions);
+#   - the swatch view (plot_swatch(), seecol(swatch = TRUE)) shows HOW colors look together;
+#   - the cube view (plot_cube(), seecol(cube = TRUE)) shows WHERE colors lie relative to each other.
+
 
 ## ToDo: ------
 
 
 # ToDo next: ---- 
 
+# - none
+
 # +++ here now +++ 
-
-# - ToDo 2: Differentiate the seecol() view from the cube and swatch plotting functions 
-#           in all descriptions and documentations:
-#           - seecol() prints a default color array/field (with most useful info), while 
-#           - swatch option provides more traditional swatch options (in multiple layouts)
-#           - cube option provides an additional 3D orientation on relationships between colors
-
 
 
 # ToDo in future: ------
