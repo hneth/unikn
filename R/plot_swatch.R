@@ -15,8 +15,9 @@
 
 ## Uses only base graphics (no additional package dependencies).
 
+## Utility functions: ----------
 
-# Utility: Resolve palette input (as in seecol) ------
+# Utility 1: Resolve palette input (as in seecol) ------
 
 # plot_swatch_pals(): Resolve 'pal' (keyword/list/single) into a NAMED list of color vectors 
 #                     (each a resolved palette), mirroring seecol().
@@ -73,7 +74,7 @@ plot_swatch_pals <- function(pal, n = "all", alpha = NA, pal_names = NA){
 } # plot_swatch_pals().
 
 
-# Utility: Order a palette's colors ------
+# Utility 2: Order a palette's colors ------
 
 # plot_swatch_order(): Re-order a color vector 'x' by 'order' ("keep"/"rev"/"shuffle", 
 #                      a custom numeric index, or a sortpal() 'by' key).
@@ -127,7 +128,7 @@ plot_swatch_order <- function(x, order = "keep", seed = NULL){
 } # plot_swatch_order().
 
 
-# Utility: Build per-color label strings ------
+# Utility 3: Build per-color label strings ------
 
 # plot_swatch_labels(): Given a color vector 'x' and the requested 'labels'
 # (subset of "nr"/"name"/"hex"/"rgb", or a custom character vector),
@@ -206,7 +207,7 @@ plot_swatch_cols <- function(p){
 } # plot_swatch_cols().
 
 
-# Utility: Unit circle / arc helpers (for pie/donut) ------
+# Utility 4: Unit circle / arc helpers (for pie/donut layouts) ------
 
 # plot_swatch_arc(): Return x/y of an arc from angle a0 to a1 (radians) at radius r.
 
@@ -218,6 +219,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
   
 } # plot_swatch_arc().
 
+
+
+## Main function: ----------
 
 # plot_swatch: Documentation ------
 
@@ -1218,7 +1222,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 
 # ToDo next: ---- 
 
-# - ToDo 1: plot_swatch() should also provide grid options (fitting to each geometry)
+# - ToDo 1: plot_swatch() should also provide grid options (analog to those of seecol(), and fitting to each geometry)
 
 # +++ here now +++ 
 
