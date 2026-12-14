@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 11
+## spds | uni.kn | 2026 12 14
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -410,8 +410,8 @@
 #'           type = "auto")
 #'
 #' # Groups may themselves be palettes (data frames are flattened per group):
-#' plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default)
-#' plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines
+#' plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette points & lines (default) # ToDo: Why showing planes, instead of type "p"?
+#' plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines (no points)
 #' plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
 #'
 #' # Shadow points (projections onto cube faces):
@@ -796,7 +796,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Define the 8 corners of the cube:
   corners <- expand.grid(R = lim, G = lim, B = lim)
-
+  
   # Classify the cube's faces and edges by viewer depth, so the wireframe (edges + face grid)
   # can be drawn in 2 layers: a BACK layer (behind the content) and a FRONT layer (the 3 edges
   # and 3 faces nearest the viewer). As base graphics has no depth buffer, the FRONT layer is
@@ -804,61 +804,61 @@ plot_cube <- function(x,                       # vector of colors to plot
   # behind the near frame (rather than overpainting it):
   cnr_depth <- depth(corners$R, corners$G, corners$B)        # depth of each corner (larger = nearer)
   near_cnr  <- as.numeric(corners[which.max(cnr_depth), ])   # the viewer-nearest corner c(R, G, B)
-
+  
   # A face (axis 'fix' in 1:3 held at value 'fv') is a FRONT face if it lies at the near
   # corner's value on its fixed axis (i.e., the 3 faces meeting at the nearest corner):
   face_is_front <- function(fix, fv) { fv == near_cnr[fix] }
-
+  
   # An edge (between corner rows i, j) is a FRONT edge if its 2 fixed coordinates (the axes it
   # does NOT vary along) both match the near corner (i.e., it meets the nearest corner). These
   # 3 edges are the only frame lines interior content can legitimately hide behind; the far-corner
   # and silhouette edges never need to overdraw content (content projects inside the silhouette):
   edge_is_front <- function(i, j) {
-
+    
     vary <- which(corners[i, ] != corners[j, ])  # the single axis this edge varies along
     fixd <- setdiff(1:3, vary)                    # the 2 axes it is fixed on
-
+    
     all(as.numeric(corners[i, fixd]) == near_cnr[fixd])
-
+    
   }
-
+  
   ## Optional: Draw an auxiliary reference grid (on cube faces and/or across the cube's volume): ------
   
   # Helper: Draw 1 (thin, solid) grid line between two 3D points p and q (each c(R, G, B)):
   # Local helper: Projected scale at a 3D point ctr (inches per RGB unit, perpendicular to the view):
   # The squared projected lengths of unit steps along the 3 axes sum to about 2 * S^2, so S = sqrt(sum / 2):
   view_scale <- function(ctr) {
-
+    
     usr <- par("usr");  pin <- par("pin")
     fx  <- pin[1] / (usr[2] - usr[1]);  fy <- pin[2] / (usr[4] - usr[3])  # inches per user unit (x, y)
     p0  <- tr(ctr[1], ctr[2], ctr[3])
-
+    
     s2 <- vapply(1:3, function(ax) {
       e <- ctr;  e[ax] <- e[ax] + 1
       p1 <- tr(e[1], e[2], e[3])
       ((p1$x - p0$x) * fx)^2 + ((p1$y - p0$y) * fy)^2
     }, numeric(1))
-
+    
     sqrt(sum(s2) / 2)
-
+    
   } # view_scale().
-
+  
   # Local helper: Vectorized point-in-polygon (crossing-number) test for 2D points (px, py) vs polygon (vx, vy):
   pts_in_poly <- function(px, py, vx, vy) {
-
+    
     nv <- length(vx);  inside <- logical(length(px));  jv <- nv
-
+    
     for (iv in seq_len(nv)) {
       hit <- ((vy[iv] > py) != (vy[jv] > py)) &
-             (px < (vx[jv] - vx[iv]) * (py - vy[iv]) / (vy[jv] - vy[iv]) + vx[iv])
+        (px < (vx[jv] - vx[iv]) * (py - vy[iv]) / (vy[jv] - vy[iv]) + vx[iv])
       inside <- xor(inside, hit)
       jv <- iv
     }
-
+    
     inside
-
+    
   } # pts_in_poly().
-
+  
   # Local helper: Draw a 3D line from p to q, omitting the parts hidden by occluders ('occl': a list of
   # 3D boxes {px, py, lo, hi} or spheres {px, py, ctr, rad}, hidden where the line of sight passes
   # through them, or of 2D shapes {px, py, dmax}, hidden where the shape is nearer). A line that touches
@@ -867,7 +867,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   # are drawn over it). Lines are sampled,
   # and the visible runs drawn (only_over = TRUE: only the visible runs lying over an occluder):
   occluded_line <- function(p, q, occl, col, lwd = 1, ns = NULL, only_over = FALSE) {
-
+    
     # Number of samples: About 100 per inch of the projected line (so that small occluders,
     # e.g., points, are resolved finely), but at least 32:
     if (is.null(ns)) {
@@ -876,18 +876,18 @@ plot_cube <- function(x,                       # vector of colors to plot
       len_in <- sqrt((diff(e2$x) * pin[1] / (usr[2] - usr[1]))^2 + (diff(e2$y) * pin[2] / (usr[4] - usr[3]))^2)
       ns <- max(32L, ceiling(100 * len_in))
     }
-
+    
     tt <- seq(0, 1, length.out = ns)
     ex <- p[1] + tt * (q[1] - p[1])
     ey <- p[2] + tt * (q[2] - p[2])
     ez <- p[3] + tt * (q[3] - p[3])
-
+    
     xy <- tr(ex, ey, ez)
     dp <- depth(ex, ey, ez)
-
+    
     hidden <- logical(ns)
     over   <- logical(ns)  # samples lying over (i.e., inside the outline of) any occluder
-
+    
     for (b in occl) {
       in_b <- pts_in_poly(xy$x, xy$y, b$px, b$py)  # (2D pre-filter)
       if (!any(in_b)) { next }
@@ -911,15 +911,15 @@ plot_cube <- function(x,                       # vector of colors to plot
         hidden <- hidden | (in_b & (dp < b$dmax))
       }
     }
-
+    
     # Draw the visible runs (maximal stretches of 2+ consecutive non-hidden samples);
     # only_over = TRUE: Only the visible parts lying over an occluder (to re-draw a line in front of it):
     vis <- !hidden
     if (only_over) { vis <- vis & over }
     k <- 1L
-
+    
     while (k <= ns) {
-
+      
       if (vis[k]) {
         k2 <- k
         while (k2 < ns && vis[k2 + 1]) { k2 <- k2 + 1 }
@@ -928,11 +928,11 @@ plot_cube <- function(x,                       # vector of colors to plot
       } else {
         k <- k + 1L
       }
-
+      
     }
-
+    
   } # occluded_line().
-
+  
   gline <- function(p, q, col = col_grid) {
     
     graphics::lines(tr(c(p[1], q[1]), c(p[2], q[2]), c(p[3], q[3])), col = col, lwd = 1)
@@ -966,87 +966,87 @@ plot_cube <- function(x,                       # vector of colors to plot
   # (a) grid_faces helper: Draw the FACE grid for 1 layer ("back" / "front"), so front-face
   # grid lines can be deferred until after the content. Only faces matching the layer are drawn:
   draw_face_grid <- function(layer = "back", boxes = NULL, only_over = FALSE) {
-
+    
     if (length(at_pos) == 0 || identical(grid_faces, FALSE)) { return(invisible()) }
-
+    
     # Draw the grid on 1 face (the coordinate 'fix' in 1:3 (= R/G/B) is held at value 'fv'):
     face_grid <- function(fix, fv) {
-
+      
       oth <- setdiff(1:3, fix)  # the 2 axes spanning this face
-
+      
       for (v in at_pos) {
-
+        
         for (k in 1:2) {        # 2 line families (1 per spanning axis)
-
+          
           p <- q <- numeric(3)
           p[fix] <- fv;  q[fix] <- fv
           p[oth[k]] <- v;          q[oth[k]] <- v          # held constant across this line
           p[oth[3 - k]] <- 0;      q[oth[3 - k]] <- 255    # spans the face
-
+          
           if (!is.null(boxes)) {  # omit the parts hidden by boxes
             occluded_line(p, q, occl = boxes, col = col_grid, only_over = only_over)
           } else {
             gline(p, q)
           }
-
+          
         }
-
+        
       }
-
+      
     }
-
+    
     faces <- if (identical(tolower(grid_faces), "all")) {
-
+      
       list(c(3, 0), c(3, 255), c(2, 0), c(2, 255), c(1, 0), c(1, 255))  # all 6 faces
-
+      
     } else {
-
+      
       list(c(3, 0), c(2, 0), c(1, 0))  # "base": Floor (B=0) + 2 walls (G=0, R=0)
     }
-
+    
     for (f in faces) {  # draw only the faces belonging to this layer:
-
+      
       if ((layer == "front") == face_is_front(f[1], f[2])) { face_grid(f[1], f[2]) }
-
+      
     }
-
+    
   } # draw_face_grid().
-
+  
   # (b) grid_inner helper: Grid lines ACROSS the cube's volume (connecting opposite faces).
   # These are kept in the BACK layer only, as volume lines interleave with content at all depths
   # (for boxes, they are drawn after the boxes and occluded by them):
   draw_inner_grid <- function(boxes = NULL) {
-
+    
     if (length(at_pos) == 0 || !isTRUE(grid_inner)) { return(invisible()) }
-
+    
     for (axis in 1:3) {         # each family of lines spans one axis (0 to 255) ...
-
+      
       oth <- setdiff(1:3, axis)
-
+      
       for (v1 in at_pos) {      # ... at a lattice of positions on the other 2 axes:
-
+        
         for (v2 in at_pos) {
-
+          
           p <- q <- numeric(3)
-
+          
           p[oth[1]] <- v1; q[oth[1]] <-  v1
           p[oth[2]] <- v2; q[oth[2]] <-  v2
           p[axis]   <-  0;  q[axis]  <- 255
-
+          
           if (!is.null(boxes)) {  # omit the parts hidden by boxes
             occluded_line(p, q, occl = boxes, col = col_grid_inner)
           } else {
             gline(p, q, col = col_grid_inner)
           }
-
+          
         }
-
+        
       }
-
+      
     }
-
+    
   } # draw_inner_grid().
-
+  
   # (c) Cube-edge helper: Draw the 12 edges for 1 layer ("back" / "front"). An edge connects 2
   # corners differing on exactly 1 axis; only edges belonging to the requested layer are drawn.
   # 'boxes' (a list of occluders, or NULL) occludes the edges (via occluded_line()): A box hides
@@ -1054,53 +1054,53 @@ plot_cube <- function(x,                       # vector of colors to plot
   # running into a box (e.g., at a cube corner) remains visible over the box's faces until it
   # pierces the box (and corner markers that are not hidden by a box stop the edge at their outline):
   draw_cube_edges <- function(layer = "back", boxes = NULL, only_over = FALSE) {
-
+    
     for (i in 1:(nrow(corners) - 1)) {
-
+      
       for (j in (i + 1):nrow(corners)) {
-
+        
         if (sum(corners[i, ] != corners[j, ]) == 1) {  # differ on 1 axis => edge
-
+          
           front <- edge_is_front(i, j)
-
+          
           if ((layer == "front") == front) {  # draw only this layer's edges
-
+            
             ci <- as.numeric(corners[i, ]);  cj <- as.numeric(corners[j, ])
-
+            
             if (!is.null(boxes)) {  # occlude this edge where boxes (or corner markers) cover it:
-
+              
               occluded_line(ci, cj, occl = boxes, col = col_cube, only_over = only_over)
-
+              
             } else {  # unclipped (back/silhouette edges, or no boxes): 1 line end-to-end:
-
+              
               seg <- tr(c(ci[1], cj[1]), c(ci[2], cj[2]), c(ci[3], cj[3]))
-
+              
               graphics::lines(seg, col = col_cube, lwd = 1)
-
+              
             }
-
+            
           }
-
+          
         }
-
+        
       }
-
+      
     }
-
+    
   } # draw_cube_edges().
-
+  
   # Draw the BACK layer of the frame (face grid, inner grid, and the far-corner / silhouette edges);
   # the FRONT layer (3 near edges + front-face grid) is drawn after the content (see Section 6).
   # For boxes, the ENTIRE frame is drawn after the boxes (and occluded by them, see Section 6), so
   # that every edge (incl. back edges) can run partially into a box until it pierces it:
   box_mode <- !grouped && (tolower(type[1]) %in% c("box", "boxes", "voxel", "voxels"))
-
+  
   if (!box_mode) {
     draw_face_grid("back")
     draw_inner_grid()
     draw_cube_edges("back")
   }
-
+  
   ## Axis titles, tick marks, and numeric value labels: ------
   ## (along the 3 cube edges emanating from the black (0,0,0) corner)
   
@@ -1215,6 +1215,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   if (!type %in% c("p", "l", "b", "plane", "box", "auto")) {
     
     message("plot_cube: Invalid 'type'; using type = \"p\" (points).")
+    
     type <- "p"
     
   }
@@ -1226,12 +1227,15 @@ plot_cube <- function(x,                       # vector of colors to plot
   #   "plane": span each group (of 3+ colors) by a plane only (2 colors = line; no points);
   #   "p": show the colors as points only;
   #   "auto": geometry follows each group's size (1 = point, 2 = line, 3+ = plane; with points).
+  
   if (grouped) {
     
     grp_type <- if (type_given) type else "b"
     
     if (grp_type == "box") {  # 'box' has no grouped geometry: fall back to size-based dispatch:
+      
       message("plot_cube: type = \"box\" is not supported for grouped 'x'; using geometry by group size (type = \"auto\").")
+      
       grp_type <- "auto"
     }
     
@@ -1244,27 +1248,36 @@ plot_cube <- function(x,                       # vector of colors to plot
   P <- cbind(R, G, B)  # n x 3 matrix of point coordinates (in RGB space)
   
   # For grouped input: Map each group to its row indices in P (in group order):
+  
   if (grouped) {
     
     grp_len   <- vapply(groups, length, integer(1))
+    
     grp_end   <- cumsum(grp_len)
+    
     grp_start <- grp_end - grp_len + 1L
+    
     group_idx <- Map(function(s, e) s:e, grp_start, grp_end)  # list of index vectors into P
     
   }
   
+  
   # Helper: RGB coordinate -> color string (clamped to [0, 255]; optional alpha in [0, 1]):
+  
   coord_col <- function(r, g, b, alpha = NA) {
     
     r <- min(max(r, 0), 255); g <- min(max(g, 0), 255); b <- min(max(b, 0), 255)
     
     if (is.na(alpha)) { grDevices::rgb(r, g, b, maxColorValue = 255) }
+    
     else              { grDevices::rgb(r, g, b, alpha * 255, maxColorValue = 255) }
     
   }
   
+  
   # Helper: Draw 1 (gradient or solid) line between 2 points p1 and p2:
   # (uses round line ends (lend = 1) so that thick gradient lines join smoothly)
+  
   draw_line <- function(p1, p2, lwd = lwd_line) {
     
     if (is.na(col_line[1])) {  # color gradient: 
@@ -1295,12 +1308,14 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Helper: Draw a (gradient or solid) plane/polygon through the points in matrix 'Pg'
   # (>= 3 rows; triangulated as a single triangle for 3 points, else a fan from point 1):
+  
   draw_plane <- function(Pg) {
     
     ng   <- nrow(Pg)
     tris <- if (ng == 3) list(c(1, 2, 3)) else lapply(2:(ng - 1), function(i) c(1, i, i + 1))
     
     # Barycentric position of weights (i/m, j/m) in a triangle A-B-C:
+    
     bary <- function(A, B, C, i, j, m) {
       
       wb <- i / m; wc <- j / m; wa <- 1 - wb - wc
@@ -1310,6 +1325,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     }
     
     # Fill 1 sub-triangle with the color at its centroid:
+    
     fill_tri <- function(v1, v2, v3) {
       
       cen <- (v1 + v2 + v3) / 3
@@ -1353,8 +1369,10 @@ plot_cube <- function(x,                       # vector of colors to plot
       
     } # for (tri).
     
+    
     # Draw the plane outline: Only the outer edges (1 -> 2 -> ... -> ng -> 1), not the
     # inner diagonals of the fan; as gradient (or solid col_line) lines of width lwd_outline:
+    
     if (!is.na(lwd_outline) && lwd_outline > 0) {
       
       for (k in seq_len(ng)) {
@@ -1369,6 +1387,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Helper: Enumerate the point-index pairs to connect for the row indices 'idx'
   # (per 'line_connect'), ordered back-to-front for cleaner overplotting:
+  
   connect_pairs <- function(idx) {
     
     ni <- length(idx)
@@ -1384,17 +1403,20 @@ plot_cube <- function(x,                       # vector of colors to plot
       n_pairs <- ni %/% 2  # (if ni is odd, the last index remains unpaired)
       prs <- if (n_pairs >= 1) lapply(1:n_pairs, function(k) c(idx[2 * k - 1], idx[2 * k])) else list()
       
-    } else {                              # "all" pairs (complete graph): ni * (ni - 1) / 2 lines
+    } else { # "all" pairs (complete graph): ni * (ni - 1) / 2 lines
       
       prs <- list()
       
       for (i in 1:(ni - 1)) {
+        
         for (j in (i + 1):ni) { prs[[length(prs) + 1]] <- c(idx[i], idx[j]) }
+        
       }
       
     }
     
     # Order lines back-to-front (by mid-point depth):
+    
     if (length(prs) > 1) {
       
       mid_depth <- vapply(prs, function(pr) {
@@ -1413,6 +1435,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   # Helper: Draw 1 shadow line between 2 already-projected points sp1 and sp2
   # (grey by default, or a projected-color gradient when col_shadow = NA):
+  
   draw_shadow_line <- function(sp1, sp2) {
     
     lwd_s <- max(1, lwd_line * .50)  # thinner than the main connecting lines
@@ -1429,12 +1452,14 @@ plot_cube <- function(x,                       # vector of colors to plot
         
         graphics::lines(tr(c(a0[1], a1[1]), c(a0[2], a1[2]), c(a0[3], a1[3])),
                         col = coord_col(mid[1], mid[2], mid[3]), lwd = lwd_s, lend = 1)
+        
       }
       
     } else {  # solid shadow color:
       
       graphics::lines(tr(c(sp1[1], sp2[1]), c(sp1[2], sp2[2]), c(sp1[3], sp2[3])),
                       col = col_shadow, lwd = lwd_s, lend = 1)
+      
     }
     
   } # draw_shadow_line().
@@ -1527,6 +1552,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     } # if (line_connect == "path").
     
     # Order lines back-to-front (by mid-point depth) for cleaner overplotting:
+    
     if (length(pairs) > 1) {
       
       mid_depth <- vapply(pairs, function(pr) {
@@ -1568,43 +1594,51 @@ plot_cube <- function(x,                       # vector of colors to plot
     } # if (n ...)
     
   } # if (type == "plane").
-
-
+  
+  
   # Whether the colors are shown as markers (points or boxes): also gates shadow points below:
   draw_boxes <- (!grouped && type == "box")                             # draw 3D boxes instead of points
   draw_pts   <- if (grouped) (grp_type %in% c("p", "b", "auto")) else (type %in% c("p", "b", "plane")) # grouped: points for p/b/auto (not l/plane); flat: p/b/plane
-
-
+  
+  
   ## (5c) Shadow points and lines (project points onto cube faces): ------
-
+  
   # Normalize 'shadows' (a vector of faces, "all"/"none", or axis-plane names):
   # Each face may be named by the 2 axes of the plane it lies in (any order/case):
   #   floor = "RG"/"GR" (B = 0), back = "RB"/"BR" (G = 0), side = "GB"/"BG" (R = 0).
   sh_raw <- tolower(shadows)
-
+  
   if (any(sh_raw == "all")) { sh_raw <- c(sh_raw, "floor", "back", "side") }
-
+  
   # Resolve each token to a canonical face (sorting a 2-letter plane name so order is ignored):
   face_of <- function(tok) {
+    
     if (tok %in% c("floor", "back", "side")) { return(tok) }
+    
     if (grepl("^[rgb]{2}$", tok) && substr(tok, 1, 1) != substr(tok, 2, 2)) {
+      
       key <- paste(sort(strsplit(tok, "")[[1]]), collapse = "")  # "gr"/"br"/"bg"
+      
       return(c(gr = "floor", br = "back", bg = "side")[[key]])
+      
     }
+    
     NA_character_  # unrecognized
   }
-
+  
   sh_tok <- setdiff(unique(sh_raw), c("all", "none"))  # tokens to resolve
   sh     <- vapply(sh_tok, face_of, character(1))
-
+  
   if (any(is.na(sh))) {  # note (but tolerate) unrecognized entries:
+    
     message('plot_cube: Ignoring invalid \'shadows\' value(s): ',
             paste0('"', sh_tok[is.na(sh)], '"', collapse = ", "),
             '. Valid: "floor"/"RG", "back"/"RB", "side"/"GB", "all", "none".')
+    
   }
-
+  
   sh <- unique(unname(sh[!is.na(sh)]))  # canonical faces: floor/back/side
-
+  
   if (length(sh) > 0) { # Draw shadow points and lines:
     
     # Projection of a point onto each face (by zeroing 1 coordinate):
@@ -1643,7 +1677,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       
       # Shadow lines (projections of the connecting lines), drawn under the markers:
       for (pr in link_pairs) { draw_shadow_line(f(P[pr[1], ]), f(P[pr[2], ])) }
-
+      
       # Shadow points + connectors: only when the colors are shown as points/boxes,
       # so type = "l"/"plane" (which draw no points) cast shadow lines only:
       if (draw_pts || draw_boxes) for (i in 1:n) {
@@ -1675,7 +1709,7 @@ plot_cube <- function(x,                       # vector of colors to plot
   
   
   ## (6) Add colors as boxes or points (sorted back-to-front): ------
-
+  
   # (draw_boxes and draw_pts are defined above, before the shadow section.)
   ord <- order(depth(R, G, B), decreasing = TRUE)  # far points first
   
@@ -1792,6 +1826,7 @@ plot_cube <- function(x,                       # vector of colors to plot
       # Face colors: Flat (default): true color on every face. shade = TRUE: the most
       # VIEWER-FACING face (the one actually seen) keeps the true color; faces turned away
       # are only gently darker (floor 0.85), so the visible color stays faithful:
+      
       if (shade) {
         
         max_vis <- max(vapply(polys, function(p) p$vis, numeric(1)))
@@ -1854,8 +1889,8 @@ plot_cube <- function(x,                       # vector of colors to plot
     }
     
   } # f (draw_pts).
-
-
+  
+  
   # (6a*) FRONT layer of the cube frame: Draw the 3 near-corner edges (and any front-face
   # grid lines) ON TOP of lines, planes, and boxes (so that interior content recedes behind the
   # near frame), and AFTER the points, which occlude these lines as small spheres (so that a
@@ -1865,100 +1900,111 @@ plot_cube <- function(x,                       # vector of colors to plot
   # For boxes, occlude the near edges where a box covers them (so a box centred on an edge, e.g.,
   # at a cube corner, hides the segment it covers, and the edge stops at the box's outline). Each
   # box is reduced to its 2D silhouette (convex hull of the 8 projected corners) + nearest depth:
+  
   box_clip <- NULL
-
+  
   if (draw_boxes) {
-
+    
     hs_b <- (255 / max(1, n_boxes)) / 2
     sgn  <- expand.grid(c(-1, 1), c(-1, 1), c(-1, 1))  # 8 corner sign-triples
-
+    
     box_clip <- lapply(seq_len(n), function(k) {
-
+      
       vx <- R[k] + hs_b * sgn[[1]];  vy <- G[k] + hs_b * sgn[[2]];  vz <- B[k] + hs_b * sgn[[3]]
       xy <- tr(vx, vy, vz)
       hh <- grDevices::chull(xy$x, xy$y)  # 2D outline (convex hull of projected corners)
-
+      
       list(px = xy$x[hh], py = xy$y[hh], dmax = max(depth(vx, vy, vz)),  # outline + nearest corner
            lo = c(R[k], G[k], B[k]) - hs_b, hi = c(R[k], G[k], B[k]) + hs_b)  # 3D extent (for exact occlusion)
-
+      
     })
-
+    
   }
-
+  
   # Corner markers (of show_corners) occlude the edges too, so that edges running into a corner stop
   # at its marker's outline (keeping the markers behind all color points and boxes, but in front of
   # the cube frame): Each marker (pch = 22) becomes a small 3D box at its corner (sized to match the
   # drawn marker), so that edges passing IN FRONT of a marker (e.g., in near edge-on views) are drawn:
+  
   cnr_clip <- NULL
-
+  
   if (show_corners) {
-
+    
     vis_cnr <- rep(TRUE, nrow(corners))
-
+    
     # A marker hidden by a box (drawn later, e.g., a box at that corner) cannot occlude any edge:
     for (b in box_clip) {
       vis_cnr <- vis_cnr & !hidden_by_box(corners$R, corners$G, corners$B, b$lo, b$hi)
     }
-
+    
     # Half side of a marker square (in inches): A pch 22 square spans about .886 * .375 * cex * cin:
     half_in <- .5 * .886 * .375 * (cex_points * .70) * par("cin")[2] * 1.10  # (+10% for its border)
     usr <- par("usr");  pin <- par("pin")
     hx  <- half_in * (usr[2] - usr[1]) / pin[1]  # in user units (x)
     hy  <- half_in * (usr[4] - usr[3]) / pin[2]  # in user units (y)
-
+    
     cnr_clip <- lapply(which(vis_cnr), function(k) {
+      
       ck <- as.numeric(corners[k, ])
+      
       hk <- half_in / view_scale(ck)  # half side of the marker box (in RGB units)
+      
       list(px = cnr$x[k] + c(-hx, hx, hx, -hx), py = cnr$y[k] + c(-hy, -hy, hy, hy),  # 2D outline
-           lo = ck - hk, hi = ck + hk, touch = TRUE)                                # 3D extent
+           lo = ck - hk, hi = ck + hk, touch = TRUE)                                  # 3D extent
+      
     })
-
+    
   }
-
+  
   if (draw_boxes) {  # box mode: the BACK layer of the frame, now occluded by the boxes
+    
     draw_face_grid("back", boxes = box_clip)
     draw_inner_grid(boxes = box_clip)
     draw_cube_edges("back", boxes = c(box_clip, cnr_clip))
+    
   }
-
+  
+  
   # Points occlude the front frame layer as small spheres (sized to match each drawn point), so that
   # front lines run in front of points they pass, but stop at points they run into (e.g., at corners):
+  
   pt_clip <- NULL
-
+  
   if (draw_pts) {
-
+    
     usr <- par("usr");  pin <- par("pin")
     fx  <- pin[1] / (usr[2] - usr[1]);  fy <- pin[2] / (usr[4] - usr[3])  # inches per user unit (x, y)
     r_in <- .5 * .375 * cex_points * par("cin")[2] * 1.05                # point radius (in inches, + border)
-
+    
     pt_clip <- lapply(seq_len(n), function(k) {
-
+      
       ctr <- c(R[k], G[k], B[k])
       p0  <- tr(ctr[1], ctr[2], ctr[3])
       rad <- r_in / view_scale(ctr)                           # sphere radius (in RGB units)
       ang <- seq(0, 2 * pi, length.out = 25)[-25]
       list(px = p0$x + (r_in / fx) * cos(ang), py = p0$y + (r_in / fy) * sin(ang),  # 2D disk outline
            ctr = ctr, rad = rad)
-
+      
     })
-
+    
   }
-
+  
   # Back-layer edges and face-grid lines were drawn before the points, but may pass in front of a
   # point (e.g., the near edge of a face seen nearly edge-on): Re-draw only those parts that lie
   # over a point and in front of it (so that lines running into a point still stop at its outline):
+  
   if (draw_pts && !draw_boxes) {
+    
     draw_face_grid("back", boxes = pt_clip, only_over = TRUE)
     draw_cube_edges("back", boxes = pt_clip, only_over = TRUE)
+    
   }
-
+  
   draw_cube_edges("front", boxes = c(box_clip, cnr_clip, pt_clip))
   draw_face_grid("front", boxes = c(box_clip, pt_clip))
-
-
-
-
-
+  
+  
+  
   # (6c) Point labels (slightly above each point / box):  ----
   
   if (!is.null(pt_lbls)) {
@@ -2042,12 +2088,19 @@ plot_cube <- function(x,                       # vector of colors to plot
 #   (or solid col_line) lines of a separate, thin width (lwd_outline; 0: no outline).
 
 
-## ToDo next: ------
+# ToDo next: ------
 
-# (none)
+# - ToDo 1: Fix bug: 
+#           A - Why does example in line 413 (default view of 2 pals) show 2 planes rather than type "p"?
+#           B - Note in seecol() that plot_cube() now supports comparisons between multiple palettes (as paths with type "b")
+
+# - ToDo 2: Align plot_cube() with seecol() options and descriptions:
+#           A - All 3 functions should provide the same options for setting a background color (col_bg), 
+#               border colors (col_brd), and border line width (lwd_brd): Currently, 
+#               seecol() and plot_swatch() support the same arguments, but plot_cube() does not.
 
 
-## ToDo in future: ------
+# ToDo in future: ------
 
 # - Allow other color models (e.g., HSV) as alternative axes.
 # - Gradient-fill planes using a finer (adaptive) tessellation near edges.

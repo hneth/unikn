@@ -1368,15 +1368,32 @@ seecol <- function(pal = "unikn_all",  # which palette?
 
 ## ToDo: ------
 
+
 # ToDo next: ---- 
 
-# - ToDo 1: Replace the first argument 'pal' by 'x' in usecol() and seecol() functions
+# - ToDo 1: Align plot_cube() and plot_swatch() options with seecol() options and descriptions:
+#           A - all 3 functions should provide the same options for setting a background color (col_bg), 
+#               border colors (col_brd), and border line width (lwd_brd): Currently, 
+#               seecol() and plot_swatch() support the same arguments, but plot_cube() does not.
+#           B - plot_swatch() should also provide grid options
+#           C - plot_cube() now supports comparisons between multiple palettes (as distinct paths with type "b")
+
+# +++ here now +++ 
+
+# - ToDo 2: Differentiate the seecol() view from the cube and swatch plotting functions 
+#           in all descriptions and documentations:
+#           - seecol() prints a default color array/field (with most useful info), while 
+#           - swatch option provides more traditional swatch options (in multiple layouts)
+#           - cube option provides an additional 3D orientation on relationships between colors
+
+
+
+# ToDo in future: ------
+
+# - ToDo X: Replace the first argument 'pal' by 'x' in usecol() and seecol() functions
 #           (and deprecate the 'pal' argument).
 
-# - ToDo 2: Consider alternative color swatch functions. 
-
-
-# Other issues: ---- 
+# Other issues: 
 
 # - seecol(): Compare 
 # seecol(unicol::eth_3)      # showing only 6-digit HEX values for transparent colors, with 

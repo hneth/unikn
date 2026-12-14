@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 13
+## spds | uni.kn | 2026 12 14
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -1215,7 +1215,17 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 
 ## ToDo: ------
 
-# - Consider a 'scale_x' option (as in seecol) to normalize line widths.
+
+# ToDo next: ---- 
+
+# - ToDo 1: plot_swatch() should also provide grid options (fitting to each geometry)
+
+# +++ here now +++ 
+
+
+# ToDo in future: ------
+
+# - ToDo X: Consider a 'scale_x' option (as in seecol) to normalize line widths.
 
 
 ## eof. ------------------------------------------
