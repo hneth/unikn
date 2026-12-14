@@ -467,15 +467,15 @@ plot_cube(list("tomato",                         # unlinked point
                c("cyan", "magenta", "yellow")),  # CMY gamut (plane)
           type = "auto")
 
-# Groups may themselves be palettes (data frames are flattened per group):
-plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")  # 2 palette paths (4+ colors: points & lines)
-plot_cube(list(pal_seeblau, pal_pinky), type = "l")         # 2 palette lines (no points)
-plot_cube(list(pal_unikn, pal_signal), type = "plane")      # 2 palette planes
+# Groups may be palettes (and data frames are flattened per group):
+plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto")            # 2 paths (points & lines)
+plot_cube(list(pal_seeblau, pal_pinky, pal_seegruen), type = "line")  # 3 lines (no points)
+plot_cube(list(pal_unikn, pal_signal), type = "plane")                # 2 planes
 
 # Shadow points (projections onto cube faces):
 plot_cube(c("tomato", "deepskyblue"), shadows = "floor")  # on the floor (B = 0)
 plot_cube(pal_seeblau, shadows = "all")                   # on all 3 faces
-plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by their axes (floor + side)
+plot_cube(pal_seeblau, shadows = c("RG", "GB"))           # faces named by axes (floor + side)
 plot_cube(c("grey20", "grey50", "grey80"),                # shadows in projected colors
           shadows = "all", col_shadow = NA)
 
