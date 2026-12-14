@@ -1,5 +1,5 @@
 ## color_fun_1.R | unikn
-## spds | uni.kn | 2026 12 12
+## spds | uni.kn | 2026 12 14
 ## --------------------------
 
 ## Define color-related functions 
@@ -531,7 +531,7 @@ usecol <- function(pal = pal_unikn,
 #' Default: \code{lwd_brd = NULL}. 
 #' 
 #' @param grid Show a reference grid in the color plot?
-#' In the standard (swatch) view, this shows a background grid;
+#' In the default view (a labeled swatch), this shows a background grid;
 #' in the cube view (see \code{cube}), it is passed to \code{\link{plot_cube}}
 #' as its \code{grid} switch (so \code{grid = TRUE} shows both the face and
 #' inner grids at their mid-points).
@@ -642,16 +642,17 @@ usecol <- function(pal = pal_unikn,
 #' seecol(pal_pinky, grid = FALSE,                   # pass arguments to plot_cube()
 #'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 #'
-#' # Viewing palette(s) as a swatch (using plot_swatch()):
+#' # Viewing palette(s) as a color swatch (using plot_swatch()):
 #' seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (a grid of squares)
 #' seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 #' seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
-#'
+#' seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
+#' 
 #' ## Viewing palettes from other color packages:
-#' # library(RColorBrewer)
-#' # seecol(brewer.pal(name = "RdBu", n = 9))               # view color palette
-#' # seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)  # view in 3D color cube
-#' # seecol(brewer.pal(name = "RdBu", n = 9), n = 15)       # extend to 15 colors
+#' library(RColorBrewer)
+#' seecol(brewer.pal(name = "RdBu", n = 9))                 # view color palette
+#' seecol(brewer.pal(name = "RdBu", n = 9), cube = TRUE)    # view in 3D color cube
+#' seecol(brewer.pal(name = "RdBu", n = 9), swatch = TRUE)  # view color swatch
 #'
 #'
 #' @family color functions
