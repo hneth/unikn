@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 13
+## unikn | 2026 12 14
 ## ------------------
 
 
@@ -26,7 +26,7 @@ test_that("plot_swatch() returns NA for NA input", {
 
 test_that("plot_swatch() runs for all layouts", {
 
-  expect_no_error(plot_swatch(pal_unikn, layout = "grid"))
+  expect_no_error(plot_swatch(pal_unikn, layout = "tile"))
   expect_no_error(plot_swatch(pal_unikn, layout = "line"))
   expect_no_error(plot_swatch(pal_unikn, layout = "pie"))
   expect_no_error(plot_swatch(pal_unikn, layout = "donut"))
@@ -49,7 +49,7 @@ test_that("plot_swatch() runs for all shapes (incl. none and pch)", {
 
 test_that("plot_swatch() runs for shape x layout combinations", {
 
-  for (lay in c("grid", "line", "pie", "donut")) {
+  for (lay in c("tile", "line", "pie", "donut")) {
     for (shp in list("square", "circle", "none", 21)) {
       expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = shp))
     }
@@ -78,7 +78,7 @@ test_that("plot_swatch() handles label options", {
 test_that("plot_swatch() places labels across layouts and sizes", {
 
   # Labels in each layout (single- and multi-line):
-  for (lay in c("grid", "line", "pie", "donut")) {
+  for (lay in c("tile", "line", "pie", "donut")) {
     expect_no_error(plot_swatch(pal_unikn, layout = lay, labels = "name"))
     expect_no_error(plot_swatch(pal_unikn, layout = lay, labels = c("nr", "name", "hex")))
   }
@@ -244,7 +244,7 @@ test_that("plot_swatch() handles multiple palettes (comparison)", {
   pals <- list(pal_seeblau, pal_peach, pal_seegruen)
 
   expect_no_error(plot_swatch(pals))                     # auto (line)
-  expect_no_error(plot_swatch(pals, layout = "grid"))    # small multiples
+  expect_no_error(plot_swatch(pals, layout = "tile"))    # small multiples
   expect_no_error(plot_swatch(pals, layout = "line"))
   expect_no_error(plot_swatch(pals, layout = "pie"))     # concentric rings
   expect_no_error(plot_swatch(pals, layout = "donut"))   # concentric rings
@@ -279,9 +279,9 @@ test_that("plot_swatch() accepts title/sub/note and style args", {
 })
 
 
-test_that("plot_swatch(asp = 1) draws regular (square-cell) grids", {
+test_that("plot_swatch(asp = 1) draws regular (square-cell) tiles", {
 
-  # Perfect-square counts tile as exact n x n grids (square cells):
+  # Perfect-square counts tile as exact n x n lattices (square cells):
   for (k in c(16, 25, 36, 49)) {
 
     cols <- grDevices::colors()[seq_len(k)]
@@ -307,7 +307,7 @@ test_that("plot_swatch() shows a title only when 'main' is provided", {
 test_that("plot_swatch() accepts layout aliases and border defaults", {
 
   expect_no_error(plot_swatch(pal_unikn, layout = "ring"))    # alias of "donut"
-  expect_no_error(plot_swatch(pal_unikn, col_brd = "black"))  # border color, default line width
+  expect_message(plot_swatch(pal_unikn, col_brd = "black"), "lwd_brd = 1")  # border color, default line width
 
 })
 
@@ -354,6 +354,48 @@ test_that("seecol(swatch = ...) dispatches to plot_swatch()", {
 
   out <- seecol(pal_unikn, swatch = TRUE)
   expect_true(is.list(out))
+
+})
+
+
+# Reference grids ----------
+
+test_that("plot_swatch(grid = TRUE) runs for all layouts and grid positions", {
+
+  pals <- list(pal_seeblau, pal_peach, pal_petrol)
+
+  for (gp in c("center", "boundary")) {
+
+    expect_no_error(plot_swatch(pal_unikn_pref, grid = TRUE, grid_position = gp))                 # tile
+    expect_no_error(plot_swatch(pal_unikn_pref, asp = 1, grid = TRUE, grid_position = gp))        # tile (square)
+    expect_no_error(plot_swatch(pals, layout = "tile", grid = TRUE, grid_position = gp))          # tile (bands)
+    expect_no_error(plot_swatch(pals, grid = TRUE, grid_position = gp))                           # line (ticks)
+    expect_no_error(plot_swatch(usecol(pal_seeblau, n = 25), layout = "line", grid = TRUE, grid_position = gp))  # every 5th
+    expect_no_error(plot_swatch(pal_unikn, layout = "donut", grid = TRUE, grid_position = gp))    # rings
+    expect_no_error(plot_swatch(pal_unikn, layout = "pie", grid = TRUE, grid_position = gp))      # packed rings
+    expect_no_error(plot_swatch(pals, layout = "donut", shape = "circle", grid = TRUE, grid_position = gp))
+    expect_no_error(plot_swatch(pal_unikn, layout = "pie", shape = "none", grid = TRUE, grid_position = gp))  # (no grid)
+
+  }
+
+  expect_no_error(plot_swatch(pal_unikn, grid = TRUE, grid_position = "b", col_grid = "red"))  # abbreviation + color
+
+})
+
+
+test_that("seecol(swatch = TRUE) passes grid on only if set explicitly", {
+
+  expect_no_error(seecol(pal_unikn, swatch = TRUE))               # (no grid)
+  expect_no_error(seecol(pal_unikn, swatch = TRUE, grid = TRUE))  # grid
+  expect_no_error(seecol(pal_unikn, swatch = list(layout = "donut"), grid = TRUE))
+
+})
+
+
+test_that("plot_swatch() accepts 'tiles' for the tile layout, but no longer 'grid'", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "tiles"))
+  expect_error(plot_swatch(pal_unikn, layout = "grid"))  # ('grid' denotes the reference grid)
 
 })
 

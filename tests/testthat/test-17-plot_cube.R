@@ -1,5 +1,5 @@
 ## test-17-plot_cube.R
-## unikn | 2026 12 10
+## unikn | 2026 12 14
 ## ------------------
 
 
@@ -114,7 +114,7 @@ test_that("plot_cube() draws planes with solid fills and outlines", {
 test_that("plot_cube(type = 'box') handles shading and border colors", {
 
   expect_no_error(plot_cube(pal_unikn, type = "box", shade = TRUE))
-  expect_no_error(plot_cube(pal_unikn, type = "box", col_brd = "black", n_boxes = 10))
+  expect_message(plot_cube(pal_unikn, type = "box", col_brd = "black", n_boxes = 10), "lwd_brd = 1")
   expect_no_error(plot_cube(c("black", "white"), type = "box", shade = TRUE, theta = 0, phi = 0))
 
 })
@@ -224,6 +224,41 @@ test_that("plot_cube() handles grid, axis, and cube options", {
   expect_no_error(plot_cube(pal_seeblau, axis_ticks = FALSE))
   expect_no_error(plot_cube(pal_seeblau, axis_ticks = c(0, 128, 255), cex_axis = 1))
   expect_no_error(plot_cube(pal_seeblau, show_corners = FALSE, col_cube = "black", main = NA))
+
+})
+
+
+test_that("plot_cube(type = 'auto') draws groups of 4+ colors as paths (not planes)", {
+
+  expect_no_error(plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto"))                    # 2 palette paths
+  expect_no_error(plot_cube(list(pal_seegruen, pal_bordeaux), type = "auto", shadows = "floor")) # with path shadows
+  expect_no_error(plot_cube(list("tomato", c("black", "white"), c("cyan", "magenta", "yellow"),
+                                 pal_seeblau), type = "auto"))                                    # point, line, plane, path
+
+})
+
+
+test_that("plot_cube() supports col_bg, col_brd, and lwd_brd (as seecol() and plot_swatch())", {
+
+  expect_no_error(plot_cube(pal_seeblau, col_bg = "grey90"))                       # background
+  expect_no_error(plot_cube(pal_seeblau, col_brd = "white", lwd_brd = 3))          # point borders
+  expect_message(plot_cube(pal_seeblau, pch = 16, lwd_brd = 1), "automatic")        # non-fillable symbols
+  expect_message(plot_cube(pal_unikn, type = "box", lwd_brd = 2), "automatic")      # box edges (auto colors)
+  expect_no_error(plot_cube(pal_unikn, type = "box", col_brd = "black", lwd_brd = .5))
+
+  # The background is restored after plotting:
+  bg0 <- par("bg")
+  plot_cube(pal_seeblau, col_bg = "black")
+  expect_equal(par("bg"), bg0)
+
+})
+
+
+test_that("seecol(cube = TRUE) passes col_bg, col_brd, and lwd_brd on to plot_cube()", {
+
+  expect_no_error(seecol(pal_seeblau, cube = TRUE, col_bg = "grey90"))
+  expect_message(seecol(pal_seeblau, cube = TRUE, col_brd = "white"), "lwd_brd")  # (seecol's interplay rule)
+  expect_no_error(seecol(pal_seeblau, cube = list(col_brd = "black", lwd_brd = 2), col_brd = "white", lwd_brd = 1))
 
 })
 

@@ -1,5 +1,5 @@
 ## test-07-seecol.R
-## unikn | 2026 12 07
+## unikn | 2026 12 14
 ## ------------------
 
 
@@ -140,12 +140,16 @@ test_that("seecol(cube = TRUE) dispatches to plot_cube() and returns the colors"
 })
 
 
-test_that("seecol(cube = TRUE) falls back to the comparison view for a list", {
-  
-  expect_message(
-    seecol(list(pal_seeblau, pal_pinky), cube = TRUE), 
-    "cube")
-  
+test_that("seecol(cube = TRUE) shows several palettes as paths (and returns them)", {
+
+  expect_no_message(x <- seecol(list(pal_seeblau, pal_pinky), cube = TRUE))  # (no fallback)
+  expect_type(x, "list")
+  expect_length(x, 2)
+  expect_length(x[[1]], length(pal_seeblau))
+
+  expect_no_error(seecol(list(pal_seeblau, pal_pinky), cube = list(type = "l", shadows = "floor")))
+  expect_no_error(seecol("grad", cube = TRUE))  # a keyword (several palettes)
+
 })
 
 
