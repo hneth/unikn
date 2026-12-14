@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='144.00pt' height='216.00pt' viewBox='0 0 144.00 216.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwxNDQuMDB8MC4wMHwyMTYuMDA='>
+    <rect x='0.00' y='0.00' width='144.00' height='216.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwxNDQuMDB8MC4wMHwyMTYuMDA=)'>
+<rect x='5.33' y='8.00' width='133.33' height='200.00' style='stroke-width: 0.75; stroke: #545454;' />
+<rect x='5.33' y='33.39' width='43.99' height='29.23' style='stroke-width: 0.75; stroke: none; fill: #CCEEF9;' />
+<rect x='5.33' y='62.61' width='38.67' height='29.23' style='stroke-width: 0.75; stroke: none; fill: #A6E1F4;' />
+<rect x='5.33' y='91.84' width='50.64' height='29.23' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='5.33' y='121.07' width='69.33' height='29.23' style='stroke-width: 0.75; stroke: none; fill: #00A9E0;' />
+<text x='27.33' y='56.59' text-anchor='middle' style='font-size: 24.00px; font-weight: bold; font-family: "Arial";' textLength='36.00px' lengthAdjust='spacingAndGlyphs'>pa-</text>
+<text x='24.67' y='85.82' text-anchor='middle' style='font-size: 24.00px; font-weight: bold; font-family: "Arial";' textLength='30.69px' lengthAdjust='spacingAndGlyphs'>ra-</text>
+<text x='30.66' y='115.05' text-anchor='middle' style='font-size: 24.00px; font-weight: bold; font-family: "Arial";' textLength='42.67px' lengthAdjust='spacingAndGlyphs'>die-</text>
+<text x='40.00' y='144.28' text-anchor='middle' style='font-size: 24.00px; font-weight: bold; font-family: "Arial";' textLength='61.36px' lengthAdjust='spacingAndGlyphs'>sisch</text>
+</g>
+</g>
+</svg>
