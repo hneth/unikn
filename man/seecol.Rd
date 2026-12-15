@@ -114,37 +114,41 @@ Default: \code{mar_note = NA} (i.e., no margin note).}
 (as a character vector).
 Default: \code{pal_names = NA} (for default names).}
 
-\item{cube}{Render color palette(s) in a
+\item{cube}{Render colors or palette(s) in a
 3D RGB color cube (via \code{\link{plot_cube}})?
-The cube view shows \emph{where} colors lie relative to each other in RGB space.
+The \strong{cube view} shows \emph{where} colors lie relative to each other in RGB space.
 A single palette is shown as points, several palettes are shown as
 paths (each palette as points connected by lines, i.e., \code{type = "b"}).
 Either a logical value/Boolean, or a list of arguments passed to \code{\link{plot_cube}}:
 \itemize{
   \item \code{cube = FALSE}: Show the standard view (default);
+  
   \item \code{cube = TRUE}: Show the color cube, using \code{main} as its title,
   the background and border settings (\code{col_bg}, \code{col_brd}, \code{lwd_brd}),
   and deriving point labels from the current \code{hex} and \code{rgb} settings
   (color names are always shown; \code{hex} and/or \code{rgb} values are
   added when set to \code{TRUE});
-  \item \code{cube = list(...)}: show the color cube, passing the named list
+  
+  \item \code{cube = list(...)}: Show the color cube, passing the named list
   entries on to \code{\link{plot_cube}} (overriding the derived defaults,
   e.g., \code{cube = list(type = "b", shadows = "all")}).
   }
-The cube also inherits the current \code{grid} setting (passed to
+The cube view inherits the current \code{grid} setting (passed to
 \code{\link{plot_cube}}), unless the \code{cube} list specifies a grid
 (via \code{grid}, \code{grid_faces}, or \code{grid_inner}).
 Default: \code{cube = FALSE}.}
 
-\item{swatch}{Render color palette(s) as a swatch
+\item{swatch}{Render colors or palette(s) as a color swatch
 (via \code{\link{plot_swatch}})?
-The swatch view shows \emph{how} colors look together.
+The \strong{swatch view} shows \emph{how} colors look together.
 Either a logical/Boolean value, or a list of arguments passed to \code{\link{plot_swatch}}:
 \itemize{
   \item \code{swatch = FALSE}: Show the standard view (default);
+  
   \item \code{swatch = TRUE}: Show a swatch (a tile/line/pie/donut layout of colors),
   using \code{main}, \code{sub}, \code{mar_note}, and border/background settings;
-  \item \code{swatch = list(...)}: show a swatch, passing the named list
+  
+  \item \code{swatch = list(...)}: Show a swatch, passing the named list
   entries on to \code{\link{plot_swatch}} (e.g.,
   \code{swatch = list(layout = "pie", shape = "none")}).
   }
@@ -169,8 +173,10 @@ the colors of a palette or comparing multiple color palettes.
   \item the \strong{standard view} (default) shows \emph{what} each color is
   (its name, HEX and RGB values, and position), for a single palette
   or a comparison of several palettes (see below);
+  
   \item the \strong{swatch view} (\code{swatch = TRUE}, via \code{\link{plot_swatch}})
   shows \emph{how} colors look together, as a traditional swatch in various layouts and shapes;
+  
   \item the \strong{cube view} (\code{cube = TRUE}, via \code{\link{plot_cube}})
   shows \emph{where} colors lie relative to each other in 3D RGB space
   (e.g., their distances, gradients, and gamuts).
@@ -240,16 +246,15 @@ seecol(list(pal_mpg, pal_bdg, pal_unikn), scale_x = TRUE,
        main = "Comparing and labeling custom color palettes")
 
 # Viewing palettes in a 3D RGB color cube (using plot_cube()):
-seecol(pal_unikn, cube = TRUE)                     # default cube view (with names)
-seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)    # add HEX labels to points
-seecol(list(pal_seeblau, pal_pinky), cube = TRUE)  # several palettes as paths
-seecol(pal_pinky, grid = FALSE,                    # pass arguments to plot_cube()
+seecol(pal_unikn, cube = TRUE)                        # default cube view (with names)
+seecol(list(pal_seeblau, pal_bordeaux), cube = TRUE)  # view 2 palettes as paths
+seecol(pal_pinky, grid = FALSE,                       # passing arguments to plot_cube()
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
 # Viewing palette(s) as a color swatch (using plot_swatch()):
 seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
 seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
-seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
+seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))  # as a pie
 seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
 
 ## Viewing palettes from other color packages:
