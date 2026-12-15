@@ -110,10 +110,10 @@ reference:
 ## figure settings: ------
 
 figures:
-  dev: grDevices::png  # (reference pages; vignettes use svglite, see their setup chunks)
+  dev: grDevices::png
   dpi: 96
   dev.args: []
-  bg: transparent  # (svglite in vignettes requires a color, not NA)
+  bg: transparent
   fig.ext: png
   fig.width: 7
   fig.height: ~

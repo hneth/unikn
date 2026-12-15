@@ -25,8 +25,8 @@ knitr::opts_chunk$set(echo = TRUE,
                       message = FALSE,
                       warning = FALSE,
                       # Default figure options:
-                      dev = "svglite",  # vector graphics (smaller and sharper than PNG; requires svglite)
-                      fig.ext = "svg",  # (needed for pkgdown, which sets fig.ext = "png")
+                      dev = "png",      # (svglite SVGs rely on viewers' fonts)
+                      fig.retina = 1,   # smaller PNG files (use 2 for sharper images on high-res screens)
                       fig.align = "center",
                       # fig.width = 6, 
                       # fig.asp = .8 # .618, # golden ratio

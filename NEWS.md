@@ -90,7 +90,7 @@ Changes since last release:
 
 <!-- next: --> 
 
-- Render the figures of the README and vignettes as SVG vector graphics (via **svglite**), rather than PNG images, for a smaller package and sharper plots. 
+- Reduce package size: Render the figures of the README and vignettes as smaller PNG images (with `fig.retina = 1`), move README figures to `man/figures/` (so that **pkgdown** includes them), and remove unused images from `inst/pix/`. 
 
 - Add a test suite (based on **testthat**) with code coverage beyond 90%. 
 

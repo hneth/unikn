@@ -11,9 +11,10 @@ knitr::opts_chunk$set(collapse = TRUE,
                       message = FALSE,
                       warning = FALSE, 
                       # Default figure options:
-                      dev = "svglite",  # vector graphics (smaller and sharper than PNG; requires svglite)
+                      dev = "png",      # (svglite SVGs rely on viewers' fonts)
+                      fig.retina = 1,   # smaller PNG files
                       fig.align = "center", 
-                      fig.path = "inst/pix/README-",
+                      fig.path = "man/figures/README-",  # (pkgdown only copies images from man/figures and vignettes)
                       out.width = "600")
 
 library(unikn)  # load package
