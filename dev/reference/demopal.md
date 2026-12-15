@@ -28,9 +28,9 @@ demopal(pal = pal_unikn, type = NA, pal_name = NULL, seed = NULL, ...)
   `type` may also be a *vector* of several types (or `type = "all"`, for
   every type), in which case the corresponding demo plots are arranged
   in a grid (via [`par`](https://rdrr.io/r/graphics/par.html)`(mfrow)`),
-  to compare a palette across plot types. An invalid or missing `type`
-  (`NA`) selects a random type (reproducible when `seed` is set).
-  Default: `type = NA`.
+  to compare a palette across plot types (with 1 shared subtitle below
+  the grid). An invalid or missing `type` (`NA`) selects a random type
+  (reproducible when `seed` is set). Default: `type = NA`.
 
 - pal_name:
 

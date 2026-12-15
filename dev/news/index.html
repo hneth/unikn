@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9015</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,7 +66,7 @@
 <li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space;</li>
 <li>Improve occlusion, so that boxes, points, and the cube frame overlap correctly.</li>
 </ul></li>
-</ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function: Add a <code>"shapes"</code> plot type, plot several types at once (<code>type = "all"</code>), and accept a palette by name (with a reproducible <code>seed</code>).</li>
+</ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function: Add a <code>"shapes"</code> plot type, plot several types at once (<code>type = "all"</code>, with 1 shared subtitle), and accept a palette by name (with a reproducible <code>seed</code>).</li>
 </ul><!-- next: --><ul><li>Revise <code>plot_shapes()</code> function: Arrange colors as auto-sized shapes that fill the plotting area, with options for the shape symbol (<code>pch</code>), number of shapes per color (<code>n</code>), <code>order</code>, and <code>labels</code> (<code>label_pos</code>).</li>
 </ul><!-- next: --><ul><li>Re-order the <code>pal_unikn_pair</code> palette: Its definition now starts with the seeblau and pinky pairs. The colors returned by <code><a href="../reference/usecol.html">usecol()</a></code> and shown by <code><a href="../reference/seecol.html">seecol()</a></code> are unchanged, but positional access (e.g., <code>pal_unikn_pair[[1]]</code>) now yields different colors.</li>
 </ul><!-- Details:  --></div>
@@ -97,7 +97,21 @@
 <li>
 <code>is_col_match()</code> detects two matching colors by their RGBA values.</li>
 </ul></li>
-</ul><!-- next: --><ul><li><p>Render the figures of the README and vignettes as SVG vector graphics (via <strong>svglite</strong>), rather than PNG images, for a smaller package and sharper plots.</p></li>
+</ul><!-- next: --><ul><li>
+<p>Reduce redundancies in README:</p>
+<ul><li>Shorten the README to essential contents and refer to the vignettes for details.</li>
+<li>Render the figures of the README and vignettes as smaller PNG images, move README figures to <code>man/figures/</code> (so that <strong>pkgdown</strong> includes them), and remove unused images from <code>inst/pix/</code>.</li>
+</ul></li>
+</ul><!-- next: --><ul><li>
+<p>Reduce redundancies in vignettes:</p>
+<ul><li>
+<em>Colors and color functions</em> provides a guided tour (with a shorter overview and fewer figures);</li>
+<li>
+<em>Color recipes</em> only contains task-specific recipes (and links to the guided tour);</li>
+<li>
+<em>Text boxes and decorations</em> explains the <code>x_layout</code> options once (and drops unused code chunks);</li>
+<li>remove the <em>Resources</em> tables (that duplicated the README).</li>
+</ul></li>
 <li><p>Add a test suite (based on <strong>testthat</strong>) with code coverage beyond 90%.</p></li>
 <li><p>Update documentation and examples.</p></li>
 </ul><!-- Development version:  --><p>The current development version of <strong>unikn</strong> is available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>

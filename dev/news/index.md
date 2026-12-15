@@ -69,8 +69,8 @@ Changes since last release:
 - Extend
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md)
   function: Add a `"shapes"` plot type, plot several types at once
-  (`type = "all"`), and accept a palette by name (with a reproducible
-  `seed`).
+  (`type = "all"`, with 1 shared subtitle), and accept a palette by name
+  (with a reproducible `seed`).
 
 &nbsp;
 
@@ -152,9 +152,25 @@ Changes since last release:
 
 &nbsp;
 
-- Render the figures of the README and vignettes as SVG vector graphics
-  (via **svglite**), rather than PNG images, for a smaller package and
-  sharper plots.
+- Reduce redundancies in README:
+
+  - Shorten the README to essential contents and refer to the vignettes
+    for details.
+  - Render the figures of the README and vignettes as smaller PNG
+    images, move README figures to `man/figures/` (so that **pkgdown**
+    includes them), and remove unused images from `inst/pix/`.
+
+&nbsp;
+
+- Reduce redundancies in vignettes:
+
+  - *Colors and color functions* provides a guided tour (with a shorter
+    overview and fewer figures);
+  - *Color recipes* only contains task-specific recipes (and links to
+    the guided tour);
+  - *Text boxes and decorations* explains the `x_layout` options once
+    (and drops unused code chunks);
+  - remove the *Resources* tables (that duplicated the README).
 
 - Add a test suite (based on **testthat**) with code coverage beyond
   90%.
