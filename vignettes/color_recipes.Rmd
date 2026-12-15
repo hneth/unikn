@@ -1,7 +1,7 @@
 ---
 title: "Color recipes"
 author: "SPDS, uni.kn"
-date: "2022 11 30"
+date: "`r Sys.Date()`"
 output: 
   rmarkdown::html_vignette: 
     fig_caption: yes
@@ -64,6 +64,20 @@ Please install and/or load the **unikn** package to get started:
 # install.packages('unikn')  # install unikn from CRAN client
 library('unikn')             # loads the package
 ```
+
+The following overview lists the tasks addressed by the recipes below (with links to the corresponding sections) and the main **unikn** functions used: 
+
+| Nr. | Task                   | Recipe   | Function |
+| --: |:---------------------- |:-------- |:------- |
+|  1  | Use **unikn** colors in **base** R graphics | [Using colors in base R](#using-colors-in-base-r) | `usecol()` |
+|  2  | Use **unikn** colors in **ggplot2** graphics | [Using colors in ggplot2](#using-colors-in-ggplot2) | `usecol()` |
+|  3  | Inspect a color palette, or compare several palettes | [Viewing and comparing color palettes](#viewing-and-comparing-color-palettes) | `seecol()` |
+|  4  | Find colors that are similar to a given color | [Finding similar colors](#finding-similar-colors) | `simcol()` |
+|  5  | Find colors by their names (matching a pattern) | [Finding colors by name](#finding-colors-by-name) | `grepal()` |
+|  6  | Sort colors by some criterion (e.g., luminance or hue) | [Sorting color palettes](#sorting-color-palettes) | `sortpal()` |
+|  7  | Get different shades of a color | [Getting shades of a color](#getting-shades-of-a-color) | `shades_of()` |
+|  8  | Create (more complex) color gradients | [Creating color gradients](#creating-color-gradients) | `usecol()` |
+|  9  | Create a new color palette (with color names) | [Creating new color palettes](#creating-new-color-palettes) | `newpal()` |
 
 
 ## Using colors in **base** R 
@@ -255,44 +269,6 @@ simcol(col_target = Seeblau, tol = c(20, 20, 80))
 ```
 
 
-## Creating new color palettes 
-
-**Task:** Create a new color palette (with color names).
-
-The general steps for creating an new color palette (with dedicated color names) are: 
-
-1. Choose some colors (and their R color names, or as RGB/HEX/HCL values, e.g., from sites like <https://www.schemecolor.com>). 
-
-2. Define the colors as an\ R vector (of type character). 
-
-3. Define optional color names as a second R vector (of type character). 
-
-4. Use the `newpal()` command to define the new color palette (as an\ R data frame or vector). 
-
-Once a new palette has been defined, it can be inspected (with `seecol()`) or further modified and used in visualizations (with `usecol()`): 
-
-```{r newpal-example, fig.width = 5, fig.asp = .9, fig.align = 'center'}
-# 1. Choose colors:
-# Google logo colors (from <https://www.schemecolor.com/google-logo-colors.php>)
-
-# 2. Define colors (as vector):
-color_google <- c("#4285f4", "#34a853", "#fbbc05", "#ea4335")
-
-# 3. Define color names (as vector):
-names_google <- c("blueberry", "sea green", "selective yellow", "cinnabar")
-
-# 4. Define color palette:
-pal_google <- newpal(color_google, names_google)
-
-# Inspect color palette:
-seecol(pal_google, 
-       col_brd = "white", lwd_brd = 8,
-       main = "Colors of the Google logo")
-```
-
-The vignette on [Institutional colors](inst_colors.html) provides additional examples for defining color palettes. 
-
-
 ## Finding colors by name 
 
 **Task:** Find colors by matching their names to a pattern (as a regular expression). 
@@ -345,6 +321,73 @@ seecol(list(blues, oranges, purpviol,
 ```
 
 
+
+## Sorting color palettes
+
+**Task:** Sort colors or color palettes by some criterion. 
+
+The `sortpal()` function allows sorting color collections by various criteria (e.g., by luminance, hue, name, etc.).  
+Its `x`\ argument accepts a vector of colors (as R color names or HEX codes) or a color palette, 
+and its `by`\ argument specifies the sorting criterion: 
+
+- `"lum"` sorts by perceived luminance (i.e., brightness, default); 
+- `"hue"`, `"sat"`, and `"val"` sort by the coordinates of the HSV color model (hue, saturation, and value);
+- `"rgb"` sorts by the colors' RGB coordinates (and its permutations `"rbg"`, `"grb"`, `"gbr"`, `"brg"`, and `"bgr"` set the precedence of the 3 color channels);
+- `"alpha"` sorts by transparency;
+- `"name"` and `"hex"` sort alphabetically by color name or HEX code.
+
+By default, numeric criteria sort from high to low (e.g., luminance from light to dark), whereas names and HEX codes sort from\ A to\ Z. 
+Setting `decreasing = FALSE` reverses either order, and `plot = TRUE` shows the sorted colors (using `seecol()`). 
+
+The following example first samples some vivid colors, sorts them, and displays the result (using the `swatch` view of the `seecol()` function):
+
+```{r sortpal-example, fig.width = 6, fig.asp = .90, fig.align = 'center'}
+set.seed(2)  # Sampling vivid R colors from colors():
+vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+col_36 <- sample(vivcol, 36)
+
+seecol(sortpal(col_36, by = "lum"),            # sort by luminance
+       swatch = TRUE, labels = "nr", asp = 1,  # use swatch view of seecol()
+       main = "Sorting colors (by perceived luminance)")
+```
+
+As different criteria arrange the same colors in very different ways, 
+the comparison view of `seecol()` allows contrasting several sorting criteria: 
+
+```{r sortpal-compare, fig.width = 6, fig.asp = .50, fig.align = 'center'}
+set.seed(1)  # Sampling vivid R colors from colors():
+col_25 <- sample(vivcol, 25)
+
+seecol(list(col_25, 
+            sortpal(col_25, by = "lum"), 
+            sortpal(col_25, by = "hue"), 
+            sortpal(col_25, by = "sat")), 
+       pal_names = c("unsorted", "luminance", "hue", "saturation"), 
+       main = "Sorting colors by different criteria")
+```
+
+<!-- Rather than the sorted colors, `sortpal()` can also return the sorting index (with `index = TRUE`),  -->
+<!-- i.e., the positions of the sorted colors in the original vector.  -->
+<!-- This allows sorting other objects (e.g., a data frame of colors and their labels) in the same order:  -->
+
+```{r sortpal-index, include = FALSE}
+sortpal(c("gold", "black", "white", "steelblue"), by = "lum", index = TRUE)
+```
+
+<!-- Other functions can invoke `sortpal()` via their `order` arguments:  -->
+<!-- The `plot_swatch()` function (and the swatch view of `seecol()`) accepts any `sortpal()` criterion as its `order`.  -->
+<!-- Here, the `labels = "nr"` option shows each color's position in the original (unsorted) palette:  -->
+
+```{r sortpal-order, include = FALSE, fig.width = 6, fig.asp = .90, fig.align = 'center'}
+set.seed(1)  # Sampling vivid R colors from colors():
+col_49 <- sample(vivcol, 49)
+
+plot_swatch(col_49, order = "lum", 
+            labels = "nr", asp = 1, shape = "circle",  
+            main = "49 colors (sorted by luminance)")
+```
+
+
 ## Getting shades of a color
 
 **Task:** Get different shades of a specific color. 
@@ -378,7 +421,7 @@ seecol(wine_gold, main = "5 transparent shades from Bordeaux to gold")
 
 ## Creating color gradients
 
-**Task:** Creating color gradients. 
+**Task:** Creating more complex color gradients. 
 
 The `shades_of()` function is merely a convenient wrapper function for the `usecol()` function. 
 Using the `pal` argument of `usecol()` allows defining more complex color gradients 
@@ -391,6 +434,47 @@ divergent_gradient <- usecol(pal = c("firebrick", "white", "steelblue"), n = 7)[
 
 seecol(divergent_gradient, main = "A bi-polar color palette")
 ```
+
+
+## Creating new color palettes 
+
+**Task:** Create a new color palette (with color names).
+
+The general steps for creating an new color palette (with dedicated color names) are: 
+
+1. Choose some colors (and their R color names, or as RGB/HEX/HCL values, e.g., from sites like <https://www.schemecolor.com>). 
+
+2. Define the colors as an\ R vector (of type character). 
+
+3. Define optional color names as a second R vector (of type character). 
+
+4. Use the `newpal()` command to define the new color palette (as an\ R data frame or vector). 
+
+Once a new palette has been defined, it can be inspected (with `seecol()`) or further modified and used in visualizations (with `usecol()`): 
+
+```{r newpal-example, fig.width = 5, fig.asp = .9, fig.align = 'center'}
+# 1. Choose colors:
+# Google logo colors (from <https://www.schemecolor.com/google-logo-colors.php>)
+
+# 2. Define colors (as vector):
+color_google <- c("#4285f4", "#34a853", "#fbbc05", "#ea4335")
+
+# 3. Define color names (as vector):
+names_google <- c("blueberry", "sea green", "selective yellow", "cinnabar")
+
+# 4. Define color palette:
+pal_google <- newpal(color_google, names_google)
+
+# Inspect color palette:
+seecol(pal_google, 
+       col_brd = "white", lwd_brd = 8,
+       main = "Colors of the Google logo")
+```
+
+The vignette on [Institutional colors](inst_colors.html) provides additional examples for defining color palettes. 
+
+
+
 
 
 
