@@ -73,12 +73,6 @@ Hence, the following functions should only be used when no better solutions are 
 
 That said, digital decorations can be useful to emphasize or structure information, provided that they can be produced easily and flexibly. The **unikn** package helps preventing common mistakes by novices (e.g., boxes or lines extending beyond text, or step-functions in multi-line headings) and can be customized and improved by expert users. Hence, we hope that the following functions are useful for plotting graphical elements (e.g., boxes, logos, etc.) and help you achieve a uniform look when styling presentations or visualizations. 
 
-Please load the **unikn** package to get started: 
-
-```{r load-pkg, message = FALSE, warning = FALSE}
-library(unikn)  # load unikn package
-```
-
 ## Plotting empty slides and boxes
 
 As the text functions of **unikn** add styled text to an existing plot, we must first create a plot to which we can add text. 
@@ -253,31 +247,6 @@ As an alternative to numeric coordinates and position values, `x_layout` and `y_
 
 Thus, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options: 
 
-<!-- Example: mark x_layout -->
-
-```{r mark-x-layout-center, echo = FALSE, eval = FALSE, fig.width = 4, fig.asp = 1}
-# Labels to plot: 
-s <- c("Please note:",
-       "These text labels",
-       "are centered:", 
-       ">>> <<<")
-
-# Create a new plot (of type "slide"):
-mark(labels = s, 
-     x = NA, y = .85, 
-     x_layout = "center", y_layout = "even",
-     col = "white", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-     cex = 1.2,
-     new_plot = "slide")
-
-# mark middle:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-```
-
-<!-- Fine tuning: mark x_layout -->
-
 ```{r mark-x-layout-all, echo = FALSE, eval = TRUE, fig.width = 6, fig.height = 3.5, out.width = "60%"}
 # (A) x_layout = "center": ---- 
 s <- c("Please note:", "These text labels",
@@ -324,6 +293,7 @@ mark(labels = s, x = x_l, y = .85,
 abline(v = x_l, col = "grey", lty = 2)
 ```
 
+The `x_layout` and `y_layout` options work in the same way for the `uline()`, `post()`, and `heading()` functions (see below). 
 See `?mark` for details. 
 
 ### Underline text
@@ -357,77 +327,7 @@ uline(labels = slogan,
       cex = 1.1, font = 2, new_plot = "blank")
 ```
 
-The position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options: 
-
-<!-- Example: uline x_layout -->
-
-```{r uline-x-layout-center, echo = FALSE, eval = FALSE, fig.width = 4, fig.asp=1}
-# Labels to plot: 
-s <- c("Please note:",
-       "These text labels",
-       "are centered:", 
-       ">>> <<<")
-
-# Create a new plot (of type "slide"):
-uline(labels = s, 
-      x = NA, y = .85, 
-      x_layout = "center", y_layout = "even",
-      col = "black", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-      cex = 1.0,
-      new_plot = "slide")
-
-# mark middle:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-```
-
-<!-- Fine tuning: uline x_layout -->
-
-```{r uline-x-layout-all, echo = FALSE, eval = FALSE, fig.width = 5, fig.height = 3.5, out.width = "60%"}
-# (A) x_layout = "center": ---- 
-s <- c("Please note:", "These text labels",
-       "are centered:", ">>> <<<")
-
-# Create a new plot (of type "slide"):
-uline(labels = s, x = NA, y = .85, 
-     x_layout = "center", y_layout = "even",
-     col = "black", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-     cex = .9, new_plot = "slide")
-
-# mark middle:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-
-# (B) x_layout = "right": ----  
-s <- c("Please note:", "These text labels",
-       "are right-justified:", ">>>")
-
-x_r <- 4/3 - .10
-
-# Add to plot:
-uline(labels = s, x = x_r, y = .85, 
-     x_layout = "right", y_layout = "even",
-     col = "black", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-     cex = .9)
-
-abline(v = x_r, col = "grey", lty = 2)
-
-# (C) x_layout = "left": ----  
-s <- c("Please note:", "These text labels",
-       "are left-justified:", "<<<")
-
-x_l <- .10
-
-# Add to plot:
-uline(labels = s, x = x_l, y = .85, 
-     x_layout = "left", y_layout = "even",
-     col = "black", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-     cex = .9)
-
-abline(v = x_l, col = "grey", lty = 2)
-```
+As for `mark()`, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options. 
 
 
 ### Post text
@@ -457,22 +357,6 @@ post(labels = "R", y = .35,
      cex = 8, font = 2, new_plot = "xbox")
 ```
 
-<!-- Creating course logos: -->
-
-```{r post-logo-hide, echo = FALSE, eval = FALSE, out.width = "25%"}
-# To be viewed/saved at 250 x 250 pixels:
-
-# ds4psy course logo: 
-post(labels = "ds4psy", x = .05, y = .34, 
-     col = "white", col_bg = pal_seeblau[[5]],
-     cex = 2.2, font = 2, new_plot = "xbox")
-
-# i2ds course logo: 
-post(labels = "i2ds", x = .05, y = .34, 
-     col = "white", col_bg = pal_pinky[[4]],
-     cex = 2.2, font = 2, new_plot = "xbox")
-```
-
 Another potential use of `post()` is for creating images providing contact details: 
 
 ```{r post-address, echo = TRUE, fig.width = 3, fig.height = 3, out.width = "35%"}
@@ -494,77 +378,7 @@ post(labels = address,
      new_plot = "none")  # add to plot
 ```
 
-As above, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options: 
-
-<!-- Example: post x_layout -->
-
-```{r post-x-layout-center, echo = FALSE, eval = FALSE, fig.width = 3, fig.height = 3, out.width = "35%"}
-# Labels to plot: 
-s <- c("Please note:",
-       "These text labels",
-       "are centered:", 
-       ">>> <<<")
-
-# Create a new plot (of type "slide"):
-post(labels = s, 
-     x = NA, y = .80, 
-     x_layout = "center", y_layout = "even",
-     col = "white", col_bg = c(Karpfenblau),
-     font = 2, cex = 1.0,
-     new_plot = "xbox")
-
-# mark middle:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-```
-
-<!-- Fine tuning: post x_layout -->
-
-```{r post-x-layout-all, echo = FALSE, eval = TRUE, fig.width = 3, fig.height = 3, out.width = "35%"}
-# (A) x_layout = "center": ---- 
-s <- c("Note:", "Labels",
-       "centered:", ">>> <<<")
-
-# Create a new plot (of type "slide"):
-post(labels = s, x = NA, y = .80, 
-     x_layout = "center", y_layout = "even",
-     col = "white", col_bg = Karpfenblau,
-     cex = .85, new_plot = "xbox")
-
-# middle of current plot:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-
-
-# (B) x_layout = "right": ----  
-s <- c("Adjust", "on", "the right:", ">>>")
-
-x_r <- 1 - .15
-
-# Add to plot:
-post(labels = s, x = x_r, y = .80, 
-     x_layout = "right", y_layout = "even",
-     col = "white", 
-     cex = .85)
-
-abline(v = x_r, col = "grey", lty = 2)
-
-# (C) x_layout = "left": ----  
-s <- c("Adjust", "on", "the left:", "<<<")
-
-x_l <- .15
-
-# Add to plot:
-post(labels = s, x = x_l, y = .80, 
-     x_layout = "left", y_layout = "even",
-     col = "white", 
-     cex = .85)
-
-abline(v = x_l, col = "grey", lty = 2)
-```
-
+As for `mark()`, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options. 
 
 
 ### Headings
@@ -602,80 +416,6 @@ heading(labels = c("Ene,", "mene, miste,", "es rappelt", "in der Kiste."),
         col = "white", col_bg = c(Pinky, Seegruen, Bordeaux, Karpfenblau))
 ```
 
-<!-- The position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options:  -->
-
-<!-- Example: heading x_layout -->
-
-```{r heading-x-layout-center, echo = FALSE, eval = FALSE, fig.width = 4, fig.asp=1, out.width = "45%"}
-# Labels to plot: 
-s <- c("Please note:",
-       "These headings",
-       "are centered:", 
-       ">>> <<<")
-
-# Create a new plot (of type "slide"):
-heading(labels = s, 
-        x = NA, y = .85, 
-        x_layout = "center", y_layout = "even",
-        col = "white", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-        font = 2, cex = 1.2,
-        new_plot = "slide")
-
-# mark middle:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-```
-
-<!-- Fine tuning: heading x_layout -->
-
-```{r heading-x-layout-all, echo = FALSE, eval = FALSE, fig.width = 6, fig.height = 4, out.width = "45%"}
-# (A) x_layout = "center": ---- 
-s <- c("Please note:", "These headings",
-       "are centered:", ">>> <<<")
-
-# Create a new plot (of type "slide"):
-heading(labels = s, x = NA, y = .85, 
-        x_layout = "center", y_layout = "even",
-        col = "white", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-        cex = 1,
-        new_plot = "slide")
-
-# middle of current plot:
-plot_dim <- par("usr")
-x_middle <- (plot_dim[2]-plot_dim[1])/2
-abline(v = x_middle - 32/600, col = "grey", lty = 2)  # corrected for offset
-
-# (B) x_layout = "right": ----  
-s <- c("Please note:", "These headings",
-       "are right-justified:", ">>>")
-
-x_r <- 1.23
-
-# Add to plot:
-heading(labels = s, x = x_r, y = .85, 
-        x_layout = "right", y_layout = "even",
-        col = "white", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-        cex = 1, new_plot = FALSE)
-
-abline(v = x_r, col = "grey", lty = 2)
-
-# (C) x_layout = "left": ----  
-s <- c("Please note:", "These headings",
-       "are left-justified:", "<<<")
-
-x_l <- .10
-
-# Add to plot:
-heading(labels = s, x = x_l, y = .85, 
-        x_layout = "left", y_layout = "even",
-        col = "white", col_bg = c(Pinky, Petrol, Bordeaux, Karpfenblau),
-        cex = 1, new_plot = FALSE)
-
-abline(v = x_l, col = "grey", lty = 2)
-```
-
-
 
 ### URLs
 
@@ -691,21 +431,10 @@ post(labels = my_url, x = .05, y = .1, font = 4,
 ```
 
 
-## Resources
-
-The following versions of **unikn** and corresponding resources are currently available: 
-
-Type:                    | Version:           | URL:                           |         
-:------------------------|:-------------------|:-------------------------------| 
-A. **unikn** (R package): | [Release version](https://CRAN.R-project.org/package=unikn)  | <https://CRAN.R-project.org/package=unikn> |
-    &nbsp;                | [Development version](https://github.com/hneth/unikn/)       | <https://github.com/hneth/unikn/> | 
-B. Online documentation:  | [Release version](https://hneth.github.io/unikn/)            | <https://hneth.github.io/unikn/> | 
-    &nbsp;                | [Development version](https://hneth.github.io/unikn/dev/)    | <https://hneth.github.io/unikn/dev/> | 
-
-
 ## Vignettes
 
-The following vignettes provide instructions and examples for using the **unikn** colors, color palettes, and functions: 
+The following vignettes provide instructions and examples for using the **unikn** colors, color palettes, and functions 
+(see <https://hneth.github.io/unikn/> for the online documentation): 
 
 <!-- unikn pkg logo and link: -->
 <a href = "https://CRAN.R-project.org/package=unikn">
