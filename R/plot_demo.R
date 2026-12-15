@@ -1,5 +1,5 @@
 ## plot_demo.R | unikn
-## spds | uni.kn | 2026 12 11
+## spds | uni.kn | 2026 12 15
 ## --------------------------
 
 ## Demo functions for color palettes.
@@ -1169,7 +1169,8 @@ plot_shapes <- function(pal,
 #' \code{type} may also be a \emph{vector} of several types
 #' (or \code{type = "all"}, for every type), in which case the corresponding
 #' demo plots are arranged in a grid (via \code{\link{par}(mfrow)}),
-#' to compare a palette across plot types.
+#' to compare a palette across plot types
+#' (with 1 shared subtitle below the grid).
 #' An invalid or missing \code{type} (\code{NA}) selects a random type
 #' (reproducible when \code{seed} is set).
 #' Default: \code{type = NA}.
@@ -1333,7 +1334,7 @@ demopal <- function(pal = pal_unikn,
   # Main: ----
   
   # Helper to draw 1 demo plot (of type index 'ti') and return its (invisible) data:
-  draw_one <- function(ti){
+  draw_one <- function(ti, ...){
     
     switch(ti,
            plot_bar(pal     = pal, pal_name = pal_name, seed = seed, ...),  # 1: bar
@@ -1350,7 +1351,7 @@ demopal <- function(pal = pal_unikn,
   
   if (n_type == 1){  # (a) a single demo plot:
     
-    out <- draw_one(type_idx)
+    out <- draw_one(type_idx, ...)
     
   } else {  # (b) several demo plots (arranged in a grid):
     
@@ -1360,7 +1361,13 @@ demopal <- function(pal = pal_unikn,
     nr <- floor(sqrt(n_type))
     nc <- ceiling(n_type / nr)
     
-    par(mfrow = c(nr, nc))
+    par(mfrow = c(nr, nc), oma = c(1.5, 0, 0, 0))  # (bottom outer margin for 1 shared subtitle)
+    
+    # Show the subtitle only once (below the grid), rather than in every panel:
+    dots <- list(...)
+    sub_grid <- if (!is.null(dots$sub)) dots$sub else paste("Illustrating color palette", pal_name)
+    col_sub  <- if (!is.null(dots$col_par)) dots$col_par[1] else grDevices::grey(2/3, alpha = 1)  # (NA hides subtitle)
+    dots$sub <- ""  # (no subtitle in panels)
     
     plot.new()  # start a new page (as pointing to panel 1 via 'mfg' would draw over the current one)
     
@@ -1371,8 +1378,12 @@ demopal <- function(pal = pal_unikn,
       # Point to the k-th panel (as each helper restores 'par' on exit):
       par(mfg = c(((k - 1) %/% nc) + 1, ((k - 1) %% nc) + 1, nr, nc))
       
-      out[[k]] <- draw_one(type_idx[k])
+      out[[k]] <- do.call(draw_one, c(list(type_idx[k]), dots))
       
+    }
+    
+    if (!is.na(col_sub)){
+      mtext(sub_grid, side = 1, line = 0.25, adj = 1, outer = TRUE, cex = .80, col = col_sub)
     }
     
     names(out) <- plot_types[type_idx]
@@ -1399,6 +1410,7 @@ demopal <- function(pal = pal_unikn,
 
 # - Fixed bug: Several types (e.g., type = "all") now start a new page (rather than drawing over the current plot).
 # - Refactored the type alias mapping into a single named lookup vector (type_alias).
+# - Showed the subtitle only once (below the grid) for several types (e.g., type = "all").
 
 
 ## ToDo next: ------

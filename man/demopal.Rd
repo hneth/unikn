@@ -24,7 +24,8 @@ or \code{"shapes"} (or an integer value from 1 to 6, respectively).
 \code{type} may also be a \emph{vector} of several types
 (or \code{type = "all"}, for every type), in which case the corresponding
 demo plots are arranged in a grid (via \code{\link{par}(mfrow)}),
-to compare a palette across plot types.
+to compare a palette across plot types
+(with 1 shared subtitle below the grid).
 An invalid or missing \code{type} (\code{NA}) selects a random type
 (reproducible when \code{seed} is set).
 Default: \code{type = NA}.}

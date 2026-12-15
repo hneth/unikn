@@ -1,5 +1,5 @@
 ## test-19-plot_demo.R
-## unikn | 2026 12 09
+## unikn | 2026 12 15
 ## ------------------
 
 
@@ -38,6 +38,17 @@ test_that("demopal(type = 'all') plots every type in a grid", {
   expect_type(out, "list")
   
   expect_length(out, 6)   # bar, curve, mosaic, polygon, scatter, shapes
+
+})
+
+
+test_that("demopal() with several types shows 1 shared subtitle (custom, default, or hidden)", {
+
+  out <- demopal(pal_unikn, type = c("bar", "curve"), sub = "My subtitle", seed = 1)
+  expect_named(out, c("bar", "curve"))
+
+  expect_silent(demopal(pal_unikn, type = c("mosaic", "shapes"), seed = 1))
+  expect_silent(demopal(pal_unikn, type = c("bar", "scatter"), col_par = NA, seed = 1))
 
 })
 
