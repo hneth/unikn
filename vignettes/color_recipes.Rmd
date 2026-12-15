@@ -26,6 +26,7 @@ knitr::opts_chunk$set(echo = TRUE,
                       warning = FALSE,
                       # Default figure options:
                       dev = "svglite",  # vector graphics (smaller and sharper than PNG; requires svglite)
+                      fig.ext = "svg",  # (needed for pkgdown, which sets fig.ext = "png")
                       # fig.width = 6, 
                       # fig.asp = .8 # .618, # golden ratio
                       fig.align = "center",
@@ -122,7 +123,7 @@ that is then provided as the `values` of the `scale_color_manual()` or `scale_fi
 
 2. Provide this palette as the `values` of the **ggplot2** functions `scale_color_manual()` or `scale_fill_manual()`. 
 
-```{r use-pal-ggplot2, eval = FALSE, fig.width = 6, fig.asp = .618, fig.align = 'center', collapse = TRUE}
+```{r use-pal-ggplot2, eval = requireNamespace("ggplot2", quietly = TRUE), fig.width = 6, fig.asp = .618, out.width = "75%", fig.align = 'center', collapse = TRUE}
 # 0. Create data: ---- 
 
 # Example based on https://www.r-graph-gallery.com/137-spring-shapes-data-art/
@@ -174,11 +175,6 @@ ggplot(my_data, aes(x = X, y = Y, fill = Group)) +
   theme(legend.position = "none")
 ```
 
-<!-- Image from README (as HTML link): -->
-
-<p style="text-align:center;">
-<img src = "./../inst/pix/README-usecol-ggplot2-1.svg" alt = "pal_unikn" style = "width: 450px; border:10;"/>
-</p>
 
 
 ## Viewing and comparing color palettes 

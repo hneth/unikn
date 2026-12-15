@@ -1,5 +1,5 @@
 ## _pkgdown.yml | unikn
-## spds, uni.kn | 2026 12 12
+## spds, uni.kn | 2026 12 15
 ## -------------------------
 
 ## site info: ------
@@ -110,9 +110,10 @@ reference:
 ## figure settings: ------
 
 figures:
-  dev: grDevices::png
+  dev: grDevices::png  # (reference pages; vignettes use svglite, see their setup chunks)
   dpi: 96
   dev.args: []
+  bg: transparent  # (svglite in vignettes requires a color, not NA)
   fig.ext: png
   fig.width: 7
   fig.height: ~
