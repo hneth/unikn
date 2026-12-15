@@ -31,7 +31,7 @@ knitr::opts_chunk$set(echo = TRUE,
                       # out.width = "60%"
                       )
 
-# URLs: ------ 
+# Web links: ------ 
 
 # unikn / Uni Konstanz:
 url_unikn <- "https://www.uni-konstanz.de"
@@ -73,7 +73,7 @@ Hence, the following functions should only be used when no better solutions are 
 
 That said, digital decorations can be useful to emphasize or structure information, provided that they can be produced easily and flexibly. The **unikn** package helps preventing common mistakes by novices (e.g., boxes or lines extending beyond text, or step-functions in multi-line headings) and can be customized and improved by expert users. Hence, we hope that the following functions are useful for plotting graphical elements (e.g., boxes, logos, etc.) and help you achieve a uniform look when styling presentations or visualizations. 
 
-## Plotting empty slides and boxes
+## Plotting empty slides and boxes {#plotting-empty-slides-and-boxes}
 
 As the text functions of **unikn** add styled text to an existing plot, we must first create a plot to which we can add text. 
 **unikn** provides 2 basic functions for creating new plots:
@@ -93,7 +93,7 @@ xbox()  # plot default xbox
 
 Both functions accept additional arguments to customize their appearance. 
 
-### Colors
+### Colors {#box-colors}
 
 The background and border colors of slides can be changed by setting their `col`, `border`, and `lwd` arguments:
 
@@ -108,7 +108,7 @@ Similarly, the background color of xboxes can be changed by the `col` argument:
 xbox(col = Pinky)  # set background color of xbox
 ```
 
-### Dimensions
+### Dimensions {#box-dimensions}
 
 By default, both `slide` and `xbox` fill the entire plotting region (i.e., all margins are set to 0).
 
@@ -131,7 +131,7 @@ xbox(col = Petrol, dim  = c(1, 2))  # an xbox 2 times higher than wide
 The two strokes of the\ X (in the top right corner) are orthogonal when viewing the `xbox` at the aspect ratio indicated by `dim` (i.e., here: at a ratio of width x = 1 to height y = 2). When viewing the box at any different aspect ratio, the X appears to be distorted. Hence, viewing and printing plots at the desired aspect ratio helps when creating an xbox.
 
 
-## Plotting styled text
+## Plotting styled text {#plotting-styled-text}
 
 There are three main functions for plotting text with decorations: 
 
@@ -146,7 +146,7 @@ In addition, there are 2 auxiliary functions:
 
 The following sections illustrate the functions and their main options in turn. 
 
-### Mark text
+### Mark text {#mark-text}
 
 The `mark()` function allows highlighting text by plotting it with colored background boxes (to provide the functionality of "Markieren"): 
 
@@ -296,7 +296,7 @@ abline(v = x_l, col = "grey", lty = 2)
 The `x_layout` and `y_layout` options work in the same way for the `uline()`, `post()`, and `heading()` functions (see below). 
 See `?mark` for details. 
 
-### Underline text
+### Underline text {#underline-text}
 
 The `uline()` function allows emphasizing text by plotting it with colored underlining (to provide the functionality of "Unterstreichen"): 
 
@@ -330,7 +330,7 @@ uline(labels = slogan,
 As for `mark()`, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options. 
 
 
-### Post text
+### Post text {#post-text}
 
 The `post()` function allows adding text to a rectangular\ `xbox` (to provide the functionality of "Merken"): 
 
@@ -381,7 +381,7 @@ post(labels = address,
 As for `mark()`, the position and orientation of the text labels can be controlled by using the `x_layout` and `y_layout` options. 
 
 
-### Headings
+### Headings {#headings}
 
 The `heading()` function makes it easy to create recognizable headings: 
 
@@ -417,7 +417,7 @@ heading(labels = c("Ene,", "mene, miste,", "es rappelt", "in der Kiste."),
 ```
 
 
-### URLs
+### URLs {#formatting-urls}
 
 One of the more obscure rules (on p. 31 of the CD manual) concerns the rendering of URLs, in which typical web patterns (like "http" or "www") are to be omitted and replaced by a typographical dash (which is longer than a hyphen). The `url_unikn` utility function allows formatting URLs the uni.kn way:
 

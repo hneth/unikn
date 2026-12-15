@@ -63,13 +63,13 @@ The rest of this vignette provides examples of and some details on using these f
 (See the [Color recipes](color_recipes.html) vignette for solving more specific color-related tasks.)
 
 
-## Viewing colors and color palettes with `seecol()`
+## Viewing colors and color palettes with `seecol()` {#viewing-colors-and-color-palettes-with-seecol}
 
 The behavior of the `seecol()` function distinguishes between two modes and depends on the input to its initial `pal` argument. 
 It either shows (A)\ the details of an individual color palette, or (B)\ allows comparing multiple color palettes. 
 The next two sections will address both modes in turn. 
 
-### A. Viewing details of a single color palette 
+### A. Viewing details of a single color palette {#viewing-details-of-a-single-color-palette}
 
 When the `pal` argument of the `seecol()` function specifies a _single_ color palette, the function plots a more detailed view of this particular color palette: 
 
@@ -136,7 +136,7 @@ All three views provide options for viewing an individual color palette or for c
 (See the documentations of `seecol()`, `plot_swatch()` and `plot_cube()` for details.) 
 
 
-### B. Viewing and comparing multiple color palettes
+### B. Viewing and comparing multiple color palettes {#viewing-and-comparing-multiple-color-palettes}
 
 The second mode of `seecol()` is invoked by providing (a list of) _multiple_ color palettes to its `pal` argument.  
 In this case, the function allows comparing these palettes by plotting a color vector for each palette. 
@@ -159,7 +159,7 @@ Note that `pal_unikn_web` and `pal_unikn_ppt` are almost identical, but differ i
 See the vignette on [Institutional colors](inst_colors.html) for creating color palettes for other institutions. 
 
 
-### Other `seecol()` arguments 
+### Other `seecol()` arguments {#other-seecol-arguments}
 
 The `seecol()` function provides some aesthetic parameters for adjusting how color palettes are plotted:
 
@@ -175,7 +175,7 @@ seecol(pal_seegruen, col_brd = "white", lwd_brd = 5, main = "A color palette (wi
 ```
 
 
-## Using a color palette with `usecol()`
+## Using a color palette with `usecol()` {#using-a-color-palette-with-usecol}
 
 The `usecol()` function allows directly using a color palette in a plot (i.e., without first viewing it).
 `usecol()` corresponds to `seecol()` by taking the same main arguments (`pal` and `n`). 
@@ -200,7 +200,7 @@ seecol(seegruen)  # issues a warning, but works
 ```
 
 
-## Customizing color palettes
+## Customizing color palettes {#customizing-color-palettes}
 
 Both the `seecol()` and the `usecol()` functions allow a flexible on-the-fly customization of color palettes. 
 
@@ -214,7 +214,7 @@ Passing a vector of colors and/or color palettes allows users to create and view
 Finally, specifying a value for `alpha` (in a range from 0 to 1) allows controlling the transparency of the color palette(s), with higher values for `alpha` corresponding to lower transparency (i.e., higher opacity). 
 
 
-### Selecting subsets
+### Selecting subsets {#selecting-subsets}
 
 Using only a subset of colors:
 
@@ -230,7 +230,7 @@ barplot(1/sqrt(1:2), col = usecol(pal_seeblau, n = 2))
 barplot(1/sqrt(1:3), col = usecol(pal_seeblau, n = 3))
 ```
 
-### Extending color palettes
+### Extending color palettes {#extending-color-palettes}
 
 For values of `n` that are larger than the number of available colors in `pal`, the specified color palette is extended using `ColorRampPalette`:
 
@@ -254,7 +254,7 @@ barplot(1/sqrt(1:9), col = usecol(pal_bordeaux, n = 3))
 ```
 
 
-### Mixing colors and color palettes
+### Mixing colors and color palettes {#mixing-colors-and-color-palettes}
 
 By passing a vector to `pal`, we can concatenate 2 color palettes and connect them with a color (here: `"white"`) as the midpoint of a new color palette:  
 
@@ -283,7 +283,7 @@ barplot(dat, beside = TRUE, col = my_pair)
 Creating linear color gradients is also supported by the `shades_of()` function (see below).
 
 
-### Controlling transparency
+### Controlling transparency {#controlling-transparency}
 
 Both `seecol()` and `usecol()` accept an `alpha` argument (in a range from\ 0 to\ 1) for controlling the transparency of color palettes, with higher values for `alpha` corresponding to lower transparency (i.e., higher opacity). 
 
@@ -306,7 +306,7 @@ seecol(ac(my_cols, alpha = c(rep(.25, 5), rep(.75, 5))))
 The name `ac` is an abbreviation of "adjust color", but also a mnemonic aid for providing "air conditioning".
 
 
-### Creating and comparing custom palettes 
+### Creating and comparing custom palettes {#creating-and-comparing-custom-palettes}
 
 Suppose we want to compare a newly created color palette to existing color palettes. To achieve this, advanced users can use the `seecol()` function for displaying and comparing different custom palettes. When provided with a list of color palettes as the input to its `pal` argument, `seecol()` will show a _comparison_ of the inputs:
 
@@ -350,14 +350,14 @@ seecol(list(my_pair, pal1, pal2, pal_unikn, pal_unikn_pair), n = 15)
 ```
 
 
-## Finding colors
+## Finding colors {#finding-colors}
 
 Two familiar color search tasks are addressed by the `simcol()` and `grepal()` functions:
 
 - `simcol()` allows searching for colors that are similar to a given target color
 - `grepal()` allows searching for colors whose names match some pattern 
 
-### Finding similar colors with `simcol()` 
+### Finding similar colors with `simcol()` {#finding-similar-colors-with-simcol}
 
 Assuming that our favorite color is `"deeppink"`, a good question is: How can we find similar colors? 
 Given some target color, the `simcol()` function searches through a set of colors to find and return visually similar ones: 
@@ -372,7 +372,7 @@ By default, `simcol()` searches though all named R\ colors of `colors()` (of the
 simcol("deepskyblue", col_candidates = pal_seeblau, tol = c(50, 50, 100))
 ```
 
-### Finding color names with `grepal()` 
+### Finding color names with `grepal()` {#finding-color-names-with-grepal}
 
 We often search for some particular color hue (e.g., some sort of purple), but also know that the particular color named "purple" is _not_ the one we want. 
 Instead, we would like to see all colors that contain the keyword "purple" in its name. 
@@ -399,9 +399,9 @@ grepal("blau", pal_unikn_pref, plot = FALSE)  # finding "blau" in pal_unikn_pref
 ```
 
 
-## Auxiliary color functions 
+## Auxiliary color functions {#auxiliary-color-functions}
 
-### Creating color gradients with `shades_of()`
+### Creating color gradients with `shades_of()` {#creating-color-gradients-with-shades_of}
 
 We have seen that the main `usecol()` function allows stretching and squeezing color palettes and thus creating complex color gradients. 
 An even simpler way for creating linear color gradients is provided by the `shades_of()` function:
@@ -423,7 +423,7 @@ all.equal(pg_1, pg_2)
 ```
 
 
-### Defining color palettes with `newpal()`
+### Defining color palettes with `newpal()` {#defining-color-palettes-with-newpal}
 
 Having created, combined or found all those beautiful colors, we may wish to define a new color palette. 
 Defining a new named color palette allows to consistently access and apply colors (e.g., to a series of visualizations in a report or publication). 
@@ -441,7 +441,7 @@ seecol(flag_de, main = "Defining a flag_de color palette")
 By default, `newpal()` returns the new color palette as a (named) vector. Setting `as_df = TRUE` returns a data frame. 
 
 
-### Illustrating color palettes with `demopal()` 
+### Illustrating color palettes with `demopal()` {#illustrating-color-palettes-with-demopal}
 
 After choosing, creating or modifying a color palette, we usually inspect the result with `seecol()`. 
 Alternatively, we can use the `demopal()` function to use a color palette\ `pal` in a visualization (e.g., the `pg_2` gradient from above). 

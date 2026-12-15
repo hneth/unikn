@@ -100,7 +100,7 @@ As we will see, Step\ 1 can either be omitted (when the to-be-combined colors ex
 As an example, we will re-create the color palette of the German [Max Planck Society](https://www.mpg.de/en) (which **unikn** used to export as `mpg_pal`, but see `mpg` of the **unicol** package) from the color definitions in its Corporate Design manual (available [here](https://ppbwiki.fhi.mpg.de/files/home/MPG_Corporate_Design_Manual.pdf)). 
 
 
-### 1. Defining colors
+### 1. Defining colors {#defining-colors}
 
 Before we can a create new color palette in\ R, its elementary colors need to exist as R\ objects. 
 (If all colors to-be-combined into a new palette exist as R\ objects, we can skip this step and directly proceed to **2.\ Combining colors into a palette**.)
@@ -170,7 +170,7 @@ The [Max Planck Society](https://www.mpg.de/en) defines two main colors in its C
 In the following, we will first use the RGB values to define both colors (as these are provided in the definition).
 However, we then show that we alternatively could have used the colors' HEX\ values (had they been provided) to define the same color objects.
 
-#### Defining colors from their RGB values {-}
+#### Defining colors from their RGB values {#defining-colors-from-rgb-values -}
 
 As our two colors of interest are given in RGB values, we can use the `rgb()` function of the **grDevices** package to define corresponding objects:
 
@@ -204,7 +204,7 @@ Thus, the HEX\ values of `"#116656"` is merely a more compact way of expressing
 Thus, the HEX values\ `"#116656"` provide an alternative way of expressing the RGB values\ 17/102/86 ---\ and both refer to the color "MPG green" (shown as `mpg_pal[1]` above). 
 
 
-#### Defining colors from their HEX values {-}
+#### Defining colors from their HEX values {#defining-colors-from-hex-values -}
 
 The equivalence of the RGB and HEX notations can be illustrated by defining the same colors a second time, but this time specifying their HEX values (returned above):
 
@@ -223,7 +223,7 @@ all.equal(mpg_grey,  mpg_grey_2)
 Thus, we can define colors from both their RGB or HEX values ---\ and the two notations are really just two alternative ways of representing the same colors. 
 
 
-### 2. Combining colors into a palette 
+### 2. Combining colors into a palette {#combining-colors-into-a-palette}
 
 Having defined two new colors, we can easily combine them into a new color palette. 
 A _color palette_ is simply a sequence of colors that are stored in some sequential data structure. 
@@ -280,7 +280,7 @@ all.equal(col2rgb(mpg_pal), col2rgb(my_mpg_pal), check.attributes = FALSE)
 This concludes our illustration of defining a new colors and color palettes. 
 
 
-## Comparing color palettes 
+## Comparing color palettes {#comparing-color-palettes}
 
 Once a new palette has been defined (and is available in your current R environment), the `seecol()` and `usecol()` functions allow comparing, scaling, and using them in the same fashion as the native **unikn** color palettes: 
 
@@ -296,7 +296,7 @@ See the vignette on [Color recipes](color_recipes.html) for additional examples 
 
 <!-- Collecting contributed color palettes (in unicol): -->
 
-## Call for contributions
+## Call for contributions {#call-for-contributions}
 
 We are still expanding the range of color palettes from other institutions in a dedicated R\ package **[unicol](`r url_unicol_github`)**. 
 
