@@ -335,7 +335,7 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #'
 #' @param lwd_brd Line width of shape borders (i.e., of the color marks).
 #' Setting only \code{col_brd} uses \code{lwd_brd = 1};
-#' setting only \code{lwd_brd} uses \code{col_brd = "white"};
+#' setting only \code{lwd_brd} uses \code{col_brd = "grey50"};
 #' an invalid \code{lwd_brd} (not a positive number) is ignored
 #' (each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
 #' Default: \code{lwd_brd = NULL}.
@@ -600,15 +600,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   
   brd <- if (is.null(col_brd)) NA else col_brd
   lwd <- if (is.null(lwd_brd)) 1 else lwd_brd
-  
-  # Check: Do 2 colors match (by RGBA, ignoring format differences, e.g., "white" vs. "#FFFFFF")?
-  col_match <- function(a, b) {
-    
-    tryCatch(all(grDevices::col2rgb(a, alpha = TRUE) == grDevices::col2rgb(b, alpha = TRUE)),
-             error = function(e) FALSE)
-    
-  }
-  
+
   # Border color of a mark with fill 'fc':
   # - an explicit 'col_brd' is always used;
   # - else the border matches the fill (closing anti-alias seams), EXCEPT when the fill
@@ -618,7 +610,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     
     if (!is.na(brd)) { return(brd) }
     
-    if (col_match(fc, bg_fill)) { return(col_grid) }
+    if (is_col_match(fc, bg_fill)) { return(col_grid) }
     
     fc
     
