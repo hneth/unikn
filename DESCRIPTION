@@ -13,6 +13,7 @@ Imports:
     cli,
     ggplot2 
 Suggests:
+    ggplot2,
     knitr,
     rmarkdown,
     spelling,
