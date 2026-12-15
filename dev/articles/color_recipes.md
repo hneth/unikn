@@ -28,6 +28,22 @@ Please install and/or load the **unikn** package to get started:
 library('unikn')             # loads the package
 ```
 
+The following overview lists the tasks addressed by the recipes below
+(with links to the corresponding sections) and the main **unikn**
+functions used:
+
+| Nr. | Task | Recipe | Function |
+|---:|:---|:---|:---|
+| 1 | Use **unikn** colors in **base** R graphics | [Using colors in base R](#using-colors-in-base-r) | [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md) |
+| 2 | Use **unikn** colors in **ggplot2** graphics | [Using colors in ggplot2](#using-colors-in-ggplot2) | [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md) |
+| 3 | Inspect a color palette, or compare several palettes | [Viewing and comparing color palettes](#viewing-and-comparing-color-palettes) | [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md) |
+| 4 | Find colors that are similar to a given color | [Finding similar colors](#finding-similar-colors) | [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md) |
+| 5 | Find colors by their names (matching a pattern) | [Finding colors by name](#finding-colors-by-name) | [`grepal()`](https://hneth.github.io/unikn/dev/reference/grepal.md) |
+| 6 | Sort colors by some criterion (e.g., luminance or hue) | [Sorting color palettes](#sorting-color-palettes) | [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md) |
+| 7 | Get different shades of a color | [Getting shades of a color](#getting-shades-of-a-color) | [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md) |
+| 8 | Create (more complex) color gradients | [Creating color gradients](#creating-color-gradients) | [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md) |
+| 9 | Create a new color palette (with color names) | [Creating new color palettes](#creating-new-color-palettes) | [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md) |
+
 ## Using colors in **base** R
 
 **Task:** Using **unikn** colors in visualizations created by **base** R
@@ -130,7 +146,7 @@ ggplot(my_data, aes(x = X, y = Y, fill = Group)) +
   theme(legend.position = "none")
 ```
 
-![pal_unikn](../inst/pix/README-usecol-ggplot2-1.png)
+![pal_unikn](../inst/pix/README-usecol-ggplot2-1.svg)
 
 ## Viewing and comparing color palettes
 
@@ -258,57 +274,6 @@ simcol(col_target = Seeblau, tol = c(20, 20, 80))
 
 ![](color_recipes_files/figure-html/simcol-example-03-1.png)
 
-## Creating new color palettes
-
-**Task:** Create a new color palette (with color names).
-
-The general steps for creating an new color palette (with dedicated
-color names) are:
-
-1.  Choose some colors (and their R color names, or as RGB/HEX/HCL
-    values, e.g., from sites like <https://www.schemecolor.com>).
-
-2.  Define the colors as an R vector (of type character).
-
-3.  Define optional color names as a second R vector (of type
-    character).
-
-4.  Use the
-    [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md)
-    command to define the new color palette (as an R data frame or
-    vector).
-
-Once a new palette has been defined, it can be inspected (with
-[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)) or
-further modified and used in visualizations (with
-[`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)):
-
-``` r
-
-# 1. Choose colors:
-# Google logo colors (from <https://www.schemecolor.com/google-logo-colors.php>)
-
-# 2. Define colors (as vector):
-color_google <- c("#4285f4", "#34a853", "#fbbc05", "#ea4335")
-
-# 3. Define color names (as vector):
-names_google <- c("blueberry", "sea green", "selective yellow", "cinnabar")
-
-# 4. Define color palette:
-pal_google <- newpal(color_google, names_google)
-
-# Inspect color palette:
-seecol(pal_google, 
-       col_brd = "white", lwd_brd = 8,
-       main = "Colors of the Google logo")
-```
-
-![](color_recipes_files/figure-html/newpal-example-1.png)
-
-The vignette on [Institutional
-colors](https://hneth.github.io/unikn/dev/articles/inst_colors.md)
-provides additional examples for defining color palettes.
-
 ## Finding colors by name
 
 **Task:** Find colors by matching their names to a pattern (as a regular
@@ -382,6 +347,71 @@ seecol(list(blues, oranges, purpviol,
 
 ![](color_recipes_files/figure-html/grepal-example-3-1.png)
 
+## Sorting color palettes
+
+**Task:** Sort colors or color palettes by some criterion.
+
+The
+[`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
+function allows sorting color collections by various criteria (e.g., by
+luminance, hue, name, etc.).  
+Its `x` argument accepts a vector of colors (as R color names or HEX
+codes) or a color palette, and its `by` argument specifies the sorting
+criterion:
+
+- `"lum"` sorts by perceived luminance (i.e., brightness, default);
+- `"hue"`, `"sat"`, and `"val"` sort by the coordinates of the HSV color
+  model (hue, saturation, and value);
+- `"rgb"` sorts by the colors’ RGB coordinates (and its permutations
+  `"rbg"`, `"grb"`, `"gbr"`, `"brg"`, and `"bgr"` set the precedence of
+  the 3 color channels);
+- `"alpha"` sorts by transparency;
+- `"name"` and `"hex"` sort alphabetically by color name or HEX code.
+
+By default, numeric criteria sort from high to low (e.g., luminance from
+light to dark), whereas names and HEX codes sort from A to Z. Setting
+`decreasing = FALSE` reverses either order, and `plot = TRUE` shows the
+sorted colors (using
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)).
+
+The following example first samples some vivid colors, sorts them, and
+displays the result (using the `swatch` view of the
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+function):
+
+``` r
+
+set.seed(2)  # Sampling vivid R colors from colors():
+vivcol <- grep("gray|grey|black|white", colors(), value = TRUE, invert = TRUE)
+col_36 <- sample(vivcol, 36)
+
+seecol(sortpal(col_36, by = "lum"),            # sort by luminance
+       swatch = TRUE, labels = "nr", asp = 1,  # use swatch view of seecol()
+       main = "Sorting colors (by perceived luminance)")
+```
+
+![](color_recipes_files/figure-html/sortpal-example-1.png)
+
+As different criteria arrange the same colors in very different ways,
+the comparison view of
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+allows contrasting several sorting criteria:
+
+``` r
+
+set.seed(1)  # Sampling vivid R colors from colors():
+col_25 <- sample(vivcol, 25)
+
+seecol(list(col_25, 
+            sortpal(col_25, by = "lum"), 
+            sortpal(col_25, by = "hue"), 
+            sortpal(col_25, by = "sat")), 
+       pal_names = c("unsorted", "luminance", "hue", "saturation"), 
+       main = "Sorting colors by different criteria")
+```
+
+![](color_recipes_files/figure-html/sortpal-compare-1.png)
+
 ## Getting shades of a color
 
 **Task:** Get different shades of a specific color.
@@ -424,7 +454,7 @@ seecol(wine_gold, main = "5 transparent shades from Bordeaux to gold")
 
 ## Creating color gradients
 
-**Task:** Creating color gradients.
+**Task:** Creating more complex color gradients.
 
 The
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md)
@@ -446,6 +476,57 @@ seecol(divergent_gradient, main = "A bi-polar color palette")
 ```
 
 ![](color_recipes_files/figure-html/gradient-example-1-1.png)
+
+## Creating new color palettes
+
+**Task:** Create a new color palette (with color names).
+
+The general steps for creating an new color palette (with dedicated
+color names) are:
+
+1.  Choose some colors (and their R color names, or as RGB/HEX/HCL
+    values, e.g., from sites like <https://www.schemecolor.com>).
+
+2.  Define the colors as an R vector (of type character).
+
+3.  Define optional color names as a second R vector (of type
+    character).
+
+4.  Use the
+    [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md)
+    command to define the new color palette (as an R data frame or
+    vector).
+
+Once a new palette has been defined, it can be inspected (with
+[`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)) or
+further modified and used in visualizations (with
+[`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)):
+
+``` r
+
+# 1. Choose colors:
+# Google logo colors (from <https://www.schemecolor.com/google-logo-colors.php>)
+
+# 2. Define colors (as vector):
+color_google <- c("#4285f4", "#34a853", "#fbbc05", "#ea4335")
+
+# 3. Define color names (as vector):
+names_google <- c("blueberry", "sea green", "selective yellow", "cinnabar")
+
+# 4. Define color palette:
+pal_google <- newpal(color_google, names_google)
+
+# Inspect color palette:
+seecol(pal_google, 
+       col_brd = "white", lwd_brd = 8,
+       main = "Colors of the Google logo")
+```
+
+![](color_recipes_files/figure-html/newpal-example-1.png)
+
+The vignette on [Institutional
+colors](https://hneth.github.io/unikn/dev/articles/inst_colors.md)
+provides additional examples for defining color palettes.
 
 ## Resources
 

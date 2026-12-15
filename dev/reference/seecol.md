@@ -307,6 +307,10 @@ seecol(n =  3)  # viewing reduced ranges of all palettes
 seecol(n = 12)  # viewing extended ranges of all palettes
 
 
+# Combining and extending color palettes: 
+seecol(c(rev(pal_seeblau), "white", pal_pinky), n = 17, 
+       main = "Combining 2 palettes into a diverging color palette (with 17 colors)")
+
 seecol(pal_unikn, n = 5, 
        main = "Reduced version of pal_unikn (n = 5)")  # reducing pal_unikn
 
@@ -314,43 +318,37 @@ seecol(pal_seeblau, n = 8,
        main = "Extended version of pal_seeblau (n = 8)")  # extending pal_seeblau
 
 
-# Combining and extending color palettes: 
-seecol(c(rev(pal_seeblau), "white", pal_bordeaux), n = 17, 
-       main = "Diverging custom color palette (with 17 colors)")
-
-
-# Defining custom color palettes:
+# Defining and viewing custom color palettes:
 pal_mpg <- c("#007367", "white", "#D0D3D4")  # mixing hex values and color names
 names(pal_mpg) <- c("mpg green", "mpg white", "mpg grey")  # color names
 pal_bdg        <- usecol(c(Bordeaux, "gold"), n = 5)       # using usecol
-
-# Viewing extended color palette: 
-seecol(pal_mpg, n = 9, main = "Custom color palette of the Max Planck Society")
+seecol(pal_mpg, n = 9, main = "Custom color palette of the Max Planck Society")  # view
 
 
-# Comparing (and labeling) custom color palettes: 
+# Comparing and naming (custom) color palettes: 
 seecol(list(pal_mpg, pal_bdg, pal_unikn), scale_x = TRUE,
        pal_names = c("Max Planck", "Bordeaux-Gold", "Uni Konstanz"), 
        main = "Comparing and labeling custom color palettes")
 
 
-# Viewing palettes in a 3D RGB color cube (using plot_cube()):
-seecol(pal_unikn, cube = TRUE)                        # default cube view (with names)
+# Alternative color swatch view (using plot_swatch()):
+seecol(pal_unikn_pref, swatch = TRUE, asp = 1)               # default swatch (tiles of squares)
 
-seecol(list(pal_seeblau, pal_bordeaux), cube = TRUE)  # view 2 palettes as paths
+seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
+
+seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))                # donut layout
+
+seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .02)) # palettes
+
+
+# Alternative 3D color cube view (using plot_cube()):
+seecol(pal_unikn, cube = TRUE)                        # default cube view (points & names)
+
+seecol(list(pal_seeblau, pal_bordeaux), cube = TRUE)  # a list of 2 palettes (as paths)
 
 seecol(pal_pinky, grid = FALSE,                       # passing arguments to plot_cube()
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
-
-# Viewing palette(s) as a color swatch (using plot_swatch()):
-seecol(pal_unikn_pref, swatch = TRUE, asp = 1)  # default swatch (tiles of squares)
-
-seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
-
-seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))  # as a pie
-
-seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
 
 
 ## Viewing palettes from other color packages:
