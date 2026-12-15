@@ -29,9 +29,9 @@
 <rect x='5.33' y='5.33' width='133.33' height='133.33' style='stroke-width: nan; stroke: none; fill: #008ECE;' />
 <line x1='122.00' y1='22.00' x2='135.33' y2='8.67' style='stroke-width: 0.90; stroke: #FFFFFF;' />
 <line x1='122.00' y1='8.67' x2='135.33' y2='22.00' style='stroke-width: 0.90; stroke: #FFFFFF;' />
-<text x='44.66' y='91.35' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='65.36px' lengthAdjust='spacingAndGlyphs'>Für eine</text>
-<text x='52.13' y='109.06' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='80.27px' lengthAdjust='spacingAndGlyphs'>Kultur der</text>
-<text x='53.08' y='126.78' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='82.16px' lengthAdjust='spacingAndGlyphs'>Kreativität</text>
+<text x='44.66' y='91.38' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='65.36px' lengthAdjust='spacingAndGlyphs'>Für eine</text>
+<text x='52.13' y='109.06' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='80.27px' lengthAdjust='spacingAndGlyphs'>Kultur der</text>
+<text x='53.08' y='126.75' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='82.16px' lengthAdjust='spacingAndGlyphs'>Kreativität</text>
 </g>
 </g>
 </svg>

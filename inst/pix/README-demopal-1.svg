@@ -33,26 +33,26 @@
 <line x1='256.27' y1='264.96' x2='256.27' y2='272.16' style='stroke-width: 0.75;' />
 <line x1='322.40' y1='264.96' x2='322.40' y2='272.16' style='stroke-width: 0.75;' />
 <line x1='388.53' y1='264.96' x2='388.53' y2='272.16' style='stroke-width: 0.75;' />
-<text x='57.87' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='124.00' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>20</text>
-<text x='190.13' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>40</text>
-<text x='256.27' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>60</text>
-<text x='322.40' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>80</text>
-<text x='388.53' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='57.87' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='124.00' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='190.13' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='256.27' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='322.40' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='13.34px' lengthAdjust='spacingAndGlyphs'>80</text>
+<text x='388.53' y='290.88' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='20.02px' lengthAdjust='spacingAndGlyphs'>100</text>
 <line x1='44.64' y1='256.80' x2='44.64' y2='52.15' style='stroke-width: 0.75;' />
 <line x1='44.64' y1='256.80' x2='37.44' y2='256.80' style='stroke-width: 0.75;' />
 <line x1='44.64' y1='205.64' x2='37.44' y2='205.64' style='stroke-width: 0.75;' />
 <line x1='44.64' y1='154.48' x2='37.44' y2='154.48' style='stroke-width: 0.75;' />
 <line x1='44.64' y1='103.32' x2='37.44' y2='103.32' style='stroke-width: 0.75;' />
 <line x1='44.64' y1='52.15' x2='37.44' y2='52.15' style='stroke-width: 0.75;' />
-<text transform='translate(27.36,256.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.00</text>
-<text transform='translate(27.36,205.64) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.01</text>
-<text transform='translate(27.36,154.48) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.02</text>
-<text transform='translate(27.36,103.32) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.03</text>
-<text transform='translate(27.36,52.15) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.04</text>
+<text transform='translate(27.36,256.80) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.00</text>
+<text transform='translate(27.36,205.64) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.01</text>
+<text transform='translate(27.36,154.48) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.02</text>
+<text transform='translate(27.36,103.32) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.03</text>
+<text transform='translate(27.36,52.15) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "Helvetica";' textLength='23.34px' lengthAdjust='spacingAndGlyphs'>0.04</text>
 <polygon points='44.64,264.96 401.76,264.96 401.76,44.64 44.64,44.64 ' style='stroke-width: 0.75; stroke: #AAAAAA; stroke-opacity: 0.67;' />
-<text x='223.20' y='27.47' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Arial";' textLength='82.64px' lengthAdjust='spacingAndGlyphs'>A curve plot</text>
-<text x='401.76' y='305.28' text-anchor='end' style='font-size: 11.40px;fill: #AAAAAA; fill-opacity: 0.67; font-family: "Arial";' textLength='239.33px' lengthAdjust='spacingAndGlyphs'>Illustrating color palette usecol(pal_unikn_ligh...</text>
+<text x='223.20' y='27.50' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Helvetica";' textLength='82.64px' lengthAdjust='spacingAndGlyphs'>A curve plot</text>
+<text x='401.76' y='305.28' text-anchor='end' style='font-size: 11.40px;fill: #AAAAAA; fill-opacity: 0.67; font-family: "Helvetica";' textLength='239.33px' lengthAdjust='spacingAndGlyphs'>Illustrating color palette usecol(pal_unikn_ligh...</text>
 </g>
 <defs>
   <clipPath id='cpNDQuNjR8NDAxLjc2fDQ0LjY0fDI2NC45Ng=='>

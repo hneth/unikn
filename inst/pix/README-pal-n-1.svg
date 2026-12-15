@@ -26,7 +26,7 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwzMjQuMDA=)'>
-<text x='252.00' y='26.75' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Arial";' textLength='269.94px' lengthAdjust='spacingAndGlyphs'>Color gradient palettes (scaled to n = 3)</text>
+<text x='252.00' y='26.78' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Helvetica";' textLength='269.94px' lengthAdjust='spacingAndGlyphs'>Color gradient palettes (scaled to n = 3)</text>
 </g>
 <defs>
   <clipPath id='cpODYuNDB8NDE3LjYwfDQzLjIwfDI4MC44MA=='>
@@ -74,18 +74,18 @@
 <rect x='303.11' y='238.52' width='102.22' height='19.13' style='stroke-width: 0.38; fill: #EFDC60;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwzMjQuMDA=)'>
-<text x='84.27' y='250.66' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='48.62px' lengthAdjust='spacingAndGlyphs'>pal_signal</text>
-<text x='84.27' y='226.75' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='65.41px' lengthAdjust='spacingAndGlyphs'>pal_bordeaux</text>
-<text x='84.27' y='202.84' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='45.62px' lengthAdjust='spacingAndGlyphs'>pal_pinky</text>
-<text x='84.27' y='178.93' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='76.81px' lengthAdjust='spacingAndGlyphs'>pal_karpfenblau</text>
-<text x='84.27' y='155.01' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='65.41px' lengthAdjust='spacingAndGlyphs'>pal_seegruen</text>
-<text x='84.27' y='131.10' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='47.41px' lengthAdjust='spacingAndGlyphs'>pal_petrol</text>
-<text x='84.27' y='107.19' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='42.00px' lengthAdjust='spacingAndGlyphs'>pal_grau</text>
-<text x='84.27' y='83.27' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='49.81px' lengthAdjust='spacingAndGlyphs'>pal_peach</text>
-<text x='84.27' y='59.36' text-anchor='end' style='font-size: 10.80px; font-family: "Arial";' textLength='58.22px' lengthAdjust='spacingAndGlyphs'>pal_seeblau</text>
-<text x='149.78' y='289.23' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[1]</text>
-<text x='252.00' y='289.23' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[2]</text>
-<text x='354.22' y='289.23' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[3]</text>
+<text x='84.27' y='250.67' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='48.62px' lengthAdjust='spacingAndGlyphs'>pal_signal</text>
+<text x='84.27' y='226.76' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='65.41px' lengthAdjust='spacingAndGlyphs'>pal_bordeaux</text>
+<text x='84.27' y='202.84' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='45.62px' lengthAdjust='spacingAndGlyphs'>pal_pinky</text>
+<text x='84.27' y='178.93' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='76.81px' lengthAdjust='spacingAndGlyphs'>pal_karpfenblau</text>
+<text x='84.27' y='155.02' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='65.41px' lengthAdjust='spacingAndGlyphs'>pal_seegruen</text>
+<text x='84.27' y='131.10' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='47.41px' lengthAdjust='spacingAndGlyphs'>pal_petrol</text>
+<text x='84.27' y='107.19' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='42.00px' lengthAdjust='spacingAndGlyphs'>pal_grau</text>
+<text x='84.27' y='83.28' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='49.81px' lengthAdjust='spacingAndGlyphs'>pal_peach</text>
+<text x='84.27' y='59.36' text-anchor='end' style='font-size: 10.80px; font-family: "Helvetica";' textLength='58.22px' lengthAdjust='spacingAndGlyphs'>pal_seeblau</text>
+<text x='149.78' y='289.24' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[1]</text>
+<text x='252.00' y='289.24' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[2]</text>
+<text x='354.22' y='289.24' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[3]</text>
 </g>
 <defs>
   <clipPath id='cpNTkuMDR8NDAxLjc2fDU5LjA0fDI1MC41Ng=='>

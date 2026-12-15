@@ -27,16 +27,16 @@
 </defs>
 <g clip-path='url(#cpMC4wMHwyMTYuMDB8MC4wMHwyMTYuMDA=)'>
 <rect x='8.00' y='8.00' width='200.00' height='200.00' style='stroke-width: 0.75; stroke: #545454;' />
-<line x1='15.50' y1='36.70' x2='55.10' y2='36.70' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
-<line x1='15.50' y1='74.64' x2='76.36' y2='74.64' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
-<line x1='15.50' y1='112.57' x2='64.62' y2='112.57' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
-<line x1='15.50' y1='150.51' x2='49.22' y2='150.51' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
+<line x1='15.50' y1='36.74' x2='55.10' y2='36.74' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
+<line x1='15.50' y1='74.67' x2='76.36' y2='74.67' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
+<line x1='15.50' y1='112.59' x2='64.62' y2='112.59' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
+<line x1='15.50' y1='150.52' x2='49.22' y2='150.52' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
 <line x1='15.50' y1='188.44' x2='70.52' y2='188.44' style='stroke-width: 1.58; stroke: #59C7EB; stroke-linecap: butt;' />
-<text x='35.30' y='32.72' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='39.56px' lengthAdjust='spacingAndGlyphs'>Linear</text>
-<text x='45.93' y='70.66' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='60.81px' lengthAdjust='spacingAndGlyphs'>Authentic</text>
-<text x='40.06' y='108.59' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='49.08px' lengthAdjust='spacingAndGlyphs'>Flexible</text>
-<text x='32.36' y='146.53' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='33.70px' lengthAdjust='spacingAndGlyphs'>Open</text>
-<text x='43.01' y='184.47' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='54.94px' lengthAdjust='spacingAndGlyphs'>Practical</text>
+<text x='35.30' y='32.75' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Helvetica";' textLength='39.56px' lengthAdjust='spacingAndGlyphs'>Linear</text>
+<text x='45.93' y='70.67' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Helvetica";' textLength='60.81px' lengthAdjust='spacingAndGlyphs'>Authentic</text>
+<text x='40.06' y='108.60' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Helvetica";' textLength='49.08px' lengthAdjust='spacingAndGlyphs'>Flexible</text>
+<text x='32.36' y='146.52' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Helvetica";' textLength='33.70px' lengthAdjust='spacingAndGlyphs'>Open</text>
+<text x='43.01' y='184.44' text-anchor='middle' style='font-size: 13.20px; font-weight: bold; font-family: "Helvetica";' textLength='54.94px' lengthAdjust='spacingAndGlyphs'>Practical</text>
 </g>
 </g>
 </svg>

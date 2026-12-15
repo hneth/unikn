@@ -27,12 +27,12 @@
 </defs>
 <g clip-path='url(#cpMC4wMHwyMTYuMDB8MC4wMHwyMTYuMDA=)'>
 <rect x='8.00' y='8.00' width='200.00' height='200.00' style='stroke-width: 0.75; stroke: #545454;' />
-<rect x='8.00' y='37.04' width='91.02' height='21.92' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
-<rect x='8.00' y='64.96' width='159.97' height='21.92' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
-<rect x='8.00' y='92.88' width='130.96' height='21.92' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
-<text x='53.51' y='54.44' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Arial";' textLength='85.06px' lengthAdjust='spacingAndGlyphs'>Markieren</text>
-<text x='87.99' y='82.37' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Arial";' textLength='154.09px' lengthAdjust='spacingAndGlyphs'>ist ein Bestandteil</text>
-<text x='73.48' y='110.29' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Arial";' textLength='125.05px' lengthAdjust='spacingAndGlyphs'>von Studieren.</text>
+<rect x='8.00' y='36.98' width='91.02' height='22.03' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='8.00' y='65.02' width='159.97' height='22.03' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='8.00' y='93.05' width='130.96' height='22.03' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<text x='53.51' y='54.48' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Helvetica";' textLength='85.06px' lengthAdjust='spacingAndGlyphs'>Markieren</text>
+<text x='87.99' y='82.51' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Helvetica";' textLength='154.09px' lengthAdjust='spacingAndGlyphs'>ist ein Bestandteil</text>
+<text x='73.48' y='110.54' text-anchor='middle' style='font-size: 18.00px; font-weight: bold; font-family: "Helvetica";' textLength='125.05px' lengthAdjust='spacingAndGlyphs'>von Studieren.</text>
 </g>
 </g>
 </svg>

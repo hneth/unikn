@@ -26,7 +26,7 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwzNzQuNDA=)'>
-<text x='241.20' y='26.75' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Arial";' textLength='288.72px' lengthAdjust='spacingAndGlyphs'>Pinky colors of the University of Konstanz</text>
+<text x='241.20' y='26.78' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Helvetica";' textLength='288.72px' lengthAdjust='spacingAndGlyphs'>Pinky colors of the University of Konstanz</text>
 </g>
 <defs>
   <clipPath id='cpMjguODB8NDUzLjYwfDQzLjIwfDMzMS4yMA=='>
@@ -55,43 +55,43 @@
 <circle cx='398.53' cy='124.98' r='24.58' style='stroke-width: 3.75; stroke: #FFFFFF; fill: #CA4A68;' />
 </g>
 <g clip-path='url(#cpMC4wMHw0NjguMDB8MC4wMHwzNzQuNDA=)'>
-<text transform='translate(83.87,80.53) rotate(-45)' style='font-size: 9.60px; font-family: "Arial";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky1</text>
-<text transform='translate(162.53,80.53) rotate(-45)' style='font-size: 9.60px; font-family: "Arial";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky2</text>
-<text transform='translate(241.20,80.53) rotate(-45)' style='font-size: 9.60px; font-family: "Arial";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky3</text>
-<text transform='translate(319.87,80.53) rotate(-45)' style='font-size: 9.60px; font-family: "Arial";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky4</text>
-<text transform='translate(398.53,80.53) rotate(-45)' style='font-size: 9.60px; font-family: "Arial";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky5</text>
-<text x='83.87' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[1]</text>
-<text x='162.53' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[2]</text>
-<text x='241.20' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[3]</text>
-<text x='319.87' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[4]</text>
-<text x='398.53' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Arial";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[5]</text>
-<text x='44.53' y='256.59' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Arial";' textLength='24.67px' lengthAdjust='spacingAndGlyphs'>Hex:</text>
-<text x='83.87' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Arial";' textLength='49.97px' lengthAdjust='spacingAndGlyphs'>#F3BFCB</text>
-<text x='162.53' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Arial";' textLength='49.98px' lengthAdjust='spacingAndGlyphs'>#ECA0B2</text>
-<text x='241.20' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Arial";' textLength='45.56px' lengthAdjust='spacingAndGlyphs'>#E68098</text>
-<text x='319.87' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Arial";' textLength='46.83px' lengthAdjust='spacingAndGlyphs'>#E0607E</text>
-<text x='398.53' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Arial";' textLength='48.72px' lengthAdjust='spacingAndGlyphs'>#CA4A68</text>
-<text x='44.53' y='278.81' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Arial";' textLength='12.02px' lengthAdjust='spacingAndGlyphs'>R:</text>
-<text x='44.53' y='292.14' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Arial";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>G:</text>
-<text x='44.53' y='305.47' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Arial";' textLength='12.02px' lengthAdjust='spacingAndGlyphs'>B:</text>
-<text x='93.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>243</text>
-<text x='93.51' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>191</text>
-<text x='93.51' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>203</text>
-<text x='172.18' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>236</text>
-<text x='172.18' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>160</text>
-<text x='172.18' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>178</text>
-<text x='250.85' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>230</text>
-<text x='250.85' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>128</text>
-<text x='250.85' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>152</text>
-<text x='329.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>224</text>
-<text x='329.51' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>96</text>
-<text x='329.51' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>126</text>
-<text x='408.18' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>202</text>
-<text x='408.18' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>74</text>
-<text x='408.18' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>104</text>
-<text x='93.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>243</text>
-<text x='93.51' y='292.14' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>191</text>
-<text x='93.51' y='305.47' text-anchor='end' style='font-size: 11.40px; font-family: "Arial";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>203</text>
+<text transform='translate(83.87,80.53) rotate(-45.00)' style='font-size: 9.60px; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky1</text>
+<text transform='translate(162.53,80.53) rotate(-45.00)' style='font-size: 9.60px; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky2</text>
+<text transform='translate(241.20,80.53) rotate(-45.00)' style='font-size: 9.60px; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky3</text>
+<text transform='translate(319.87,80.53) rotate(-45.00)' style='font-size: 9.60px; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky4</text>
+<text transform='translate(398.53,80.53) rotate(-45.00)' style='font-size: 9.60px; font-family: "Helvetica";' textLength='27.70px' lengthAdjust='spacingAndGlyphs'>pinky5</text>
+<text x='83.87' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[1]</text>
+<text x='162.53' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[2]</text>
+<text x='241.20' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[3]</text>
+<text x='319.87' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[4]</text>
+<text x='398.53' y='224.44' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "Helvetica";' textLength='10.67px' lengthAdjust='spacingAndGlyphs'>[5]</text>
+<text x='44.53' y='256.60' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Helvetica";' textLength='24.67px' lengthAdjust='spacingAndGlyphs'>Hex:</text>
+<text x='83.87' y='257.96' text-anchor='middle' style='font-size: 11.40px; font-family: "Helvetica";' textLength='49.97px' lengthAdjust='spacingAndGlyphs'>#F3BFCB</text>
+<text x='162.53' y='257.96' text-anchor='middle' style='font-size: 11.40px; font-family: "Helvetica";' textLength='49.98px' lengthAdjust='spacingAndGlyphs'>#ECA0B2</text>
+<text x='241.20' y='257.84' text-anchor='middle' style='font-size: 11.40px; font-family: "Helvetica";' textLength='45.56px' lengthAdjust='spacingAndGlyphs'>#E68098</text>
+<text x='319.87' y='257.84' text-anchor='middle' style='font-size: 11.40px; font-family: "Helvetica";' textLength='46.83px' lengthAdjust='spacingAndGlyphs'>#E0607E</text>
+<text x='398.53' y='257.95' text-anchor='middle' style='font-size: 11.40px; font-family: "Helvetica";' textLength='48.72px' lengthAdjust='spacingAndGlyphs'>#CA4A68</text>
+<text x='44.53' y='278.82' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Helvetica";' textLength='12.02px' lengthAdjust='spacingAndGlyphs'>R:</text>
+<text x='44.53' y='292.16' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Helvetica";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>G:</text>
+<text x='44.53' y='305.49' text-anchor='end' style='font-size: 11.40px; font-weight: bold; font-family: "Helvetica";' textLength='12.02px' lengthAdjust='spacingAndGlyphs'>B:</text>
+<text x='93.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>243</text>
+<text x='93.51' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>191</text>
+<text x='93.51' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>203</text>
+<text x='172.18' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>236</text>
+<text x='172.18' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>160</text>
+<text x='172.18' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>178</text>
+<text x='250.85' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>230</text>
+<text x='250.85' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>128</text>
+<text x='250.85' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>152</text>
+<text x='329.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>224</text>
+<text x='329.51' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>96</text>
+<text x='329.51' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>126</text>
+<text x='408.18' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>202</text>
+<text x='408.18' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>74</text>
+<text x='408.18' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>104</text>
+<text x='93.51' y='278.81' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>243</text>
+<text x='93.51' y='292.15' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>191</text>
+<text x='93.51' y='305.48' text-anchor='end' style='font-size: 11.40px; font-family: "Helvetica";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>203</text>
 </g>
 <defs>
   <clipPath id='cpNTkuMDR8NDM3Ljc2fDU5LjA0fDMwMC45Ng=='>
