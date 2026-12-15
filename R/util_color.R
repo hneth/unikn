@@ -1,5 +1,5 @@
 ## util_color.R  | unikn
-## spds | uni.kn | 2026 12 06
+## spds | uni.kn | 2026 12 15
 ## --------------------------
 
 # Color-related utility functions: 
@@ -174,9 +174,33 @@ is_col_pal <- function(x) {
 
 
 
-# - col_asif_alpha(): Color corresponding to the hue of a transparent color ------ 
+# - is_col_match(): Do 2 colors match each other (by RGBA)? ------
 
-# Which non-transparent color values match the hue of a transparent color?
+# Goal: Compare 2 colors by their RGBA values, ignoring format differences
+#       (e.g., "white" vs. "#FFFFFF" vs. "#ffffffff", or names on the color vectors).
+# Returns TRUE iff both resolve to the same red/green/blue/alpha values (else FALSE,
+# also for any invalid color input).
+
+is_col_match <- function(col_1, col_2) {
+
+  tryCatch(all(grDevices::col2rgb(col_1, alpha = TRUE) == grDevices::col2rgb(col_2, alpha = TRUE)),
+           error = function(e) FALSE)
+
+} # is_col_match().
+
+## Check:
+# # TRUE for:
+# is_col_match("white", "#FFFFFF")
+# is_col_match("white", c(Seeblau = "white"))  # names ignored
+# # but FALSE for:
+# is_col_match("white", "black")
+# is_col_match("white", "etc.")  # invalid input
+
+
+
+# - col_asif_alpha(): Color corresponding to the hue of a transparent color ------
+
+# Goal: Which non-transparent color values match the hue of a transparent color?
 # Task: Get the non-transparent color corresponding to the hue of a transparent color (with 0 < alpha < 1)
 # Source: https://stackoverflow.com/questions/12228548/finding-equivalent-color-with-opacity
 
