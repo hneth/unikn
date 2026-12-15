@@ -412,4 +412,66 @@ test_that("plot_swatch() accepts 'tiles' for the tile layout, but no longer 'gri
 })
 
 
+# Targeted tests (for otherwise missed branches) ----------
+
+test_that("plot_swatch() resolves keywords, palette names, and named lists", {
+
+  x <- plot_swatch("grad")                                         # a keyword (several palettes)
+  expect_type(x, "list")
+  expect_gt(length(x), 1)
+
+  y <- plot_swatch(list(pal_seeblau, pal_pinky), pal_names = c("blue", "pink"))
+  expect_equal(names(y), c("blue", "pink"))
+
+  z <- plot_swatch(list(warm = c("red", "gold"), c("blue", "green")))  # a named list (with an empty name)
+  expect_equal(names(z)[1], "warm")
+
+  w <- plot_swatch(pal_seeblau, pal_names = "mine")                 # a single palette
+  expect_equal(names(w), "mine")
+
+})
+
+
+test_that("plot_swatch() handles order = NA and unknown order keywords", {
+
+  expect_no_error(plot_swatch(pal_seeblau, order = NA))
+  expect_no_error(suppressMessages(plot_swatch(pal_seeblau, order = "no_such_order")))  # (keeps order)
+
+})
+
+
+test_that("plot_swatch() accepts layout = 'circle' (as donut) and ncol/nrow for tiles", {
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "circle"))
+
+  expect_no_error(plot_swatch(pal_unikn, asp = 1, ncol = 3))   # square tiles: given columns
+  expect_no_error(plot_swatch(pal_unikn, asp = 1, nrow = 2))   # square tiles: given rows
+  expect_no_error(plot_swatch(pal_unikn, ncol = 6))            # filled tiles: given columns
+  expect_no_error(plot_swatch(pal_unikn, nrow = 2))            # filled tiles: given rows
+  expect_no_error(plot_swatch(list(pal_seeblau, pal_pinky), layout = "tile", ncol = 2))  # bands
+  expect_no_error(plot_swatch(c("red", "gold", "blue"), asp = 1))  # square tiles: few colors (info case)
+
+})
+
+
+test_that("plot_swatch() labels lines with numeric labels and unnamed colors", {
+
+  pals <- list(c("red", "gold", "blue"), c("green", "purple", "orange"))  # (unnamed colors)
+
+  expect_no_error(plot_swatch(pals, layout = "line", labels = 1:3))       # numeric (custom) labels
+  expect_no_error(plot_swatch(pals, layout = "line", labels = "name"))    # names (fall back to HEX)
+
+})
+
+
+test_that("plot_swatch() uses the current col.sub for its margin note", {
+
+  op <- par(col.sub = "red")
+  on.exit(par(op))
+
+  expect_no_error(plot_swatch(pal_seeblau, mar_note = "A note"))
+
+})
+
+
 ## eof. ------------------------------------------

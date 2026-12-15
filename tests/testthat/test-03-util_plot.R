@@ -95,4 +95,52 @@ test_that("seecol(), plot_swatch(), and plot_cube() handle col_brd and lwd_brd c
 })
 
 
+# Targeted tests (for otherwise missed branches) ----------
+
+test_that("plot_col() spaces shapes by distance (for even numbers of colors)", {
+
+  expect_no_error(plot_col(c("red", "gold", "blue", "green"), distance = .20))         # even
+  expect_no_error(plot_col(c("red", "gold", "blue"), distance = .20, shape = "circle"))  # odd
+
+})
+
+
+test_that("plot_exists(), plot_col(), and plot_grid() handle a missing graphics device", {
+
+  grDevices::graphics.off()                       # close all devices (incl. the one of setup.R)
+  on.exit(grDevices::pdf(tempfile()), add = TRUE)  # re-open a device for later tests
+
+  expect_false(plot_exists())
+  expect_error(plot_col(c("red", "blue"), plot.new = FALSE), "No graphic device")
+  expect_message(plot_grid(), "No existing plot")
+
+  grDevices::pdf(NULL)  # (a device again)
+  plot.new()
+  expect_true(plot_exists())
+  grDevices::dev.off()
+
+})
+
+
+test_that("plot_grid() handles plots whose axes start at 0", {
+
+  plot(0:1, 0:1, type = "n", xaxs = "i", yaxs = "i")  # usr = c(0, 1, 0, 1)
+  expect_no_error(plot_grid())
+
+})
+
+
+test_that("layout_y() handles flush, numeric, and unknown layout types", {
+
+  h <- rep(.10, 4)
+
+  expect_length(layout_y(1, 0, h, layout_type = "flush"), 4)        # flush (distance 0)
+  expect_length(layout_y(1, 0, h, layout_type = .05), 4)            # 1 numeric distance (recycled)
+  expect_length(layout_y(1, 0, h, layout_type = c(.05, .10)), 4)    # several distances (recycled)
+  expect_warning(y <- layout_y(1, 0, h, layout_type = "wavy"), "Unknown layout_type")
+  expect_length(y, 4)
+
+})
+
+
 ## eof. ------------------------------------------
