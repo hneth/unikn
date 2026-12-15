@@ -119,7 +119,7 @@ colors are being shown. For instance, the following color palette
 `mpg_pal` provides the colors of the [Max Planck
 Society](https://www.mpg.de/en):
 
-![](inst_colors_files/figure-html/def-col-mpg-example-1.png)
+![](inst_colors_files/figure-html/def-col-mpg-example-1.svg)
 
 As the middle color of `mpg_pal` is one of the 657 named colors of
 [`colors()`](https://rdrr.io/r/grDevices/colors.html), R will recognize
@@ -285,7 +285,7 @@ seecol(mpg_pal_3,
        main = "My new color palette", col_brd = "black", lwd_brd = .5)
 ```
 
-![](inst_colors_files/figure-html/seecol-mpg-3-1.png)
+![](inst_colors_files/figure-html/seecol-mpg-3-1.svg)
 
 The 5-color palette provided as `mpg_pal` includes two intermediate
 colors (at positions `mpg_pal[2]` and `mpg_pal[4]`) that are
@@ -310,7 +310,7 @@ seecol(my_mpg_pal, main = "My new MPG color palette",
        col_brd = "black", lwd_brd = .5)
 ```
 
-![](inst_colors_files/figure-html/seecol-mpg-5-1.png)
+![](inst_colors_files/figure-html/seecol-mpg-5-1.svg)
 
 Technically, the two color palettes differ in some names and the way in
 which its middle color (“white”) was specified (by its R color name or
@@ -345,7 +345,7 @@ seecol(list(mpg_pal, pal_unikn), n = 7,
        main = "Comparing scaled color palettes")
 ```
 
-![](inst_colors_files/figure-html/compare-custom-pals-1.png)
+![](inst_colors_files/figure-html/compare-custom-pals-1.svg)
 
 See the vignette on [Color
 recipes](https://hneth.github.io/unikn/dev/articles/color_recipes.md)

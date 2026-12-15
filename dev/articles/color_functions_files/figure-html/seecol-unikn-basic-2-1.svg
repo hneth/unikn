@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='432.00pt' height='144.00pt' viewBox='0 0 432.00 144.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwxNDQuMDA='>
+    <rect x='0.00' y='0.00' width='432.00' height='144.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwxNDQuMDA=)'>
+<text x='252.00' y='26.85' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='249.84px' lengthAdjust='spacingAndGlyphs'>See basic uni.kn color palettes</text>
+</g>
+<defs>
+  <clipPath id='cpODYuNDB8NDE3LjYwfDQzLjIwfDEwMC44MA=='>
+    <rect x='86.40' y='43.20' width='331.20' height='57.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODYuNDB8NDE3LjYwfDQzLjIwfDEwMC44MA==)'>
+<line x1='86.40' y1='98.67' x2='417.60' y2='98.67' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='86.40' y1='82.00' x2='417.60' y2='82.00' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='86.40' y1='65.33' x2='417.60' y2='65.33' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='86.40' y1='48.67' x2='417.60' y2='48.67' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='168.36' y1='100.80' x2='168.36' y2='43.20' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='252.00' y1='100.80' x2='252.00' y2='43.20' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='335.64' y1='100.80' x2='335.64' y2='43.20' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<rect x='98.67' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #008ECE;' />
+<rect x='126.55' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #00A9E0;' />
+<rect x='154.42' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='182.30' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #A6E1F4;' />
+<rect x='210.18' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #CCEEF9;' />
+<rect x='238.06' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #FFFFFF;' />
+<rect x='265.94' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #E5E5E5;' />
+<rect x='293.82' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #CCCCCC;' />
+<rect x='321.70' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #999999;' />
+<rect x='349.58' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #666666;' />
+<rect x='377.45' y='42.00' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
+<rect x='98.67' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #00A9E0;' />
+<rect x='126.55' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='154.42' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #A6E1F4;' />
+<rect x='182.30' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #CCEEF9;' />
+<rect x='210.18' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #FFFFFF;' />
+<rect x='238.06' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #E5E5E5;' />
+<rect x='265.94' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #CCCCCC;' />
+<rect x='293.82' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #999999;' />
+<rect x='321.70' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #666666;' />
+<rect x='349.58' y='58.67' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
+<rect x='98.67' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #009AD1;' />
+<rect x='126.55' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #59B6DC;' />
+<rect x='154.42' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #A0D3E6;' />
+<rect x='182.30' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #C8E5EF;' />
+<rect x='210.18' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #FFFFFF;' />
+<rect x='238.06' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #E5E5E5;' />
+<rect x='265.94' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #CCCCCC;' />
+<rect x='293.82' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #999999;' />
+<rect x='321.70' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #666666;' />
+<rect x='349.58' y='75.33' width='27.88' height='13.33' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwxNDQuMDA=)'>
+<text x='84.27' y='84.63' text-anchor='end' style='font-size: 10.80px; font-family: "DejaVu Sans";' textLength='75.02px' lengthAdjust='spacingAndGlyphs'>pal_unikn_ppt</text>
+<text x='84.27' y='67.96' text-anchor='end' style='font-size: 10.80px; font-family: "DejaVu Sans";' textLength='79.39px' lengthAdjust='spacingAndGlyphs'>pal_unikn_web</text>
+<text x='84.27' y='51.29' text-anchor='end' style='font-size: 10.80px; font-family: "DejaVu Sans";' textLength='51.66px' lengthAdjust='spacingAndGlyphs'>pal_unikn</text>
+<text x='112.61' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[1]</text>
+<text x='140.48' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[2]</text>
+<text x='168.36' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[3]</text>
+<text x='196.24' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[4]</text>
+<text x='224.12' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[5]</text>
+<text x='252.00' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[6]</text>
+<text x='279.88' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[7]</text>
+<text x='307.76' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[8]</text>
+<text x='335.64' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[9]</text>
+<text x='363.52' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='19.72px' lengthAdjust='spacingAndGlyphs'>[10]</text>
+<text x='391.39' y='112.69' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='19.72px' lengthAdjust='spacingAndGlyphs'>[11]</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8NDAxLjc2fDU5LjA0fDcwLjU2'>
+    <rect x='59.04' y='59.04' width='342.72' height='11.52' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8NDAxLjc2fDU5LjA0fDcwLjU2)'>
+</g>
+</g>
+</svg>

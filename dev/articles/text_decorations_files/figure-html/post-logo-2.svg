@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='144.00pt' height='144.00pt' viewBox='0 0 144.00 144.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwxNDQuMDB8MC4wMHwxNDQuMDA='>
+    <rect x='0.00' y='0.00' width='144.00' height='144.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwxNDQuMDB8MC4wMHwxNDQuMDA=)'>
+<rect x='5.33' y='5.33' width='133.33' height='133.33' style='stroke-width: nan; stroke: none; fill: #008ECE;' />
+<line x1='122.00' y1='22.00' x2='135.33' y2='8.67' style='stroke-width: 0.90; stroke: #FFFFFF;' />
+<line x1='122.00' y1='8.67' x2='135.33' y2='22.00' style='stroke-width: 0.90; stroke: #FFFFFF;' />
+<text x='46.27' y='126.99' text-anchor='middle' style='font-size: 96.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='73.92px' lengthAdjust='spacingAndGlyphs'>R</text>
+</g>
+</g>
+</svg>

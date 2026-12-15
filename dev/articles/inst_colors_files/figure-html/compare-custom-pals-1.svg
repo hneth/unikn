@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='324.00pt' height='178.20pt' viewBox='0 0 324.00 178.20'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzMjQuMDB8MC4wMHwxNzguMjA='>
+    <rect x='0.00' y='0.00' width='324.00' height='178.20' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwxNzguMjA=)'>
+<text x='198.00' y='26.85' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='262.00px' lengthAdjust='spacingAndGlyphs'>Comparing scaled color palettes</text>
+</g>
+<defs>
+  <clipPath id='cpODYuNDB8MzA5LjYwfDQzLjIwfDEzNS4wMA=='>
+    <rect x='86.40' y='43.20' width='223.20' height='91.80' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODYuNDB8MzA5LjYwfDQzLjIwfDEzNS4wMA==)'>
+<line x1='86.40' y1='131.60' x2='309.60' y2='131.60' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='86.40' y1='92.96' x2='309.60' y2='92.96' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='86.40' y1='54.33' x2='309.60' y2='54.33' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='168.48' y1='135.00' x2='168.48' y2='43.20' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<line x1='257.05' y1='135.00' x2='257.05' y2='43.20' style='stroke-width: 0.38; stroke: #808080; stroke-opacity: 0.50;' />
+<rect x='94.67' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #116656;' />
+<rect x='124.19' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #60998E;' />
+<rect x='153.71' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #AFCCC6;' />
+<rect x='183.24' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #FFFFFF;' />
+<rect x='212.76' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #F3F4F1;' />
+<rect x='242.29' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #E8E9E3;' />
+<rect x='271.81' y='38.87' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #DDDED6;' />
+<rect x='94.67' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #00A9E0;' />
+<rect x='124.19' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<rect x='153.71' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #CCEEF9;' />
+<rect x='183.24' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #FFFFFF;' />
+<rect x='212.76' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #CCCCCC;' />
+<rect x='242.29' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #666666;' />
+<rect x='271.81' y='77.51' width='29.52' height='30.91' style='stroke-width: 0.75; stroke: none; fill: #000000;' />
+</g>
+<g clip-path='url(#cpMC4wMHwzMjQuMDB8MC4wMHwxNzguMjA=)'>
+<text x='80.27' y='95.59' text-anchor='end' style='font-size: 10.80px; font-family: "DejaVu Sans";' textLength='70.17px' lengthAdjust='spacingAndGlyphs'>Uni Konstanz</text>
+<text x='80.27' y='56.95' text-anchor='end' style='font-size: 10.80px; font-family: "DejaVu Sans";' textLength='60.91px' lengthAdjust='spacingAndGlyphs'>Max Planck</text>
+<text x='109.43' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[1]</text>
+<text x='138.95' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[2]</text>
+<text x='168.48' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[3]</text>
+<text x='198.00' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[4]</text>
+<text x='227.52' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[5]</text>
+<text x='257.05' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[6]</text>
+<text x='286.57' y='146.17' text-anchor='middle' style='font-size: 9.60px;fill: #000000; fill-opacity: 0.67; font-family: "DejaVu Sans";' textLength='13.61px' lengthAdjust='spacingAndGlyphs'>[7]</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8MjkzLjc2fDU5LjA0fDEwNC43Ng=='>
+    <rect x='59.04' y='59.04' width='234.72' height='45.72' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8MjkzLjc2fDU5LjA0fDEwNC43Ng==)'>
+</g>
+</g>
+</svg>

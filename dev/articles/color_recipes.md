@@ -66,7 +66,7 @@ plot(x = runif(99), y = runif(99), type = "p",
      main = "99 transparent dots", axes = FALSE, xlab = NA, ylab = NA)
 ```
 
-![](color_recipes_files/figure-html/demo-scatterplot-1.png)
+![](color_recipes_files/figure-html/demo-scatterplot-1.svg)
 
 ## Using colors in **ggplot2**
 
@@ -146,7 +146,7 @@ ggplot(my_data, aes(x = X, y = Y, fill = Group)) +
   theme(legend.position = "none")
 ```
 
-![pal_unikn](../inst/pix/README-usecol-ggplot2-1.svg)
+![](color_recipes_files/figure-html/use-pal-ggplot2-1.svg)
 
 ## Viewing and comparing color palettes
 
@@ -166,7 +166,7 @@ col_pal <- hcl.colors(10, "Vik")  # some color palette
 seecol(col_pal)  # see its colors and details 
 ```
 
-![](color_recipes_files/figure-html/seecol-example-1-1.png)
+![](color_recipes_files/figure-html/seecol-example-1-1.svg)
 
 Note that the other arguments of the
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
@@ -220,7 +220,7 @@ seecol(pal = l_pal,
        main = t_lbl)
 ```
 
-![](color_recipes_files/figure-html/seecol-example-2b-1.png)
+![](color_recipes_files/figure-html/seecol-example-2b-1.svg)
 
 ## Finding similar colors
 
@@ -239,7 +239,7 @@ simcol("forestgreen")
 #>   "palegreen4" "springgreen4"
 ```
 
-![](color_recipes_files/figure-html/simcol-example-01-1.png)
+![](color_recipes_files/figure-html/simcol-example-01-1.svg)
 
 The [`simcol()`](https://hneth.github.io/unikn/dev/reference/simcol.md)
 function compares a require target color (`col_target`) with a set of
@@ -257,7 +257,7 @@ simcol(col_target = "orange", col_candidates = pal_unikn_pref, tol = 150)
 #>  "orange" "#E0607E" "#FEA090" "#EFDC60" "#8E2043"
 ```
 
-![](color_recipes_files/figure-html/simcol-example-02-1.png)
+![](color_recipes_files/figure-html/simcol-example-02-1.svg)
 
 Specifying a vector of three `tol` values compares RGB dimensions in the
 order of their rank. This allows for more fine-grained similarity
@@ -272,7 +272,7 @@ simcol(col_target = Seeblau, tol = c(20, 20, 80))
 #>      "skyblue2"    "steelblue1"
 ```
 
-![](color_recipes_files/figure-html/simcol-example-03-1.png)
+![](color_recipes_files/figure-html/simcol-example-03-1.svg)
 
 ## Finding colors by name
 
@@ -296,7 +296,7 @@ pal_3 <- grepal("white", plot = FALSE)
 seecol(pal_3, main = "Hues of 'white' colors()", col_bg = "grey90")
 ```
 
-![](color_recipes_files/figure-html/grepal-example-1-1.png)
+![](color_recipes_files/figure-html/grepal-example-1-1.svg)
 
 Providing a list of color palettes to the `pal` argument of the
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
@@ -310,7 +310,7 @@ seecol(pal = list(pal_1, pal_2, pal_3),
        col_bg = "grey90")
 ```
 
-![](color_recipes_files/figure-html/grepal-example-2-1.png)
+![](color_recipes_files/figure-html/grepal-example-2-1.svg)
 
 The last example illustrates that (a) the `pattern` argument of
 [`grepal()`](https://hneth.github.io/unikn/dev/reference/grepal.md) can
@@ -345,7 +345,7 @@ seecol(list(blues, oranges, purpviol,
        main ="Comparing custom color palettes")
 ```
 
-![](color_recipes_files/figure-html/grepal-example-3-1.png)
+![](color_recipes_files/figure-html/grepal-example-3-1.svg)
 
 ## Sorting color palettes
 
@@ -390,7 +390,7 @@ seecol(sortpal(col_36, by = "lum"),            # sort by luminance
        main = "Sorting colors (by perceived luminance)")
 ```
 
-![](color_recipes_files/figure-html/sortpal-example-1.png)
+![](color_recipes_files/figure-html/sortpal-example-1.svg)
 
 As different criteria arrange the same colors in very different ways,
 the comparison view of
@@ -410,7 +410,7 @@ seecol(list(col_25,
        main = "Sorting colors by different criteria")
 ```
 
-![](color_recipes_files/figure-html/sortpal-compare-1.png)
+![](color_recipes_files/figure-html/sortpal-compare-1.svg)
 
 ## Getting shades of a color
 
@@ -430,7 +430,7 @@ greys <- shades_of(10)
 seecol(greys, main = "10 shades of grey")
 ```
 
-![](color_recipes_files/figure-html/shades-of-example-1-1.png)
+![](color_recipes_files/figure-html/shades-of-example-1-1.svg)
 
 By adjusting `n`, the initial color `col_1`, and/or the final
 color `col_n`, we can conveniently create simple color ranges:
@@ -450,7 +450,7 @@ wine_gold <- shades_of(4, Bordeaux, col_n = "gold", alpha = .75)
 seecol(wine_gold, main = "5 transparent shades from Bordeaux to gold")
 ```
 
-![](color_recipes_files/figure-html/shades-of-example-3-1.png)
+![](color_recipes_files/figure-html/shades-of-example-3-1.svg)
 
 ## Creating color gradients
 
@@ -475,7 +475,7 @@ divergent_gradient <- usecol(pal = c("firebrick", "white", "steelblue"), n = 7)[
 seecol(divergent_gradient, main = "A bi-polar color palette")
 ```
 
-![](color_recipes_files/figure-html/gradient-example-1-1.png)
+![](color_recipes_files/figure-html/gradient-example-1-1.svg)
 
 ## Creating new color palettes
 
@@ -522,7 +522,7 @@ seecol(pal_google,
        main = "Colors of the Google logo")
 ```
 
-![](color_recipes_files/figure-html/newpal-example-1.png)
+![](color_recipes_files/figure-html/newpal-example-1.svg)
 
 The vignette on [Institutional
 colors](https://hneth.github.io/unikn/dev/articles/inst_colors.md)

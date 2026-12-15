@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='360.00pt' height='288.00pt' viewBox='0 0 360.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='360.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA=)'>
+<text x='78.71' y='49.86' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='125.20' y='49.91' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='174.06' y='49.85' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='227.64' y='49.86' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='287.13' y='49.80' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text transform='translate(51.52,72.74) rotate(-90.00)' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text transform='translate(51.57,113.97) rotate(-90.00)' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text transform='translate(51.51,141.04) rotate(-90.00)' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text transform='translate(51.52,177.56) rotate(-90.00)' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text transform='translate(51.46,218.79) rotate(-90.00)' text-anchor='middle' style='font-size: 7.92px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>5</text>
+</g>
+<defs>
+  <clipPath id='cpNDQuNjR8MzI5Ljc2fDQ0LjY0fDIyOC45Ng=='>
+    <rect x='44.64' y='44.64' width='285.12' height='184.32' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDQuNjR8MzI5Ljc2fDQ0LjY0fDIyOC45Ng==)'>
+<polygon points='58.62,91.61 98.80,91.61 98.80,53.87 58.62,53.87 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF1493;' />
+<polygon points='58.62,132.84 98.80,132.84 98.80,95.10 58.62,95.10 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF446E;' />
+<polygon points='58.62,145.76 98.80,145.76 98.80,136.33 58.62,136.33 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF7549;' />
+<polygon points='58.62,205.86 98.80,205.86 98.80,149.25 58.62,149.25 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFA624;' />
+<polygon points='58.62,228.22 98.80,228.22 98.80,209.35 58.62,209.35 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFD700;' />
+<polygon points='103.94,107.33 146.47,107.33 146.47,53.87 103.94,53.87 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF1493;' />
+<polygon points='103.94,137.56 146.47,137.56 146.47,110.82 103.94,110.82 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF446E;' />
+<polygon points='103.94,185.60 146.47,185.60 146.47,141.04 103.94,141.04 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF7549;' />
+<polygon points='103.94,215.82 146.47,215.82 146.47,189.09 103.94,189.09 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFA624;' />
+<polygon points='103.94,228.22 146.47,228.22 146.47,219.31 103.94,219.31 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFD700;' />
+<polygon points='151.61,96.08 196.51,96.08 196.51,53.87 151.61,53.87 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF1493;' />
+<polygon points='151.61,108.01 196.51,108.01 196.51,99.57 151.61,99.57 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF446E;' />
+<polygon points='151.61,153.71 196.51,153.71 196.51,111.49 151.61,111.49 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF7549;' />
+<line x1='151.61' y1='157.19' x2='160.59' y2='157.19' style='stroke-width: 0.75;' />
+<line x1='169.57' y1='157.19' x2='178.55' y2='157.19' style='stroke-width: 0.75;' />
+<line x1='187.53' y1='157.19' x2='196.51' y2='157.19' style='stroke-width: 0.75;' />
+<polygon points='151.61,228.22 196.51,228.22 196.51,160.68 151.61,160.68 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFD700;' />
+<polygon points='201.65,97.61 253.64,97.61 253.64,53.87 201.65,53.87 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF1493;' />
+<polygon points='201.65,115.68 253.64,115.68 253.64,101.10 201.65,101.10 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF446E;' />
+<polygon points='201.65,133.75 253.64,133.75 253.64,119.17 201.65,119.17 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF7549;' />
+<polygon points='201.65,173.70 253.64,173.70 253.64,137.24 201.65,137.24 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFA624;' />
+<polygon points='201.65,228.22 253.64,228.22 253.64,177.18 201.65,177.18 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFD700;' />
+<polygon points='258.77,73.92 315.49,73.92 315.49,53.87 258.77,53.87 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF1493;' />
+<polygon points='258.77,110.82 315.49,110.82 315.49,77.40 258.77,77.40 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF446E;' />
+<polygon points='258.77,127.68 315.49,127.68 315.49,114.31 258.77,114.31 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FF7549;' />
+<polygon points='258.77,157.90 315.49,157.90 315.49,131.16 258.77,131.16 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFA624;' />
+<polygon points='258.77,228.22 315.49,228.22 315.49,161.39 258.77,161.39 ' style='stroke-width: 0.75; stroke: #AAAAAA; fill: #FFD700;' />
+</g>
+<g clip-path='url(#cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA=)'>
+<rect x='39.36' y='41.23' width='295.68' height='191.15' style='stroke-width: 0.75; stroke: #AAAAAA;' />
+<text x='187.20' y='27.57' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='109.80px' lengthAdjust='spacingAndGlyphs'>A mosaic plot</text>
+<text x='329.76' y='269.28' text-anchor='end' style='font-size: 11.40px;fill: #AAAAAA; font-family: "DejaVu Sans";' textLength='167.81px' lengthAdjust='spacingAndGlyphs'>Illustrating color palette pg_2</text>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8MzI5Ljc2fDU5LjA0fDIxNC41Ng=='>
+    <rect x='59.04' y='59.04' width='270.72' height='155.52' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8MzI5Ljc2fDU5LjA0fDIxNC41Ng==)'>
+</g>
+</g>
+</svg>

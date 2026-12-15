@@ -188,7 +188,7 @@ existing color or color palette with the <code><a href="../reference/seecol.html
 of <strong>unikn</strong>, the name, HEX and RGB values of the
 individual colors are being shown. For instance, the following color
 palette <code>mpg_pal</code> provides the colors of the <a href="https://www.mpg.de/en" class="external-link">Max Planck Society</a>:</p>
-<p><img src="inst_colors_files/figure-html/def-col-mpg-example-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
+<p><img src="inst_colors_files/figure-html/def-col-mpg-example-1.svg" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>As the middle color of <code>mpg_pal</code> is one of the 657 named
 colors of <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">colors()</a></code>, R will recognize it as a color when we
 type its name (as a character object <code>"white"</code>) in a context
@@ -341,7 +341,7 @@ colors of <code>mpg_pal</code> (shown above):</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">mpg_pal_3</span>, </span>
 <span>       main <span class="op">=</span> <span class="st">"My new color palette"</span>, col_brd <span class="op">=</span> <span class="st">"black"</span>, lwd_brd <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="inst_colors_files/figure-html/seecol-mpg-3-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
+<p><img src="inst_colors_files/figure-html/seecol-mpg-3-1.svg" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>The 5-color palette provided as <code>mpg_pal</code> includes two
 intermediate colors (at positions <code>mpg_pal[2]</code> and
 <code>mpg_pal[4]</code>) that are extrapolated by mixing the two main
@@ -357,7 +357,7 @@ colors of the <strong>unikn</strong> color palette <code>mpg_pal</code>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">my_mpg_pal</span>, main <span class="op">=</span> <span class="st">"My new MPG color palette"</span>, </span>
 <span>       col_brd <span class="op">=</span> <span class="st">"black"</span>, lwd_brd <span class="op">=</span> <span class="fl">.5</span><span class="op">)</span></span></code></pre></div>
-<p><img src="inst_colors_files/figure-html/seecol-mpg-5-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
+<p><img src="inst_colors_files/figure-html/seecol-mpg-5-1.svg" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>Technically, the two color palettes differ in some names and the way
 in which its middle color (“white”) was specified (by its R color name
 or HEX values). However, when using <code><a href="https://rdrr.io/r/grDevices/col2rgb.html" class="external-link">col2rgb()</a></code> for
@@ -382,7 +382,7 @@ as the native <strong>unikn</strong> color palettes:</p>
 <span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">mpg_pal</span>, <span class="va">pal_unikn</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">7</span>,</span>
 <span>       pal_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Max Planck"</span>, <span class="st">"Uni Konstanz"</span><span class="op">)</span>,</span>
 <span>       main <span class="op">=</span> <span class="st">"Comparing scaled color palettes"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="inst_colors_files/figure-html/compare-custom-pals-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
+<p><img src="inst_colors_files/figure-html/compare-custom-pals-1.svg" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>See the vignette on <a href="color_recipes.html">Color recipes</a>
 for additional examples of using <strong>unikn</strong> functions for
 solving color-related tasks.</p>

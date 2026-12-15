@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='360.00pt' height='288.00pt' viewBox='0 0 360.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='360.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpNTkuMDR8MzI5Ljc2fDU5LjA0fDIxNC41Ng=='>
+    <rect x='59.04' y='59.04' width='270.72' height='155.52' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTkuMDR8MzI5Ljc2fDU5LjA0fDIxNC41Ng==)'>
+</g>
+<g clip-path='url(#cpMC4wMHwzNjAuMDB8MC4wMHwyODguMDA=)'>
+<rect x='69.07' y='59.04' width='17.90' height='153.98' style='stroke-width: 0.75; fill: #008ECE;' />
+<rect x='86.97' y='89.84' width='17.90' height='123.18' style='stroke-width: 0.75; fill: #59C7EB;' />
+<rect x='122.78' y='59.04' width='17.90' height='153.98' style='stroke-width: 0.75; fill: #E0607E;' />
+<rect x='140.69' y='136.03' width='17.90' height='76.99' style='stroke-width: 0.75; fill: #ECA0B2;' />
+<rect x='176.50' y='74.44' width='17.90' height='138.58' style='stroke-width: 0.75; fill: #077187;' />
+<rect x='194.40' y='74.44' width='17.90' height='138.58' style='stroke-width: 0.75; fill: #6AAAB7;' />
+<rect x='230.21' y='74.44' width='17.90' height='138.58' style='stroke-width: 0.75; fill: #8E2043;' />
+<rect x='248.11' y='120.63' width='17.90' height='92.39' style='stroke-width: 0.75; fill: #BC7A8F;' />
+<rect x='283.92' y='59.04' width='17.90' height='153.98' style='stroke-width: 0.75; fill: #0A9086;' />
+<rect x='301.83' y='105.23' width='17.90' height='107.79' style='stroke-width: 0.75; fill: #54BFB7;' />
+<line x1='59.04' y1='213.02' x2='59.04' y2='59.04' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='213.02' x2='51.84' y2='213.02' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='182.22' x2='51.84' y2='182.22' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='151.43' x2='51.84' y2='151.43' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='120.63' x2='51.84' y2='120.63' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='89.84' x2='51.84' y2='89.84' style='stroke-width: 0.75;' />
+<line x1='59.04' y1='59.04' x2='51.84' y2='59.04' style='stroke-width: 0.75;' />
+<text transform='translate(41.76,213.02) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text transform='translate(41.76,182.22) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text transform='translate(41.76,151.43) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text transform='translate(41.76,120.63) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>6</text>
+<text transform='translate(41.76,89.84) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>8</text>
+<text transform='translate(41.76,59.04) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='15.28px' lengthAdjust='spacingAndGlyphs'>10</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='432.00pt' height='252.00pt' viewBox='0 0 432.00 252.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwyNTIuMDA='>
+    <rect x='0.00' y='0.00' width='432.00' height='252.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyNTIuMDA=)'>
+<rect x='16.00' y='9.33' width='400.00' height='233.33' style='stroke-width: 0.75; stroke: #545454;' />
+<rect x='171.50' y='36.90' width='88.99' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #E0607E;' />
+<rect x='155.52' y='91.13' width='120.96' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #077187;' />
+<rect x='167.81' y='145.36' width='96.38' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #8E2043;' />
+<rect x='181.26' y='199.59' width='69.48' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #3E5496;' />
+<text x='216.00' y='48.71' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='84.06px' lengthAdjust='spacingAndGlyphs'>Please note:</text>
+<text x='216.00' y='102.94' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='116.03px' lengthAdjust='spacingAndGlyphs'>These text labels</text>
+<text x='216.00' y='157.17' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='91.45px' lengthAdjust='spacingAndGlyphs'>are centered:</text>
+<text x='216.00' y='211.40' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='64.55px' lengthAdjust='spacingAndGlyphs'>&gt;&gt;&gt; &lt;&lt;&lt;</text>
+<line x1='216.00' y1='252.00' x2='216.00' y2='0.00' style='stroke-width: 0.75; stroke: #BEBEBE; stroke-dasharray: 4.00,4.00;' />
+<rect x='312.01' y='36.90' width='88.99' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #E0607E;' />
+<rect x='280.04' y='91.13' width='120.96' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #077187;' />
+<rect x='271.79' y='145.36' width='129.21' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #8E2043;' />
+<rect x='365.88' y='199.59' width='35.12' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #3E5496;' />
+<text x='356.50' y='48.71' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='84.06px' lengthAdjust='spacingAndGlyphs'>Please note:</text>
+<text x='340.52' y='102.94' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='116.03px' lengthAdjust='spacingAndGlyphs'>These text labels</text>
+<text x='336.39' y='157.17' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='124.28px' lengthAdjust='spacingAndGlyphs'>are right-justified:</text>
+<text x='383.44' y='211.40' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='30.19px' lengthAdjust='spacingAndGlyphs'>&gt;&gt;&gt;</text>
+<line x1='401.00' y1='252.00' x2='401.00' y2='0.00' style='stroke-width: 0.75; stroke: #BEBEBE; stroke-dasharray: 4.00,4.00;' />
+<rect x='31.00' y='36.90' width='88.99' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #E0607E;' />
+<rect x='31.00' y='91.13' width='120.96' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #077187;' />
+<rect x='31.00' y='145.36' width='119.51' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #8E2043;' />
+<rect x='31.00' y='199.59' width='35.12' height='14.87' style='stroke-width: 0.75; stroke: none; fill: #3E5496;' />
+<text x='75.50' y='48.71' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='84.06px' lengthAdjust='spacingAndGlyphs'>Please note:</text>
+<text x='91.48' y='102.94' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='116.03px' lengthAdjust='spacingAndGlyphs'>These text labels</text>
+<text x='90.75' y='157.17' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='114.58px' lengthAdjust='spacingAndGlyphs'>are left-justified:</text>
+<text x='48.56' y='211.40' text-anchor='middle' style='font-size: 12.00px; font-weight: bold;fill: #FFFFFF; font-family: "DejaVu Sans";' textLength='30.19px' lengthAdjust='spacingAndGlyphs'>&lt;&lt;&lt;</text>
+<line x1='31.00' y1='252.00' x2='31.00' y2='0.00' style='stroke-width: 0.75; stroke: #BEBEBE; stroke-dasharray: 4.00,4.00;' />
+</g>
+</g>
+</svg>

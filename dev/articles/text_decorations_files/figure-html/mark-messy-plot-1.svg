@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='396.00pt' height='252.00pt' viewBox='0 0 396.00 252.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwzOTYuMDB8MC4wMHwyNTIuMDA='>
+    <rect x='0.00' y='0.00' width='396.00' height='252.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwzOTYuMDB8MC4wMHwyNTIuMDA=)'>
+<circle cx='94.98' cy='9.33' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='137.01' cy='192.33' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='216.14' cy='81.01' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='348.34' cy='214.26' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='69.82' cy='178.38' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='344.47' cy='148.27' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='362.71' cy='242.67' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='250.81' cy='149.21' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='238.32' cy='25.80' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='14.67' cy='159.86' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='71.51' cy='123.97' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='59.91' cy='94.21' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='261.14' cy='121.06' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='141.73' cy='198.90' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='293.79' cy='36.52' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='186.51' cy='76.76' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='273.21' cy='44.91' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='381.33' cy='218.72' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='140.12' cy='62.77' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<circle cx='296.79' cy='141.90' r='54.00' style='stroke-width: 0.75; stroke: none; fill: #000000; fill-opacity: 0.20;' />
+<rect x='-1.81' y='3.25' width='240.49' height='29.74' style='stroke-width: 0.75; stroke: none; fill: #59C7EB;' />
+<text x='118.44' y='26.87' text-anchor='middle' style='font-size: 24.00px; font-weight: bold; font-family: "DejaVu Sans";' textLength='230.66px' lengthAdjust='spacingAndGlyphs'>Some messy plot</text>
+<rect x='29.73' y='186.48' width='182.79' height='17.85' style='stroke-width: 0.75; stroke: none; fill: #A6E1F4;' />
+<rect x='226.84' y='135.83' width='197.97' height='17.85' style='stroke-width: 0.75; stroke: none; fill: #FFB8AC;' />
+<text x='121.12' y='200.65' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='176.78px' lengthAdjust='spacingAndGlyphs'>Note something here.</text>
+<text x='325.83' y='150.00' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='191.97px' lengthAdjust='spacingAndGlyphs'>More highlighting here.</text>
+</g>
+</g>
+</svg>

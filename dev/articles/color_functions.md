@@ -132,7 +132,7 @@ detailed view of this particular color palette:
 seecol(pal_unikn)  # view details of pal_unikn 
 ```
 
-![](color_functions_files/figure-html/unikn-palette-1.png)
+![](color_functions_files/figure-html/unikn-palette-1.svg)
 
 The detailed overview of a color palette provides us with
 
@@ -156,7 +156,7 @@ storing and applying it later):
 my_pal <- seecol(pal_unikn_light)  # view details of AND save a color palette  
 ```
 
-![](color_functions_files/figure-html/save-seecol-1.png)
+![](color_functions_files/figure-html/save-seecol-1.svg)
 
 Due to saving the color palette (here to `my_pal`) we can later use it
 in a visualization:
@@ -166,7 +166,7 @@ in a visualization:
 barplot(1/sqrt(1:10), col = my_pal)  # use my_pal in a plot
 ```
 
-![](color_functions_files/figure-html/my-pal-example-1.png)
+![](color_functions_files/figure-html/my-pal-example-1.svg)
 
 Note that
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
@@ -179,7 +179,7 @@ anything else with it:
 seecol(pal_bordeaux)
 ```
 
-![](color_functions_files/figure-html/invisible-seecol-1.png)
+![](color_functions_files/figure-html/invisible-seecol-1.svg)
 
 but the following would both plot and assign the palette to `my_pal`:
 
@@ -206,7 +206,7 @@ a different question:
 seecol(pal_unikn_pref, swatch = TRUE, main = "A color palette as a swatch")
 ```
 
-![](color_functions_files/figure-html/seecol-swatch-1.png)
+![](color_functions_files/figure-html/seecol-swatch-1.svg)
 
 3.  The **cube view** (`cube = TRUE`, via
     [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
@@ -218,7 +218,7 @@ seecol(pal_unikn_pref, swatch = TRUE, main = "A color palette as a swatch")
 seecol(pal_unikn_pref, cube = TRUE, main = "A color palette in RGB space")
 ```
 
-![](color_functions_files/figure-html/seecol-cube-1.png)
+![](color_functions_files/figure-html/seecol-cube-1.svg)
 
 All three views provide options for viewing an individual color palette
 or for comparing multiple palettes. (See the documentations of
@@ -252,7 +252,7 @@ Viewing the [uni.kn](https://www.uni-konstanz.de/) color palettes:
 seecol("unikn_all")  # all uni.kn color palettes
 ```
 
-![](color_functions_files/figure-html/seecol-unikn-all-1.png)
+![](color_functions_files/figure-html/seecol-unikn-all-1.svg)
 
 1.  three *basic* color palettes:
 
@@ -261,7 +261,7 @@ seecol("unikn_all")  # all uni.kn color palettes
 seecol("unikn_basic")
 ```
 
-![](color_functions_files/figure-html/seecol-unikn-basic-2-1.png)
+![](color_functions_files/figure-html/seecol-unikn-basic-2-1.svg)
 
 Note, that `pal_unikn_web` and `pal_unikn_ppt` are almost identical, but
 differ in how vibrant their colors are.
@@ -273,7 +273,7 @@ differ in how vibrant their colors are.
 seecol("pair_all")
 ```
 
-![](color_functions_files/figure-html/seecol-pair-all-1.png)
+![](color_functions_files/figure-html/seecol-pair-all-1.svg)
 
 3.  all *preferred* colors from the spectrum and their respective
     *gradients*:
@@ -283,7 +283,7 @@ seecol("pair_all")
 seecol("pref_all")
 ```
 
-![](color_functions_files/figure-html/seecol-pref-all-1.png)
+![](color_functions_files/figure-html/seecol-pref-all-1.svg)
 
 4.  only the pre-defined color *gradients*:
 
@@ -292,7 +292,7 @@ seecol("pref_all")
 seecol("grad_all")
 ```
 
-![](color_functions_files/figure-html/seecol-grad-all-2-1.png)
+![](color_functions_files/figure-html/seecol-grad-all-2-1.svg)
 
 See the vignette on [Institutional
 colors](https://hneth.github.io/unikn/dev/articles/inst_colors.md) for
@@ -318,14 +318,14 @@ Examples:
 seecol("grad_all", col_brd = "black", lwd_brd = .5, main = "Color gradients (with black borders)")
 ```
 
-![](color_functions_files/figure-html/seecol-aesthetic-parameters-1.png)
+![](color_functions_files/figure-html/seecol-aesthetic-parameters-1.svg)
 
 ``` r
 
 seecol(pal_seegruen, col_brd = "white", lwd_brd = 5, main = "A color palette (with white borders)")
 ```
 
-![](color_functions_files/figure-html/seecol-aesthetic-parameters-2.png)
+![](color_functions_files/figure-html/seecol-aesthetic-parameters-2.svg)
 
 ## Using a color palette with `usecol()`
 
@@ -346,7 +346,7 @@ palette:
 barplot(1/sqrt(1:11), col = usecol(pal_unikn))
 ```
 
-![](color_functions_files/figure-html/usecol-default-use-1.png)
+![](color_functions_files/figure-html/usecol-default-use-1.svg)
 
 Note that the
 [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md) and
@@ -399,14 +399,14 @@ Using only a subset of colors:
 seecol("unikn_all", n = 4)
 ```
 
-![](color_functions_files/figure-html/use-subset-1.png)
+![](color_functions_files/figure-html/use-subset-1.svg)
 
 ``` r
 
 seecol(pal_unikn, 4)
 ```
 
-![](color_functions_files/figure-html/use-subset-2.png)
+![](color_functions_files/figure-html/use-subset-2.svg)
 
 Importantly, when using pre-defined color palettes of **unikn** but a
 value of `n` that is smaller than the length of the current color
@@ -418,7 +418,7 @@ barplot(1/sqrt(1:2), col = usecol(pal_seeblau, n = 2))
 barplot(1/sqrt(1:3), col = usecol(pal_seeblau, n = 3))
 ```
 
-![](color_functions_files/figure-html/use-col-small-n-1.png)![](color_functions_files/figure-html/use-col-small-n-2.png)
+![](color_functions_files/figure-html/use-col-small-n-1.svg)![](color_functions_files/figure-html/use-col-small-n-2.svg)
 
 ### Extending color palettes
 
@@ -430,7 +430,7 @@ For values of `n` that are larger than the number of available colors in
 seecol("unikn_all", n = 12)
 ```
 
-![](color_functions_files/figure-html/use-superset-all-1.png)
+![](color_functions_files/figure-html/use-superset-all-1.svg)
 
 Both [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
 and [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md)
@@ -462,7 +462,7 @@ color palette:
 seecol(pal = c(rev(pal_petrol), "white", pal_bordeaux))
 ```
 
-![](color_functions_files/figure-html/combine-pals-1.png)
+![](color_functions_files/figure-html/combine-pals-1.svg)
 
 We can combine a set of colors and extend this palette by specifying an
 `n` argument that is larger than the length of the specified palette:
@@ -472,7 +472,7 @@ We can combine a set of colors and extend this palette by specifying an
 seecol(pal = usecol(c(Karpfenblau, Seeblau, "gold"), n = 10))
 ```
 
-![](color_functions_files/figure-html/combine-pals-n-1.png)
+![](color_functions_files/figure-html/combine-pals-n-1.svg)
 
 These custom palettes can easily be used in a plot. For instance, we can
 define and use a subset of the `pal_unikn_pair` palette as follows:
@@ -482,7 +482,7 @@ define and use a subset of the `pal_unikn_pair` palette as follows:
 my_pair <- seecol(pal_unikn_pair, n = 10)
 ```
 
-![](color_functions_files/figure-html/use-my-pair-1.png)
+![](color_functions_files/figure-html/use-my-pair-1.svg)
 
 ``` r
 
@@ -494,7 +494,7 @@ dat <- matrix(sample(5:10, size = 10, replace = TRUE), ncol = 5)
 barplot(dat, beside = TRUE, col = my_pair)
 ```
 
-![](color_functions_files/figure-html/use-my-pair-2.png)
+![](color_functions_files/figure-html/use-my-pair-2.svg)
 
 Creating linear color gradients is also supported by the
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md)
@@ -515,7 +515,7 @@ Displaying a specific color palette at a medium opacity/transparency:
 seecol(pal_unikn, alpha = 0.5)
 ```
 
-![](color_functions_files/figure-html/transparency1-pal-1.png)
+![](color_functions_files/figure-html/transparency1-pal-1.svg)
 
 Setting opacity for a custom color palette:
 
@@ -526,7 +526,7 @@ four_cols <- usecol(c("steelblue", "gold", "firebrick", "forestgreen"), alpha = 
 seecol(four_cols, main = "Four named colors with added transparency")
 ```
 
-![](color_functions_files/figure-html/transparency-four-1.png)
+![](color_functions_files/figure-html/transparency-four-1.svg)
 
 Setting opacity for comparing of multiple color palettes:
 
@@ -535,7 +535,7 @@ Setting opacity for comparing of multiple color palettes:
 seecol("grad", alpha = 0.67, main = "Seeing transparent color palettes")
 ```
 
-![](color_functions_files/figure-html/transparency-all-1.png)
+![](color_functions_files/figure-html/transparency-all-1.svg)
 
 ### Creating and comparing custom palettes
 
@@ -558,7 +558,7 @@ pal2 <- usecol(c(Karpfenblau, Seeblau, "gold"), n = 10)
 seecol(list(my_pair, pal1, pal2, pal_unikn, pal_unikn_pair))
 ```
 
-![](color_functions_files/figure-html/compare-custom-palettes-1.png)
+![](color_functions_files/figure-html/compare-custom-palettes-1.svg)
 
 Note that unknown color palettes are named `pal_`$`n`$, in increasing
 order. Palettes known to
@@ -593,7 +593,7 @@ shorter subsets of color palettes:
 seecol(list(my_pair, pal1, pal2, pal_unikn, pal_unikn_pair), n = 5)
 ```
 
-![](color_functions_files/figure-html/subset-compare-1.png)
+![](color_functions_files/figure-html/subset-compare-1.svg)
 
 or higher values of `n` for extending color palettes:
 
@@ -602,7 +602,7 @@ or higher values of `n` for extending color palettes:
 seecol(list(my_pair, pal1, pal2, pal_unikn, pal_unikn_pair), n = 15)
 ```
 
-![](color_functions_files/figure-html/superset-compare-1.png)
+![](color_functions_files/figure-html/superset-compare-1.svg)
 
 ## Finding colors
 
@@ -645,7 +645,7 @@ simcol("deepskyblue", col_candidates = pal_seeblau, tol = c(50, 50, 100))
 #> "deepskyblue"     "#59C7EB"     "#00A9E0"     "#008ECE"
 ```
 
-![](color_functions_files/figure-html/simcol-2-1.png)
+![](color_functions_files/figure-html/simcol-2-1.svg)
 
 ### Finding color names with `grepal()`
 
@@ -661,7 +661,7 @@ function addresses this need:
 grepal("purple")  # get & see 10 names of colors() with "purple" in their name
 ```
 
-![](color_functions_files/figure-html/grepal-1-1.png)
+![](color_functions_files/figure-html/grepal-1-1.svg)
 
     #>  [1] "mediumpurple"  "mediumpurple1" "mediumpurple2" "mediumpurple3"
     #>  [5] "mediumpurple4" "purple"        "purple1"       "purple2"      
@@ -694,7 +694,7 @@ names) and for suppressing the visualization (by setting
 grepal("see", pal_unikn)   # finding "see" in (the names of) pal_unikn (as df)
 ```
 
-![](color_functions_files/figure-html/grepal-3-1.png)
+![](color_functions_files/figure-html/grepal-3-1.svg)
 
     #>   seeblau5 seeblau4 seeblau3 seeblau2 seeblau1 seegrau1 seegrau2 seegrau3
     #> 1  #008ECE  #00A9E0  #59C7EB  #A6E1F4  #CCEEF9  #E5E5E5  #CCCCCC  #999999
@@ -720,7 +720,7 @@ my_cols <- c("black", "firebrick", "forestgreen", "gold", "steelblue")
 seecol(ac(my_cols, alpha = c(rep(.25, 5), rep(.75, 5))))
 ```
 
-![](color_functions_files/figure-html/transparency-ac-1.png)
+![](color_functions_files/figure-html/transparency-ac-1.svg)
 
 The name `ac` is an abbreviation of “adjust color”, but also a mnemonic
 aid for providing “air conditioning”.
@@ -740,7 +740,7 @@ function:
 seecol(shades_of(n = 5, col_1 = Karpfenblau), main = "5 shades of Karpfenblau")
 ```
 
-![](color_functions_files/figure-html/shades-of-1-1.png)
+![](color_functions_files/figure-html/shades-of-1-1.svg)
 
 Internally,
 [`shades_of()`](https://hneth.github.io/unikn/dev/reference/shades_of.md)
@@ -766,7 +766,7 @@ all.equal(pg_1, pg_2)
 seecol(pg_2, main = "A bi-polar color gradient")
 ```
 
-![](color_functions_files/figure-html/shades-of-2-1.png)
+![](color_functions_files/figure-html/shades-of-2-1.svg)
 
 ### Defining color palettes with `newpal()`
 
@@ -787,7 +787,7 @@ flag_de  <- newpal(col = col_flag,
 seecol(flag_de, main = "Defining a flag_de color palette")
 ```
 
-![](color_functions_files/figure-html/newpal-1-1.png)
+![](color_functions_files/figure-html/newpal-1-1.svg)
 
 By default,
 [`newpal()`](https://hneth.github.io/unikn/dev/reference/newpal.md)
@@ -824,7 +824,7 @@ arguments for plot `type = "bar"`).
 demopal(pal = pg_2, type = 3)
 ```
 
-![](color_functions_files/figure-html/demopal-1.png)
+![](color_functions_files/figure-html/demopal-1.svg)
 
 This concludes our quick tour through the colors and color functions of
 the **unikn** package. We hope that they enable you to find, design, and

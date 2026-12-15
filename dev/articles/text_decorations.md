@@ -73,14 +73,14 @@ Here are both commands with their default settings:
 slide()  # plot default slide
 ```
 
-![](text_decorations_files/figure-html/slide-def-1.png)
+![](text_decorations_files/figure-html/slide-def-1.svg)
 
 ``` r
 
 xbox()  # plot default xbox
 ```
 
-![](text_decorations_files/figure-html/xbox-def-1.png)
+![](text_decorations_files/figure-html/xbox-def-1.svg)
 
 Both functions accept additional arguments to customize their
 appearance.
@@ -95,14 +95,14 @@ their `col`, `border`, and `lwd` arguments:
 slide(col = pal_seeblau[[1]], border = Petrol, lwd = 5)  # set colors of slide background and border
 ```
 
-![](text_decorations_files/figure-html/slide-col-1.png)
+![](text_decorations_files/figure-html/slide-col-1.svg)
 
 ``` r
 
 slide(col = pal_peach[[2]], border = NA)  # colored slide without a border
 ```
 
-![](text_decorations_files/figure-html/slide-col-2.png)
+![](text_decorations_files/figure-html/slide-col-2.svg)
 
 Similarly, the background color of xboxes can be changed by the `col`
 argument:
@@ -112,7 +112,7 @@ argument:
 xbox(col = Pinky)  # set background color of xbox
 ```
 
-![](text_decorations_files/figure-html/xbox-col-1.png)
+![](text_decorations_files/figure-html/xbox-col-1.svg)
 
 ### Dimensions
 
@@ -128,7 +128,7 @@ y-dimensions, respectively:
 slide(dim = c(3, 1))  # a slide 3x wider than high
 ```
 
-![](text_decorations_files/figure-html/slide-dim-1.png)
+![](text_decorations_files/figure-html/slide-dim-1.svg)
 
 Note that changes in slide dimensions are invisible when viewing images
 interactively, as R automatically scales images to the size of the
@@ -144,7 +144,7 @@ specifying the xbox’s `x`- and `y`-dimensions, respectively:
 xbox(col = Petrol, dim  = c(1, 2))  # an xbox 2 times higher than wide
 ```
 
-![](text_decorations_files/figure-html/xbox-dim-1.png)
+![](text_decorations_files/figure-html/xbox-dim-1.svg)
 
 The two strokes of the X (in the top right corner) are orthogonal when
 viewing the `xbox` at the aspect ratio indicated by `dim` (i.e., here:
@@ -179,7 +179,7 @@ The [`mark()`](https://hneth.github.io/unikn/dev/reference/mark.md)
 function allows highlighting text by plotting it with colored background
 boxes (to provide the functionality of “Markieren”):
 
-![](text_decorations_files/figure-html/mark-demo-fig-1.png)
+![](text_decorations_files/figure-html/mark-demo-fig-1.svg)
 
 By default,
 [`mark()`](https://hneth.github.io/unikn/dev/reference/mark.md) assumes
@@ -208,7 +208,7 @@ mark(labels = c("Note something here.", "More highlighting here."),
      col_bg = c(pal_seeblau[[2]], pal_peach[[3]]), cex = 1.2)
 ```
 
-![](text_decorations_files/figure-html/mark-messy-plot-1.png)
+![](text_decorations_files/figure-html/mark-messy-plot-1.svg)
 
 If no pre-existing plot is available, setting the `new_plot` argument to
 either `"blank"` or `"slide"` will generate a new default plot (by
@@ -238,7 +238,7 @@ mark(labels = s,
      new_plot = "none")
 ```
 
-![](text_decorations_files/figure-html/mark-new-plot-1.png)
+![](text_decorations_files/figure-html/mark-new-plot-1.svg)
 
 Rather than providing explicit `x` and `y` coordinates for all text
 elements in `labels`, the calls above defined an initial coordinate and
@@ -267,7 +267,7 @@ and `y_layout` also accept some special values (as character strings):
 Thus, the position and orientation of the text labels can be controlled
 by using the `x_layout` and `y_layout` options:
 
-![](text_decorations_files/figure-html/mark-x-layout-all-1.png)
+![](text_decorations_files/figure-html/mark-x-layout-all-1.svg)
 
 See [`?mark`](https://hneth.github.io/unikn/dev/reference/mark.md) for
 details.
@@ -278,7 +278,7 @@ The [`uline()`](https://hneth.github.io/unikn/dev/reference/uline.md)
 function allows emphasizing text by plotting it with colored underlining
 (to provide the functionality of “Unterstreichen”):
 
-![](text_decorations_files/figure-html/uline-demo-1.png)
+![](text_decorations_files/figure-html/uline-demo-1.svg)
 
 As with [`mark()`](https://hneth.github.io/unikn/dev/reference/mark.md)
 above, the
@@ -294,7 +294,7 @@ uline(labels = lbl_uline, new_plot = "blank", y = .6, cex = 1.1)  # create a new
 uline(labels = "(which is why we underline it).", y = .45, cex = 1)  # add to plot
 ```
 
-![](text_decorations_files/figure-html/uline-ex1-1.png)
+![](text_decorations_files/figure-html/uline-ex1-1.svg)
 
 The arguments for text elements (`labels`), text positions (`x`, `y`,
 `y_layout`), and text properties and decorations (`col`, `col_bg`,
@@ -311,7 +311,7 @@ uline(labels = slogan,
       cex = 1.1, font = 2, new_plot = "blank")
 ```
 
-![](text_decorations_files/figure-html/uline-ex2-1.png)
+![](text_decorations_files/figure-html/uline-ex2-1.svg)
 
 The position and orientation of the text labels can be controlled by
 using the `x_layout` and `y_layout` options:
@@ -322,7 +322,7 @@ The [`post()`](https://hneth.github.io/unikn/dev/reference/post.md)
 function allows adding text to a rectangular `xbox` (to provide the
 functionality of “Merken”):
 
-![](text_decorations_files/figure-html/post-demo-1.png)
+![](text_decorations_files/figure-html/post-demo-1.svg)
 
 By default,
 [`post()`](https://hneth.github.io/unikn/dev/reference/post.md) assumes
@@ -347,7 +347,7 @@ post(labels = "R", y = .35,
      cex = 8, font = 2, new_plot = "xbox")
 ```
 
-![](text_decorations_files/figure-html/post-logo-1.png)![](text_decorations_files/figure-html/post-logo-2.png)
+![](text_decorations_files/figure-html/post-logo-1.svg)![](text_decorations_files/figure-html/post-logo-2.svg)
 
 Another potential use of
 [`post()`](https://hneth.github.io/unikn/dev/reference/post.md) is for
@@ -373,12 +373,12 @@ post(labels = address,
      new_plot = "none")  # add to plot
 ```
 
-![](text_decorations_files/figure-html/post-address-1.png)
+![](text_decorations_files/figure-html/post-address-1.svg)
 
 As above, the position and orientation of the text labels can be
 controlled by using the `x_layout` and `y_layout` options:
 
-![](text_decorations_files/figure-html/post-x-layout-all-1.png)
+![](text_decorations_files/figure-html/post-x-layout-all-1.svg)
 
 ### Headings
 
@@ -386,7 +386,7 @@ The
 [`heading()`](https://hneth.github.io/unikn/dev/reference/heading.md)
 function makes it easy to create recognizable headings:
 
-![](text_decorations_files/figure-html/heading-demo-1.png)
+![](text_decorations_files/figure-html/heading-demo-1.svg)
 
 By default, the function creates a new slide (i.e.,
 `new_plot = "slide"`) and positions the text elements of `labels` on its
@@ -399,7 +399,7 @@ heading(labels = c("Ewig", "währt am", "längsten..."),
         y = 2/3, col_bg = usecol(pal_pinky))
 ```
 
-![](text_decorations_files/figure-html/heading-warn-1-1.png)
+![](text_decorations_files/figure-html/heading-warn-1-1.svg)
 
 Re-arranging words helps to avoid step-wise titles (see p. 25 of the
 CD manual):
@@ -411,7 +411,7 @@ heading(labels = c("Ich", "bin keine", "gute Headline."))
 #> Step-wise titles are discouraged: Consider re-arranging?
 ```
 
-![](text_decorations_files/figure-html/heading-warn-2-1.png)
+![](text_decorations_files/figure-html/heading-warn-2-1.svg)
 
 ``` r
 
@@ -420,7 +420,7 @@ heading(labels = c("Ich", "bin keine", "gute Headline."))
 heading(labels = c("Ich bin", "eine alternative", "Headline."))
 ```
 
-![](text_decorations_files/figure-html/heading-warn-2-2.png)
+![](text_decorations_files/figure-html/heading-warn-2-2.svg)
 
     #> Some x-values are beyond current plot dimensions.
 
@@ -437,7 +437,7 @@ heading(labels = c("Ene,", "mene, miste,", "es rappelt", "in der Kiste."),
         col = "white", col_bg = c(Pinky, Seegruen, Bordeaux, Karpfenblau))
 ```
 
-![](text_decorations_files/figure-html/heading-col-1.png)
+![](text_decorations_files/figure-html/heading-col-1.svg)
 
 ### URLs
 
@@ -458,7 +458,7 @@ post(labels = my_url, x = .05, y = .1, font = 4,
      col_bg = pal_seeblau[[5]], new_plot = "xbox")
 ```
 
-![](text_decorations_files/figure-html/url-post-1.png)
+![](text_decorations_files/figure-html/url-post-1.svg)
 
 ## Resources
 
