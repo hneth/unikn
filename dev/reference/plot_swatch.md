@@ -126,14 +126,17 @@ plot_swatch(
 
 - col_brd:
 
-  Color of shape borders (i.e., of the color marks). Default:
+  Color of shape borders (i.e., of the color marks). When
+  `col_brd = NULL` (the default), shapes are borderless, except that any
+  shape whose fill color matches the background color `col_bg` gains a
+  subtle `col_grid` border, so that it remains visible. Default:
   `col_brd = NULL`.
 
 - lwd_brd:
 
   Line width of shape borders (i.e., of the color marks). Setting only
   `col_brd` uses `lwd_brd = 1`; setting only `lwd_brd` uses
-  `col_brd = "white"`; an invalid `lwd_brd` (not a positive number) is
+  `col_brd = "grey50"`; an invalid `lwd_brd` (not a positive number) is
   ignored (each with a message, as in
   [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md),
   `plot_swatch`, and
@@ -142,8 +145,8 @@ plot_swatch(
 
 - grid:
 
-  Show a reference grid (drawn behind the color marks)? The grid fits
-  each `layout`: Grid lines for a `"tile"` layout, short tick marks
+  Show a reference grid (drawn behind the color shapes/marks)? The grid
+  fits each `layout`: Grid lines for a `"tile"` layout, short tick marks
   below each band of a `"line"`, and rings for `"pie"`/`"donut"` layouts
   with marks (but no grid for continuous sectors, i.e.,
   `shape = "none"`). Default: `grid = FALSE`.
@@ -242,15 +245,20 @@ Other color functions:
 
 ``` r
 # Basics:
-plot_swatch(pal_unikn_pref)  # default: Tiles of squares (filling the canvas)
+plot_swatch(pal_unikn_pref)                 # default: Tiles of squares (filling the canvas)
 
-plot_swatch(pal_unikn_pref, asp = 1)                    # square tiles
+plot_swatch(pal_unikn_pref, labels = "name", asp = 1)                 # labeled square tiles
 
-plot_swatch(pal_unikn_pref, shape = "circle", asp = 1)  # tiles of circles
+plot_swatch(pal_unikn_pref, labels = "nr", shape = "circle", asp = 1) # labeled circles
 
 
-# Special case: A few colors (< 5) are shown larger, with full labels:
-plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
+# Note two pragmatic defaults: 
+# 1: A color matching the background color col_bg gains a border:
+plot_swatch(pal_unikn, main = "Automatic shape borders")  
+
+# 2: A small set of colors (< 5) are shown larger, with full labels:
+plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"),  # unikn vs. base R variants
+            main = "A small set of (1 to 4) colors")  
 
 
 # Tile variants:
@@ -288,7 +296,7 @@ plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort b
 
 
 # Reference grids (by layout):
-plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                        # through mark centers
+plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
 
 plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
 

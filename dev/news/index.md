@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9014
+## unikn 1.1.0.9015
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -93,23 +93,23 @@ Changes since last release:
 
 - Differentiate the three views of colors in documentation (and the
   “Colors and color functions” vignette):
-  - the standard view of
-    [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
-    shows *what* each color is;
-  - the swatch view
-    ([`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
-    *how* colors look together;  
-  - the cube view
-    ([`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
-    *where* colors lie relative to each other.
+  1.  the standard view of
+      [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+      shows *what* each color is;
+  2.  the swatch view
+      ([`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
+      *how* colors look together;  
+  3.  the cube view
+      ([`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
+      *where* colors lie relative to each other.
 
 &nbsp;
 
-- Border rules (in
+- Revise border rules (in
   [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
-  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md),
+  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
   and
-  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)):
+  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)):
   Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses
   `col_brd = "white"` (or automatic colors in
   [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)),
@@ -145,11 +145,16 @@ Changes since last release:
 
 &nbsp;
 
-- Add a `col_luminance()` function (perceived luminance of colors), used
-  in
-  [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
-  and
-  [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md).
+- Add new color utility functions:
+
+  - `col_luminance()` provides the perceived luminance of colors;  
+  - `is_col_match()` detects two matching colors by their RGBA values.
+
+&nbsp;
+
+- Render the figures of the README and vignettes as SVG vector graphics
+  (via **svglite**), rather than PNG images, for a smaller package and
+  sharper plots.
 
 - Add a test suite (based on **testthat**) with code coverage beyond
   90%.
@@ -589,4 +594,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-14.\]
+\[File `NEWS.md` updated on 2026-12-15.\]

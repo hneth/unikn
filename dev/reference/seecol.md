@@ -143,11 +143,11 @@ seecol(
 
 - cube:
 
-  Render color palette(s) in a 3D RGB color cube (via
+  Render colors or palette(s) in a 3D RGB color cube (via
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))?
-  The cube view shows *where* colors lie relative to each other in RGB
-  space. A single palette is shown as points, several palettes are shown
-  as paths (each palette as points connected by lines, i.e.,
+  The **cube view** shows *where* colors lie relative to each other in
+  RGB space. A single palette is shown as points, several palettes are
+  shown as paths (each palette as points connected by lines, i.e.,
   `type = "b"`). Either a logical value/Boolean, or a list of arguments
   passed to
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md):
@@ -160,22 +160,22 @@ seecol(
     (color names are always shown; `hex` and/or `rgb` values are added
     when set to `TRUE`);
 
-  - `cube = list(...)`: show the color cube, passing the named list
+  - `cube = list(...)`: Show the color cube, passing the named list
     entries on to
     [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)
     (overriding the derived defaults, e.g.,
     `cube = list(type = "b", shadows = "all")`).
 
-  The cube also inherits the current `grid` setting (passed to
+  The cube view inherits the current `grid` setting (passed to
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)),
   unless the `cube` list specifies a grid (via `grid`, `grid_faces`, or
   `grid_inner`). Default: `cube = FALSE`.
 
 - swatch:
 
-  Render color palette(s) as a swatch (via
+  Render colors or palette(s) as a color swatch (via
   [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))?
-  The swatch view shows *how* colors look together. Either a
+  The **swatch view** shows *how* colors look together. Either a
   logical/Boolean value, or a list of arguments passed to
   [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md):
 
@@ -185,7 +185,7 @@ seecol(
     colors), using `main`, `sub`, `mar_note`, and border/background
     settings;
 
-  - `swatch = list(...)`: show a swatch, passing the named list entries
+  - `swatch = list(...)`: Show a swatch, passing the named list entries
     on to
     [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
     (e.g., `swatch = list(layout = "pie", shape = "none")`).
@@ -205,19 +205,19 @@ seecol(
 `seecol` offers three views of colors, each answering a different
 question:
 
-- the **standard view** (default) shows *what* each color is (its name,
-  HEX and RGB values, and position), for a single palette or a
-  comparison of several palettes (see below);
+1.  the **standard view** (default) shows *what* each color is (its
+    name, HEX and RGB values, and position), for a single palette or a
+    comparison of several palettes (see below);
 
-- the **swatch view** (`swatch = TRUE`, via
-  [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
-  shows *how* colors look together, as a traditional swatch in various
-  layouts and shapes;
+2.  the **swatch view** (`swatch = TRUE`, via
+    [`plot_swatch`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md))
+    shows *how* colors look together, as a traditional swatch in various
+    layouts and shapes;
 
-- the **cube view** (`cube = TRUE`, via
-  [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
-  shows *where* colors lie relative to each other in 3D RGB space (e.g.,
-  their distances, gradients, and gamuts).
+3.  the **cube view** (`cube = TRUE`, via
+    [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md))
+    shows *where* colors lie relative to each other in 3D RGB space
+    (e.g., their distances, gradients, and gamuts).
 
 The standard view has two main modes, based on the contents of the `pal`
 argument:
@@ -231,6 +231,9 @@ argument:
 
     Plot visual vectors of all current color palettes for comparing
     them.
+
+The `swatch` and `cube` views support the same two modes: A single color
+or palette, or multiple palettes (for comparison).
 
 Specifying `distinct = TRUE` removes visual duplicate colors (based on
 HEX values, ignoring transparency), but only when showing an individual
@@ -332,22 +335,20 @@ seecol(list(pal_mpg, pal_bdg, pal_unikn), scale_x = TRUE,
 
 
 # Viewing palettes in a 3D RGB color cube (using plot_cube()):
-seecol(pal_unikn, cube = TRUE)                     # default cube view (with names)
+seecol(pal_unikn, cube = TRUE)                        # default cube view (with names)
 
-seecol(pal_unikn_pref, cube = TRUE, hex = TRUE)    # add HEX labels to points
+seecol(list(pal_seeblau, pal_bordeaux), cube = TRUE)  # view 2 palettes as paths
 
-seecol(list(pal_seeblau, pal_pinky), cube = TRUE)  # several palettes as paths
-
-seecol(pal_pinky, grid = FALSE,                    # pass arguments to plot_cube()
+seecol(pal_pinky, grid = FALSE,                       # passing arguments to plot_cube()
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
 
 # Viewing palette(s) as a color swatch (using plot_swatch()):
-seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
+seecol(pal_unikn_pref, swatch = TRUE, asp = 1)  # default swatch (tiles of squares)
 
 seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 
-seecol(pal_unikn, swatch = list(layout = "pie", shape = "none"))  # as a pie
+seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))  # as a pie
 
 seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
 

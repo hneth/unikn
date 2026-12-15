@@ -9,7 +9,7 @@ the colors of a palette or comparing multiple color palettes."><meta property="o
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9014</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9015</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -179,9 +179,9 @@ Default: <code>pal_names = NA</code> (for default names).</p></dd>
 
 
 <dt id="arg-cube">cube<a class="anchor" aria-label="anchor" href="#arg-cube"></a></dt>
-<dd><p>Render color palette(s) in a
+<dd><p>Render colors or palette(s) in a
 3D RGB color cube (via <code><a href="plot_cube.html">plot_cube</a></code>)?
-The cube view shows <em>where</em> colors lie relative to each other in RGB space.
+The <strong>cube view</strong> shows <em>where</em> colors lie relative to each other in RGB space.
 A single palette is shown as points, several palettes are shown as
 paths (each palette as points connected by lines, i.e., <code>type = "b"</code>).
 Either a logical value/Boolean, or a list of arguments passed to <code><a href="plot_cube.html">plot_cube</a></code>:</p><ul><li><p><code>cube = FALSE</code>: Show the standard view (default);</p></li>
@@ -190,23 +190,23 @@ Either a logical value/Boolean, or a list of arguments passed to <code><a href="
   and deriving point labels from the current <code>hex</code> and <code>rgb</code> settings
   (color names are always shown; <code>hex</code> and/or <code>rgb</code> values are
   added when set to <code>TRUE</code>);</p></li>
-<li><p><code>cube = list(...)</code>: show the color cube, passing the named list
+<li><p><code>cube = list(...)</code>: Show the color cube, passing the named list
   entries on to <code><a href="plot_cube.html">plot_cube</a></code> (overriding the derived defaults,
   e.g., <code>cube = list(type = "b", shadows = "all")</code>).</p></li>
-</ul><p>The cube also inherits the current <code>grid</code> setting (passed to
+</ul><p>The cube view inherits the current <code>grid</code> setting (passed to
 <code><a href="plot_cube.html">plot_cube</a></code>), unless the <code>cube</code> list specifies a grid
 (via <code>grid</code>, <code>grid_faces</code>, or <code>grid_inner</code>).
 Default: <code>cube = FALSE</code>.</p></dd>
 
 
 <dt id="arg-swatch">swatch<a class="anchor" aria-label="anchor" href="#arg-swatch"></a></dt>
-<dd><p>Render color palette(s) as a swatch
+<dd><p>Render colors or palette(s) as a color swatch
 (via <code><a href="plot_swatch.html">plot_swatch</a></code>)?
-The swatch view shows <em>how</em> colors look together.
+The <strong>swatch view</strong> shows <em>how</em> colors look together.
 Either a logical/Boolean value, or a list of arguments passed to <code><a href="plot_swatch.html">plot_swatch</a></code>:</p><ul><li><p><code>swatch = FALSE</code>: Show the standard view (default);</p></li>
 <li><p><code>swatch = TRUE</code>: Show a swatch (a tile/line/pie/donut layout of colors),
   using <code>main</code>, <code>sub</code>, <code>mar_note</code>, and border/background settings;</p></li>
-<li><p><code>swatch = list(...)</code>: show a swatch, passing the named list
+<li><p><code>swatch = list(...)</code>: Show a swatch, passing the named list
   entries on to <code><a href="plot_swatch.html">plot_swatch</a></code> (e.g.,
   <code>swatch = list(layout = "pie", shape = "none")</code>).</p></li>
 </ul><p>Like the <code>cube</code> view, the swatch view supports both single and
@@ -225,7 +225,7 @@ Default: <code>swatch = FALSE</code>.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>seecol</code> offers three views of colors, each answering a different question:</p>
-<ul><li><p>the <strong>standard view</strong> (default) shows <em>what</em> each color is
+<ol><li><p>the <strong>standard view</strong> (default) shows <em>what</em> each color is
   (its name, HEX and RGB values, and position), for a single palette
   or a comparison of several palettes (see below);</p></li>
 <li><p>the <strong>swatch view</strong> (<code>swatch = TRUE</code>, via <code><a href="plot_swatch.html">plot_swatch</a></code>)
@@ -233,12 +233,14 @@ Default: <code>swatch = FALSE</code>.</p></dd>
 <li><p>the <strong>cube view</strong> (<code>cube = TRUE</code>, via <code><a href="plot_cube.html">plot_cube</a></code>)
   shows <em>where</em> colors lie relative to each other in 3D RGB space
   (e.g., their distances, gradients, and gamuts).</p></li>
-</ul><p>The standard view has two main modes, based on the contents of the <code>pal</code> argument:</p>
+</ol><p>The standard view has two main modes, based on the contents of the <code>pal</code> argument:</p>
 <ol><li><p>if <code>pal</code> is set to a <em>specific</em> color palette (or a vector of multiple colors or color palettes):</p>
 <p>Plot the current color palette and optional details on its colors.</p></li>
 <li><p>if <code>pal = "unikn_all"</code> or a list of <em>multiple</em> color palettes:</p>
 <p>Plot visual vectors of all current color palettes for comparing them.</p></li>
-</ol><p>Specifying <code>distinct = TRUE</code> removes visual duplicate colors (based on HEX values,
+</ol><p>The <code>swatch</code> and <code>cube</code> views support the same two modes:
+A single color or palette, or multiple palettes (for comparison).</p>
+<p>Specifying <code>distinct = TRUE</code> removes visual duplicate colors (based on HEX values,
 ignoring transparency), but only when showing an individual color palette <code>pal</code>.</p>
 <p>Various title options (i.e., <code>main</code>, <code>sub</code>, and <code>mar_note</code>) and
 a <code>pal_names</code> argument add control over plotted text labels.
@@ -325,25 +327,23 @@ to the number of (custom) color palettes or colors.</p>
 <span class="r-plt img"><img src="seecol-13.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Viewing palettes in a 3D RGB color cube (using plot_cube()):</span></span></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn</span>, cube <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>                     <span class="co"># default cube view (with names)</span></span></span>
+<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn</span>, cube <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>                        <span class="co"># default cube view (with names)</span></span></span>
 <span class="r-plt img"><img src="seecol-14.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, cube <span class="op">=</span> <span class="cn">TRUE</span>, hex <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>    <span class="co"># add HEX labels to points</span></span></span>
+<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_bordeaux</span><span class="op">)</span>, cube <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># view 2 palettes as paths</span></span></span>
 <span class="r-plt img"><img src="seecol-15.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span><span class="op">)</span>, cube <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># several palettes as paths</span></span></span>
-<span class="r-plt img"><img src="seecol-16.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_pinky</span>, grid <span class="op">=</span> <span class="cn">FALSE</span>,                    <span class="co"># pass arguments to plot_cube()</span></span></span>
+<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_pinky</span>, grid <span class="op">=</span> <span class="cn">FALSE</span>,                       <span class="co"># passing arguments to plot_cube()</span></span></span>
 <span class="r-in"><span>       cube <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"b"</span>, theta <span class="op">=</span> <span class="op">-</span><span class="fl">35</span>, line_connect <span class="op">=</span> <span class="st">"path"</span>, shadows <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="seecol-17.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="seecol-16.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Viewing palette(s) as a color swatch (using plot_swatch()):</span></span></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, swatch <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  <span class="co"># default swatch (tiles of squares)</span></span></span>
-<span class="r-plt img"><img src="seecol-18.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, swatch <span class="op">=</span> <span class="cn">TRUE</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>  <span class="co"># default swatch (tiles of squares)</span></span></span>
+<span class="r-plt img"><img src="seecol-17.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, swatch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>shape <span class="op">=</span> <span class="st">"circle"</span>, asp <span class="op">=</span> <span class="fl">1</span>, labels <span class="op">=</span> <span class="st">"name"</span><span class="op">)</span><span class="op">)</span> <span class="co"># passing args</span></span></span>
+<span class="r-plt img"><img src="seecol-18.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn</span>, swatch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"donut"</span>, shape <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># as a pie</span></span></span>
 <span class="r-plt img"><img src="seecol-19.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="va">pal_unikn</span>, swatch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>layout <span class="op">=</span> <span class="st">"pie"</span>, shape <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span><span class="op">)</span>  <span class="co"># as a pie</span></span></span>
-<span class="r-plt img"><img src="seecol-20.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">seecol</span><span class="op">(</span><span class="st">"grad_all"</span>, swatch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"name"</span>, label_pos <span class="op">=</span> <span class="st">"center"</span>, gap <span class="op">=</span> <span class="fl">.04</span><span class="op">)</span><span class="op">)</span>  <span class="co"># palettes</span></span></span>
-<span class="r-plt img"><img src="seecol-21.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="seecol-20.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Viewing palettes from other color packages:</span></span></span>
 <span class="r-in"><span><span class="co"># library(RColorBrewer)</span></span></span>
