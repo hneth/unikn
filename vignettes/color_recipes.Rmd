@@ -163,7 +163,7 @@ ggplot(my_data, aes(x = X, y = Y, fill = Group)) +
 <!-- Image from README (as HTML link): -->
 
 <p style="text-align:center;">
-<img src = "./../inst/pix/README-usecol-ggplot2-1.png" alt = "pal_unikn" style = "width: 450px; border:10;"/>
+<img src = "./../inst/pix/README-usecol-ggplot2-1.svg" alt = "pal_unikn" style = "width: 450px; border:10;"/>
 </p>
 
 
