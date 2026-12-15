@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9015</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9016</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,8 +86,9 @@ creating text boxes and decorations.)</p>
 <p>The following recipes illustrate how plotting functions in R can use
 the colors and color palettes provided by the <strong>unikn</strong>
 package. Additional examples show how we can use the
-<code><a href="../reference/seecol.html">seecol()</a></code>, <code><a href="../reference/usecol.html">usecol()</a></code>, <code><a href="../reference/newpal.html">newpal()</a></code>, and
-<code><a href="../reference/grepal.html">grepal()</a></code> functions for solving color-related tasks.</p>
+<code><a href="../reference/seecol.html">seecol()</a></code>, <code><a href="../reference/simcol.html">simcol()</a></code>, <code><a href="../reference/grepal.html">grepal()</a></code>,
+<code><a href="../reference/sortpal.html">sortpal()</a></code>, and <code><a href="../reference/shades_of.html">shades_of()</a></code> functions for
+solving color-related tasks.</p>
 <p>Please install and/or load the <strong>unikn</strong> package to get
 started:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -96,18 +97,18 @@ started:</p>
 <p>The following overview lists the tasks addressed by the recipes below
 (with links to the corresponding sections) and the main
 <strong>unikn</strong> functions used:</p>
-<table class="table">
+<table style="width:100%;" class="table">
 <colgroup>
-<col width="6%">
-<col width="53%">
-<col width="20%">
-<col width="18%">
+<col width="4%">
+<col width="51%">
+<col width="28%">
+<col width="15%">
 </colgroup>
 <thead><tr class="header">
 <th align="right">Nr.</th>
 <th align="left">Task</th>
 <th align="left">Recipe</th>
-<th align="left">Function</th>
+<th align="left">Functions</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -158,23 +159,21 @@ palettes</a></td>
 </tr>
 <tr class="odd">
 <td align="right">7</td>
-<td align="left">Get different shades of a color</td>
-<td align="left"><a href="#getting-shades-of-a-color">Getting shades of
-a color</a></td>
-<td align="left"><code><a href="../reference/shades_of.html">shades_of()</a></code></td>
+<td align="left">Create color gradients (shades of a color, or mixing
+several colors)</td>
+<td align="left"><a href="#creating-color-gradients">Creating color
+gradients</a></td>
+<td align="left">
+<code><a href="../reference/usecol.html">usecol()</a></code>, <code><a href="../reference/shades_of.html">shades_of()</a></code>
+</td>
 </tr>
 <tr class="even">
 <td align="right">8</td>
-<td align="left">Create (more complex) color gradients</td>
-<td align="left"><a href="#creating-color-gradients">Creating color
-gradients</a></td>
-<td align="left"><code><a href="../reference/usecol.html">usecol()</a></code></td>
-</tr>
-<tr class="odd">
-<td align="right">9</td>
 <td align="left">Create a new color palette (with color names)</td>
-<td align="left"><a href="#creating-new-color-palettes">Creating new
-color palettes</a></td>
+<td align="left">
+<a href="inst_colors.html#creating-new-color-palettes">Creating new color
+palettes</a> (in <a href="inst_colors.html">Institutional
+colors</a>)</td>
 <td align="left"><code><a href="../reference/newpal.html">newpal()</a></code></td>
 </tr>
 </tbody>
@@ -274,12 +273,13 @@ function of <strong>unikn</strong>.</p></li>
 palette.</p>
 <p>For easily viewing an individual color palette (e.g., provided by the
 new HCL color palettes <code><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.pals()</a></code> of R), use the palette as
-the <code>pal</code> argument of the <code><a href="../reference/seecol.html">seecol()</a></code> function:</p>
+the <code>pal</code> argument of the <code><a href="../reference/seecol.html">seecol()</a></code> function (see
+<a href="color_functions.html#viewing-colors-and-color-palettes-with-seecol">Colors
+and color functions</a> for the details shown):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">col_pal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">10</span>, <span class="st">"Vik"</span><span class="op">)</span>  <span class="co"># some color palette</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">col_pal</span><span class="op">)</span>  <span class="co"># see its colors and details </span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/seecol-example-1-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>Note that the other arguments of the <code><a href="../reference/seecol.html">seecol()</a></code> function
 — especially <code>n</code> and <code>alpha</code> — can modify the
 palette (in the same ways as the <code><a href="../reference/usecol.html">usecol()</a></code> function).</p>
@@ -329,31 +329,13 @@ palettes:</li>
 <p><strong>Task:</strong> Find a color that is similar to some given
 color.</p>
 <p>Use the <code><a href="../reference/simcol.html">simcol()</a></code> function for finding (and
-plotting/seeing) similar colors:</p>
+plotting/seeing) similar colors (see <a href="color_functions.html#finding-similar-colors-with-simcol">Colors
+and color functions</a> for its basic use). Color similarity is defined
+in terms of the colors’ pair-wise distances in RGB values. Specifying a
+vector of three <code>tol</code> values compares RGB dimensions in the
+order of their rank. This allows for more fine-grained similarity
+searches:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/simcol.html">simcol</a></span><span class="op">(</span><span class="st">"forestgreen"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    forestgreen    chartreuse4         green4      olivedrab     olivedrab4 </span></span>
-<span><span class="co">#&gt;  "forestgreen"  "chartreuse4"       "green4"    "olivedrab"   "olivedrab4" </span></span>
-<span><span class="co">#&gt;     palegreen4   springgreen4 </span></span>
-<span><span class="co">#&gt;   "palegreen4" "springgreen4"</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/simcol-example-01-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>The <code><a href="../reference/simcol.html">simcol()</a></code> function compares a require target color
-(<code>col_target</code>) with a set of candidate colors
-(<code>col_candidates</code>, set to <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">colors()</a></code> by default).
-Color similarity is defined in terms of the colors’ pair-wise distances
-in RGB values. If this distance falls below some tolerance value(s)
-(<code>tol</code>), the corresponding <code>col_candidates</code> are
-shown and returned. Thus, increasing the tolerance value yields a wider
-range of colors:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/simcol.html">simcol</a></span><span class="op">(</span>col_target <span class="op">=</span> <span class="st">"orange"</span>, col_candidates <span class="op">=</span> <span class="va">pal_unikn_pref</span>, tol <span class="op">=</span> <span class="fl">150</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    orange     Pinky     Peach    Signal  Bordeaux </span></span>
-<span><span class="co">#&gt;  "orange" "#E0607E" "#FEA090" "#EFDC60" "#8E2043"</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/simcol-example-02-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>Specifying a vector of three <code>tol</code> values compares RGB
-dimensions in the order of their rank. This allows for more fine-grained
-similarity searches:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/simcol.html">simcol</a></span><span class="op">(</span>col_target <span class="op">=</span> <span class="va">Seeblau</span>, tol <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span>, <span class="fl">20</span>, <span class="fl">80</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         Seeblau    lightskyblue   lightskyblue2         skyblue        skyblue1 </span></span>
 <span><span class="co">#&gt;       "#59C7EB"  "lightskyblue" "lightskyblue2"       "skyblue"      "skyblue1" </span></span>
@@ -366,38 +348,17 @@ similarity searches:</p>
 </h2>
 <p><strong>Task:</strong> Find colors by matching their names to a
 pattern (as a regular expression).</p>
-<p>Here are some additional examples for using the <code><a href="../reference/grepal.html">grepal()</a></code>
-function for finding colors by their names (or a pattern):</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Get color palettes matching a pattern:</span></span>
-<span><span class="va">pal_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"orange"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">pal_2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"olive"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="va">pal_3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"white"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># See individual palettes:</span></span>
-<span><span class="co"># seecol(pal_1, main = "Hues of 'orange' colors()")</span></span>
-<span><span class="co"># seecol(pal_2, main = "Hues of 'olive' colors()")</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">pal_3</span>, main <span class="op">=</span> <span class="st">"Hues of 'white' colors()"</span>, col_bg <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/grepal-example-1-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>Providing a list of color palettes to the <code>pal</code> argument
-of the <code><a href="../reference/seecol.html">seecol()</a></code> function allows comparing multiple color
-palettes:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># See multiple color palettes:</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span>pal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_1</span>, <span class="va">pal_2</span>, <span class="va">pal_3</span><span class="op">)</span>, </span>
-<span>       pal_names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"orange"</span>, <span class="st">"olive"</span>, <span class="st">"white"</span><span class="op">)</span>, </span>
-<span>       col_bg <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/grepal-example-2-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>The last example illustrates that (a) the
-<code>pattern</code> argument of <code><a href="../reference/grepal.html">grepal()</a></code> can use regular
-expressions, and that (b) the <code>x</code> argument of
-<code><a href="../reference/grepal.html">grepal()</a></code> works with vectors or data frames (e.g., the
+<p>The <code><a href="../reference/grepal.html">grepal()</a></code> function finds colors by their names (see
+<a href="color_functions.html#finding-color-names-with-grepal">Colors
+and color functions</a> for its basic use). Its
+<code>pattern</code> argument can use regular expressions, and its
+<code>x</code> argument works with vectors or data frames (e.g., the
 <strong>unikn</strong> color palettes).</p>
 <p>Let’s compare different types of “blue”, “orange”, and “purple or
 violet” provided by the <strong>grDevices</strong> vector of named
 <code><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">colors()</a></code> with various shades of “blau”, “pink”, “peach” and
 “bordeaux” provided by <strong>unikn</strong> color palettes:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Search colors() with specific patterns (in their names): </span></span>
 <span><span class="va">blues</span>    <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"blue$"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>   <span class="co"># ending on "blue"</span></span>
 <span><span class="va">oranges</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"orange"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># containing "orange"</span></span>
@@ -454,7 +415,7 @@ Setting <code>decreasing = FALSE</code> reverses either order, and
 <p>The following example first samples some vivid colors, sorts them,
 and displays the result (using the <code>swatch</code> view of the
 <code><a href="../reference/seecol.html">seecol()</a></code> function):</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span>  <span class="co"># Sampling vivid R colors from colors():</span></span>
 <span><span class="va">vivcol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grep</a></span><span class="op">(</span><span class="st">"gray|grey|black|white"</span>, <span class="fu"><a href="https://rdrr.io/r/grDevices/colors.html" class="external-link">colors</a></span><span class="op">(</span><span class="op">)</span>, value <span class="op">=</span> <span class="cn">TRUE</span>, invert <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">col_36</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">vivcol</span>, <span class="fl">36</span><span class="op">)</span></span>
@@ -466,7 +427,7 @@ and displays the result (using the <code>swatch</code> view of the
 <p>As different criteria arrange the same colors in very different ways,
 the comparison view of <code><a href="../reference/seecol.html">seecol()</a></code> allows contrasting several
 sorting criteria:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>  <span class="co"># Sampling vivid R colors from colors():</span></span>
 <span><span class="va">col_25</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">vivcol</span>, <span class="fl">25</span><span class="op">)</span></span>
 <span></span>
@@ -485,137 +446,43 @@ sorting criteria:</p>
 <!-- Here, the `labels = "nr"` option shows each color's position in the original (unsorted) palette:  -->
 </div>
 <div class="section level2">
-<h2 id="getting-shades-of-a-color">Getting shades of a color<a class="anchor" aria-label="anchor" href="#getting-shades-of-a-color"></a>
-</h2>
-<p><strong>Task:</strong> Get different shades of a specific color.</p>
-<p>The <code><a href="../reference/shades_of.html">shades_of()</a></code> function returns a vector of  colors
-that are shades (i.e., typically lighter or darker versions) of
-an initial color .</p>
-<p>By default, <code>shades_of(n)</code> yields <code>n</code> shades
-ranging from <code>col_1 = "black"</code> to <code>col_n = "white</code>
-(i.e., <code>n</code> shades of grey):</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">greys</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">greys</span>, main <span class="op">=</span> <span class="st">"10 shades of grey"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/shades-of-example-1-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>By adjusting <code>n</code>, the initial color <code>col_1</code>,
-and/or the final color <code>col_n</code>, we can conveniently create
-simple color ranges:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="fu"><a href="../reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">4</span>, <span class="va">Seeblau</span>, <span class="st">"black"</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"4 shades of Seeblau"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="fu"><a href="../reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">5</span>, <span class="st">"forestgreen"</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"5 shades of 'forestgreen'"</span><span class="op">)</span></span></code></pre></div>
-<p>Using <code>alpha</code> in the range
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0; 1]</annotation></semantics></math>
-allows adjusting the transparency of the color gradient:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">wine_gold</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">4</span>, <span class="va">Bordeaux</span>, col_n <span class="op">=</span> <span class="st">"gold"</span>, alpha <span class="op">=</span> <span class="fl">.75</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">wine_gold</span>, main <span class="op">=</span> <span class="st">"5 transparent shades from Bordeaux to gold"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/shades-of-example-3-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-</div>
-<div class="section level2">
 <h2 id="creating-color-gradients">Creating color gradients<a class="anchor" aria-label="anchor" href="#creating-color-gradients"></a>
 </h2>
-<p><strong>Task:</strong> Creating more complex color gradients.</p>
+<p><strong>Task:</strong> Create a color gradient (e.g., shades of a
+color, or a mix of several colors).</p>
+<p>The <code><a href="../reference/shades_of.html">shades_of()</a></code> function returns a vector of
+<code>n</code> colors that are shades (i.e., typically lighter or darker
+versions) of an initial color <code>col_1</code>, ranging to a final
+color <code>col_n</code> (with a default of <code>"white"</code>). Using
+<code>alpha</code> in the range
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0; 1]</annotation></semantics></math>
+allows adjusting the transparency of the color gradient:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wine_gold</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">4</span>, <span class="va">Seeblau</span>, col_n <span class="op">=</span> <span class="st">"gold"</span>, alpha <span class="op">=</span> <span class="fl">.75</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">wine_gold</span>, main <span class="op">=</span> <span class="st">"4 transparent shades from Seeblau to gold"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="color_recipes_files/figure-html/shades-of-example-3-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
 <p>The <code><a href="../reference/shades_of.html">shades_of()</a></code> function is merely a convenient wrapper
-function for the <code><a href="../reference/usecol.html">usecol()</a></code> function. Using the
-<code>pal</code> argument of <code><a href="../reference/usecol.html">usecol()</a></code> allows defining more
-complex color gradients (e.g., by specifying more than two colors). For
-instance, to create a bi-polar (divergent) color palette, we could mix
-two main colors with “white” and then remove the middle color:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Create bi-polar color gradient (and remove 'white' middle color):</span></span>
-<span><span class="va">divergent_gradient</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/usecol.html">usecol</a></span><span class="op">(</span>pal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"white"</span>, <span class="st">"steelblue"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">7</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">4</span><span class="op">]</span></span>
+for the <code><a href="../reference/usecol.html">usecol()</a></code> function. Using the <code>pal</code>
+argument of <code><a href="../reference/usecol.html">usecol()</a></code> allows defining more complex color
+gradients (e.g., by specifying more than two colors). For instance, to
+create a bi-polar (divergent) color palette, we could mix two main
+colors with “white” and then remove the middle color:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Create a bi-polar color gradient:</span></span>
+<span><span class="va">divergent_gradient</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/usecol.html">usecol</a></span><span class="op">(</span>pal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"firebrick"</span>, <span class="st">"white"</span>, <span class="st">"steelblue"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">divergent_gradient</span>, main <span class="op">=</span> <span class="st">"A bi-polar color palette"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="color_recipes_files/figure-html/gradient-example-1-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-</div>
-<div class="section level2">
-<h2 id="creating-new-color-palettes">Creating new color palettes<a class="anchor" aria-label="anchor" href="#creating-new-color-palettes"></a>
-</h2>
-<p><strong>Task:</strong> Create a new color palette (with color
-names).</p>
-<p>The general steps for creating an new color palette (with dedicated
-color names) are:</p>
-<ol style="list-style-type: decimal">
-<li><p>Choose some colors (and their R color names, or as RGB/HEX/HCL
-values, e.g., from sites like <a href="https://www.schemecolor.com" class="external-link uri">https://www.schemecolor.com</a>).</p></li>
-<li><p>Define the colors as an R vector (of type character).</p></li>
-<li><p>Define optional color names as a second R vector (of type
-character).</p></li>
-<li><p>Use the <code><a href="../reference/newpal.html">newpal()</a></code> command to define the new color
-palette (as an R data frame or vector).</p></li>
-</ol>
-<p>Once a new palette has been defined, it can be inspected (with
-<code><a href="../reference/seecol.html">seecol()</a></code>) or further modified and used in visualizations
-(with <code><a href="../reference/usecol.html">usecol()</a></code>):</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># 1. Choose colors:</span></span>
-<span><span class="co"># Google logo colors (from &lt;https://www.schemecolor.com/google-logo-colors.php&gt;)</span></span>
-<span></span>
-<span><span class="co"># 2. Define colors (as vector):</span></span>
-<span><span class="va">color_google</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#4285f4"</span>, <span class="st">"#34a853"</span>, <span class="st">"#fbbc05"</span>, <span class="st">"#ea4335"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 3. Define color names (as vector):</span></span>
-<span><span class="va">names_google</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"blueberry"</span>, <span class="st">"sea green"</span>, <span class="st">"selective yellow"</span>, <span class="st">"cinnabar"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># 4. Define color palette:</span></span>
-<span><span class="va">pal_google</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/newpal.html">newpal</a></span><span class="op">(</span><span class="va">color_google</span>, <span class="va">names_google</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Inspect color palette:</span></span>
-<span><span class="fu"><a href="../reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">pal_google</span>, </span>
-<span>       col_brd <span class="op">=</span> <span class="st">"white"</span>, lwd_brd <span class="op">=</span> <span class="fl">8</span>,</span>
-<span>       main <span class="op">=</span> <span class="st">"Colors of the Google logo"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="color_recipes_files/figure-html/newpal-example-1.png" class="r-plt" alt="" width="60%" style="display: block; margin: auto;"></p>
-<p>The vignette on <a href="inst_colors.html">Institutional colors</a>
-provides additional examples for defining color palettes.</p>
-</div>
-<div class="section level2">
-<h2 id="resources">Resources<a class="anchor" aria-label="anchor" href="#resources"></a>
-</h2>
-<p>The following versions of <strong>unikn</strong> and corresponding
-resources are currently available:</p>
-<table class="table">
-<colgroup>
-<col width="32%">
-<col width="25%">
-<col width="41%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Type:</th>
-<th align="left">Version:</th>
-<th align="left">URL:</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">A. <strong>unikn</strong> (R package):</td>
-<td align="left"><a href="https://CRAN.R-project.org/package=unikn" class="external-link">Release version</a></td>
-<td align="left"><a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a></td>
-</tr>
-<tr class="even">
-<td align="left"> </td>
-<td align="left"><a href="https://github.com/hneth/unikn/" class="external-link">Development
-version</a></td>
-<td align="left"><a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a></td>
-</tr>
-<tr class="odd">
-<td align="left">B. Online documentation:</td>
-<td align="left"><a href="https://hneth.github.io/unikn/">Release
-version</a></td>
-<td align="left"><a href="https://hneth.github.io/unikn/" class="uri">https://hneth.github.io/unikn/</a></td>
-</tr>
-<tr class="even">
-<td align="left"> </td>
-<td align="left"><a href="https://hneth.github.io/unikn/dev/">Development version</a></td>
-<td align="left"><a href="https://hneth.github.io/unikn/dev/" class="uri">https://hneth.github.io/unikn/dev/</a></td>
-</tr>
-</tbody>
-</table>
+<p>See the vignette on <a href="inst_colors.html">Institutional
+colors</a> for creating new color palettes (with
+<code><a href="../reference/newpal.html">newpal()</a></code>).</p>
 </div>
 <div class="section level2">
 <h2 id="vignettes">Vignettes<a class="anchor" aria-label="anchor" href="#vignettes"></a>
 </h2>
 <p>The following vignettes provide instructions and examples for using
-the <strong>unikn</strong> colors, color palettes, and functions:</p>
+the <strong>unikn</strong> colors, color palettes, and functions (see <a href="https://hneth.github.io/unikn/" class="uri">https://hneth.github.io/unikn/</a> for the online
+documentation):</p>
 <!-- unikn pkg logo and link: -->
 <p><a href="https://CRAN.R-project.org/package=unikn" class="external-link">
 <img src="../inst/pix/unikn.png" alt="unikn::" align="right" width="150px" style="width: 150px; float: right; border:0;"></a></p>
