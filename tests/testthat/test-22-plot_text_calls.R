@@ -1,5 +1,5 @@
 ## test-22-plot_text_calls.R
-## unikn | 2026 12 07
+## unikn | 2026 12 15
 ## ------------------
 
 
@@ -10,7 +10,8 @@
 
 test_that("mark() runs without error", {
 
-  expect_no_error(mark("hi"))
+  expect_no_error(mark("hi", new_plot = "blank"))  # on a new (blank) plot
+  expect_no_error(mark("there", y = .30))          # add to the same plot
 
 })
 
@@ -19,7 +20,8 @@ test_that("mark() runs without error", {
 
 test_that("uline() runs without error", {
 
-  expect_no_error(uline("hi"))
+  expect_no_error(uline("hi", new_plot = "blank"))  # on a new (blank) plot
+  expect_no_error(uline("there", y = .30))          # add to the same plot
 
 })
 
@@ -72,6 +74,22 @@ test_that("mark() handles 3+ labels with a numeric or 'left' x_layout", {
 
   # Step-wise marks without a given x_layout still yield a hint:
   expect_message(mark(labels = c("A", "B", "C"), x = c(.1, .2, .3), new_plot = "blank"), "Step-wise")
+
+})
+
+
+# E. heading(): Default colors and checks for 1 to 6 lines ----------
+
+test_that("heading() uses default colors for 1 to 6 lines (with checks)", {
+
+  # (Labels of varying widths, to avoid the hint on step-wise titles)
+  labs <- c("A longer line", "Short", "Another long line", "Tiny", "A medium line", "End")
+
+  expect_message(heading(labs[1]), "at least 2")              # 1 line
+  expect_no_message(heading(labs[1:2]))                       # 2 lines
+  expect_no_message(heading(labs[1:4]))                       # 4 lines
+  expect_message(heading(labs[1:5]), "should not exceed 4")   # 5 lines
+  expect_message(heading(labs[1:6]), "should not exceed 4")   # 6 lines (colors from usecol())
 
 })
 
