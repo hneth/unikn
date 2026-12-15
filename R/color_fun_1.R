@@ -453,7 +453,7 @@ usecol <- function(pal = pal_unikn,
 #' 
 #' \code{seecol} offers three views of colors, each answering a different question:
 #' 
-#' \itemize{
+#' \enumerate{
 #'   \item the \strong{standard view} (default) shows \emph{what} each color is
 #'   (its name, HEX and RGB values, and position), for a single palette
 #'   or a comparison of several palettes (see below);
@@ -474,13 +474,16 @@ usecol <- function(pal = pal_unikn,
 #'
 #'   Plot the current color palette and optional details on its colors.
 #'
-#'   \item if \code{pal = "unikn_all"} or a list of \emph{multiple} color palettes: 
+#'   \item if \code{pal = "unikn_all"} or a list of \emph{multiple} color palettes:
 #'
-#'   Plot visual vectors of all current color palettes for comparing them. 
+#'   Plot visual vectors of all current color palettes for comparing them.
 #'
 #' }
-#' 
-#' Specifying \code{distinct = TRUE} removes visual duplicate colors (based on HEX values, 
+#'
+#' The \code{swatch} and \code{cube} views support the same two modes:
+#' A single color or palette, or multiple palettes (for comparison).
+#'
+#' Specifying \code{distinct = TRUE} removes visual duplicate colors (based on HEX values,
 #' ignoring transparency), but only when showing an individual color palette \code{pal}. 
 #' 
 #' Various title options (i.e., \code{main}, \code{sub}, and \code{mar_note}) and 
@@ -671,7 +674,7 @@ usecol <- function(pal = pal_unikn,
 #'        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 #'
 #' # Viewing palette(s) as a color swatch (using plot_swatch()):
-#' seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
+#' seecol(pal_unikn_pref, swatch = TRUE, asp = 1)  # default swatch (tiles of squares)
 #' seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 #' seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))  # as a pie
 #' seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
@@ -735,19 +738,25 @@ seecol <- function(pal = "unikn_all",  # which palette?
   # Deprecated arguments: ---- 
   
   if ((is.null(title) == FALSE) & (is.na(main))){
+    
     # Replace title by main (quietly, to accommodate ggplot users): 
     main <- title 
     title <- NULL
+    
   }
   
   if (is.null(title) == FALSE){
+    
     message("The 'title' argument is deprecated. Please use 'main' instead")
     main <- title  # Note: Any prior settings of main is lost.
+    
   }
   
   if ((length(pal) == 1) && (pal == "add")){
+    
     message("As the 'add' keyword is deprecated, I will use 'all' instead.\nAdditional color palettes were migrated to the 'unicol' R package.")
     pal <- "all"
+    
   }
   
   # Constants/parameters: ---- 
@@ -798,16 +807,20 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Default main title given a keyword:
     if (is.na(main)){
+      
       # (a) all palettes (of the unikn package):
       if (pal %in% c("all") ) main <- "All unikn color palettes"
+      
       # (b) local/uni.kn palettes:
       if (pal %in% c("all_unikn", "unikn_all")) main <- "See uni.kn color palettes"
       if (pal %in% c("basic", "unikn_basic", "basic_unikn")) main <- "See basic uni.kn color palettes"
       if (pal %in% c("pair", "all_pair", "pair_all")) main <- "See pairwise uni.kn color palettes"
       if (pal %in% c("pref", "pref_all", "all_pref")) main <- "See preferred uni.kn colors and gradients"
       if (pal %in% c("grad", "grad_all", "all_grad")) main <- "See uni.kn color gradients"
+      
       # (c) added/contributed palettes:
       if (pal %in% c("add") ) main <- "Additional unikn color palettes"  # nocov (unreachable: "add" is replaced by "all" above)
+      
     }
     
     pal_tmp <- get_pal_key(pal = pal, n = n, alpha = alpha)  # get color palette by its key
@@ -817,7 +830,9 @@ seecol <- function(pal = "unikn_all",  # which palette?
     pal_tmp <- lapply(X = pal, usecol, n = n, alpha = alpha, use_names = TRUE)  # get all palettes separately 
     
     if (is.na(main)){
+      
       main <- "Compare a custom set of color palettes"  # default title
+      
     }
     
     # Set or get palette names:
@@ -852,12 +867,16 @@ seecol <- function(pal = "unikn_all",  # which palette?
           pal_expr <- substitute(pal)
           if (is.null(elem_nms) && is.call(pal_expr) &&
               (length(pal_expr) == (length(pal_tmp) + 1L))) {
+            
             elem_nms <- vapply(as.list(pal_expr)[-1], function(e) paste(deparse(e), collapse = ""), character(1))
+            
           }
           
           # (c) else, fall back to generic names (pal_1, pal_2, ...):
           if (is.null(elem_nms) || (length(elem_nms) != length(pal_tmp))) {
+            
             elem_nms <- paste0("pal_", seq_along(pal_tmp))
+            
           }
           
           # Set ONLY the custom slots (keep other palettes' names);
@@ -885,7 +904,9 @@ seecol <- function(pal = "unikn_all",  # which palette?
     cst <- ifelse(comment(pal_tmp) == "custom" & length(unlist(pal_tmp)) != 1, "custom ", "")
     
     if (is.na(main)){
-      main <- paste0("See ", cst, "color ", pl, nm)  # assemble main title 
+      
+      main <- paste0("See ", cst, "color ", pl, nm)  # assemble main title
+      
     }
     
     pal_tmp <- list(pal_tmp)  # list the palette (leave the comment attribute)
@@ -893,13 +914,17 @@ seecol <- function(pal = "unikn_all",  # which palette?
   }
   
   if ( n != "all" | !is.na(alpha) ) {
+    
     n_txt <- ifelse(n != "all", paste0("n = ", n), "")
     alp_txt <- ifelse(!is.na(alpha), paste0("alpha = ", alpha), "")
     comma <- ifelse(nchar(n_txt) == 0 | nchar(alp_txt) == 0, "", ", ")
     
     if (is.na(main)){
+      
       main <- paste0(main, " (", alp_txt, comma, n_txt, ")")  # assemble main title # nocov (unreachable: main is set above)
+      
     }
+    
   }
   
   # (Border settings are passed on to the cube and swatch views as given, which resolve them
@@ -913,9 +938,13 @@ seecol <- function(pal = "unikn_all",  # which palette?
     # Dispatch to plot_cube(): A single palette as points, several palettes as paths (one per palette):
     
     if (length(pal_tmp) > 1) {  # several palettes: a list of groups (plot_cube() default: type = "b")
+      
       cube_pal <- lapply(pal_tmp, function(p) unlist(p, use.names = TRUE))
+      
     } else {                    # a single palette: the resolved vector of colors
+      
       cube_pal <- unlist(pal_tmp, use.names = TRUE)
+      
     }
     
     # Derive point labels from seecol's label flags
@@ -926,6 +955,13 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Assemble plot_cube() arguments (a list passed as 'cube' overrides these defaults):
     cube_args <- if (is.list(cube)) cube else list()
+    
+    # Fix: Pass seecol's '...' (other graphical parameters) on to plot_cube(),
+    # unless the 'cube' list already sets them (explicit list entries win):
+    dots <- list(...)  # dot-dot-dot
+    
+    for (nm in names(dots)) { if (is.null(cube_args[[nm]])) { cube_args[[nm]] <- dots[[nm]] } }
+    
     if (is.null(cube_args[["labels"]])) { cube_args[["labels"]] <- cube_lbls }
     if (is.null(cube_args[["main"]]) && !is.na(main)) { cube_args[["main"]] <- main }
     
@@ -937,7 +973,9 @@ seecol <- function(pal = "unikn_all",  # which palette?
     # Pass seecol's 'grid' through to plot_cube()'s grid switch (TRUE => both grids at mid-points),
     # unless the cube list already specifies a grid (grid / grid_faces / grid_inner):
     if (!any(c("grid", "grid_faces", "grid_inner") %in% names(cube_args))) {
+      
       cube_args[["grid"]] <- isTRUE(grid)
+      
     }
     
     # Note: No par(op) here, as it would set par("new") = TRUE (causing persp() to overplot);
@@ -947,8 +985,10 @@ seecol <- function(pal = "unikn_all",  # which palette?
     #  rather than by "palette.color" names):
     cube_x <- if (is.list(cube_pal)) unname(cube_pal) else cube_pal
     
+    # Do call: 
     do.call(plot_cube, c(list(cube_x), cube_args))  # Main: Call plot_cube() with current pal and args
     
+    # Output:     
     return(invisible(cube_pal))  # invisibly return the plotted colors (a vector, or a list of palettes)
     
   }
@@ -960,18 +1000,28 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Assemble plot_swatch() arguments (a list passed as 'swatch' overrides these defaults):
     swatch_args <- if (is.list(swatch)) swatch else list()
+    
+    # Fix: Pass seecol's '...' (other graphical parameters, e.g., 'asp') on to plot_swatch(),
+    # unless the 'swatch' list already sets them (explicit list entries win):
+    dots <- list(...) # dot-dot-dot
+    
+    for (nm in names(dots)) { if (is.null(swatch_args[[nm]])) { swatch_args[[nm]] <- dots[[nm]] } }
+    
     if (is.null(swatch_args[["main"]])     && !is.na(main)) { swatch_args[["main"]]     <- main }
     if (is.null(swatch_args[["sub"]]))      { swatch_args[["sub"]]      <- sub }
     if (is.null(swatch_args[["mar_note"]])) { swatch_args[["mar_note"]] <- mar_note }
     if (is.null(swatch_args[["col_bg"]]))   { swatch_args[["col_bg"]]   <- col_bg }
     if (is.null(swatch_args[["col_brd"]]))  { swatch_args[["col_brd"]]  <- col_brd }
     if (is.null(swatch_args[["lwd_brd"]]))  { swatch_args[["lwd_brd"]]  <- lwd_brd }
+    
     # Pass seecol's 'grid' on only if it was set explicitly (as swatches default to grid = FALSE):
     if (!missing(grid) && is.null(swatch_args[["grid"]])) { swatch_args[["grid"]] <- isTRUE(grid) }
     
+    # Do call:     
     # Note: plot_swatch() resolves 'pal' itself (handling keyword/list/single + 'n'/'alpha'):
     out <- do.call(plot_swatch, c(list(pal = pal, n = n, alpha = alpha), swatch_args))
     
+    # Output: 
     return(invisible(out))  # invisibly return the resolved palette(s)
     
   }
@@ -1019,9 +1069,13 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Set margins:
     if ((is.null(sub) == FALSE) && (is.na(sub) == FALSE) && (sub != "") ){
-      par(mar = c(5.2, 6, 3, 1))  # enable subtitle at bottom (line 5)
+      
+      par(mar = c(5.20, 6, 3, 1))  # enable subtitle at bottom (line 5)
+      
     } else { # default:
-      par(mar = c(3, 6, 3, 1))    # mar default is c(5, 4, 4, 2) + 0.1       
+      
+      par(mar = c(3, 6, 3, 1))    # mar default is c(5, 4, 4, 2) + .10
+      
     }
     
     # Set bg color:
@@ -1053,12 +1107,12 @@ seecol <- function(pal = "unikn_all",  # which palette?
       abline(h = x_vals,
              v = y_vals,
              col = grey(.50, .50),
-             lwd = .5)
+             lwd = .50)
       
     } # if (grid) etc. 
     
     # Dynamic updating of ylen on number of palettes: 
-    ylen <- 0.8
+    ylen <- .80
     
     # Add the color vectors:
     # if (is.null(lwd_brd)) { lwd_brd <- 0 } # set default lwd_brd
@@ -1097,7 +1151,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     txt_ind <- paste0("[", 1:max_ncol, "]")
     cex_ind <- par("cex")
     wdth_ind <- sum(strwidth(txt_ind, cex = cex_ind))
-    pos_ind <- seq(0.5, (max_ncol - 0.5), by = 1)
+    pos_ind <- seq(.50, (max_ncol - .50), by = 1)
     
     # Recursively decrease the width (to fitting, even number):
     while (wdth_ind > xlim[2]) {
@@ -1113,7 +1167,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Labels of color indices:
     cex_ixs <- .80
-    yix <- -0.02 * length(pal_tmp)  # dynamic positioning of indices. 
+    yix <- -.02 * length(pal_tmp)  # dynamic positioning of indices. 
     
     # Add labels only, when colors are not scaled to width and if there are less than 30 colors:
     # TODO: Determine maximum number!
@@ -1136,7 +1190,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # Set margins:
     if ((is.null(sub) == FALSE) && (is.na(sub) == FALSE) && (sub != "") ){
-      par(mar = c(5.2, 2, 3, 1))  # enable subtitle at bottom (line 5)
+      par(mar = c(5.20, 2, 3, 1))  # enable subtitle at bottom (line 5)
     } else { # default:
       par(mar = c(3, 2, 3, 1))    # mar default is c(5, 4, 4, 2) + 0.1       
     }
@@ -1157,7 +1211,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     )  
     
     # Text elements:
-    txt_pos <- seq(0.5, length(pal_tmp) - 0.5)
+    txt_pos <- seq(.50, length(pal_tmp) - .50)
     
     # y positions: 
     y_names <- 1.50
@@ -1172,17 +1226,17 @@ seecol <- function(pal = "unikn_all",  # which palette?
         # h = c(-.88, -.43, -.10, y_rect, y_circ),
         h = c(-1, -.05, y_rect, y_circ),
         # v = txt_pos,
-        col = grey(.5, .5),
-        lwd = .3)
+        col = grey(.50, .50),
+        lwd = .30)
       
       xpos <- txt_pos
-      if ( length(xpos) > 10 ) xpos <- xpos[xpos %% 5 == 0.5]  # steps of five.
+      if ( length(xpos) > 10 ) xpos <- xpos[xpos %% 5 == .50]  # steps of five.
       
       segments(
         x0 = xpos,
         y0 = 2, y1 = -0.2,
-        col = grey(.5, .5),
-        lwd = .3
+        col = grey(.50, .50),
+        lwd = .30
       )
       
     } # if (grid) etc. 
@@ -1235,7 +1289,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     
     # if (is.null(lwd_brd)) { lwd_brd <- 1 } # set default lwd_brd
     
-    plot_col(x = pal_tmp, ypos = y_rect, shape = "rect", ylen = 0.5, plot.new = FALSE, col_brd = col_brd, lwd = lwd_brd#,
+    plot_col(x = pal_tmp, ypos = y_rect, shape = "rect", ylen = .50, plot.new = FALSE, col_brd = col_brd, lwd = lwd_brd#,
              # ...  # other graphical parameters
     )
     
@@ -1266,7 +1320,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
     y_names <- y_circ + (circle_len * 4 / max_ncol)  # determine y_names based on circle position and size.
     
     text(x = txt_pos, y = y_names, labels = col_names, # pos = 3, 
-         srt = 45, xpd = TRUE, offset = 1, cex = 0.8, 
+         srt = 45, xpd = TRUE, offset = 1, cex = .80, 
          adj = c(0, 0))
     
     # Spacing of indices:
@@ -1416,9 +1470,9 @@ seecol <- function(pal = "unikn_all",  # which palette?
 
 # - Differentiated the 3 views of colors in all descriptions and documentations (seecol(), plot_swatch(),
 #   plot_cube(), and the 'Colors and color functions' vignette), each answering a different question: [2026-12-14]
-#   - the standard view of seecol() shows WHAT each color is (names, HEX and RGB values, positions);
-#   - the swatch view (plot_swatch(), seecol(swatch = TRUE)) shows HOW colors look together;
-#   - the cube view (plot_cube(), seecol(cube = TRUE)) shows WHERE colors lie relative to each other.
+#   1. - the standard view of seecol() shows WHAT each color is (names, HEX and RGB values, positions);
+#   2. - the swatch view (plot_swatch(), seecol(swatch = TRUE)) shows HOW colors look together;
+#   3. - the cube view (plot_cube(), seecol(cube = TRUE)) shows WHERE colors lie relative to each other.
 
 
 ## ToDo: ------

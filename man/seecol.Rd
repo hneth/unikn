@@ -169,7 +169,7 @@ the colors of a palette or comparing multiple color palettes.
 \details{
 \code{seecol} offers three views of colors, each answering a different question:
 
-\itemize{
+\enumerate{
   \item the \strong{standard view} (default) shows \emph{what} each color is
   (its name, HEX and RGB values, and position), for a single palette
   or a comparison of several palettes (see below);
@@ -190,13 +190,16 @@ The standard view has two main modes, based on the contents of the \code{pal} ar
 
   Plot the current color palette and optional details on its colors.
 
-  \item if \code{pal = "unikn_all"} or a list of \emph{multiple} color palettes: 
+  \item if \code{pal = "unikn_all"} or a list of \emph{multiple} color palettes:
 
-  Plot visual vectors of all current color palettes for comparing them. 
+  Plot visual vectors of all current color palettes for comparing them.
 
 }
 
-Specifying \code{distinct = TRUE} removes visual duplicate colors (based on HEX values, 
+The \code{swatch} and \code{cube} views support the same two modes:
+A single color or palette, or multiple palettes (for comparison).
+
+Specifying \code{distinct = TRUE} removes visual duplicate colors (based on HEX values,
 ignoring transparency), but only when showing an individual color palette \code{pal}. 
 
 Various title options (i.e., \code{main}, \code{sub}, and \code{mar_note}) and 
@@ -252,7 +255,7 @@ seecol(pal_pinky, grid = FALSE,                       # passing arguments to plo
        cube = list(type = "b", theta = -35, line_connect = "path", shadows = "all"))
 
 # Viewing palette(s) as a color swatch (using plot_swatch()):
-seecol(pal_unikn_pref, swatch = TRUE)  # default swatch (tiles of squares)
+seecol(pal_unikn_pref, swatch = TRUE, asp = 1)  # default swatch (tiles of squares)
 seecol(pal_unikn_pref, swatch = list(shape = "circle", asp = 1, labels = "name")) # passing args
 seecol(pal_unikn, swatch = list(layout = "donut", shape = "none"))  # as a pie
 seecol("grad_all", swatch = list(labels = "name", label_pos = "center", gap = .04))  # palettes
