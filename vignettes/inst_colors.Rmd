@@ -85,7 +85,7 @@ library('unikn')             # load the package
 ```
 
 
-## Creating new color palettes
+## Creating new color palettes {#creating-new-color-palettes}
 
 A color palette is an ordered collection of color objects. 
 Creating new color palettes in R is simple and only requires two steps: 
