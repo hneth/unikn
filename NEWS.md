@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9014
+# unikn 1.1.0.9015
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -60,13 +60,13 @@ Changes since last release:
 ## Details 
 
 - Differentiate the three views of colors in documentation (and the "Colors and color functions" vignette): 
-    - the standard view of `seecol()` shows _what_ each color is; 
-    - the swatch view (`plot_swatch()`) _how_ colors look together;  
-    - the cube view (`plot_cube()`) _where_ colors lie relative to each other. 
+    1. the standard view of `seecol()` shows _what_ each color is; 
+    2. the swatch view (`plot_swatch()`) _how_ colors look together;  
+    3. the cube view (`plot_cube()`) _where_ colors lie relative to each other. 
 
 <!-- next: --> 
 
-- Border rules (in `seecol()`, `plot_swatch()`, and `plot_cube()`): Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses `col_brd = "white"` (or automatic colors in `plot_cube()`), and invalid `lwd_brd` values are ignored, each with a message. 
+- Revise border rules (in `seecol()`, `plot_cube()` and `plot_swatch()`): Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses `col_brd = "white"` (or automatic colors in `plot_cube()`), and invalid `lwd_brd` values are ignored, each with a message. 
 
 - Bug fixes to `demopal()`: 
     - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
@@ -83,7 +83,14 @@ Changes since last release:
 
 <!-- next: --> 
 
-- Add a `col_luminance()` function (perceived luminance of colors), used in `plot_cube()` and `demopal()`. 
+- Add new color utility functions: 
+
+    - `col_luminance()` provides the perceived luminance of colors;  
+    - `is_col_match()` detects two matching colors by their RGBA values. 
+
+<!-- next: --> 
+
+- Render the figures of the README and vignettes as SVG vector graphics (via **svglite**), rather than PNG images, for a smaller package and sharper plots. 
 
 - Add a test suite (based on **testthat**) with code coverage beyond 90%. 
 
@@ -489,6 +496,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-14.]
+[File `NEWS.md` updated on 2026-12-15.]
 
 <!-- eof. -->
