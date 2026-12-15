@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9015</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,50 +38,68 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0.9006" id="unikn-1109006">unikn 1.1.0.9006<a class="anchor" aria-label="anchor" href="#unikn-1109006"></a></h2>
-<!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-11-xx] -->
+<h2 class="pkg-version" data-toc-text="1.1.0.9015" id="unikn-1109015">unikn 1.1.0.9015<a class="anchor" aria-label="anchor" href="#unikn-1109015"></a></h2>
+<!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] -->
 <p>This is the development version of <strong>unikn</strong>, available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Log of changes: -->
 <p>Changes since last release:</p>
 <!-- Major changes: -->
 <div class="section level3">
-<h3 id="major-changes-1-1-0-9006">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9006"></a></h3>
-<ul><li>none yet</li>
+<h3 id="major-changes-1-1-0-9015">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-1-0-9015"></a></h3>
+<ul><li><p>Add <code>swatch = TRUE</code> option to <code><a href="../reference/seecol.html">seecol()</a></code> to view a color palette or multiple palettes in a color swatch view (using <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code>).</p></li>
+<li><p>Add <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code> function to view one or more color palettes as a swatch (in various <code>layout</code>s and <code>shape</code>s).</p></li>
+<li><p>Add <code><a href="../reference/sortpal.html">sortpal()</a></code> function to sort (a vector or palette of) colors <code>by</code> a criterion (e.g., luminance, HEX code, or color name).</p></li>
 </ul><!-- Minor changes: --></div>
 <div class="section level3">
-<h3 id="minor-changes-1-1-0-9006">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9006"></a></h3>
-<ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
-<ul><li>Accept a <em>list</em> of color groups (via <code>x</code>): Each group is drawn as a point (1 color), line (2 colors), or plane (3+ colors), for direct control over which colors are linked.</li>
-<li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space, sized via <code>n_boxes</code> (cube side = 255 / <code>n_boxes</code>). Faces show each color’s value by default; <code>shade = TRUE</code> adds a 3D effect (keeping the visible face’s color faithful).<br></li>
-<li>Revise plane outlines: Draw only the outer edges of a plane (no longer the inner diagonals of polygons with 4+ colors), as thin color gradients (or in a solid <code>col_line</code>), with a new <code>lwd_outline</code> argument (default: 1; 0: no outline), so that <code>lwd_line</code> only affects connecting lines.</li>
+<h3 id="minor-changes-1-1-0-9015">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-1-0-9015"></a></h3>
+<ul><li>Align <code><a href="../reference/seecol.html">seecol()</a></code> function with the <code><a href="../reference/plot_cube.html">plot_cube()</a></code> and <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code> functions:
+<ul><li>All three accept individual colors, a color palette, or multiple color palettes (as a list or a keyword like <code>"grad"</code>);</li>
+<li>
+<code>seecol(pal, swatch = TRUE)</code> and <code>seecol(pal, cube = TRUE)</code> show the swatch and cube views of the same palette(s), and pass further arguments (as a list, e.g., <code>cube = list(type = "b")</code>) on to <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code> and <code><a href="../reference/plot_cube.html">plot_cube()</a></code>;</li>
+<li>
+<code>seecol(cube = TRUE)</code> now also shows multiple palettes (as paths in the cube), rather than falling back to the standard view;</li>
+<li>Shared options for a reference <code>grid</code> (passed on to swatches only when set explicitly, as default shows no grid), the plot background color (<code>col_bg</code>), and the color and width of borders (<code>col_brd</code>, <code>lwd_brd</code>).</li>
 </ul></li>
-</ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function:
-<ul><li>Add a <code>"shapes"</code> plot type;</li>
-<li>Support plotting several types at once (a vector, or <code>type = "all"</code>, arranged in a grid);<br></li>
-<li>Support passing a palette by its name (as a string), a <code>seed</code> argument (for reproducible randomness), and invisibly returning the plotted data;</li>
+</ul><!-- next: --><ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
+<ul><li>Add <code>col_bg</code> and <code>lwd_brd</code> arguments (<code>col_brd</code> now defaults to <code>NULL</code>, i.e., automatic);</li>
+<li>Accept a <em>list</em> of color groups (via <code>x</code>), with per-group geometry set by <code>type</code> (<code>"l"</code>/<code>"p"</code>/<code>"plane"</code>, or <code>"auto"</code> by group size: 1 color = point, 2 = line, 3 = plane, 4+ = path of points and lines, e.g., for palettes);</li>
+<li>Add a <code>type = "box"</code> option to plot colors as 3D boxes in RGB space;</li>
+<li>Improve occlusion, so that boxes, points, and the cube frame overlap correctly.</li>
 </ul></li>
-</ul><!-- next: --><ul><li>Revise <code>plot_shapes()</code> function:
-<ul><li>Arrange colors as auto-sized shapes on a near-square grid;</li>
-<li>Choose the shape symbol (<code>pch</code>) and border color (<code>col_par</code>);<br></li>
-<li>Vary color order (<code>order</code>: <code>"keep"</code>/<code>"shuffle"</code>/<code>"rev"</code>/custom);</li>
-<li>Label colors by their names, HEX, or RGB values (<code>labels</code>), placed below or in each shape (<code>label_pos</code>).</li>
-</ul></li>
+</ul><!-- next: --><ul><li>Extend <code><a href="../reference/demopal.html">demopal()</a></code> function: Add a <code>"shapes"</code> plot type, plot several types at once (<code>type = "all"</code>), and accept a palette by name (with a reproducible <code>seed</code>).</li>
+</ul><!-- next: --><ul><li>Revise <code>plot_shapes()</code> function: Arrange colors as auto-sized shapes that fill the plotting area, with options for the shape symbol (<code>pch</code>), number of shapes per color (<code>n</code>), <code>order</code>, and <code>labels</code> (<code>label_pos</code>).</li>
+</ul><!-- next: --><ul><li>Re-order the <code>pal_unikn_pair</code> palette: Its definition now starts with the seeblau and pinky pairs. The colors returned by <code><a href="../reference/usecol.html">usecol()</a></code> and shown by <code><a href="../reference/seecol.html">seecol()</a></code> are unchanged, but positional access (e.g., <code>pal_unikn_pair[[1]]</code>) now yields different colors.</li>
 </ul><!-- Details:  --></div>
 <div class="section level3">
-<h3 id="details-1-1-0-9006">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9006"></a></h3>
-<ul><li>Add a test suite (based on <strong>testthat</strong>) covering
-<ul><li>basic color definitions,</li>
-<li>key color functions (<code>usecol</code>, <code>seecol</code>, etc.),</li>
+<h3 id="details-1-1-0-9015">Details<a class="anchor" aria-label="anchor" href="#details-1-1-0-9015"></a></h3>
+<ul><li>Differentiate the three views of colors in documentation (and the “Colors and color functions” vignette):
+<ol style="list-style-type: decimal"><li>the standard view of <code><a href="../reference/seecol.html">seecol()</a></code> shows <em>what</em> each color is;</li>
+<li>the swatch view (<code><a href="../reference/plot_swatch.html">plot_swatch()</a></code>) <em>how</em> colors look together;<br></li>
+<li>the cube view (<code><a href="../reference/plot_cube.html">plot_cube()</a></code>) <em>where</em> colors lie relative to each other.</li>
+</ol></li>
+</ul><!-- next: --><ul><li><p>Revise border rules (in <code><a href="../reference/seecol.html">seecol()</a></code>, <code><a href="../reference/plot_cube.html">plot_cube()</a></code> and <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code>): Setting only <code>col_brd</code> uses <code>lwd_brd = 1</code>, setting only <code>lwd_brd</code> uses <code>col_brd = "white"</code> (or automatic colors in <code><a href="../reference/plot_cube.html">plot_cube()</a></code>), and invalid <code>lwd_brd</code> values are ignored, each with a message.</p></li>
 <li>
-<code>plot_</code> functions, and</li>
-<li>internal utilities.</li>
-</ul></li>
-<li>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:
+<p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
 <ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
 <li>Truncate an over-long auto-generated <code>pal_name</code> so that it no longer overflows the plot subtitle;</li>
 <li>Several plot types (e.g., <code>type = "all"</code>) now start a new page, rather than drawing over the current plot.</li>
 </ul></li>
-<li>Update documentation and examples.</li>
+</ul><!-- next: --><ul><li><p>Bug fix to <code>plot_text()</code> (and thus <code><a href="../reference/mark.html">mark()</a></code> and <code><a href="../reference/post.html">post()</a></code>): Marking 3 or more labels with a numeric or <code>"left"</code> <code>x_layout</code> no longer throws an error (in R 4.3+).</p></li>
+<li>
+<p>Bug fixes to <code><a href="../reference/usecol.html">usecol()</a></code>:</p>
+<ul><li>Recognize reversed pre-defined palettes (e.g., <code>usecol(rev(pal_seeblau), n = 2)</code>), so that they yield the reversed selection of <code>n</code> colors (rather than interpolating between their end colors);<br></li>
+<li>Name the actual input when a palette or color does not exist (rather than reporting <code>Input "pal" does not exist</code>).</li>
+</ul></li>
+</ul><!-- next: --><ul><li>
+<p>Add new color utility functions:</p>
+<ul><li>
+<code>col_luminance()</code> provides the perceived luminance of colors;<br></li>
+<li>
+<code>is_col_match()</code> detects two matching colors by their RGBA values.</li>
+</ul></li>
+</ul><!-- next: --><ul><li><p>Render the figures of the README and vignettes as SVG vector graphics (via <strong>svglite</strong>), rather than PNG images, for a smaller package and sharper plots.</p></li>
+<li><p>Add a test suite (based on <strong>testthat</strong>) with code coverage beyond 90%.</p></li>
+<li><p>Update documentation and examples.</p></li>
 </ul><!-- Development version:  --><p>The current development version of <strong>unikn</strong> is available at <a href="https://github.com/hneth/unikn/" class="external-link uri">https://github.com/hneth/unikn/</a>.</p>
 <!-- Published versions: -->
 <hr></div>
@@ -341,7 +359,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-11-30.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-15.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

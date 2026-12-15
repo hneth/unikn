@@ -27,14 +27,14 @@
 </defs>
 <g clip-path='url(#cpMC4wMHwyMTYuMDB8MC4wMHwxNTguNDA=)'>
 <rect x='8.00' y='5.87' width='200.00' height='146.67' style='stroke-width: 1.12; stroke: none; fill: #4285F4;' />
-<line x1='120.50' y1='90.33' x2='178.34' y2='90.33' style='stroke-width: 1.58; stroke: #FBBC05; stroke-linecap: butt;' />
-<text x='149.42' y='85.24' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='57.88px' lengthAdjust='spacingAndGlyphs'>Google</text>
-<rect x='8.00' y='21.97' width='95.71' height='41.13' style='stroke-width: 0.75; stroke: none; fill: #34A853;' />
-<rect x='8.00' y='63.10' width='50.38' height='41.13' style='stroke-width: 0.75; stroke: none; fill: #FBBC05;' />
-<rect x='8.00' y='104.22' width='76.50' height='41.13' style='stroke-width: 0.75; stroke: none; fill: #EA4335;' />
-<text x='55.85' y='54.62' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='84.47px' lengthAdjust='spacingAndGlyphs'>Don't</text>
-<text x='33.19' y='95.75' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='39.20px' lengthAdjust='spacingAndGlyphs'>be</text>
-<text x='46.25' y='136.87' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Helvetica";' textLength='65.36px' lengthAdjust='spacingAndGlyphs'>evil.</text>
+<line x1='120.50' y1='90.27' x2='178.34' y2='90.27' style='stroke-width: 1.58; stroke: #FBBC05; stroke-linecap: butt;' />
+<text x='149.42' y='85.22' text-anchor='middle' style='font-size: 16.80px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='57.88px' lengthAdjust='spacingAndGlyphs'>Google</text>
+<rect x='8.00' y='22.07' width='95.71' height='40.92' style='stroke-width: 0.75; stroke: none; fill: #34A853;' />
+<rect x='8.00' y='62.99' width='50.38' height='40.92' style='stroke-width: 0.75; stroke: none; fill: #FBBC05;' />
+<rect x='8.00' y='103.91' width='76.50' height='40.92' style='stroke-width: 0.75; stroke: none; fill: #EA4335;' />
+<text x='55.85' y='54.56' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='84.47px' lengthAdjust='spacingAndGlyphs'>Don't</text>
+<text x='33.19' y='95.48' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='39.20px' lengthAdjust='spacingAndGlyphs'>be</text>
+<text x='46.25' y='136.40' text-anchor='middle' style='font-size: 33.60px; font-weight: bold;fill: #FFFFFF; font-family: "Arial";' textLength='65.36px' lengthAdjust='spacingAndGlyphs'>evil.</text>
 </g>
 </g>
 </svg>

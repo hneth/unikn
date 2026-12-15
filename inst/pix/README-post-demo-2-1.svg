@@ -29,8 +29,8 @@
 <rect x='5.33' y='5.33' width='133.33' height='133.33' style='stroke-width: nan; stroke: none; fill: #71D1CC;' />
 <line x1='122.00' y1='22.00' x2='135.33' y2='8.67' style='stroke-width: 0.90; stroke: #FFFFFF;' />
 <line x1='122.00' y1='8.67' x2='135.33' y2='22.00' style='stroke-width: 0.90; stroke: #FFFFFF;' />
-<text x='54.68' y='73.94' text-anchor='middle' style='font-size: 24.00px;fill: #077187; font-family: "Helvetica";' textLength='90.70px' lengthAdjust='spacingAndGlyphs'>creative.</text>
-<text x='53.35' y='93.82' text-anchor='middle' style='font-size: 24.00px; font-style: italic;fill: #E0607E; font-family: "Helvetica";' textLength='88.06px' lengthAdjust='spacingAndGlyphs'>together</text>
+<text x='54.68' y='73.92' text-anchor='middle' style='font-size: 24.00px;fill: #077187; font-family: "Arial";' textLength='90.70px' lengthAdjust='spacingAndGlyphs'>creative.</text>
+<text x='53.35' y='93.78' text-anchor='middle' style='font-size: 24.00px; font-style: italic;fill: #E0607E; font-family: "Arial";' textLength='88.06px' lengthAdjust='spacingAndGlyphs'>together</text>
 </g>
 </g>
 </svg>

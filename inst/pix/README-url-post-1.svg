@@ -29,7 +29,7 @@
 <rect x='5.33' y='5.33' width='133.33' height='133.33' style='stroke-width: nan; stroke: none; fill: #59C7EB;' />
 <line x1='122.00' y1='22.00' x2='135.33' y2='8.67' style='stroke-width: 0.90; stroke: #FFFFFF;' />
 <line x1='122.00' y1='8.67' x2='135.33' y2='22.00' style='stroke-width: 0.90; stroke: #FFFFFF;' />
-<text x='82.66' y='129.65' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-style: italic;fill: #FFFFFF; font-family: "Helvetica";' textLength='101.31px' lengthAdjust='spacingAndGlyphs'>– uni-konstanz.de</text>
+<text x='82.66' y='129.63' text-anchor='middle' style='font-size: 12.00px; font-weight: bold; font-style: italic;fill: #FFFFFF; font-family: "Arial";' textLength='101.31px' lengthAdjust='spacingAndGlyphs'>– uni-konstanz.de</text>
 </g>
 </g>
 </svg>
