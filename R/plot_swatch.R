@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 14
+## spds | uni.kn | 2026 12 15
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -80,51 +80,51 @@ plot_swatch_pals <- function(pal, n = "all", alpha = NA, pal_names = NA){
 #                      a custom numeric index, or a sortpal() 'by' key).
 
 plot_swatch_order <- function(x, order = "keep", seed = NULL){
-
+  
   n <- length(x)
-
+  
   # Attach the original index (position in the unsorted x), reordered by 'perm',
   # so that labels (e.g., "nr") can report a color's place in the input palette:
   set_ix <- function(v, perm) { attr(v, "ix0") <- perm; v }
-
+  
   if (is.null(order) || (length(order) == 1 && (is.na(order)))) { return(set_ix(x, seq_len(n))) }
-
+  
   if (is.numeric(order)) {  # a custom index:
-
+    
     ix <- as.integer(order)
     ix <- ix[ix >= 1 & ix <= n]
-
+    
     return(set_ix(x[ix], ix))
-
+    
   }
-
+  
   ord <- tolower(as.character(order[1]))
-
+  
   if (ord %in% c("keep", "none", "original")) { return(set_ix(x, seq_len(n))) }
   if (ord %in% c("rev", "reverse"))           { return(set_ix(rev(x), rev(seq_len(n)))) }
   if (ord %in% c("shuffle", "random")) {
-
+    
     if (!is.null(seed)) { set.seed(seed) }
-
+    
     perm <- sample.int(n)
-
+    
     return(set_ix(x[perm], perm))
-
+    
   }
-
+  
   # Else: treat 'order' as a sortpal() 'by' keyword:
   sort_keys <- c("lum", "rgb", "rbg", "grb", "gbr", "brg", "bgr",
                  "hue", "sat", "val", "alpha", "name", "hex")
   if (ord %in% sort_keys) {
-
+    
     perm <- sortpal(x, by = ord, decreasing = TRUE, plot = FALSE, index = TRUE)
-
+    
     return(set_ix(x[perm], perm))
-
+    
   }
-
+  
   set_ix(x, seq_len(n))  # fallback: keep order
-
+  
 } # plot_swatch_order().
 
 
@@ -135,16 +135,16 @@ plot_swatch_order <- function(x, order = "keep", seed = NULL){
 # return a list of character vectors (one vector of label lines per color).
 
 plot_swatch_labels <- function(x, labels){
-
+  
   n <- length(x)
-
+  
   # Original indices (position in the unsorted palette), for the "nr" label:
   ix0 <- attr(x, "ix0")
   if (is.null(ix0) || length(ix0) != n) { ix0 <- seq_len(n) }
-
+  
   # Expand the "all" shortcut to the full label set:
   if (is.character(labels) && any(tolower(labels) == "all")) { labels <- c("nr", "name", "hex", "rgb") }
-
+  
   # No labels:
   if (is.null(labels) || (length(labels) == 1 && (isFALSE(labels) || is.na(labels) ||
                                                   tolower(as.character(labels)) %in% c("no", "none", "")))) {
@@ -189,7 +189,7 @@ plot_swatch_labels <- function(x, labels){
   }
   
   out
-
+  
 } # plot_swatch_labels().
 
 
@@ -197,13 +197,13 @@ plot_swatch_labels <- function(x, labels){
 #                     attribute (original indices), which unlist() would drop.
 
 plot_swatch_cols <- function(p){
-
+  
   v <- unlist(p, use.names = TRUE)
-
+  
   attr(v, "ix0") <- attr(p, "ix0")
-
+  
   v
-
+  
 } # plot_swatch_cols().
 
 
@@ -328,6 +328,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' Default: \code{col_bg = NULL}.
 #'
 #' @param col_brd Color of shape borders (i.e., of the color marks).
+#' When \code{col_brd = NULL} (the default), shapes are borderless, except that any
+#' shape whose fill color matches the background color \code{col_bg} 
+#' gains a subtle \code{col_grid} border, so that it remains visible.
 #' Default: \code{col_brd = NULL}.
 #'
 #' @param lwd_brd Line width of shape borders (i.e., of the color marks).
@@ -337,7 +340,7 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' (each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
 #' Default: \code{lwd_brd = NULL}.
 #'
-#' @param grid Show a reference grid (drawn behind the color marks)?
+#' @param grid Show a reference grid (drawn behind the color shapes/marks)?
 #' The grid fits each \code{layout}: Grid lines for a \code{"tile"} layout,
 #' short tick marks below each band of a \code{"line"}, and
 #' rings for \code{"pie"}/\code{"donut"} layouts with marks
@@ -374,12 +377,16 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #'
 #' @examples
 #' # Basics:
-#' plot_swatch(pal_unikn_pref)  # default: Tiles of squares (filling the canvas)
-#' plot_swatch(pal_unikn_pref, asp = 1)                    # square tiles
-#' plot_swatch(pal_unikn_pref, shape = "circle", asp = 1)  # tiles of circles
+#' plot_swatch(pal_unikn_pref)                 # default: Tiles of squares (filling the canvas)
+#' plot_swatch(pal_unikn_pref, labels = "name", asp = 1)                 # labeled square tiles
+#' plot_swatch(pal_unikn_pref, labels = "nr", shape = "circle", asp = 1) # labeled circles
 #'
-#' # Special case: A few colors (< 5) are shown larger, with full labels:
-#' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"))  # unikn vs. base R variants
+#' # Note two pragmatic defaults: 
+#' # 1: A color matching the background color col_bg gains a border:
+#' plot_swatch(pal_unikn, main = "Automatic shape borders")  
+#' # 2: A small set of colors (< 5) are shown larger, with full labels:
+#' plot_swatch(c(Seeblau, "deepskyblue", Pinky, "deeppink"),  # unikn vs. base R variants
+#'             main = "A small set of (1 to 4) colors")  
 #'
 #' # Tile variants:
 #' set.seed(42)  # (sampling vivid R colors from colors():
@@ -404,7 +411,7 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 #' 
 #' # Reference grids (by layout):
-#' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                        # through mark centers
+#' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
 #' plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), grid = TRUE)       # ticks below bands
 #' plot_swatch(list(pal_seeblau, pal_pinky, pal_petrol), layout = "pie",    # rings 
@@ -476,17 +483,17 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   
   if (layout %in% c("tiles")) { layout <- "tile" }  # (synonym)
   layout <- match.arg(layout, c("tile", "line", "donut", "pie"))
-
+  
   # Grid options: Show a grid (behind the marks), with lines through mark "center"s or along "boundary"s:
   show_grid <- isTRUE(grid)
   grid_pos  <- if (substr(tolower(as.character(grid_position)[1]), 1, 1) == "b") "boundary" else "center"
   lwd_grid  <- .60
-
+  
   # Small-n "info" case: a few colors in a tile layout are shown large, with their full
   # labels (name/hex/rgb) below each swatch (in a single row):
   k1         <- if (!multi) length(unlist(pal_tmp[[1]], use.names = FALSE)) else NA_integer_
   info_small <- (layout == "tile") && !multi && !is.na(k1) && (k1 <= 4L)
-
+  
   # Resolve shape ("none"/NA => continuous):
   shape_none <- FALSE
   
@@ -512,28 +519,28 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   # so that they read as distinct dots; the 'line' layout is seamless (gap = 0) by default.
   
   if (is.null(gap)) {
-
+    
     if (shape_none || layout == "line") {
-
+      
       gap <- 0                                           # continuous fill / seamless line
-
+      
     } else if (is_pch || identical(shape, "circle")) {
-
+      
       gap <- .15                                         # round marks: fixed gap (so circles read as distinct dots)
-
+      
     } else if (info_small) {
-
+      
       gap <- .05                                         # few colors (info case): tight gutter -> larger swatches
-
+      
     } else {
-
+      
       n_col <- max(vapply(pal_tmp, length, integer(1)))
       base  <- max(0.20, min(0.333, 0.3695 - 0.1212 * log10(n_col)))  # square/rectangle tiles
-
+      
       gap <- base                                        # square/rectangle tiles
-
+      
     }
-
+    
   }
   
   gap <- max(0, min(gap, 0.90))
@@ -549,9 +556,9 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
                      # pie: names outside for continuous wedges, but index ("nr")
                      # inside the marks of a packed pie (names rarely fit there):
                      "pie"   = if (shape_none) "name" else "nr")
-
+    
   }
-
+  
   # Expand the "all" label shortcut to the full set:
   if (is.character(labels) && any(tolower(labels) == "all")) { labels <- c("nr", "name", "hex", "rgb") }
   
@@ -576,24 +583,46 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     label_pos <- "center"
     
   } else {
-
+    
     label_pos <- "auto"
-
+    
   }
-
+  
   # Small-n info tiles read best with labels below each (large) swatch:
   if (info_small && label_pos == "auto") { label_pos <- "below" }
-
+  
   # Title: Only shown when explicitly provided (via 'main'); no automatic default.
   
   # Border defaults: Resolve the interplay of col_brd and lwd_brd (as in seecol() and plot_cube()):
-  brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = "white")
+  brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = "grey50")
   col_brd <- brd_set$col_brd
   lwd_brd <- brd_set$lwd_brd
   
   brd <- if (is.null(col_brd)) NA else col_brd
   lwd <- if (is.null(lwd_brd)) 1 else lwd_brd
-  bc  <- function(fc) if (is.na(brd)) fc else brd  # border: use the fill color when unset (closes anti-alias seams)
+  
+  # Check: Do 2 colors match (by RGBA, ignoring format differences, e.g., "white" vs. "#FFFFFF")?
+  col_match <- function(a, b) {
+    
+    tryCatch(all(grDevices::col2rgb(a, alpha = TRUE) == grDevices::col2rgb(b, alpha = TRUE)),
+             error = function(e) FALSE)
+    
+  }
+  
+  # Border color of a mark with fill 'fc':
+  # - an explicit 'col_brd' is always used;
+  # - else the border matches the fill (closing anti-alias seams), EXCEPT when the fill
+  #   equals the background, where a subtle grid-colored border keeps the shape visible.
+  # ('bg_fill' is resolved below, before any drawing, so it is available when 'bc' is called.)
+  bc <- function(fc) {
+    
+    if (!is.na(brd)) { return(brd) }
+    
+    if (col_match(fc, bg_fill)) { return(col_grid) }
+    
+    fc
+    
+  }
   
   
   # 2. Canvas / par: ------
@@ -612,6 +641,9 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   # Room at left for palette names (only when they will be shown):
   mar_l <- if (layout == "line" && (multi || !labels_none)) 6 else 1
   par(mar = c(mar_b, mar_l, mar_t, 1))
+  
+  # Drop any name (unikn colors are named, e.g. c(Seeblau = "#59C7EB"); par() misreads a named 'bg'):
+  if (!is.null(col_bg)) { col_bg <- unname(col_bg) }
   
   if (!is.null(col_bg)) { par(bg = col_bg) }
   bg_fill <- if (is.null(col_bg)) "white" else col_bg
@@ -642,23 +674,23 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
     below <- (label_pos == "below") && (n_ll > 0)
     lab_h     <- 0
     lab_y_off <- 0  # offset (from cell bottom + gap) to the label block's vertical center
-
+    
     if (below) {
-
+      
       if (info_small) {  # strip sized to the label lines; extra whitespace goes above (not below) them:
-
+        
         lh        <- graphics::strheight("Ag", cex = .70)
         bot_pad   <- .25 * lh                            # small margin below the labels
         lab_h     <- min((n_ll + 1.9) * lh, .62 * ch)    # the rest is whitespace above the labels
         lab_y_off <- bot_pad + n_ll * lh / 2             # anchor the block near the strip bottom
-
+        
       } else {
-
+        
         lab_h     <- min(.40, .12 * n_ll + .04) * ch
         lab_y_off <- lab_h / 2
-
+        
       }
-
+      
     }
     
     for (i in seq_len(k)) {
@@ -697,7 +729,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       } else if (is_pch) {
         
         cexp <- min(mw, mh) * min(sx, sy) / 0.12  # ~ size in region
-        points(xc, yc, pch = shape, bg = cols[i], col = if (is.na(brd)) cols[i] else brd,
+        points(xc, yc, pch = shape, bg = cols[i], col = bc(cols[i]),
                cex = max(0.3, cexp), lwd = lwd)
         
       }
@@ -724,55 +756,55 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   
   
   # -- Helpers: draw a reference grid (behind the marks) for each layout: ----
-
+  
   # (a) Grid lines for a lattice of nc x nr cells in box [x0,x1] x [y0,y1]:
   draw_grid_lines <- function(x0, x1, y0, y1, nc, nr){
-
+    
     if (!show_grid) { return(invisible()) }
-
+    
     cw <- (x1 - x0) / nc;  ch <- (y1 - y0) / nr
-
+    
     if (grid_pos == "center") {
       xs <- x0 + (seq_len(nc) - .50) * cw;  ys <- y0 + (seq_len(nr) - .50) * ch
     } else {
       xs <- x0 + (0:nc) * cw;  ys <- y0 + (0:nr) * ch
     }
-
+    
     segments(xs, y0, xs, y1, col = col_grid, lwd = lwd_grid)
     segments(x0, ys, x1, ys, col = col_grid, lwd = lwd_grid)
-
+    
   } # draw_grid_lines().
-
+  
   # (b) Short tick marks below a band of k colors (at x = 0, ..., k), from y down to y - len
   #     (every color for up to 10 colors, else every 5th):
   draw_grid_ticks <- function(k, y, len){
-
+    
     if (!show_grid) { return(invisible()) }
-
+    
     step <- if (k <= 10) 1L else 5L
-
+    
     if (grid_pos == "center") {
       ix <- seq_len(k);  ix <- ix[(ix %% step == 0) | (step == 1)];  xs <- ix - .50
     } else {
       xs <- 0:k;  xs <- xs[(xs %% step == 0) | (xs == k)]
     }
-
+    
     segments(xs, y, xs, y - len, col = col_grid, lwd = lwd_grid, xpd = TRUE)
-
+    
   } # draw_grid_ticks().
-
+  
   # (c) Rings (circles around the origin) of radii r:
   draw_grid_rings <- function(r){
-
+    
     if (!show_grid) { return(invisible()) }
-
+    
     a <- seq(0, 2 * pi, length.out = 241)
-
+    
     for (ri in r[r > 0]) { lines(ri * cos(a), ri * sin(a), col = col_grid, lwd = lwd_grid) }
-
+    
   } # draw_grid_rings().
-
-
+  
+  
   # -- Helper: pick a contrasting text color (black/white) for a fill: ----
   
   col_luminance_contrast <- function(col){
@@ -797,7 +829,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
         nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else if (info_small) k else max(1L, ceiling(sqrt(k)))
         nc <- max(1L, min(nc, k))
         nr <- if (!is.null(nrow)) nrow else ceiling(k / nc)
-
+        
         plot(0, type = "n", xlim = c(0, nc), ylim = c(0, nr), asp = use_asp,
              xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
         
@@ -885,9 +917,9 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       nmv  <- ifelse(nms == "" | is.na(nms), hxv, nms)
       ix0  <- attr(cols, "ix0"); if (is.null(ix0) || length(ix0) != k) { ix0 <- seq_len(k) }
       out  <- vector("list", k)
-
+      
       for (i in seq_len(k)) {
-
+        
         ln <- character(0)
         if ("nr" %in% want)                    { ln <- c(ln, as.character(ix0[i])) }
         if (any(c("name", "names") %in% want)) { ln <- c(ln, nmv[i]) }
@@ -985,7 +1017,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
           cexp <- (min(band_w_in, band_h_in) * (1 - gap)) / .10
           
           points(xl + .50, yc_band, pch = shape, bg = cols[i],
-                 col = if (is.na(brd)) cols[i] else brd, cex = max(.30, cexp), lwd = lwd)
+                 col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd)
           
         }
         
@@ -1115,7 +1147,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
             cexp <- msz * 2 * min(sx, sy) / .12
             
             points(cx, cy, pch = shape, bg = cols[i],
-                   col = if (is.na(brd)) cols[i] else brd, cex = max(.30, cexp), lwd = lwd)
+                   col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd)
             
           } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
             
@@ -1241,7 +1273,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
                 
                 cexp <- msz * 2 * min(sx, sy) / .12
                 points(cx, cy, pch = shape, bg = cl,
-                       col = if (is.na(brd)) cl else brd, cex = max(.30, cexp), lwd = lwd)
+                       col = bc(cl), cex = max(.30, cexp), lwd = lwd)
                 
               } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
                 
@@ -1289,7 +1321,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   
   
   # 5. Output: Invisibly return the resolved palette(s) (without the internal 'ix0' attribute): ------
-
+  
   invisible(lapply(pal_tmp, function(p) { attr(p, "ix0") <- NULL; p }))
   
   

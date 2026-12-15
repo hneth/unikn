@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 14
+## unikn | 2026 12 15
 ## ------------------
 
 
@@ -275,6 +275,18 @@ test_that("plot_swatch() accepts title/sub/note and style args", {
   expect_no_error(plot_swatch(pal_unikn, asp = 1))
   expect_no_error(plot_swatch(pal_unikn, gap = 0.2))
   expect_no_error(plot_swatch(pal_unikn, ncol = 4))
+
+})
+
+
+test_that("plot_swatch() guards shapes whose fill color matches the background color", {
+
+  # A shape whose fill color equals col_bg gets a subtle border (so it stays visible);
+  # exercise the guard across shapes and layouts (pal_unikn contains 'white'):
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white"))                        # white tile on white bg
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white", shape = "circle"))      # circle variant
+  expect_no_error(plot_swatch(c(Seeblau, Pinky), col_bg = Seeblau, shape = 21))    # filled pch, named match
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white", layout = "line"))       # line layout
 
 })
 
