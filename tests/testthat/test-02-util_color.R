@@ -1,5 +1,5 @@
 ## test-02-util_color.R
-## unikn | 2026 12 07
+## unikn | 2026 12 15
 ## ------------------
 
 
@@ -152,6 +152,21 @@ test_that("parse_pal() works when called from the global environment", {
 
   x <- eval(as.call(list(parse_pal, "seeblau")), envir = globalenv())
   expect_equal(unname(unlist(x)), unname(unlist(pal_seeblau)))
+
+})
+
+
+test_that("is_col_match() compares colors by RGBA (ignoring format and names)", {
+
+  # TRUE for the same color in different notations or with names:
+  expect_true(is_col_match("white", "#FFFFFF"))
+  expect_true(is_col_match("white", c(Seeblau = "white")))        # names ignored
+  expect_true(is_col_match(Seeblau, "#59C7EB"))                   # named unikn color vs. HEX
+
+  # FALSE for different colors, differing alpha, or invalid input:
+  expect_false(is_col_match("white", "black"))
+  expect_false(is_col_match("#FFFFFF80", "#FFFFFFFF"))           # same RGB, different alpha
+  expect_false(is_col_match("white", "bumblebee"))               # invalid color: no error, FALSE
 
 })
 

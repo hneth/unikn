@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 14
+## unikn | 2026 12 15
 ## ------------------
 
 
@@ -85,12 +85,12 @@ test_that("seecol(), plot_swatch(), and plot_cube() handle col_brd and lwd_brd c
   }
 
   expect_message(seecol(pal_seeblau, lwd_brd = 2), "col_brd = 'white'")
-  expect_message(plot_swatch(pal_seeblau, lwd_brd = 2), "col_brd = 'white'")
+  expect_message(plot_swatch(pal_seeblau, lwd_brd = 2), "col_brd = 'grey50'")
   expect_message(plot_cube(pal_seeblau, lwd_brd = 2), "automatic")
 
   # The cube and swatch views of seecol() behave as plot_cube() and plot_swatch():
   expect_message(seecol(pal_seeblau, cube = TRUE, lwd_brd = 2), "automatic")
-  expect_message(seecol(pal_seeblau, swatch = TRUE, lwd_brd = 2), "col_brd = 'white'")
+  expect_message(seecol(pal_seeblau, swatch = TRUE, lwd_brd = 2), "col_brd = 'grey50'")
 
 })
 
