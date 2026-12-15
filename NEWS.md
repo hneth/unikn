@@ -42,7 +42,7 @@ Changes since last release:
 
 <!-- next: --> 
     
-- Extend `demopal()` function: Add a `"shapes"` plot type, plot several types at once (`type = "all"`), and accept a palette by name (with a reproducible `seed`). 
+- Extend `demopal()` function: Add a `"shapes"` plot type, plot several types at once (`type = "all"`, with 1 shared subtitle), and accept a palette by name (with a reproducible `seed`). 
 
 
 <!-- next: --> 
@@ -90,7 +90,19 @@ Changes since last release:
 
 <!-- next: --> 
 
-- Reduce package size: Render the figures of the README and vignettes as smaller PNG images (with `fig.retina = 1`), move README figures to `man/figures/` (so that **pkgdown** includes them), and remove unused images from `inst/pix/`. 
+- Reduce redundancies in README: 
+
+    - Shorten the README to essential contents and refer to the vignettes for details.
+    - Render the figures of the README and vignettes as smaller PNG images, move README figures to `man/figures/` (so that **pkgdown** includes them), and remove unused images from `inst/pix/`. 
+
+<!-- next: --> 
+
+- Reduce redundancies in vignettes: 
+
+    - _Colors and color functions_ provides a guided tour (with a shorter overview and fewer figures); 
+    - _Color recipes_ only contains task-specific recipes (and links to the guided tour); 
+    - _Text boxes and decorations_ explains the `x_layout` options once (and drops unused code chunks); 
+    - remove the _Resources_ tables (that duplicated the README). 
 
 - Add a test suite (based on **testthat**) with code coverage beyond 90%. 
 
