@@ -106,9 +106,9 @@ Default: <code>alpha = NA</code> (i.e., no transparency).</p></dd>
 
 
 <dt id="arg-layout">layout<a class="anchor" aria-label="anchor" href="#arg-layout"></a></dt>
-<dd><p>Arrangement of colors:
-<code>"tile"</code> (a 2D lattice of tiles filling the plotting area),
+<dd><p>Arrangement of colors, with options:
 <code>"line"</code> (one row per palette),
+<code>"tile"</code> (a 2D lattice of tiles filling the plotting area),
 <code>"donut"</code> (a ring, with a central hole), or
 <code>"pie"</code> (a disc, reaching the center).
 Default: <code>layout = "auto"</code> (i.e., <code>"tile"</code> for a single
@@ -116,16 +116,21 @@ palette, <code>"line"</code> for multiple palettes).</p></dd>
 
 
 <dt id="arg-shape">shape<a class="anchor" aria-label="anchor" href="#arg-shape"></a></dt>
-<dd><p>How each color is marked:
-<code>"square"</code> (default), <code>"rect"</code>, <code>"circle"</code>,
-or a fillable <code>pch</code> symbol (21:25) — drawn as discrete
+<dd><p>How each color is marked/shaped, with options:
+<code>"square"</code> (default), <code>"rect"</code>,
+<code>"circle"</code>, or a fillable <code>pch</code> symbol (21:25) — drawn as discrete
 marks; or <code>"none"</code> (i.e., <code>NA</code>) for continuous
 regions (seamless cells, or solid pie/donut sectors).
+A <em>vector</em> of such shape values (one per color, recycled to the length of
+<code>pal</code>) assigns a different shape to each color (e.g., mixing circles and
+squares in one array/swatch). This way of mixing shapes is supported
+for a single color palette in the <code>"tile"</code> and <code>"line"</code> layouts
+(but not for <code>"none"</code> per color).
 Default: <code>shape = "square"</code>.</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
-<dd><p>Which per-color labels to show: any of
+<dd><p>Which per-color labels to show: Any of
 <code>"nr"</code> (the color's index in the original, unsorted palette —
 so it tracks each color when <code>order</code> re-arranges them),
 <code>"name"</code>, <code>"hex"</code>,
@@ -137,7 +142,7 @@ of a <code>"pie"</code>/<code>"donut"</code> ring (with a contrasting text color
 below each band in a <code>"line"</code> layout (rotated 45 degrees when
 bands become too thin).
 Default: <code>labels = NULL</code> (i.e., context-aware:
-none in a <code>"tile"</code> layout; names in a <code>"line"</code>, <code>"donut"</code>,
+no labels in a <code>"tile"</code> layout; names in a <code>"line"</code>, <code>"donut"</code>,
 or continuous <code>"pie"</code>; color indices in a packed <code>"pie"</code>).
 As a special case, a <code>"tile"</code> layout of only a few colors (up to 4)
 shows each color large with its full labels (nr/name/hex/rgb) below.</p></dd>
@@ -191,6 +196,10 @@ Default: <code>col_bg = NULL</code>.</p></dd>
 When <code>col_brd = NULL</code> (the default), shapes are borderless, except that any
 shape whose fill color matches the background color <code>col_bg</code>
 gains a subtle <code>col_grid</code> border, so that it remains visible.
+A vector <code>col_brd</code> assigns one border color per color (recycled to the
+number of colors, with <code>NA</code> elements leaving a mark borderless).
+A vector input is only supported for a single color palette in the <code>"tile"</code>
+and <code>"line"</code> layouts.
 Default: <code>col_brd = NULL</code>.</p></dd>
 
 
@@ -200,6 +209,8 @@ Setting only <code>col_brd</code> uses <code>lwd_brd = 1</code>;
 setting only <code>lwd_brd</code> uses <code>col_brd = "grey50"</code>;
 an invalid <code>lwd_brd</code> (not a positive number) is ignored
 (each with a message, as in <code><a href="seecol.html">seecol</a></code>, <code>plot_swatch</code>, and <code><a href="plot_cube.html">plot_cube</a></code>).
+A vector <code>lwd_brd</code> assigns one border width per color (recycled), under
+the same conditions as a vector input to <code>col_brd</code>.
 Default: <code>lwd_brd = NULL</code>.</p></dd>
 
 

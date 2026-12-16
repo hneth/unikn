@@ -56,22 +56,27 @@ plot_swatch(
 
 - layout:
 
-  Arrangement of colors: `"tile"` (a 2D lattice of tiles filling the
-  plotting area), `"line"` (one row per palette), `"donut"` (a ring,
-  with a central hole), or `"pie"` (a disc, reaching the center).
-  Default: `layout = "auto"` (i.e., `"tile"` for a single palette,
-  `"line"` for multiple palettes).
+  Arrangement of colors, with options: `"line"` (one row per palette),
+  `"tile"` (a 2D lattice of tiles filling the plotting area), `"donut"`
+  (a ring, with a central hole), or `"pie"` (a disc, reaching the
+  center). Default: `layout = "auto"` (i.e., `"tile"` for a single
+  palette, `"line"` for multiple palettes).
 
 - shape:
 
-  How each color is marked: `"square"` (default), `"rect"`, `"circle"`,
-  or a fillable `pch` symbol (21:25) — drawn as discrete marks; or
-  `"none"` (i.e., `NA`) for continuous regions (seamless cells, or solid
-  pie/donut sectors). Default: `shape = "square"`.
+  How each color is marked/shaped, with options: `"square"` (default),
+  `"rect"`, `"circle"`, or a fillable `pch` symbol (21:25) — drawn as
+  discrete marks; or `"none"` (i.e., `NA`) for continuous regions
+  (seamless cells, or solid pie/donut sectors). A *vector* of such shape
+  values (one per color, recycled to the length of `pal`) assigns a
+  different shape to each color (e.g., mixing circles and squares in one
+  array/swatch). This way of mixing shapes is supported for a single
+  color palette in the `"tile"` and `"line"` layouts (but not for
+  `"none"` per color). Default: `shape = "square"`.
 
 - labels:
 
-  Which per-color labels to show: any of `"nr"` (the color's index in
+  Which per-color labels to show: Any of `"nr"` (the color's index in
   the original, unsorted palette — so it tracks each color when `order`
   re-arranges them), `"name"`, `"hex"`, `"rgb"` (as a combination),
   `"all"` (a shortcut for `"nr"`, `"name"`, `"hex"`, and `"rgb"`), a
@@ -80,7 +85,7 @@ plot_swatch(
   the sectors/marks of a `"pie"`/`"donut"` ring (with a contrasting text
   color); below each band in a `"line"` layout (rotated 45 degrees when
   bands become too thin). Default: `labels = NULL` (i.e., context-aware:
-  none in a `"tile"` layout; names in a `"line"`, `"donut"`, or
+  no labels in a `"tile"` layout; names in a `"line"`, `"donut"`, or
   continuous `"pie"`; color indices in a packed `"pie"`). As a special
   case, a `"tile"` layout of only a few colors (up to 4) shows each
   color large with its full labels (nr/name/hex/rgb) below.
@@ -129,8 +134,11 @@ plot_swatch(
   Color of shape borders (i.e., of the color marks). When
   `col_brd = NULL` (the default), shapes are borderless, except that any
   shape whose fill color matches the background color `col_bg` gains a
-  subtle `col_grid` border, so that it remains visible. Default:
-  `col_brd = NULL`.
+  subtle `col_grid` border, so that it remains visible. A vector
+  `col_brd` assigns one border color per color (recycled to the number
+  of colors, with `NA` elements leaving a mark borderless). A vector
+  input is only supported for a single color palette in the `"tile"` and
+  `"line"` layouts. Default: `col_brd = NULL`.
 
 - lwd_brd:
 
@@ -141,7 +149,9 @@ plot_swatch(
   [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md),
   `plot_swatch`, and
   [`plot_cube`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)).
-  Default: `lwd_brd = NULL`.
+  A vector `lwd_brd` assigns one border width per color (recycled),
+  under the same conditions as a vector input to `col_brd`. Default:
+  `lwd_brd = NULL`.
 
 - grid:
 
