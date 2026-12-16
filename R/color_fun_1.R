@@ -1476,7 +1476,7 @@ seecol <- function(pal = "unikn_all",  # which palette?
 ## ToDo: ------
 
 
-# ToDo next: ---- 
+# ToDo next: ------  
 
 # - none
 

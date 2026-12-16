@@ -508,6 +508,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-15.]
+[File `NEWS.md` updated on 2026-12-16.]
 
 <!-- eof. -->
