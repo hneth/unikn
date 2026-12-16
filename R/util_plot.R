@@ -1,12 +1,11 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 14
+## spds | uni.kn | 2026 12 16
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
 
 
 # Utility functions for plotting: -------- 
-
 
 
 # - plot_axes: Check whether axes are desired: ------
@@ -500,11 +499,110 @@ layout_y <- function(y_top, y_bot, height_seq, layout_type) {
 
 
 
+# - plot_panels_set() and plot_panels_reset(): Combine several plots (in a grid of panels) ------ 
+
+# Goal: Arrange the next n_row x n_col plots on the same device (in panels, filled by row), 
+#       add an overall title (main) and subtitle (sub), and then restore the original settings. 
+# Note: Works with plots that only change and restore the 'par' settings they need 
+#       (e.g., plot_swatch() and base R plots), but not (yet) with plots that restore 
+#       all 'par' settings (e.g., seecol() and plot_cube()), as this resets the panel layout.
+
+# Environment for storing the original settings (between set and reset): 
+panels_env <- new.env(parent = emptyenv())
+
+
+# - plot_panels_set: Set up a grid of n_row x n_col panels (with outer margins for titles) ------ 
+
+plot_panels_set <- function(n_row = 1, n_col = 2, 
+                            main = NULL, sub = NULL,  # overall title and subtitle (drawn by plot_panels_reset())
+                            oma = NULL){              # outer margins (default: room for main and sub)
+  
+  # Outer margins (in lines): Room for main (top) and sub (bottom):
+  if (is.null(oma)){
+    oma <- c(ifelse(is.null(sub), 0, 1.5), 0, ifelse(is.null(main), 0, 2.5), 0)
+  }
+  
+  # Store original settings (and titles) for plot_panels_reset():
+  panels_env$opar <- graphics::par(c("mfrow", "oma"))
+  panels_env$main <- main
+  panels_env$sub  <- sub
+  
+  graphics::par(mfrow = c(n_row, n_col), oma = oma)
+  
+  invisible(panels_env$opar)
+  
+} # plot_panels_set().
+
+
+# - plot_panels_reset: Add overall titles (to the current page) and restore original settings ------ 
+
+plot_panels_reset <- function(main = NULL,     # main title 
+                              sub = NULL,      # sub title (default: reserves room for titles)
+                              adj_main = .50,  # justification of main (0 = left, .50 = center, 1 = right)
+                              cex_main = 1.10, 
+                              cex_sub = .80, 
+                              col_main = grDevices::grey(.10, alpha = 1), 
+                              col_sub =  grDevices::grey(.60, alpha = 1)){
+  
+  if (is.null(panels_env$opar)){
+    
+    message("plot_panels_reset: No panels set (use plot_panels_set() first).")
+    
+    return(invisible(NULL))
+    
+  }
+  
+  if (is.null(main)) { main <- panels_env$main }
+  
+  if (is.null(sub))  { sub  <- panels_env$sub }
+  
+  # Overall titles (in outer margins of the current page):
+  if (plot_exists()){
+    
+    if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75, outer = TRUE, adj = adj_main, font = 1, cex = cex_main, col = col_main) }
+    
+    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25, outer = TRUE, adj = 1, cex = cex_sub, col = col_sub) }
+    
+  }
+  
+  # Restore original settings (and clear stored state):
+  opar <- panels_env$opar
+  graphics::par(opar)
+  rm(list = ls(panels_env), envir = panels_env)
+  
+  invisible(opar)
+  
+} # plot_panels_reset().
+
+## Check:
+# plot_panels_set(2, 2, main = "Four swatch layouts", sub = "Colors of pal_unikn_pref")
+# plot_swatch(pal_unikn_pref, layout = "tile")
+# plot_swatch(pal_unikn_pref, layout = "line")
+# plot_swatch(pal_unikn_pref, layout = "donut")
+# plot_swatch(pal_unikn_pref, layout = "pie")
+# plot_panels_reset()
+
+
+## Done: ------
+
+# - Created a pair of plot_panels_set() and plot_panels_reset() helpers (a light version, 
+#   named "panels" to avoid confusion with plot_grid()). 
+
+
 ## ToDo: ------
 
-# - ToDo 1: Is plot_shape() used anywhere? 
+# ToDo next: ------  
 
-# - ToDo 2: layout_y: Implement 2 special "layout_type"s of "flush" and "even" 
+
+# +++ here now +++ 
+
+
+# ToDo in future: ------
+
+# - ToDo 2: Make plots grid-safe (by only restoring the 'par' settings they change), 
+#           so that plot_panels_set() also works with seecol(), plot_cube(), demopal(), etc. 
+
+# - ToDo X: layout_y: Implement 2 special "layout_type"s of "flush" and "even" 
 #           as special cases of numeric y-values (y_dist = 0 and y_dist = constant)
 
 
