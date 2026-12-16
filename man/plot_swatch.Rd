@@ -43,22 +43,27 @@ Default: \code{n = "all"} (i.e., use all colors).}
 \item{alpha}{Opacity (in \code{[0, 1]}).
 Default: \code{alpha = NA} (i.e., no transparency).}
 
-\item{layout}{Arrangement of colors:
-\code{"tile"} (a 2D lattice of tiles filling the plotting area),
+\item{layout}{Arrangement of colors, with options: 
 \code{"line"} (one row per palette),
+\code{"tile"} (a 2D lattice of tiles filling the plotting area),
 \code{"donut"} (a ring, with a central hole), or
 \code{"pie"} (a disc, reaching the center).
 Default: \code{layout = "auto"} (i.e., \code{"tile"} for a single
 palette, \code{"line"} for multiple palettes).}
 
-\item{shape}{How each color is marked:
-\code{"square"} (default), \code{"rect"}, \code{"circle"},
-or a fillable \code{pch} symbol (21:25) --- drawn as discrete
+\item{shape}{How each color is marked/shaped, with options: 
+\code{"square"} (default), \code{"rect"}, 
+\code{"circle"}, or a fillable \code{pch} symbol (21:25) --- drawn as discrete
 marks; or \code{"none"} (i.e., \code{NA}) for continuous
 regions (seamless cells, or solid pie/donut sectors).
+A \emph{vector} of such shape values (one per color, recycled to the length of
+\code{pal}) assigns a different shape to each color (e.g., mixing circles and
+squares in one array/swatch). This way of mixing shapes is supported 
+for a single color palette in the \code{"tile"} and \code{"line"} layouts 
+(but not for \code{"none"} per color).
 Default: \code{shape = "square"}.}
 
-\item{labels}{Which per-color labels to show: any of
+\item{labels}{Which per-color labels to show: Any of
 \code{"nr"} (the color's index in the original, unsorted palette ---
 so it tracks each color when \code{order} re-arranges them),
 \code{"name"}, \code{"hex"},
@@ -70,7 +75,7 @@ of a \code{"pie"}/\code{"donut"} ring (with a contrasting text color);
 below each band in a \code{"line"} layout (rotated 45 degrees when
 bands become too thin).
 Default: \code{labels = NULL} (i.e., context-aware:
-none in a \code{"tile"} layout; names in a \code{"line"}, \code{"donut"},
+no labels in a \code{"tile"} layout; names in a \code{"line"}, \code{"donut"},
 or continuous \code{"pie"}; color indices in a packed \code{"pie"}).
 As a special case, a \code{"tile"} layout of only a few colors (up to 4)
 shows each color large with its full labels (nr/name/hex/rgb) below.}
@@ -108,8 +113,12 @@ Default: \code{col_bg = NULL}.}
 
 \item{col_brd}{Color of shape borders (i.e., of the color marks).
 When \code{col_brd = NULL} (the default), shapes are borderless, except that any
-shape whose fill color matches the background color \code{col_bg} 
+shape whose fill color matches the background color \code{col_bg}
 gains a subtle \code{col_grid} border, so that it remains visible.
+A vector \code{col_brd} assigns one border color per color (recycled to the
+number of colors, with \code{NA} elements leaving a mark borderless).
+A vector input is only supported for a single color palette in the \code{"tile"}
+and \code{"line"} layouts.
 Default: \code{col_brd = NULL}.}
 
 \item{lwd_brd}{Line width of shape borders (i.e., of the color marks).
@@ -117,6 +126,8 @@ Setting only \code{col_brd} uses \code{lwd_brd = 1};
 setting only \code{lwd_brd} uses \code{col_brd = "grey50"};
 an invalid \code{lwd_brd} (not a positive number) is ignored
 (each with a message, as in \code{\link{seecol}}, \code{\link{plot_swatch}}, and \code{\link{plot_cube}}).
+A vector \code{lwd_brd} assigns one border width per color (recycled), under
+the same conditions as a vector input to \code{col_brd}.
 Default: \code{lwd_brd = NULL}.}
 
 \item{grid}{Show a reference grid (drawn behind the color shapes/marks)?
