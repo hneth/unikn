@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 15
+## unikn | 2026 12 16
 ## ------------------
 
 
@@ -139,6 +139,31 @@ test_that("layout_y() handles flush, numeric, and unknown layout types", {
   expect_length(layout_y(1, 0, h, layout_type = c(.05, .10)), 4)    # several distances (recycled)
   expect_warning(y <- layout_y(1, 0, h, layout_type = "wavy"), "Unknown layout_type")
   expect_length(y, 4)
+
+})
+
+
+
+test_that("plot_panels_set() and plot_panels_reset() combine several plot_swatch() calls", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  op0 <- par(c("mfrow", "oma"))
+
+  plot_panels_set(1, 2, main = "Main title", sub = "Subtitle")
+  expect_equal(par("mfrow"), c(1, 2))
+  expect_true(par("oma")[1] > 0 && par("oma")[3] > 0)  # room for sub (bottom) and main (top)
+
+  plot_swatch(pal_unikn_pref)
+  expect_equal(par("mfg")[1:2], c(1, 1))
+  plot_swatch(pal_seeblau)
+  expect_equal(par("mfg")[1:2], c(1, 2))   # 2nd panel (on the same page)
+
+  plot_panels_reset()
+  expect_equal(par(c("mfrow", "oma")), op0)  # original settings restored
+
+  expect_message(plot_panels_reset(), "No panels set")  # nothing (left) to reset
 
 })
 
