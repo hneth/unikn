@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 15
+## unikn | 2026 12 16
 ## ------------------
 
 
@@ -43,6 +43,42 @@ test_that("plot_swatch() runs for all shapes (incl. none and pch)", {
   expect_no_error(plot_swatch(pal_unikn, shape = "none"))
   expect_no_error(plot_swatch(pal_unikn, shape = NA))
   expect_no_error(plot_swatch(pal_unikn, shape = 22))  # a pch symbol
+
+})
+
+
+test_that("plot_swatch() sizes pch symbols 21-25 across layouts (gap = 0 fill)", {
+
+  # Exercise the per-symbol pch sizing (pch_cex) at every draw site (grid/line/donut/multiples):
+  for (s in 21:25) {
+
+    expect_no_error(plot_swatch(usecol(pal_unikn, n = 9), shape = s, gap = 0, asp = 1))  # grid tiles
+    expect_no_error(plot_swatch(pal_unikn, shape = s, layout = "line"))                  # line
+    expect_no_error(plot_swatch(pal_unikn, shape = s, layout = "donut"))                 # concentric
+    expect_no_error(plot_swatch(list(pal_seeblau, pal_pinky), shape = s))                # multiples
+
+  }
+
+})
+
+
+test_that("plot_swatch() accepts a vector 'shape' (one per color) in tile/line", {
+
+  p <- usecol(pal_unikn, n = 8)
+
+  # Mixed keywords and pch, recycled, in both supported layouts:
+  expect_no_error(plot_swatch(p, shape = c("circle", "square"), asp = 1))     # grid, recycled
+  expect_no_error(plot_swatch(p, shape = c(21, 22, 23, 24)))                  # grid, pch vector
+  expect_no_error(plot_swatch(p, shape = c("circle", 22), layout = "line"))   # line, mixed types
+  expect_no_error(plot_swatch(p, shape = rep("circle", 8)))                   # full-length vector
+
+  # A non-divisor length recycles with a warning (partial final cycle):
+  expect_warning(plot_swatch(p, shape = c("circle", "square", "circle")), "recycled")
+
+  # Not supported: multiple palettes, non-tile/line layouts, or an invalid shape keyword:
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), shape = c("circle", "square")), "single color palette")
+  expect_error(plot_swatch(p, shape = c("circle", 22), layout = "pie"), "'tile' and 'line'")
+  expect_error(plot_swatch(p, shape = c("circle", "bogus")))
 
 })
 
@@ -470,6 +506,39 @@ test_that("plot_swatch() uses the current col.sub for its margin note", {
   on.exit(par(op))
 
   expect_no_error(plot_swatch(pal_seeblau, mar_note = "A note"))
+
+})
+
+
+test_that("plot_swatch() accepts a vector col_brd / lwd_brd (one border per color)", {
+
+  p6 <- usecol(pal_unikn, n = 6)  # (vector lengths 2/3 divide evenly: no recycle warning)
+
+  expect_no_error(plot_swatch(p6, layout = "tile", col_brd = c("black", "red", NA)))  # per-color colors (NA = borderless)
+  expect_no_error(plot_swatch(p6, layout = "line", col_brd = c("black", "red", NA)))
+
+  expect_no_error(suppressMessages(plot_swatch(p6, layout = "tile", lwd_brd = c(1, 3, 6))))  # widths only => grey border
+  expect_no_error(suppressMessages(plot_swatch(p6, layout = "line", lwd_brd = c(1, 3, 6))))
+
+  expect_no_error(suppressMessages(plot_swatch(p6, layout = "tile", col_brd = c("black", "white"), lwd_brd = c(2, 4))))  # both
+
+})
+
+
+test_that("plot_swatch() warns on a vector col_brd / lwd_brd that does not evenly divide the colors", {
+
+  expect_warning(plot_swatch(pal_unikn, layout = "tile", col_brd = c("black", "red")), "does not evenly divide")  # 11 %% 2 != 0
+  expect_warning(suppressMessages(plot_swatch(pal_unikn, layout = "line", lwd_brd = c(1, 2, 3))), "does not evenly divide")
+
+})
+
+
+test_that("plot_swatch() rejects a vector col_brd / lwd_brd outside single-palette tile/line", {
+
+  expect_error(plot_swatch(pal_unikn, layout = "pie", col_brd = c("black", "red")))          # not tile/line
+  expect_error(plot_swatch(pal_unikn, layout = "donut", col_brd = c("black", "red")))
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), col_brd = c("black", "red")))        # multiple palettes
+  expect_error(suppressMessages(plot_swatch(list(pal_seeblau, pal_pinky), lwd_brd = c(1, 2))))
 
 })
 
