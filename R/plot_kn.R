@@ -543,9 +543,11 @@ plot_kn <- function(back = TRUE,
 
 ## ToDo: ------
 
+# - Add asp option to enforce 1:1 aspect ratio/square format (by re-scaling based on current canvas dimensions)
 # - Add more color options (e.g., random color areas).
-# - Fix curves of bridge/waves. 
-# - Add option to enforce 1:1 aspect ratio (by re-scaling based on current canvas dimensions). 
-# - Add starting coordinate (and size argument) to function?
+# - Fix the curves of bridge/waves. 
+# - Add starting coordinate (and size) arguments to function?
+# - Allow generating a grid with many variants
+
 
 ## eof. ----------
