@@ -1,5 +1,5 @@
 ## color_fun_2.R | unikn
-## spds | uni.kn | 2026 12 13
+## spds | uni.kn | 2026 12 16
 ## --------------------------
 
 ## Define color-related functions 
@@ -714,10 +714,12 @@ simcol <- function(col_target,
   sort_by_name <- FALSE
   
   if (sort_by_name){
+    
     # nocov start: unreachable (sort_by_name <- FALSE)
     outpal <- usecol(outpal, use_names = TRUE)  # use color names
     outpal <- outpal[sort(names(outpal))]  # sort by alphabetic names
     # nocov end
+    
   }
   
   outpal <- c(col_target, outpal)  # add col_target to front
@@ -725,6 +727,7 @@ simcol <- function(col_target,
   if (distinct){ # remove visual duplicates:
     
     outpal <- col_distinct(outpal, use_alpha = FALSE) # (based on HEX values, but ignoring transparency)
+    
   }
   
   outpal <- usecol(outpal, use_names = TRUE)  # use color names
@@ -936,7 +939,7 @@ sortpal <- function(x,
     if (by == "name") {
       
       keys <- names(x)
-
+      
       if (is.null(keys)) {  # genuinely unnamed input: warn, then fall back to color values
         warning('sortpal(by = "name"): x has no names; sorting by its color values instead.', call. = FALSE)
         keys <- as.character(x)
@@ -957,11 +960,11 @@ sortpal <- function(x,
   
   # Return the sorting index (into the original x), if requested:
   if (index) { return(ix) }
-
+  
   # Sort x by ix:
   cv <- x[ix]  # sorted colors (names/attributes preserved)
-
-
+  
+  
   # Plot: ----
   
   if (plot) {

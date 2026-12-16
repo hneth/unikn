@@ -1,5 +1,5 @@
 ## util_color.R  | unikn
-## spds | uni.kn | 2026 12 15
+## spds | uni.kn | 2026 12 16
 ## --------------------------
 
 # Color-related utility functions: 
@@ -182,10 +182,10 @@ is_col_pal <- function(x) {
 # also for any invalid color input).
 
 is_col_match <- function(col_1, col_2) {
-
+  
   tryCatch(all(grDevices::col2rgb(col_1, alpha = TRUE) == grDevices::col2rgb(col_2, alpha = TRUE)),
            error = function(e) FALSE)
-
+  
 } # is_col_match().
 
 ## Check:
@@ -574,9 +574,13 @@ col_distinct <- function(pal, use_hex = TRUE, use_alpha = FALSE, use_names = FAL
   # print(name_dupes) # 4debugging
   
   if (use_names){
+    
     out_pal <- cur_pal[name_dupes == FALSE]
+    
   } else {
+    
     out_pal <- cur_pal
+    
   }
   
   
@@ -918,6 +922,13 @@ get_col_names <- function(col, custom_pals = all_pals){
 
 
 ## ToDo: ------
+
+# ToDo next: ------
+
+# 1. Explain the relation between is_col_match() and col_distinct().
+
+
+# ToDo in future: ------
 
 # - In `get_pal_key()`: Define FUN in `lapply()`` as a separate function `is_col_pal()`.
 
