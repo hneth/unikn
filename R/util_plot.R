@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 16
+## spds | uni.kn | 2026 12 17
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -575,12 +575,17 @@ plot_panels_reset <- function(main = NULL,     # main title
 } # plot_panels_reset().
 
 ## Check:
+# 
+# # (1) A 4x4 grid:
 # plot_panels_set(2, 2, main = "Four swatch layouts", sub = "Colors of pal_unikn_pref")
 # plot_swatch(pal_unikn_pref, layout = "tile")
 # plot_swatch(pal_unikn_pref, layout = "line")
-# plot_swatch(pal_unikn_pref, layout = "donut")
-# plot_swatch(pal_unikn_pref, layout = "pie")
+# plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
+# plot_swatch(pal_unikn_pref, layout = "pie", shape = NA)
 # plot_panels_reset()
+# 
+# # (2) After reset:
+# plot_swatch(pal_unikn_pref, layout = "tile", main = "A tile plot")
 
 
 ## Done: ------
