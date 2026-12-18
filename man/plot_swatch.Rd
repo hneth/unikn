@@ -15,6 +15,8 @@ plot_swatch(
   order = "keep",
   gap = NULL,
   size = 1,
+  angle = 0,
+  layer = "keep",
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
@@ -54,8 +56,8 @@ Default: \code{layout = "auto"} (i.e., \code{"tile"} for a single
 palette, \code{"line"} for multiple palettes).}
 
 \item{shape}{How each color is marked/shaped, with options: 
-\code{"square"} (default), \code{"rect"}, 
-\code{"circle"}, or a fillable \code{pch} symbol (21:25) --- drawn as discrete
+\code{"square"} (default), \code{"rect"}, \code{"circle"}, 
+or a fillable \code{pch} symbol (21:25) --- drawn as discrete
 marks; or \code{"none"} (i.e., \code{NA}) for continuous
 regions (seamless cells, or solid pie/donut sectors).
 A \emph{vector} of such shape values (one per color, recycled to the length of
@@ -115,6 +117,33 @@ Note that \code{pch} symbols keep a small minimum size (so they stay visible),
 and continuous sectors (\code{shape = "none"} for \code{"pie"}/\code{"donut"})
 are unaffected.
 Default: \code{size = 1}.}
+
+\item{angle}{Rotation angle of \code{"square"} and \code{"rect"} shapes
+(in degrees, counterclockwise, around the center of each mark/shape).
+A scalar value rotates all marks by the same angle (in any \code{layout});
+a vector value individually rotates each color/shape (in the order of their
+positions, recycled to the number of colors/shapes),
+but is only supported for a single color palette.
+Rotating a mark preserves its side lengths, so that rotated marks may overlap
+(use \code{size} or \code{gap} to adjust this, and \code{layer} to change the
+drawing order). Labels are not rotated. 
+Other shapes (i.e., \code{"circle"}, \code{pch} symbols, and \code{"none"})
+are \emph{not} rotated (with a message).
+Default: \code{angle = 0} (i.e., no rotation).}
+
+\item{layer}{Drawing order of the color marks, which determines which marks
+lie on top where marks overlap (e.g., for \code{size > 1}). 
+Options are a keyword (\code{"keep"}: in the order of their positions;
+\code{"rev"}: in reversed order; \code{"size"}: larger marks first, so that 
+smaller marks remain visible on top), or a numeric rank value per color 
+(of the original, unsorted palette, recycled to its length): 
+Marks with lower ranks are drawn first (at the bottom), marks with higher ranks 
+are drawn last (on top), and ties keep their position order.
+Unlike \code{order} (which re-arranges the positions of colors), 
+\code{layer} only changes the drawing order (i.e., the positions stay the same).
+Labels are always drawn on top of all marks.
+A vector of ranks is only supported for a single color palette.
+Default: \code{layer = "keep"}.}
 
 \item{ncol, nrow}{Number of columns/rows (for \code{layout = "tile"}).
 Default: \code{NULL} (i.e., derived to fill the plotting area).}
@@ -252,6 +281,17 @@ plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape
 # Ordering colors (with "nr" referring to index in original/unsorted palette):
 plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
+
+# Drawing order (layer for overlapping marks/shapes):
+plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
+plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
+            labels = "nr", layer = "size")   # larger marks first (smaller on top)
+plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5))  # ranks
+
+# Rotating (angle for rect/square shapes):
+plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
+plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
+plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
 
 # Reference grids (by layout):
 plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers

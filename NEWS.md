@@ -16,7 +16,7 @@ Changes since last release:
 
 - Add `swatch = TRUE` option to `seecol()` to view a color palette or multiple palettes in a color swatch view (using `plot_swatch()`).
 
-- Add `plot_swatch()` function to view one or more color palettes as a swatch (in various `layout`s and `shape`s). 
+- Add `plot_swatch()` function to view one or more color palettes as a swatch (in various `layout`s and `shape`s, with a rotation `angle` for square and rectangular shapes, and a drawing order `layer` for overlapping marks). 
 
 - Add `sortpal()` function to sort (a vector or palette of) colors `by` a criterion (e.g., luminance, HEX code, or color name). 
 
@@ -508,6 +508,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-16.]
+[File `NEWS.md` updated on 2026-12-18.]
 
 <!-- eof. -->
