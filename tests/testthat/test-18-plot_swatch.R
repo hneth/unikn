@@ -646,4 +646,94 @@ test_that("plot_swatch() hides a mark when its size is 0 (skip-draw)", {
 })
 
 
+
+test_that("plot_swatch() supports a 'layer' (drawing order) by keyword or rank", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  p <- pal_unikn_pref
+
+  # Keywords (in all layouts, single and multiple palettes):
+  for (ly in c("tile", "line", "donut", "pie")) {
+    for (kw in c("keep", "rev", "size")) {
+      expect_no_error(plot_swatch(p, layout = ly, size = 1.5, labels = "nr", layer = kw))
+    }
+  }
+  expect_no_error(plot_swatch(list(pal_seeblau, pal_pinky), layer = "rev"))
+  expect_no_error(plot_swatch(p, layer = "reverse"))    # synonym
+  expect_no_error(plot_swatch(p, layer = NA))           # NA => "keep"
+
+  # Numeric ranks (per color of the original palette, also with re-ordered colors):
+  expect_no_error(plot_swatch(p, size = 1.5, layer = 9:1))
+  expect_no_error(plot_swatch(p, size = 1.5, layer = 9:1, order = "hue", labels = "nr"))
+  expect_no_error(plot_swatch(p, layout = "donut", shape = "circle", size = 1.5, layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5)))
+  expect_warning(plot_swatch(p, layer = 1:4), "does not evenly divide")
+
+  # Invalid inputs:
+  expect_error(plot_swatch(p, layer = "random"))
+  expect_error(plot_swatch(p, layer = c(1, NA)), "finite")
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), layer = 1:5), "single color palette")
+  expect_error(plot_swatch(p, layer = TRUE), "keyword")
+
+})
+
+
+
+test_that("plot_swatch() rotates square/rect shapes by 'angle' (with a message for other shapes)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  p <- pal_unikn_pref  # 9 colors
+
+  # Scalar and vector angles (in all layouts):
+  for (ly in c("tile", "line", "donut", "pie")) {
+    expect_silent(plot_swatch(p, layout = ly, angle = 45))
+    expect_silent(plot_swatch(p, layout = ly, shape = "rect", angle = seq(0, 80, by = 10), layer = "rev"))
+    expect_silent(plot_swatch(list(pal_seeblau, pal_pinky), layout = ly, angle = -30))
+    expect_message(plot_swatch(p, layout = ly, shape = "circle", angle = 45), "only rotates")
+    expect_message(plot_swatch(p, layout = ly, shape = 22, angle = 45), "only rotates")
+    expect_message(plot_swatch(p, layout = ly, shape = "none", angle = 45), "only rotates")
+  }
+
+  # No message without a rotation (or if only square/rect shapes of a shape vector are rotated):
+  expect_silent(plot_swatch(p, shape = "circle", angle = 0))
+  expect_silent(plot_swatch(p, shape = "circle", angle = 360))
+  expect_silent(plot_swatch(p, angle = NA))
+  expect_silent(plot_swatch(p, shape = c("square", "circle", "rect"), angle = c(45, 0, 45)))
+  expect_message(plot_swatch(p, shape = c("square", "circle", "rect"), angle = 45), "only rotates")
+
+  # Invalid inputs:
+  expect_warning(plot_swatch(p, angle = c(0, 45)), "does not evenly divide")
+  expect_error(plot_swatch(p, angle = "45"), "finite number")
+  expect_error(plot_swatch(p, angle = c(45, NA)), "finite number")
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), angle = 1:5), "single color palette")
+
+})
+
+
+test_that("plot_swatch() keeps the side lengths and right angles of rotated squares", {
+
+  # Record the polygons drawn (on a device and plot with unequal x- and y-scales):
+  pdf(NULL, width = 9, height = 4)
+  on.exit(dev.off(), add = TRUE)
+
+  xy <- list()
+  local_mocked_bindings(polygon = function(x, y, ...) { 
+    xy[[length(xy) + 1]] <<- cbind(x = grconvertX(x, "user", "inches"), y = grconvertY(y, "user", "inches")) 
+  })
+
+  plot_swatch(pal_unikn_pref, layout = "tile", angle = 30)
+  expect_length(xy, 9)
+
+  m  <- xy[[1]]
+  e1 <- m[2, ] - m[1, ]  # bottom edge
+  e2 <- m[3, ] - m[2, ]  # right edge
+  expect_equal(sum(e1 * e2), 0, tolerance = 1e-6)                             # right angle
+  expect_equal(unname(atan2(e1[2], e1[1])) * 180 / pi, 30, tolerance = 1e-6)  # 30 degrees (counterclockwise)
+
+})
+
+
 ## eof. ------------------------------------------
