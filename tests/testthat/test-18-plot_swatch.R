@@ -568,4 +568,82 @@ test_that("plot_swatch() rejects a vector col_brd / lwd_brd outside single-palet
 })
 
 
+test_that("plot_swatch() accepts a scalar size factor in all layouts", {
+
+  for (lay in c("tile", "line", "pie", "donut")) {
+
+    expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = "circle", size = .60))  # shrink
+    expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = "circle", size = 1.3))   # grow
+
+  }
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "tile", shape = 21, size = .50))  # pch
+  expect_no_error(plot_swatch(pal_unikn, layout = "tile", shape = "none", size = .70))  # continuous tiles shrink
+
+  # size = 1 renders identically to omitting it (no change by default):
+  f_omit <- tempfile(fileext = ".png");  f_one <- tempfile(fileext = ".png")
+  on.exit(unlink(c(f_omit, f_one)), add = TRUE)
+
+  png(f_omit, 200, 120);  plot_swatch(pal_unikn, layout = "tile", shape = "circle");            dev.off()
+  png(f_one,  200, 120);  plot_swatch(pal_unikn, layout = "tile", shape = "circle", size = 1);  dev.off()
+
+  expect_identical(readBin(f_omit, "raw", file.info(f_omit)$size),
+                   readBin(f_one,  "raw", file.info(f_one)$size))
+
+})
+
+
+test_that("plot_swatch() accepts a vector size (one factor per color) in tile/line", {
+
+  p6 <- usecol(pal_unikn, n = 6)  # (vector lengths 2/3 divide evenly: no recycle warning)
+
+  expect_no_error(plot_swatch(p6, layout = "tile", shape = "circle", size = c(.40, .70, 1)))
+  expect_no_error(plot_swatch(p6, layout = "line", size = c(.50, 1)))
+
+  expect_warning(plot_swatch(pal_unikn, layout = "tile", shape = "circle", size = c(.50, 1)),  # 11 %% 2 != 0
+                 "does not evenly divide")
+
+})
+
+
+test_that("plot_swatch() rejects an invalid or out-of-scope size", {
+
+  expect_error(plot_swatch(pal_unikn, size = -1))     # negative
+  expect_error(plot_swatch(pal_unikn, size = NA))
+  expect_error(plot_swatch(pal_unikn, size = "big"))  # non-numeric
+
+  expect_error(plot_swatch(pal_unikn, layout = "pie", size = c(.5, 1)))           # vector outside tile/line
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), size = c(.5, 1)))         # vector + multiple palettes
+
+})
+
+
+test_that("plot_swatch() hides a mark when its size is 0 (skip-draw)", {
+
+  sv <- rep(1, length(pal_unikn)); sv[c(2, 5)] <- 0  # hide a few colors
+
+  expect_no_error(plot_swatch(pal_unikn, layout = "tile", shape = "circle", size = sv, grid = TRUE))
+  expect_no_error(plot_swatch(pal_unikn, layout = "tile", shape = 21, size = sv))  # pch: truly gone (past the cex floor)
+  expect_no_error(plot_swatch(pal_unikn, layout = "line", size = sv, grid = TRUE))
+
+  # A scalar 0 hides all marks, in every layout (position/grid unchanged):
+  for (lay in c("tile", "line", "pie", "donut")) {
+
+    expect_no_error(plot_swatch(pal_unikn, layout = lay, shape = "circle", size = 0))
+
+  }
+
+  # Hiding changes the render (fewer marks than the all-visible case):
+  f_hide <- tempfile(fileext = ".png");  f_show <- tempfile(fileext = ".png")
+  on.exit(unlink(c(f_hide, f_show)), add = TRUE)
+
+  png(f_hide, 200, 120);  plot_swatch(pal_unikn, layout = "tile", shape = "circle", size = sv);  dev.off()
+  png(f_show, 200, 120);  plot_swatch(pal_unikn, layout = "tile", shape = "circle");             dev.off()
+
+  expect_false(identical(readBin(f_hide, "raw", file.info(f_hide)$size),
+                         readBin(f_show, "raw", file.info(f_show)$size)))
+
+})
+
+
 ## eof. ------------------------------------------
