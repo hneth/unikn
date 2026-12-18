@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 17
+## spds | uni.kn | 2026 12 18
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -515,19 +515,25 @@ panels_env <- new.env(parent = emptyenv())
 
 plot_panels_set <- function(n_row = 1, n_col = 2, 
                             main = NULL, sub = NULL,  # overall title and subtitle (drawn by plot_panels_reset())
-                            oma = NULL){              # outer margins (default: room for main and sub)
+                            oma = NULL,               # outer margins (default: room for main and sub)
+                            col_bg = NULL){           # background color (of the entire page; default: keep current)
   
   # Outer margins (in lines): Room for main (top) and sub (bottom):
   if (is.null(oma)){
+    
     oma <- c(ifelse(is.null(sub), 0, 1.5), 0, ifelse(is.null(main), 0, 2.5), 0)
+    
   }
   
   # Store original settings (and titles) for plot_panels_reset():
-  panels_env$opar <- graphics::par(c("mfrow", "oma"))
+  panels_env$opar <- graphics::par(c("mfrow", "oma", "bg"))
   panels_env$main <- main
   panels_env$sub  <- sub
   
   graphics::par(mfrow = c(n_row, n_col), oma = oma)
+  
+  # Background color (drawn with the 1st panel; unname, as par() misreads a named 'bg'):
+  if (!is.null(col_bg)) { graphics::par(bg = unname(unlist(col_bg))[1]) }
   
   invisible(panels_env$opar)
   
@@ -565,7 +571,7 @@ plot_panels_reset <- function(main = NULL,     # main title
     
   }
   
-  # Restore original settings (and clear stored state):
+  # Restore original settings (incl. background color, and clear stored state):
   opar <- panels_env$opar
   graphics::par(opar)
   rm(list = ls(panels_env), envir = panels_env)
@@ -586,6 +592,12 @@ plot_panels_reset <- function(main = NULL,     # main title
 # 
 # # (2) After reset:
 # plot_swatch(pal_unikn_pref, layout = "tile", main = "A tile plot")
+# 
+# # (3) With a background color (restored by plot_panels_reset()):
+# plot_panels_set(1, 2, main = "Two swatch panels", col_bg = pal_seeblau[[1]])
+# plot_swatch(pal_unikn, layout = "tile")
+# plot_swatch(pal_unikn, layout = "donut", shape = NA)
+# plot_panels_reset()
 
 
 ## Done: ------
