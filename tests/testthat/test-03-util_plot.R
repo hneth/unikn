@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 16
+## unikn | 2026 12 18
 ## ------------------
 
 
@@ -164,6 +164,31 @@ test_that("plot_panels_set() and plot_panels_reset() combine several plot_swatch
   expect_equal(par(c("mfrow", "oma")), op0)  # original settings restored
 
   expect_message(plot_panels_reset(), "No panels set")  # nothing (left) to reset
+
+})
+
+
+test_that("plot_panels_set() sets a background color that plot_panels_reset() restores", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  par(bg = "white")
+
+  plot_panels_set(1, 2, col_bg = Seeblau)  # a named color
+  expect_equal(par("bg"), unname(unlist(Seeblau)))
+
+  plot_swatch(pal_unikn_pref)
+  plot_swatch(pal_unikn_pref, layout = "donut")
+  expect_equal(par("bg"), unname(unlist(Seeblau)))  # kept across panels
+  expect_equal(par("mfg")[1:2], c(1, 2))
+
+  plot_panels_reset()
+  expect_equal(par("bg"), "white")
+
+  plot_panels_set(1, 2)  # default: keep current background
+  expect_equal(par("bg"), "white")
+  plot_panels_reset()
 
 })
 

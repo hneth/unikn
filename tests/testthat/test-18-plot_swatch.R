@@ -736,4 +736,35 @@ test_that("plot_swatch() keeps the side lengths and right angles of rotated squa
 })
 
 
+
+test_that("plot_swatch() compares marks to the current background (if col_bg is NULL)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the border color of each mark (borderless marks use their fill color):
+  brd <- NULL
+  local_mocked_bindings(rect = function(..., border = NULL) { brd <<- c(brd, border) })
+
+  get_brd <- function(...) { 
+    brd <<- NULL
+    plot_swatch(c("white", "black"), layout = "tile", col_grid = "red", ...)
+    unname(brd)
+  }
+
+  par(bg = "transparent")  # treated as white:
+  expect_equal(get_brd(), c("red", "black"))
+
+  par(bg = "white")
+  expect_equal(get_brd(), c("red", "black"))
+
+  par(bg = "black")        # current background:
+  expect_equal(get_brd(), c("white", "red"))
+  expect_equal(get_brd(mark_bg_match = FALSE), c("white", "black"))
+
+  expect_equal(get_brd(col_bg = "white"), c("red", "black"))  # col_bg takes precedence
+
+})
+
+
 ## eof. ------------------------------------------
