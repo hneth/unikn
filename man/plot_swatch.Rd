@@ -14,12 +14,14 @@ plot_swatch(
   label_pos = "auto",
   order = "keep",
   gap = NULL,
+  size = 1,
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
   col_bg = NULL,
   col_brd = NULL,
   lwd_brd = NULL,
+  mark_bg_match = TRUE,
   grid = FALSE,
   grid_position = "center",
   col_grid = grey(0.5, 0.5),
@@ -96,9 +98,23 @@ or any \code{\link{sortpal}} criterion
 Default: \code{order = "keep"}.}
 
 \item{gap}{Space between color marks (as a fraction of a cell
-or segment, in \code{[0, 1]}). 
-Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes, 
+or segment, in \code{[0, 1]}).
+Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes,
 no gap for \code{shape = "none"}).}
+
+\item{size}{Shape size, as a factor that multiplies each mark's default size
+(which fits its cell/segment, net of \code{gap}): 
+\code{size = 1} is the default size, values below 1 shrink, and values above 1 grow (possibly
+overlapping). A value of \code{0} hides the corresponding mark (and its label) entirely,
+leaving its position (and any reference \code{grid}) unchanged.
+A scalar value uniformly re-sizes all marks (in any \code{layout});
+a vector value individually re-sizes each color/shape (recycled to the number of colors/shapes),
+but is only supported for a single color palette in the \code{"tile"} and
+\code{"line"} layouts (as for \code{shape}).
+Note that \code{pch} symbols keep a small minimum size (so they stay visible),
+and continuous sectors (\code{shape = "none"} for \code{"pie"}/\code{"donut"})
+are unaffected.
+Default: \code{size = 1}.}
 
 \item{ncol, nrow}{Number of columns/rows (for \code{layout = "tile"}).
 Default: \code{NULL} (i.e., derived to fill the plotting area).}
@@ -114,7 +130,8 @@ Default: \code{col_bg = NULL}.}
 \item{col_brd}{Color of shape borders (i.e., of the color marks).
 When \code{col_brd = NULL} (the default), shapes are borderless, except that any
 shape whose fill color matches the background color \code{col_bg}
-gains a subtle \code{col_grid} border, so that it remains visible.
+gains a subtle \code{col_grid} border, so that it remains visible 
+(unless \code{mark_bg_match = FALSE}). 
 A vector \code{col_brd} assigns one border color per color (recycled to the
 number of colors, with \code{NA} elements leaving a mark borderless).
 A vector input is only supported for a single color palette in the \code{"tile"}
@@ -129,6 +146,13 @@ an invalid \code{lwd_brd} (not a positive number) is ignored
 A vector \code{lwd_brd} assigns one border width per color (recycled), under
 the same conditions as a vector input to \code{col_brd}.
 Default: \code{lwd_brd = NULL}.}
+
+\item{mark_bg_match}{Border a color mark/shape whose fill color matches the
+background color \code{col_bg} with a subtle \code{col_grid} border, so that
+it remains visible? When \code{mark_bg_match = FALSE}, such a mark is left
+borderless (and thus blends into the background).
+Only affects marks without an explicit \code{col_brd} (which would take precedence).
+Default: \code{mark_bg_match = TRUE}.}
 
 \item{grid}{Show a reference grid (drawn behind the color shapes/marks)?
 The grid fits each \code{layout}: Grid lines for a \code{"tile"} layout,
