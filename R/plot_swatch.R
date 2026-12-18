@@ -334,7 +334,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' @param size Shape size, as a factor that multiplies each mark's default size
 #' (which fits its cell/segment, net of \code{gap}): 
 #' \code{size = 1} is the default size, values below 1 shrink, and values above 1 grow (possibly
-#' overlapping). A scalar value uniformly re-sizes all marks (in any \code{layout});
+#' overlapping). A value of \code{0} hides the corresponding mark (and its label) entirely,
+#' leaving its position (and any reference \code{grid}) unchanged.
+#' A scalar value uniformly re-sizes all marks (in any \code{layout});
 #' a vector value individually re-sizes each color/shape (recycled to the number of colors/shapes),
 #' but is only supported for a single color palette in the \code{"tile"} and
 #' \code{"line"} layouts (as for \code{shape}).
@@ -748,15 +750,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   lw <- function(i = NULL) { if (!is.null(lwd_vec) && !is.null(i)) lwd_vec[[i]] else lwd }
   
   # Shape size factor: a multiplier of each mark's default size (1 = default; < 1 shrinks,
-  # > 1 grows, possibly overlapping). A scalar applies to all layouts; a vector (one per color,
-  # recycled) is only supported for a single palette in the "tile" and "line" layouts (as 'shape').
+  # > 1 grows, possibly overlapping; 0 hides the mark). A scalar applies to all layouts; a vector
+  # (one per color, recycled) is only supported for a single palette in the "tile"/"line" layouts.
   size_vec <- NULL  # per-color size factors (non-NULL => a vector 'size')
   size_s   <- 1     # scalar size factor (fallback, and the value used in all layouts)
-  
-  if (!is.numeric(size) || any(!is.finite(size)) || any(size <= 0)) {
-    
-    stop("'size' must be (a vector of) positive number(s).", call. = FALSE)
-    
+
+  if (!is.numeric(size) || any(!is.finite(size)) || any(size < 0)) {
+
+    stop("'size' must be (a vector of) non-negative number(s) (0 hides the mark).", call. = FALSE)
+
   }
   
   if (length(size) > 1) {  # vector 'size': single palette, tile/line only
@@ -882,7 +884,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     }
     
     for (i in seq_len(k)) {
-      
+
+      if (sz(i) == 0) { next }       # 'size' = 0 hides this mark (and its label)
+
       r  <- ceiling(i / nc)          # row (from top)
       c  <- i - (r - 1) * nc         # column (from left)
       xl <- x0 + (c - 1) * cw
@@ -1201,9 +1205,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       draw_grid_ticks(k, band_bot + vg, tick_len)
       
       for (i in seq_len(k)) {
-        
+
+        if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
+
         xl <- (i - 1)
-        
+
         sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
         
         if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
@@ -1348,12 +1354,14 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         a    <- seq(0, 2 * pi, length.out = 48)
         
         for (i in seq_len(k)) {
-          
+
+          if (size_s == 0) { next }  # 'size' = 0 hides the marks (and their labels)
+
           t  <- (i - 0.5) / k
           cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
-          
+
           if (is_pch) {
-            
+
             cexp <- pch_cex(msz_d * 2 * min(sx, sy))
             
             points(cx, cy, pch = shape, bg = cols[i],
@@ -1479,9 +1487,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
               t  <- (m - .50) / take
               cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
               cl <- cols[idx]
-              
+
+              if (size_s == 0) { idx <- idx + 1; next }  # 'size' = 0 hides marks (keep the color counter advancing)
+
               if (is_pch) {
-                
+
                 cexp <- pch_cex(msz_d * 2 * min(sx, sy))
                 points(cx, cy, pch = shape, bg = cl,
                        col = bc(cl), cex = max(.30, cexp), lwd = lwd)
@@ -1593,15 +1603,24 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 #   mark borderless (blending in). Gated at the single 'bc()' chokepoint, so it covers all layouts. [2026-12-18]
 
 # - Enable re-sizing of shapes: 'size' multiplies each mark's default size (1 = default, < 1 shrinks,
-#   > 1 grows). A scalar applies to all layouts (in "pie"/"donut" it scales the drawn mark only, not
-#   the ring packing); a vector (one per color, recycled) is supported for a single palette in the
-#   "tile" and "line" layouts (as for 'shape'). pch marks keep their minimum size. [2026-12-18]
+#   > 1 grows, 0 hides the mark and its label). A scalar applies to all layouts (in "pie"/"donut" it
+#   scales the drawn mark only, not the ring packing); a vector (one per color, recycled) is supported
+#   for a single palette in the "tile" and "line" layouts (as for 'shape'). pch marks keep their
+#   minimum size; 0 skips the draw (bypassing that floor), leaving the position and grid unchanged. [2026-12-18]
 
 
 ## ToDo: ------
 
 
 # ToDo next: ----
+
+# - ToDo 1: Allow the user to specify the drawing order of color/shapes in a given layout: 
+#           Currently, e.g., the shapes of tile plots are drawn in order from top left to bottom right.
+#           A vector of numeric values from 1:length(pal) could specify the drawing order (with 1 = first, length(pal) = last).
+
+# - ToDo 2: Allow setting a rotation angle for the orientation of each shape: 
+#           A constant value rotates all shapes by a fixed value, a vector of length(pal) individually rotates each shape.
+
 
 
 # ToDo in future: ------
