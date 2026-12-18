@@ -327,9 +327,21 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' Default: \code{order = "keep"}.
 #'
 #' @param gap Space between color marks (as a fraction of a cell
-#' or segment, in \code{[0, 1]}). 
-#' Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes, 
+#' or segment, in \code{[0, 1]}).
+#' Default: \code{gap = NULL} (i.e., a thin gap for discrete shapes,
 #' no gap for \code{shape = "none"}).
+#'
+#' @param size Shape size, as a factor that multiplies each mark's default size
+#' (which fits its cell/segment, net of \code{gap}): 
+#' \code{size = 1} is the default size, values below 1 shrink, and values above 1 grow (possibly
+#' overlapping). A scalar value uniformly re-sizes all marks (in any \code{layout});
+#' a vector value individually re-sizes each color/shape (recycled to the number of colors/shapes),
+#' but is only supported for a single color palette in the \code{"tile"} and
+#' \code{"line"} layouts (as for \code{shape}).
+#' Note that \code{pch} symbols keep a small minimum size (so they stay visible),
+#' and continuous sectors (\code{shape = "none"} for \code{"pie"}/\code{"donut"})
+#' are unaffected.
+#' Default: \code{size = 1}.
 #'
 #' @param ncol,nrow Number of columns/rows (for \code{layout = "tile"}).
 #' Default: \code{NULL} (i.e., derived to fill the plotting area).
@@ -472,6 +484,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         label_pos = "auto",   # "auto" (per layout)/"center"/"below"/"outside"
                         order = "keep",       # "keep"/"rev"/"shuffle"/index/sortpal key
                         gap = NULL,           # gap between marks (fraction of cell; NULL: auto)
+                        size = 1,             # shape size factor (multiplier of default; scalar, or a vector per color)
                         ncol = NULL,          # nr of tile columns (NULL: auto)
                         nrow = NULL,          # nr of tile rows (NULL: auto)
                         asp = NULL,           # aspect ratio (NULL: fill; 1 enforced for pie/donut)
@@ -734,6 +747,52 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Border width of a mark (color index 'i'): per-color when a vector 'lwd_brd' was given.
   lw <- function(i = NULL) { if (!is.null(lwd_vec) && !is.null(i)) lwd_vec[[i]] else lwd }
   
+  # Shape size factor: a multiplier of each mark's default size (1 = default; < 1 shrinks,
+  # > 1 grows, possibly overlapping). A scalar applies to all layouts; a vector (one per color,
+  # recycled) is only supported for a single palette in the "tile" and "line" layouts (as 'shape').
+  size_vec <- NULL  # per-color size factors (non-NULL => a vector 'size')
+  size_s   <- 1     # scalar size factor (fallback, and the value used in all layouts)
+  
+  if (!is.numeric(size) || any(!is.finite(size)) || any(size <= 0)) {
+    
+    stop("'size' must be (a vector of) positive number(s).", call. = FALSE)
+    
+  }
+  
+  if (length(size) > 1) {  # vector 'size': single palette, tile/line only
+    
+    if (multi) { 
+      
+      stop("A vector 'size' is only supported for a single color palette.", call. = FALSE) 
+      
+    }
+    
+    if (!(layout %in% c("tile", "line"))) { 
+      
+      stop("A vector 'size' is only supported in the 'tile' and 'line' layouts.", call. = FALSE) 
+      
+    }
+    
+    n_cs <- length(unlist(pal_tmp[[1]], use.names = FALSE))
+    
+    if (n_cs %% length(size) != 0L) { 
+      
+      warning(paste0("A vector 'size' of length ", length(size), " does not evenly divide the ", n_cs, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE) 
+      
+    }
+    
+    size_vec <- rep_len(size, n_cs)
+    size_s   <- size_vec[[1]]  # scalar fallback (first color's factor)
+    
+  } else {
+    
+    size_s <- size
+    
+  }
+  
+  # Size factor of a mark (color index 'i'): per-color when a vector 'size' was given.
+  sz <- function(i = NULL) { if (!is.null(size_vec) && !is.null(i)) size_vec[[i]] else size_s }
+  
   # Hand tuned marker (pch) sizing: cex so that a symbol's bounding box fills a cell of 'target_in' inches.
   # 'k_pch' is the bounding-box extent per unit (cex * char-height), empirically calibrated and
   # device-independent, so that symbols 21-25 fill their cell (closing the gap at gap = 0), rather
@@ -844,11 +903,12 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
         
-        rect(m_xl, m_bot, m_xr, m_top, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
+        hw <- (mw / 2) * sz(i); hh <- (mh / 2) * sz(i)  # 'size' shrinks/grows about the cell center
+        rect(xc - hw, yc - hh, xc + hw, yc + hh, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
         
       } else if (identical(sh_i, "circle")) {
         
-        rr <- min(mw / 2, mh / 2)  # radius (in the smaller device direction)
+        rr <- min(mw / 2, mh / 2) * sz(i)  # radius (in the smaller device direction)
         rx <- rr; ry <- rr
         
         if (sx > 0 && sy > 0) { # equalize to a round circle (in inches):
@@ -864,7 +924,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         
       } else if (is.numeric(sh_i)) {
         
-        cexp <- pch_cex(min(mw, mh) * min(sx, sy), sh_i)  # fill the mark region
+        cexp <- pch_cex(min(mw, mh) * min(sx, sy) * sz(i), sh_i)  # fill the mark region (scaled by 'size')
         
         points(xc, yc, pch = sh_i, bg = cols[i], col = bc(cols[i], i),
                cex = max(.30, cexp), lwd = lw(i))
@@ -1148,12 +1208,14 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         
         if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
           
-          rect(xl + gxx, band_bot + vg, xl + 1 - gxx, band_top - vg,
+          rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
+          rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
+          rect(xl + .50 - rhw, yc_band - rhh, xl + .50 + rhw, yc_band + rhh,
                col = cols[i], border = bc(cols[i], i), lwd = lw(i))
           
         } else if (identical(sh_i, "circle")) {
           
-          r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap)
+          r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap) * sz(i)
           rx <- r_in * in2x; ry <- r_in * in2y
           a  <- seq(0, 2 * pi, length.out = 64)
           
@@ -1161,7 +1223,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
         } else if (is.numeric(sh_i)) {
           
-          cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap), sh_i)
+          cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap) * sz(i), sh_i)
           
           points(xl + .50, yc_band, pch = sh_i, bg = cols[i],
                  col = bc(cols[i], i), cex = max(.30, cexp), lwd = lw(i))
@@ -1282,6 +1344,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         circ <- 2 * pi * r
         msz  <- min(circ / k, (R - hole) / max(1, n_pal)) * (1 - gap) / 2
         msz  <- max(msz, 0.01)
+        msz_d <- msz * size_s  # drawn extent ('size' scales the mark, not the ring packing)
         a    <- seq(0, 2 * pi, length.out = 48)
         
         for (i in seq_len(k)) {
@@ -1291,18 +1354,18 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
           if (is_pch) {
             
-            cexp <- pch_cex(msz * 2 * min(sx, sy))
+            cexp <- pch_cex(msz_d * 2 * min(sx, sy))
             
             points(cx, cy, pch = shape, bg = cols[i],
                    col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd)
             
           } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
             
-            rect(cx - msz, cy - msz, cx + msz, cy + msz, col = cols[i], border = bc(cols[i]), lwd = lwd)
+            rect(cx - msz_d, cy - msz_d, cx + msz_d, cy + msz_d, col = cols[i], border = bc(cols[i]), lwd = lwd)
             
           } else {  # a circle (default marker on a ring):
             
-            polygon(cx + msz * cos(a), cy + msz * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
+            polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
             
           }
           
@@ -1311,7 +1374,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             
             if (label_pos == "outside" && n_pal == 1) {
               
-              rl <- r + msz + .05
+              rl <- r + msz_d + .05
               am <- ang(t)
               text(rl * cos(am), rl * sin(am), paste(lab_list[[i]], collapse = "\n"),
                    cex = .60, xpd = TRUE, adj = if (cos(am) >= 0) 0 else 1)
@@ -1365,6 +1428,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           # Approx: total area of marks ~ fills the disc of radius R.
           msz <- sqrt((R * R) / max(1, k)) * (1 - gap) / 1.60
           msz <- max(min(msz, R / 3), .02)
+          msz_d <- msz * size_s  # drawn extent ('size' scales the mark, not the ring packing)
           a   <- seq(0, 2 * pi, length.out = 48)
           
           # Auto-fit a single label text size to the (constant) marker size; omit if too small:
@@ -1383,7 +1447,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             if (wmax > 0 && n_ll > 0) {
               
               hmax    <- n_ll * graphics::strheight("Mg", cex = 1)
-              cex_fit <- min((2 * msz * .80) / wmax, (2 * msz * .80) / hmax)
+              cex_fit <- min((2 * msz_d * .80) / wmax, (2 * msz_d * .80) / hmax)
               lab_cex <- min(.70, cex_fit)
               
               if (lab_cex < .40) { lab_cex <- NA }  # too small -> omit
@@ -1418,17 +1482,17 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
               
               if (is_pch) {
                 
-                cexp <- pch_cex(msz * 2 * min(sx, sy))
+                cexp <- pch_cex(msz_d * 2 * min(sx, sy))
                 points(cx, cy, pch = shape, bg = cl,
                        col = bc(cl), cex = max(.30, cexp), lwd = lwd)
                 
               } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
                 
-                rect(cx - msz, cy - msz, cx + msz, cy + msz, col = cl, border = bc(cl), lwd = lwd)
+                rect(cx - msz_d, cy - msz_d, cx + msz_d, cy + msz_d, col = cl, border = bc(cl), lwd = lwd)
                 
               } else {  # a circle (default packed mark):
                 
-                polygon(cx + msz * cos(a), cy + msz * sin(a), col = cl, border = bc(cl), lwd = lwd)
+                polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cl, border = bc(cl), lwd = lwd)
                 
               }
               
@@ -1528,14 +1592,16 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 #   fill matches 'col_bg' with a subtle 'col_grid' border (keeping it visible); FALSE leaves such a
 #   mark borderless (blending in). Gated at the single 'bc()' chokepoint, so it covers all layouts. [2026-12-18]
 
+# - Enable re-sizing of shapes: 'size' multiplies each mark's default size (1 = default, < 1 shrinks,
+#   > 1 grows). A scalar applies to all layouts (in "pie"/"donut" it scales the drawn mark only, not
+#   the ring packing); a vector (one per color, recycled) is supported for a single palette in the
+#   "tile" and "line" layouts (as for 'shape'). pch marks keep their minimum size. [2026-12-18]
+
 
 ## ToDo: ------
 
 
 # ToDo next: ----
-
-# - ToDo 2: Add a numeric argument to re-size shape sizes by multiplying their default sizes a factor (usually in range 0 to 1):
-#           A constant uniformly re-sizes all shapes, a vector of length(pal) individually re-sizes each shape.
 
 
 # ToDo in future: ------
