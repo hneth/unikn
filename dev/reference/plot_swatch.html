@@ -66,12 +66,14 @@ donut, or pie).</p>
 <span>  label_pos <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  order <span class="op">=</span> <span class="st">"keep"</span>,</span>
 <span>  gap <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  size <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  ncol <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  asp <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_bg <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col_brd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lwd_brd <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  mark_bg_match <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  grid <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  grid_position <span class="op">=</span> <span class="st">"center"</span>,</span>
 <span>  col_grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">grey</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span>,</span>
@@ -174,6 +176,22 @@ Default: <code>gap = NULL</code> (i.e., a thin gap for discrete shapes,
 no gap for <code>shape = "none"</code>).</p></dd>
 
 
+<dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
+<dd><p>Shape size, as a factor that multiplies each mark's default size
+(which fits its cell/segment, net of <code>gap</code>):
+<code>size = 1</code> is the default size, values below 1 shrink, and values above 1 grow (possibly
+overlapping). A value of <code>0</code> hides the corresponding mark (and its label) entirely,
+leaving its position (and any reference <code>grid</code>) unchanged.
+A scalar value uniformly re-sizes all marks (in any <code>layout</code>);
+a vector value individually re-sizes each color/shape (recycled to the number of colors/shapes),
+but is only supported for a single color palette in the <code>"tile"</code> and
+<code>"line"</code> layouts (as for <code>shape</code>).
+Note that <code>pch</code> symbols keep a small minimum size (so they stay visible),
+and continuous sectors (<code>shape = "none"</code> for <code>"pie"</code>/<code>"donut"</code>)
+are unaffected.
+Default: <code>size = 1</code>.</p></dd>
+
+
 <dt id="arg-ncol-nrow">ncol, nrow<a class="anchor" aria-label="anchor" href="#arg-ncol-nrow"></a></dt>
 <dd><p>Number of columns/rows (for <code>layout = "tile"</code>).
 Default: <code>NULL</code> (i.e., derived to fill the plotting area).</p></dd>
@@ -195,7 +213,8 @@ Default: <code>col_bg = NULL</code>.</p></dd>
 <dd><p>Color of shape borders (i.e., of the color marks).
 When <code>col_brd = NULL</code> (the default), shapes are borderless, except that any
 shape whose fill color matches the background color <code>col_bg</code>
-gains a subtle <code>col_grid</code> border, so that it remains visible.
+gains a subtle <code>col_grid</code> border, so that it remains visible
+(unless <code>mark_bg_match = FALSE</code>).
 A vector <code>col_brd</code> assigns one border color per color (recycled to the
 number of colors, with <code>NA</code> elements leaving a mark borderless).
 A vector input is only supported for a single color palette in the <code>"tile"</code>
@@ -212,6 +231,15 @@ an invalid <code>lwd_brd</code> (not a positive number) is ignored
 A vector <code>lwd_brd</code> assigns one border width per color (recycled), under
 the same conditions as a vector input to <code>col_brd</code>.
 Default: <code>lwd_brd = NULL</code>.</p></dd>
+
+
+<dt id="arg-mark-bg-match">mark_bg_match<a class="anchor" aria-label="anchor" href="#arg-mark-bg-match"></a></dt>
+<dd><p>Border a color mark/shape whose fill color matches the
+background color <code>col_bg</code> with a subtle <code>col_grid</code> border, so that
+it remains visible? When <code>mark_bg_match = FALSE</code>, such a mark is left
+borderless (and thus blends into the background).
+Only affects marks without an explicit <code>col_brd</code> (which would take precedence).
+Default: <code>mark_bg_match = TRUE</code>.</p></dd>
 
 
 <dt id="arg-grid">grid<a class="anchor" aria-label="anchor" href="#arg-grid"></a></dt>

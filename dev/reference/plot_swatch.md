@@ -18,12 +18,14 @@ plot_swatch(
   label_pos = "auto",
   order = "keep",
   gap = NULL,
+  size = 1,
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
   col_bg = NULL,
   col_brd = NULL,
   lwd_brd = NULL,
+  mark_bg_match = TRUE,
   grid = FALSE,
   grid_position = "center",
   col_grid = grey(0.5, 0.5),
@@ -114,6 +116,21 @@ plot_swatch(
   `[0, 1]`). Default: `gap = NULL` (i.e., a thin gap for discrete
   shapes, no gap for `shape = "none"`).
 
+- size:
+
+  Shape size, as a factor that multiplies each mark's default size
+  (which fits its cell/segment, net of `gap`): `size = 1` is the default
+  size, values below 1 shrink, and values above 1 grow (possibly
+  overlapping). A value of `0` hides the corresponding mark (and its
+  label) entirely, leaving its position (and any reference `grid`)
+  unchanged. A scalar value uniformly re-sizes all marks (in any
+  `layout`); a vector value individually re-sizes each color/shape
+  (recycled to the number of colors/shapes), but is only supported for a
+  single color palette in the `"tile"` and `"line"` layouts (as for
+  `shape`). Note that `pch` symbols keep a small minimum size (so they
+  stay visible), and continuous sectors (`shape = "none"` for
+  `"pie"`/`"donut"`) are unaffected. Default: `size = 1`.
+
 - ncol, nrow:
 
   Number of columns/rows (for `layout = "tile"`). Default: `NULL` (i.e.,
@@ -134,11 +151,12 @@ plot_swatch(
   Color of shape borders (i.e., of the color marks). When
   `col_brd = NULL` (the default), shapes are borderless, except that any
   shape whose fill color matches the background color `col_bg` gains a
-  subtle `col_grid` border, so that it remains visible. A vector
-  `col_brd` assigns one border color per color (recycled to the number
-  of colors, with `NA` elements leaving a mark borderless). A vector
-  input is only supported for a single color palette in the `"tile"` and
-  `"line"` layouts. Default: `col_brd = NULL`.
+  subtle `col_grid` border, so that it remains visible (unless
+  `mark_bg_match = FALSE`). A vector `col_brd` assigns one border color
+  per color (recycled to the number of colors, with `NA` elements
+  leaving a mark borderless). A vector input is only supported for a
+  single color palette in the `"tile"` and `"line"` layouts. Default:
+  `col_brd = NULL`.
 
 - lwd_brd:
 
@@ -152,6 +170,15 @@ plot_swatch(
   A vector `lwd_brd` assigns one border width per color (recycled),
   under the same conditions as a vector input to `col_brd`. Default:
   `lwd_brd = NULL`.
+
+- mark_bg_match:
+
+  Border a color mark/shape whose fill color matches the background
+  color `col_bg` with a subtle `col_grid` border, so that it remains
+  visible? When `mark_bg_match = FALSE`, such a mark is left borderless
+  (and thus blends into the background). Only affects marks without an
+  explicit `col_brd` (which would take precedence). Default:
+  `mark_bg_match = TRUE`.
 
 - grid:
 
