@@ -381,7 +381,7 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' and can be set to \code{1} for square tiles).
 #'
 #' @param col_bg Color of plot background. 
-#' Default: \code{col_bg = NULL}.
+#' Default: \code{col_bg = NULL} (i.e., the current background color, \code{par("bg")}).
 #'
 #' @param col_brd Color of shape borders (i.e., of the color marks).
 #' When \code{col_brd = NULL} (the default), shapes are borderless, except that any
@@ -483,8 +483,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' # Drawing order (layer for overlapping marks/shapes):
 #' plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
 #' plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
-#'             labels = "nr", layer = "size")   # larger marks first (smaller on top)
-#' plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5))  # ranks
+#'             labels = "nr", layer = "size")             # larger marks first (smaller on top)
+#' plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", 
+#'             layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
 #' 
 #' # Rotating (angle for rect/square shapes):
 #' plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
@@ -1013,7 +1014,12 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   if (!is.null(col_bg)) { col_bg <- unname(col_bg) }
   
   if (!is.null(col_bg)) { par(bg = col_bg) }
-  bg_fill <- if (is.null(col_bg)) "white" else col_bg
+  
+  # Background color that marks are compared to (see 'mark_bg_match'): 
+  # If col_bg is NULL, use the current background (e.g., set by plot_panels_set() or par(bg)), 
+  # but treat a fully transparent background (e.g., the default of pdf()) as "white":
+  bg_fill <- if (is.null(col_bg)) par("bg") else col_bg
+  if (is.null(col_bg) && grDevices::col2rgb(bg_fill, alpha = TRUE)["alpha", 1] == 0) { bg_fill <- "white" }
   
   # Aspect: enforce asp = 1 for pie/donut; else honor 'asp' (NULL: fill):
   use_asp <- if (layout %in% c("pie", "donut")) 1 else asp
