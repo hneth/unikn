@@ -283,8 +283,8 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' palette, \code{"line"} for multiple palettes).
 #'
 #' @param shape How each color is marked/shaped, with options: 
-#' \code{"square"} (default), \code{"rect"}, 
-#' \code{"circle"}, or a fillable \code{pch} symbol (21:25) --- drawn as discrete
+#' \code{"square"} (default), \code{"rect"}, \code{"circle"}, 
+#' or a fillable \code{pch} symbol (21:25) --- drawn as discrete
 #' marks; or \code{"none"} (i.e., \code{NA}) for continuous
 #' regions (seamless cells, or solid pie/donut sectors).
 #' A \emph{vector} of such shape values (one per color, recycled to the length of
@@ -344,6 +344,19 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' and continuous sectors (\code{shape = "none"} for \code{"pie"}/\code{"donut"})
 #' are unaffected.
 #' Default: \code{size = 1}.
+#'
+#' @param angle Rotation angle of \code{"square"} and \code{"rect"} shapes
+#' (in degrees, counterclockwise, around the center of each mark/shape).
+#' A scalar value rotates all marks by the same angle (in any \code{layout});
+#' a vector value individually rotates each color/shape (in the order of their
+#' positions, recycled to the number of colors/shapes),
+#' but is only supported for a single color palette.
+#' Rotating a mark preserves its side lengths, so that rotated marks may overlap
+#' (use \code{size} or \code{gap} to adjust this, and \code{layer} to change the
+#' drawing order). Labels are not rotated. 
+#' Other shapes (i.e., \code{"circle"}, \code{pch} symbols, and \code{"none"})
+#' are \emph{not} rotated (with a message).
+#' Default: \code{angle = 0} (i.e., no rotation).
 #'
 #' @param layer Drawing order of the color marks, which determines which marks
 #' lie on top where marks overlap (e.g., for \code{size > 1}). 
@@ -467,11 +480,16 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 #' plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 #' 
-#' # Layer: Drawing order (of overlapping marks/shapes):
+#' # Drawing order (layer for overlapping marks/shapes):
 #' plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
 #' plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
 #'             labels = "nr", layer = "size")   # larger marks first (smaller on top)
 #' plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5))  # ranks
+#' 
+#' # Rotating (angle for rect/square shapes):
+#' plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
+#' plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
+#' plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
 #' 
 #' # Reference grids (by layout):
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
@@ -507,6 +525,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         order = "keep",       # "keep"/"rev"/"shuffle"/index/sortpal key
                         gap = NULL,           # gap between marks (fraction of cell; NULL: auto)
                         size = 1,             # shape size factor (multiplier of default; scalar, or a vector per color)
+                        angle = 0,            # rotation of "square"/"rect" shapes (in degrees, counterclockwise; scalar, or a vector per color)
                         layer = "keep",       # drawing order of marks: "keep"/"rev"/"size", or a rank (per color)
                         ncol = NULL,          # nr of tile columns (NULL: auto)
                         nrow = NULL,          # nr of tile rows (NULL: auto)
@@ -816,6 +835,77 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Size factor of a mark (color index 'i'): per-color when a vector 'size' was given.
   sz <- function(i = NULL) { if (!is.null(size_vec) && !is.null(i)) size_vec[[i]] else size_s }
   
+  # Rotation angle of "square"/"rect" shapes (in degrees, counterclockwise): A scalar applies to 
+  # all marks, a vector (one per color, recycled) is only supported for a single palette. 
+  if (is.null(angle) || (length(angle) == 1 && is.na(angle))) { angle <- 0 }
+  
+  if (!is.numeric(angle) || length(angle) == 0 || any(!is.finite(angle))) {
+    
+    stop("'angle' must be (a vector of) finite number(s) (in degrees).", call. = FALSE)
+    
+  }
+  
+  ang_vec <- angle
+  
+  if (length(angle) > 1) {  # vector 'angle': single palette only
+    
+    if (multi) { stop("A vector 'angle' is only supported for a single color palette.", call. = FALSE) }
+    
+    n_ca <- length(unlist(pal_tmp[[1]], use.names = FALSE))
+    
+    if (n_ca %% length(angle) != 0L) {
+      
+      warning(paste0("A vector 'angle' of length ", length(angle), " does not evenly divide the ", n_ca, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE)
+      
+    }
+    
+    ang_vec <- rep_len(angle, n_ca)
+    
+  }
+  
+  # Message, if an angle is set for any shape that is not rotated: 
+  can_rotate <- if (!is.null(shape_vec)) {
+    
+    vapply(shape_vec, function(s) is.character(s) && s %in% c("square", "rect"), logical(1))
+    
+  } else {
+    
+    !shape_none && is.character(shape) && shape %in% c("square", "rect")
+    
+  }
+  
+  if (any((ang_vec %% 360 != 0) & !can_rotate)) {
+    
+    message("plot_swatch: 'angle' only rotates \"square\" and \"rect\" shapes (and is ignored for other shapes).")
+    
+  }
+  
+  # Draw a rectangle with center (xc, yc) and half-width/-height (hw, hh), rotated by the angle of color index 'i':
+  draw_rect <- function(xc, yc, hw, hh, i, ...) {
+    
+    ang_i <- if (length(ang_vec) > 1) ang_vec[[i]] else ang_vec
+    
+    if (shape_none || (ang_i %% 360 == 0)) {  # no rotation:
+      
+      rect(xc - hw, yc - hh, xc + hw, yc + hh, ...)
+      
+    } else {  # rotate the 4 corners in inches (to avoid distortions by the plot's aspect ratio): 
+      
+      pin <- par("pin"); usr <- par("usr")
+      sx  <- pin[1] / (usr[2] - usr[1])
+      sy  <- pin[2] / (usr[4] - usr[3])
+      
+      rad <- ang_i * pi / 180
+      dx  <- c(-hw, hw, hw, -hw) * sx
+      dy  <- c(-hh, -hh, hh, hh) * sy
+      
+      polygon(xc + (dx * cos(rad) - dy * sin(rad)) / sx,
+              yc + (dx * sin(rad) + dy * cos(rad)) / sy, ...)
+      
+    }
+    
+  } # draw_rect().
+  
   # Drawing order ('layer'): Which marks are drawn first (at the bottom) or last (on top), 
   # where marks overlap (e.g., for size > 1). Labels are always drawn after all marks.
   # - a keyword: "keep" (in position order), "rev" (reversed), or "size" (larger marks first);
@@ -1002,7 +1092,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
         
         hw <- (mw / 2) * sz(i); hh <- (mh / 2) * sz(i)  # 'size' shrinks/grows about the cell center
-        rect(xc - hw, yc - hh, xc + hw, yc + hh, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
+        draw_rect(xc, yc, hw, hh, i, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
         
       } else if (identical(sh_i, "circle")) {
         
@@ -1318,8 +1408,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
           rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
           rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
-          rect(xl + .50 - rhw, yc_band - rhh, xl + .50 + rhw, yc_band + rhh,
-               col = cols[i], border = bc(cols[i], i), lwd = lw(i))
+          draw_rect(xl + .50, yc_band, rhw, rhh, i,
+                    col = cols[i], border = bc(cols[i], i), lwd = lw(i))
           
         } else if (identical(sh_i, "circle")) {
           
@@ -1477,9 +1567,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             points(cx, cy, pch = shape, bg = cols[i],
                    col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd)
             
-          } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
+          } else if (identical(shape, "square") || identical(shape, "rect")) {  # a square marker (rotated by 'angle'):
             
-            rect(cx - msz_d, cy - msz_d, cx + msz_d, cy + msz_d, col = cols[i], border = bc(cols[i]), lwd = lwd)
+            draw_rect(cx, cy, msz_d, msz_d, i, col = cols[i], border = bc(cols[i]), lwd = lwd)
             
           } else {  # a circle (default marker on a ring):
             
@@ -1624,9 +1714,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                 points(cx, cy, pch = shape, bg = cl,
                        col = bc(cl), cex = max(.30, cexp), lwd = lwd)
                 
-              } else if (identical(shape, "square") || identical(shape, "rect")) {  # axis-aligned square marker:
+              } else if (identical(shape, "square") || identical(shape, "rect")) {  # a square marker (rotated by 'angle'):
                 
-                rect(cx - msz_d, cy - msz_d, cx + msz_d, cy + msz_d, col = cl, border = bc(cl), lwd = lwd)
+                draw_rect(cx, cy, msz_d, msz_d, i, col = cl, border = bc(cl), lwd = lwd)
                 
               } else {  # a circle (default packed mark):
                 
@@ -1709,6 +1799,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 ## Done: ------
 
+# - ToDo 2: Added an 'angle' argument for rotating "square"/"rect" shapes (in degrees, counterclockwise): 
+#           a scalar (all layouts and palettes), or a vector (one per color, for a single palette);
+#           other shapes are not rotated (with a message). [2026-12-18]
+
 # - ToDo 1: Added a 'layer' argument for the drawing order of marks (where they overlap): 
 #           keywords "keep"/"rev"/"size", or a numeric rank per color (of the original palette);
 #           labels are now drawn in a 2nd pass (on top of all marks).
@@ -1746,11 +1840,6 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 
 # ToDo next: ----
-
-# - ToDo 2: Allow setting a rotation angle for the orientation of each shape symbol (other than "circle"): 
-#           A constant value would rotate all shapes by a fixed value, a vector of length(pal) individually rotates each shape.
-#           Note special cases: Setting angle value to 90, 180, 270 would flip the corresponding symbol shapes.
-
 
 # ToDo in future: ------
 
