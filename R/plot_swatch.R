@@ -1620,9 +1620,14 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 # - ToDo 2: Allow setting a rotation angle for the orientation of each shape symbol (other than "circle"): 
 #           A constant value would rotate all shapes by a fixed value, a vector of length(pal) individually rotates each shape.
-#           Note special cases: Setting angle value to 90, 180, 270 would flip the corresponding symbol shapes. 
+#           Note special cases: Setting angle value to 90, 180, 270 would flip the corresponding symbol shapes.
 
 
+# ToDo in future: ------
+
+# - The lwd_grid parameter is a constant (lwd <- .60). Consider making it an argument?
+
+# - Consider a 'scale_x' option (as in seecol) to normalize line widths.
 
 
 ## eof. ------------------------------------------
