@@ -154,7 +154,7 @@ tiles/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"}
 and can be set to \code{1} for square tiles).}
 
 \item{col_bg}{Color of plot background. 
-Default: \code{col_bg = NULL}.}
+Default: \code{col_bg = NULL} (i.e., the current background color, \code{par("bg")}).}
 
 \item{col_brd}{Color of shape borders (i.e., of the color marks).
 When \code{col_brd = NULL} (the default), shapes are borderless, except that any
@@ -285,8 +285,9 @@ plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort b
 # Drawing order (layer for overlapping marks/shapes):
 plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
 plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
-            labels = "nr", layer = "size")   # larger marks first (smaller on top)
-plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5))  # ranks
+            labels = "nr", layer = "size")             # larger marks first (smaller on top)
+plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", 
+            layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
 
 # Rotating (angle for rect/square shapes):
 plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
