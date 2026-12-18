@@ -19,6 +19,8 @@ plot_swatch(
   order = "keep",
   gap = NULL,
   size = 1,
+  angle = 0,
+  layer = "keep",
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
@@ -131,6 +133,35 @@ plot_swatch(
   stay visible), and continuous sectors (`shape = "none"` for
   `"pie"`/`"donut"`) are unaffected. Default: `size = 1`.
 
+- angle:
+
+  Rotation angle of `"square"` and `"rect"` shapes (in degrees,
+  counterclockwise, around the center of each mark/shape). A scalar
+  value rotates all marks by the same angle (in any `layout`); a vector
+  value individually rotates each color/shape (in the order of their
+  positions, recycled to the number of colors/shapes), but is only
+  supported for a single color palette. Rotating a mark preserves its
+  side lengths, so that rotated marks may overlap (use `size` or `gap`
+  to adjust this, and `layer` to change the drawing order). Labels are
+  not rotated. Other shapes (i.e., `"circle"`, `pch` symbols, and
+  `"none"`) are *not* rotated (with a message). Default: `angle = 0`
+  (i.e., no rotation).
+
+- layer:
+
+  Drawing order of the color marks, which determines which marks lie on
+  top where marks overlap (e.g., for `size > 1`). Options are a keyword
+  (`"keep"`: in the order of their positions; `"rev"`: in reversed
+  order; `"size"`: larger marks first, so that smaller marks remain
+  visible on top), or a numeric rank value per color (of the original,
+  unsorted palette, recycled to its length): Marks with lower ranks are
+  drawn first (at the bottom), marks with higher ranks are drawn last
+  (on top), and ties keep their position order. Unlike `order` (which
+  re-arranges the positions of colors), `layer` only changes the drawing
+  order (i.e., the positions stay the same). Labels are always drawn on
+  top of all marks. A vector of ranks is only supported for a single
+  color palette. Default: `layer = "keep"`.
+
 - ncol, nrow:
 
   Number of columns/rows (for `layout = "tile"`). Default: `NULL` (i.e.,
@@ -144,7 +175,8 @@ plot_swatch(
 
 - col_bg:
 
-  Color of plot background. Default: `col_bg = NULL`.
+  Color of plot background. Default: `col_bg = NULL` (i.e., the current
+  background color, `par("bg")`).
 
 - col_brd:
 
@@ -330,6 +362,24 @@ plot_swatch(list(pal_seeblau, pal_bordeaux, pal_petrol), layout = "donut", shape
 plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 
 plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
+
+
+# Drawing order (layer for overlapping marks/shapes):
+plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
+
+plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
+            labels = "nr", layer = "size")             # larger marks first (smaller on top)
+
+plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", 
+            layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
+
+
+# Rotating (angle for rect/square shapes):
+plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
+
+plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
+
+plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
 
 
 # Reference grids (by layout):

@@ -18,7 +18,9 @@ Changes since last release:
 - Add
   [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
   function to view one or more color palettes as a swatch (in various
-  `layout`s and `shape`s).
+  `layout`s and `shape`s, with a rotation `angle` for square and
+  rectangular shapes, and a drawing order `layer` for overlapping
+  marks).
 
 - Add
   [`sortpal()`](https://hneth.github.io/unikn/dev/reference/sortpal.md)
@@ -610,4 +612,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-16.\]
+\[File `NEWS.md` updated on 2026-12-18.\]

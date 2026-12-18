@@ -67,6 +67,8 @@ donut, or pie).</p>
 <span>  order <span class="op">=</span> <span class="st">"keep"</span>,</span>
 <span>  gap <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  size <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  angle <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  layer <span class="op">=</span> <span class="st">"keep"</span>,</span>
 <span>  ncol <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  nrow <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  asp <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -119,8 +121,8 @@ palette, <code>"line"</code> for multiple palettes).</p></dd>
 
 <dt id="arg-shape">shape<a class="anchor" aria-label="anchor" href="#arg-shape"></a></dt>
 <dd><p>How each color is marked/shaped, with options:
-<code>"square"</code> (default), <code>"rect"</code>,
-<code>"circle"</code>, or a fillable <code>pch</code> symbol (21:25) — drawn as discrete
+<code>"square"</code> (default), <code>"rect"</code>, <code>"circle"</code>,
+or a fillable <code>pch</code> symbol (21:25) — drawn as discrete
 marks; or <code>"none"</code> (i.e., <code>NA</code>) for continuous
 regions (seamless cells, or solid pie/donut sectors).
 A <em>vector</em> of such shape values (one per color, recycled to the length of
@@ -192,6 +194,37 @@ are unaffected.
 Default: <code>size = 1</code>.</p></dd>
 
 
+<dt id="arg-angle">angle<a class="anchor" aria-label="anchor" href="#arg-angle"></a></dt>
+<dd><p>Rotation angle of <code>"square"</code> and <code>"rect"</code> shapes
+(in degrees, counterclockwise, around the center of each mark/shape).
+A scalar value rotates all marks by the same angle (in any <code>layout</code>);
+a vector value individually rotates each color/shape (in the order of their
+positions, recycled to the number of colors/shapes),
+but is only supported for a single color palette.
+Rotating a mark preserves its side lengths, so that rotated marks may overlap
+(use <code>size</code> or <code>gap</code> to adjust this, and <code>layer</code> to change the
+drawing order). Labels are not rotated.
+Other shapes (i.e., <code>"circle"</code>, <code>pch</code> symbols, and <code>"none"</code>)
+are <em>not</em> rotated (with a message).
+Default: <code>angle = 0</code> (i.e., no rotation).</p></dd>
+
+
+<dt id="arg-layer">layer<a class="anchor" aria-label="anchor" href="#arg-layer"></a></dt>
+<dd><p>Drawing order of the color marks, which determines which marks
+lie on top where marks overlap (e.g., for <code>size &gt; 1</code>).
+Options are a keyword (<code>"keep"</code>: in the order of their positions;
+<code>"rev"</code>: in reversed order; <code>"size"</code>: larger marks first, so that
+smaller marks remain visible on top), or a numeric rank value per color
+(of the original, unsorted palette, recycled to its length):
+Marks with lower ranks are drawn first (at the bottom), marks with higher ranks
+are drawn last (on top), and ties keep their position order.
+Unlike <code>order</code> (which re-arranges the positions of colors),
+<code>layer</code> only changes the drawing order (i.e., the positions stay the same).
+Labels are always drawn on top of all marks.
+A vector of ranks is only supported for a single color palette.
+Default: <code>layer = "keep"</code>.</p></dd>
+
+
 <dt id="arg-ncol-nrow">ncol, nrow<a class="anchor" aria-label="anchor" href="#arg-ncol-nrow"></a></dt>
 <dd><p>Number of columns/rows (for <code>layout = "tile"</code>).
 Default: <code>NULL</code> (i.e., derived to fill the plotting area).</p></dd>
@@ -206,7 +239,7 @@ and can be set to <code>1</code> for square tiles).</p></dd>
 
 <dt id="arg-col-bg">col_bg<a class="anchor" aria-label="anchor" href="#arg-col-bg"></a></dt>
 <dd><p>Color of plot background.
-Default: <code>col_bg = NULL</code>.</p></dd>
+Default: <code>col_bg = NULL</code> (i.e., the current background color, <code>par("bg")</code>).</p></dd>
 
 
 <dt id="arg-col-brd">col_brd<a class="anchor" aria-label="anchor" href="#arg-col-brd"></a></dt>
@@ -390,16 +423,34 @@ separated by thin gaps (a dense field of color patches).</p>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">vivcol</span>, <span class="fl">36</span><span class="op">)</span>, order <span class="op">=</span> <span class="st">"lum"</span>, labels <span class="op">=</span> <span class="st">"nr"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>  <span class="co"># sort by luminance</span></span></span>
 <span class="r-plt img"><img src="plot_swatch-17.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Drawing order (layer for overlapping marks/shapes):</span></span></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, size <span class="op">=</span> <span class="fl">2</span>, labels <span class="op">=</span> <span class="st">"nr"</span>, layer <span class="op">=</span> <span class="st">"rev"</span><span class="op">)</span>  <span class="co"># reverse default order</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-18.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, shape <span class="op">=</span> <span class="st">"circle"</span>, size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">1.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            labels <span class="op">=</span> <span class="st">"nr"</span>, layer <span class="op">=</span> <span class="st">"size"</span><span class="op">)</span>             <span class="co"># larger marks first (smaller on top)</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-19.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, size <span class="op">=</span> <span class="fl">1.6</span>, labels <span class="op">=</span> <span class="st">"nr"</span>, </span></span>
+<span class="r-in"><span>            layer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">8</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">9</span>, <span class="fl">7</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span>      <span class="co"># draw in order (by rank)</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-20.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Rotating (angle for rect/square shapes):</span></span></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fl">45</span>, size <span class="op">=</span> <span class="fl">.8</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>         <span class="co"># constant value </span></span></span>
+<span class="r-plt img"><img src="plot_swatch-21.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">80</span>, by <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># an angle per color</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-22.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">10</span>, <span class="op">+</span><span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>        <span class="co"># recycling</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-23.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Reference grids (by layout):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">vivcol</span>, <span class="fl">16</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>                    <span class="co"># through mark centers</span></span></span>
-<span class="r-plt img"><img src="plot_swatch-18.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_swatch-24.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">vivcol</span>, <span class="fl">16</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span>, grid <span class="op">=</span> <span class="cn">TRUE</span>, grid_position <span class="op">=</span> <span class="st">"boundary"</span><span class="op">)</span>  <span class="co"># between marks</span></span></span>
-<span class="r-plt img"><img src="plot_swatch-19.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_swatch-25.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span>, <span class="va">pal_petrol</span><span class="op">)</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>       <span class="co"># ticks below bands</span></span></span>
-<span class="r-plt img"><img src="plot_swatch-20.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_swatch-26.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">pal_seeblau</span>, <span class="va">pal_pinky</span>, <span class="va">pal_petrol</span><span class="op">)</span>, layout <span class="op">=</span> <span class="st">"pie"</span>,    <span class="co"># rings </span></span></span>
 <span class="r-in"><span>            shape <span class="op">=</span> <span class="fl">23</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>      </span></span>
-<span class="r-plt img"><img src="plot_swatch-21.png" alt="" width="672" height="571"></span>
+<span class="r-plt img"><img src="plot_swatch-27.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
