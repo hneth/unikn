@@ -345,6 +345,20 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' are unaffected.
 #' Default: \code{size = 1}.
 #'
+#' @param layer Drawing order of the color marks, which determines which marks
+#' lie on top where marks overlap (e.g., for \code{size > 1}). 
+#' Options are a keyword (\code{"keep"}: in the order of their positions;
+#' \code{"rev"}: in reversed order; \code{"size"}: larger marks first, so that 
+#' smaller marks remain visible on top), or a numeric rank value per color 
+#' (of the original, unsorted palette, recycled to its length): 
+#' Marks with lower ranks are drawn first (at the bottom), marks with higher ranks 
+#' are drawn last (on top), and ties keep their position order.
+#' Unlike \code{order} (which re-arranges the positions of colors), 
+#' \code{layer} only changes the drawing order (i.e., the positions stay the same).
+#' Labels are always drawn on top of all marks.
+#' A vector of ranks is only supported for a single color palette.
+#' Default: \code{layer = "keep"}.
+#'
 #' @param ncol,nrow Number of columns/rows (for \code{layout = "tile"}).
 #' Default: \code{NULL} (i.e., derived to fill the plotting area).
 #'
@@ -453,6 +467,12 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(sample(vivcol, 25), order = "hue", layout = "line")         # sort by hue
 #' plot_swatch(sample(vivcol, 36), order = "lum", labels = "nr", asp = 1)  # sort by luminance
 #' 
+#' # Layer: Drawing order (of overlapping marks/shapes):
+#' plot_swatch(pal_unikn_pref, size = 2, labels = "nr", layer = "rev")  # reverse default order
+#' plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
+#'             labels = "nr", layer = "size")   # larger marks first (smaller on top)
+#' plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", layer = c(1, 9, 2, 8, 3, 7, 4, 6, 5))  # ranks
+#' 
 #' # Reference grids (by layout):
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
@@ -487,6 +507,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         order = "keep",       # "keep"/"rev"/"shuffle"/index/sortpal key
                         gap = NULL,           # gap between marks (fraction of cell; NULL: auto)
                         size = 1,             # shape size factor (multiplier of default; scalar, or a vector per color)
+                        layer = "keep",       # drawing order of marks: "keep"/"rev"/"size", or a rank (per color)
                         ncol = NULL,          # nr of tile columns (NULL: auto)
                         nrow = NULL,          # nr of tile rows (NULL: auto)
                         asp = NULL,           # aspect ratio (NULL: fill; 1 enforced for pie/donut)
@@ -795,6 +816,72 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Size factor of a mark (color index 'i'): per-color when a vector 'size' was given.
   sz <- function(i = NULL) { if (!is.null(size_vec) && !is.null(i)) size_vec[[i]] else size_s }
   
+  # Drawing order ('layer'): Which marks are drawn first (at the bottom) or last (on top), 
+  # where marks overlap (e.g., for size > 1). Labels are always drawn after all marks.
+  # - a keyword: "keep" (in position order), "rev" (reversed), or "size" (larger marks first);
+  # - a numeric rank per color (of the original palette, recycled): lower ranks are drawn first,
+  #   higher ranks on top (ties keep the position order). Only for a single color palette.
+  layer_kw  <- "keep"
+  layer_num <- NULL
+  
+  if (is.null(layer) || (length(layer) == 1 && is.na(layer))) {
+    
+    layer_kw <- "keep"
+    
+  } else if (is.character(layer)) {
+    
+    layer_kw <- tolower(layer[1])
+    
+    if (layer_kw %in% c("default", "none", "position")) { layer_kw <- "keep" }
+    if (layer_kw %in% c("reverse", "reversed"))         { layer_kw <- "rev" }
+    
+    layer_kw <- match.arg(layer_kw, c("keep", "rev", "size"))
+    
+  } else if (is.numeric(layer)) {
+    
+    if (any(!is.finite(layer))) { stop("A numeric 'layer' must contain finite (rank) values.", call. = FALSE) }
+    if (multi && length(layer) > 1) { stop("A vector of 'layer' ranks is only supported for a single color palette.", call. = FALSE) }
+    
+    n_cl <- length(unlist(pal_tmp[[1]], use.names = FALSE))
+    
+    if (length(layer) != 1L && (n_cl %% length(layer) != 0L)) { 
+      
+      warning(paste0("A vector 'layer' of length ", length(layer), " does not evenly divide the ", n_cl, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE) 
+      
+    }
+    
+    layer_num <- rep_len(layer, n_cl)
+    
+  } else {
+    
+    stop("'layer' must be a keyword (\"keep\", \"rev\", \"size\") or a numeric rank (per color).", call. = FALSE)
+    
+  }
+  
+  # Drawing sequence of the k positions of a color vector 'cols' (as ordered by 'order'):
+  layer_seq <- function(cols){
+    
+    k   <- length(cols)
+    pos <- seq_len(k)
+    
+    if (!is.null(layer_num)) {  # ranks refer to the colors of the original palette (tracked by 'ix0'):
+      
+      ix0 <- attr(cols, "ix0")
+      if (is.null(ix0) || length(ix0) != k) { ix0 <- pos }
+      
+      rk <- rep_len(layer_num, max(c(ix0, length(layer_num))))[ix0]
+      
+      return(order(rk, pos))
+      
+    }
+    
+    switch(layer_kw,
+           "keep" = pos,
+           "rev"  = rev(pos),
+           "size" = order(-vapply(pos, function(i) sz(i), numeric(1)), pos))  # larger marks first (smaller ones on top)
+    
+  }
+  
   # Hand tuned marker (pch) sizing: cex so that a symbol's bounding box fills a cell of 'target_in' inches.
   # 'k_pch' is the bounding-box extent per unit (cex * char-height), empirically calibrated and
   # device-independent, so that symbols 21-25 fill their cell (closing the gap at gap = 0), rather
@@ -883,7 +970,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
     }
     
-    for (i in seq_len(k)) {
+    lseq <- layer_seq(cols)
+    
+    for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+    for (i in (if (pass == 1) lseq else seq_len(k))) {
 
       if (sz(i) == 0) { next }       # 'size' = 0 hides this mark (and its label)
 
@@ -905,7 +995,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       sh_i <- if (!is.null(shapes)) shapes[[i]] else shape  # this color's shape (vector or scalar)
       
-      if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
+      if (pass != 1) {
+        
+        # (marks are only drawn in pass 1)
+        
+      } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
         
         hw <- (mw / 2) * sz(i); hh <- (mh / 2) * sz(i)  # 'size' shrinks/grows about the cell center
         rect(xc - hw, yc - hh, xc + hw, yc + hh, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
@@ -936,7 +1030,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       }
       
       # Labels: in the strip below the mark, or centered inside it (contrast color):
-      if (!is.null(lab_list) && !is.null(lab_list[[i]])) {
+      if (pass == 2 && !is.null(lab_list) && !is.null(lab_list[[i]])) {
         
         if (below) {
           
@@ -952,6 +1046,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         
       }
     }
+    }  # (pass)
     
   } # draw_tile_cells().
   
@@ -1204,7 +1299,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       draw_grid_ticks(k, band_bot + vg, tick_len)
       
-      for (i in seq_len(k)) {
+      lseq <- layer_seq(cols)
+      
+      for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+      for (i in (if (pass == 1) lseq else seq_len(k))) {
 
         if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
 
@@ -1212,7 +1310,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
         sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
         
-        if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
+        if (pass != 1) {
+          
+          # (marks are only drawn in pass 1)
+          
+        } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
           
           rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
           rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
@@ -1237,7 +1339,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         }
         
         # Labels: inside the band (center, contrast) or below it (horizontal / 45-degree):
-        if (length(lines_j[[i]]) > 0) {
+        if (pass == 2 && length(lines_j[[i]]) > 0) {
           
           lab <- paste(lines_j[[i]], collapse = "\n")
           
@@ -1258,6 +1360,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         }
         
       }
+      }  # (pass)
       
       # Palette name (at left): shown for comparisons, or when labels are requested:
       nm_j <- names(pal_tmp)[j]
@@ -1353,14 +1456,21 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         msz_d <- msz * size_s  # drawn extent ('size' scales the mark, not the ring packing)
         a    <- seq(0, 2 * pi, length.out = 48)
         
-        for (i in seq_len(k)) {
+        lseq <- layer_seq(cols)
+        
+        for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+        for (i in (if (pass == 1) lseq else seq_len(k))) {
 
           if (size_s == 0) { next }  # 'size' = 0 hides the marks (and their labels)
 
           t  <- (i - 0.5) / k
           cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
 
-          if (is_pch) {
+          if (pass != 1) {
+            
+            # (marks are only drawn in pass 1)
+            
+          } else if (is_pch) {
 
             cexp <- pch_cex(msz_d * 2 * min(sx, sy))
             
@@ -1378,7 +1488,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           }
           
           # Labels: on the mark (centered, contrast), or radially outside (single ring only):
-          if (!is.null(lab_list[[i]])) {
+          if (pass == 2 && !is.null(lab_list[[i]])) {
             
             if (label_pos == "outside" && n_pal == 1) {
               
@@ -1397,6 +1507,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           }
           
         }
+        }  # (pass)
         
       }
       
@@ -1473,6 +1584,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             draw_grid_rings(if (grid_pos == "center") r_ctr else unique(c(r_ctr + msz, r_ctr - msz)))
           }
           
+          # Positions of the packed marks (on concentric rings, outer -> inner):
+          pos_x <- rep(NA_real_, k)
+          pos_y <- rep(NA_real_, k)
+          
           idx <- 1
           r   <- R - msz
           
@@ -1485,13 +1600,26 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             for (m in seq_len(take)) {
               
               t  <- (m - .50) / take
-              cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
-              cl <- cols[idx]
-
-              if (size_s == 0) { idx <- idx + 1; next }  # 'size' = 0 hides marks (keep the color counter advancing)
-
+              pos_x[idx] <- r * cos(ang(t))
+              pos_y[idx] <- r * sin(ang(t))
+              idx <- idx + 1
+              
+            }
+            
+            r <- r - 2 * msz
+            
+          }
+          
+          drawn <- which(!is.na(pos_x))  # (the colors that fit into the disc)
+          
+          if (size_s > 0) {  # ('size' = 0 hides the marks and their labels)
+            
+            for (i in layer_seq(cols)[layer_seq(cols) %in% drawn]) {  # pass 1: marks (in 'layer' order)
+              
+              cx <- pos_x[i]; cy <- pos_y[i]; cl <- cols[i]
+              
               if (is_pch) {
-
+                
                 cexp <- pch_cex(msz_d * 2 * min(sx, sy))
                 points(cx, cy, pch = shape, bg = cl,
                        col = bc(cl), cex = max(.30, cexp), lwd = lwd)
@@ -1506,19 +1634,20 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                 
               }
               
-              if (!is.na(lab_cex) && length(lab_list[[idx]]) > 0) {
+            } # for.
+            
+            for (i in drawn) {  # pass 2: labels (on top of all marks)
+              
+              if (!is.na(lab_cex) && length(lab_list[[i]]) > 0) {
                 
-                text(cx, cy, paste(lab_list[[idx]], collapse = "\n"),
-                     cex = lab_cex, col = col_luminance_contrast(cl))
+                text(pos_x[i], pos_y[i], paste(lab_list[[i]], collapse = "\n"),
+                     cex = lab_cex, col = col_luminance_contrast(cols[i]))
                 
               }
               
-              idx <- idx + 1
-            }
+            } # for.
             
-            r <- r - 2 * msz
-            
-          }
+          } # if (size_s > 0).
           
         }
       }
@@ -1580,6 +1709,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 ## Done: ------
 
+# - ToDo 1: Added a 'layer' argument for the drawing order of marks (where they overlap): 
+#           keywords "keep"/"rev"/"size", or a numeric rank per color (of the original palette);
+#           labels are now drawn in a 2nd pass (on top of all marks).
+
 # - Grid options (analog to those of seecol(), fitting each geometry): grid = TRUE draws grid lines
 #   (layout "tile"), short tick marks below each band ("line"), or rings ("pie"/"donut" with marks;
 #   none for shape = "none"); grid_position = "center" (default, as in seecol()) or "boundary";
@@ -1613,10 +1746,6 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 
 # ToDo next: ----
-
-# - ToDo 1: Allow the user to specify the drawing order of color/shapes in a given layout: 
-#           Currently, e.g., the shapes of tile plots are drawn in order from top left to bottom right.
-#           A vector of numeric values from 1:length(pal) could specify the drawing order (with 1 = first, length(pal) = last).
 
 # - ToDo 2: Allow setting a rotation angle for the orientation of each shape symbol (other than "circle"): 
 #           A constant value would rotate all shapes by a fixed value, a vector of length(pal) individually rotates each shape.
