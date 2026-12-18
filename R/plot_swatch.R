@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 16
+## spds | uni.kn | 2026 12 18
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -345,7 +345,8 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' @param col_brd Color of shape borders (i.e., of the color marks).
 #' When \code{col_brd = NULL} (the default), shapes are borderless, except that any
 #' shape whose fill color matches the background color \code{col_bg}
-#' gains a subtle \code{col_grid} border, so that it remains visible.
+#' gains a subtle \code{col_grid} border, so that it remains visible 
+#' (unless \code{mark_bg_match = FALSE}). 
 #' A vector \code{col_brd} assigns one border color per color (recycled to the
 #' number of colors, with \code{NA} elements leaving a mark borderless).
 #' A vector input is only supported for a single color palette in the \code{"tile"}
@@ -360,6 +361,13 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' A vector \code{lwd_brd} assigns one border width per color (recycled), under
 #' the same conditions as a vector input to \code{col_brd}.
 #' Default: \code{lwd_brd = NULL}.
+#'
+#' @param mark_bg_match Border a color mark/shape whose fill color matches the
+#' background color \code{col_bg} with a subtle \code{col_grid} border, so that
+#' it remains visible? When \code{mark_bg_match = FALSE}, such a mark is left
+#' borderless (and thus blends into the background).
+#' Only affects marks without an explicit \code{col_brd} (which would take precedence).
+#' Default: \code{mark_bg_match = TRUE}.
 #'
 #' @param grid Show a reference grid (drawn behind the color shapes/marks)?
 #' The grid fits each \code{layout}: Grid lines for a \code{"tile"} layout,
@@ -455,30 +463,31 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 
 # plot_swatch: Definition ------
 
-plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
-                        n = "all",          # n of colors
-                        alpha = NA,         # opacity
-                        layout = "auto",    # "tile"/"line"/"donut"/"pie" ("auto": tile for 1, line for many)
-                        shape = "square",   # "square"/"rect"/"circle"/pch, or "none"/NA (continuous)
-                        labels = NULL,      # NULL: context-aware; else subset of "nr"/"name"/"hex"/"rgb", custom vector, or NA
-                        label_pos = "auto", # "auto" (per layout)/"center"/"below"/"outside"
-                        order = "keep",     # "keep"/"rev"/"shuffle"/index/sortpal key
-                        gap = NULL,         # gap between marks (fraction of cell; NULL: auto)
-                        ncol = NULL,        # n of tile columns (NULL: auto)
-                        nrow = NULL,        # n of tile rows (NULL: auto)
-                        asp = NULL,         # aspect ratio (NULL: fill; 1 enforced for pie/donut)
-                        col_bg = NULL,      # background color
-                        col_brd = NULL,     # border color of marks
-                        lwd_brd = NULL,     # border line width
-                        grid = FALSE,       # show a reference grid (behind the marks)?
+plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
+                        n = "all",            # nr of colors
+                        alpha = NA,           # opacity
+                        layout = "auto",      # "tile"/"line"/"donut"/"pie" ("auto": tile for 1, line for many)
+                        shape = "square",     # "square"/"rect"/"circle"/pch, or "none"/NA (continuous)
+                        labels = NULL,        # NULL: context-aware; else subset of "nr"/"name"/"hex"/"rgb", custom vector, or NA
+                        label_pos = "auto",   # "auto" (per layout)/"center"/"below"/"outside"
+                        order = "keep",       # "keep"/"rev"/"shuffle"/index/sortpal key
+                        gap = NULL,           # gap between marks (fraction of cell; NULL: auto)
+                        ncol = NULL,          # nr of tile columns (NULL: auto)
+                        nrow = NULL,          # nr of tile rows (NULL: auto)
+                        asp = NULL,           # aspect ratio (NULL: fill; 1 enforced for pie/donut)
+                        col_bg = NULL,        # background color
+                        col_brd = NULL,       # border color of marks
+                        lwd_brd = NULL,       # border line width
+                        mark_bg_match = TRUE, # border shapes whose fill color matches the background color col_bg?
+                        grid = FALSE,         # show a reference grid (behind the marks)?
                         grid_position = "center",  # grid lines "center" (through marks) or "boundary" (between marks)
                         col_grid = grey(.50, .50), # color of grid lines
-                        main = NA,          # main title
-                        sub = NULL,         # subtitle (bottom)
-                        mar_note = NA,      # margin note (bottom right)
-                        pal_names = NA,     # palette names
-                        seed = NULL,        # seed (for order = "shuffle")
-                        ...                 # passed to plot.default()
+                        main = NA,            # main title
+                        sub = NULL,           # subtitle (bottom)
+                        mar_note = NA,        # margin note (bottom right)
+                        pal_names = NA,       # palette names
+                        seed = NULL,          # seed (for order = "shuffle")
+                        ...                   # passed to plot.default()
 ){
   
   
@@ -510,59 +519,63 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   grid_pos  <- if (substr(tolower(as.character(grid_position)[1]), 1, 1) == "b") "boundary" else "center"
   lwd_grid  <- .60  # constant value  # ToDo: Expose argument?
   
-  # Small-n "info" case: a few colors in a tile layout are shown large, with their full
-  # labels (name/hex/rgb) below each swatch (in a single row):
+  # Small-n "info" case: 
+  # A few colors in a tile layout are shown large, with their full labels (name/hex/rgb) below each swatch (in a single row):
   k1         <- if (!multi) length(unlist(pal_tmp[[1]], use.names = FALSE)) else NA_integer_
   info_small <- (layout == "tile") && !multi && !is.na(k1) && (k1 <= 4L)
   
   # Resolve shape ("none"/NA => continuous):
   shape_none <- FALSE
   shape_vec  <- NULL  # per-color resolved shapes (non-NULL => a vector 'shape', one per color)
-
+  
   # Resolve a single shape value to a keyword ("square"/"rect"/"circle") or a numeric pch:
   resolve_shape1 <- function(s){
-
+    
     num <- suppressWarnings(as.numeric(s))
-
+    
     if (!is.na(num)) { return(as.numeric(num)) }  # a numeric pch symbol
-
+    
     match.arg(tolower(as.character(s)), c("square", "rect", "circle"))  # a keyword (errors if invalid)
-
+    
   }
-
+  
   if (length(shape) > 1) {  # a vector of shapes (one per color): only for a single palette in tile/line
-
+    
     if (multi) { stop("A vector of 'shape' values is only supported for a single color palette.", call. = FALSE) }
     if (!(layout %in% c("tile", "line"))) { stop("A vector of 'shape' values is only supported in the 'tile' and 'line' layouts.", call. = FALSE) }
-
+    
     n_c <- length(unlist(pal_tmp[[1]], use.names = FALSE))
-
+    
     if (length(shape) != 1L && (n_c %% length(shape) != 0L)) { warning(paste0("A vector 'shape' of length ", length(shape), " does not evenly divide the ", n_c, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE) }
-
+    
     shape_vec  <- lapply(rep_len(shape, n_c), resolve_shape1)  # resolved, one per color
     shape      <- shape_vec[[1]]                               # scalar fallback (first color's shape)
     shape_none <- FALSE
-
+    
   } else if (length(shape) == 1 && (is.na(shape) || (is.character(shape) &&
-                                              tolower(shape) %in% c("none", "fill", "no")))) {
-
+                                                     tolower(shape) %in% c("none", "fill", "no")))) {
+    
     shape_none <- TRUE
-
+    
     shape <- "none"
-
+    
   } else if (is.character(shape)) {
-
+    
     shape <- match.arg(tolower(shape), c("square", "rect", "circle"))
-
+    
   }  # else: a numeric pch (used as-is)
-
+  
   is_pch <- if (!is.null(shape_vec)) any(vapply(shape_vec, is.numeric, logical(1))) else is.numeric(shape)
-
+  
   # Any round marks (circle/pch), in a scalar or vector shape? (Used for the default 'gap'.)
   shape_is_round <- if (!is.null(shape_vec)) {
+    
     any(vapply(shape_vec, function(s) is.numeric(s) || identical(s, "circle"), logical(1)))
+    
   } else {
+    
     is_pch || identical(shape, "circle")
+    
   }
   
   # Default gap (a gutter for discrete marks; none for continuous):
@@ -578,7 +591,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       gap <- 0                                           # continuous fill / seamless line
       
     } else if (shape_is_round) {
-
+      
       gap <- .15                                         # round marks: fixed gap (so circles read as distinct dots)
       
     } else if (info_small) {
@@ -649,75 +662,78 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   # Border defaults: Resolve the interplay of col_brd and lwd_brd (as in seecol() and plot_cube()):
   brd_vec <- NULL  # per-color border colors (non-NULL => a vector col_brd/lwd_brd, one per color)
   lwd_vec <- NULL  # per-color border widths
-
+  
   if ((length(col_brd) > 1) || (length(lwd_brd) > 1)) {  # vector border(s): single palette, tile/line only
-
+    
     if (multi) { stop("A vector 'col_brd'/'lwd_brd' is only supported for a single color palette.", call. = FALSE) }
     if (!(layout %in% c("tile", "line"))) { stop("A vector 'col_brd'/'lwd_brd' is only supported in the 'tile' and 'line' layouts.", call. = FALSE) }
-
+    
     n_c <- length(unlist(pal_tmp[[1]], use.names = FALSE))
-
+    
     recyc <- function(v, nm){  # recycle a vector input to n_c colors (warn on a partial final cycle):
-
+      
       if (is.null(v)) { return(NULL) }
-
+      
       if (length(v) != 1L && (n_c %% length(v) != 0L)) { warning(paste0("A vector '", nm, "' of length ", length(v), " does not evenly divide the ", n_c, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE) }
-
+      
       rep_len(v, n_c)
-
+      
     }
-
+    
     cb <- recyc(col_brd, "col_brd")
     lb <- recyc(lwd_brd, "lwd_brd")
-
+    
     # Resolve the col_brd <-> lwd_brd interplay once (as resolve_brd() does for scalars):
     if (!is.null(cb) && is.null(lb)) { lb <- rep(1, n_c) }           # col_brd without lwd_brd: width 1
     if (is.null(cb) && !is.null(lb)) { cb <- rep("grey50", n_c) }    # lwd_brd without col_brd: grey border
-
+    
     if (!is.null(lb)) {  # invalid widths (<= 0, NA, non-numeric) fall back to 1:
-
+      
       lb  <- suppressWarnings(as.numeric(lb))
       lb[is.na(lb) | (lb <= 0)] <- 1
-
+      
     }
-
+    
     brd_vec <- if (is.null(cb)) rep(NA_character_, n_c) else cb  # NA element => borderless (bc() fallback applies)
     lwd_vec <- if (is.null(lb)) rep(1, n_c) else lb
-
+    
     brd <- NA  # scalar fallbacks (unused once brd_vec/lwd_vec drive the tile/line draws):
     lwd <- 1
-
+    
   } else {  # scalar col_brd / lwd_brd (as before):
-
+    
     brd_set <- resolve_brd(col_brd = col_brd, lwd_brd = lwd_brd, col_default = "grey50")
     col_brd <- brd_set$col_brd
     lwd_brd <- brd_set$lwd_brd
-
+    
     brd <- if (is.null(col_brd)) NA else col_brd
     lwd <- if (is.null(lwd_brd)) 1 else lwd_brd
-
+    
   }
-
+  
+  mark_bg_match <- isTRUE(mark_bg_match)  # normalize to a single logical (NA/other => FALSE)
+  
   # Border color of a mark (fill 'fc', color index 'i'):
   # - an explicit 'col_brd' is always used (per-color when a vector was given);
   # - else the border matches the fill (closing anti-alias seams), EXCEPT when the fill
-  #   equals the background, where a subtle grid-colored border keeps the shape visible.
+  #   equals the background: when 'mark_bg_match' is TRUE, a subtle grid-colored border
+  #   then keeps the shape visible (else the mark is left borderless, blending in).
   # ('bg_fill' is resolved below, before any drawing, so it is available when 'bc' is called.)
   bc <- function(fc, i = NULL) {
-
+    
     b <- if (!is.null(brd_vec) && !is.null(i)) brd_vec[[i]] else brd
-
+    
     if (!is.na(b)) { return(b) }
-
-    if (is_col_match(fc, bg_fill)) { return(col_grid) }
-
+    
+    if (mark_bg_match && is_col_match(fc, bg_fill)) { return(col_grid) }
+    
     fc
-
+    
   }
-
+  
   # Border width of a mark (color index 'i'): per-color when a vector 'lwd_brd' was given.
   lw <- function(i = NULL) { if (!is.null(lwd_vec) && !is.null(i)) lwd_vec[[i]] else lwd }
-
+  
   # Hand tuned marker (pch) sizing: cex so that a symbol's bounding box fills a cell of 'target_in' inches.
   # 'k_pch' is the bounding-box extent per unit (cex * char-height), empirically calibrated and
   # device-independent, so that symbols 21-25 fill their cell (closing the gap at gap = 0), rather
@@ -725,19 +741,19 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   k_pch    <- c("21" = .38, "22" = .34, "23" = .47, "24" = .51, "25" = .51)
   pch_fill <- .975  # was .96: Occupy slightly under the full cell, so point-contact symbols just touch (vs. overlap)
   pch_cex  <- function(target_in, sh = shape){
-
+    
     key <- as.character(sh)
     kk  <- if (is.numeric(sh) && (key %in% names(k_pch))) k_pch[[key]] else .38
-
+    
     # Square (22) touches edge-to-edge, so it keeps full fill (tiles gap-free); the point-contact
     # symbols (21/23/24/25) are nudged in by 'pch_fill' so that they just touch rather than overlap:
     ff <- if (is.numeric(sh) && key == "22") 1 else pch_fill
-
+    
     ff * target_in / (kk * graphics::par("cin")[2])
-
+    
   }
-
-
+  
+  
   # 2. Canvas / par: ------
   
   # Save only the par settings we change (so the function composes with par(mfrow), etc.):
@@ -770,7 +786,7 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
   # -- Helper: draw a vector of colors as tiles (a lattice of cells) in box [x0,x1] x [y0,y1]: ----
   
   draw_tile_cells <- function(cols, x0, x1, y0, y1, nc, nr, lab_list = NULL, shapes = NULL){
-
+    
     k   <- length(cols)
     cw  <- (x1 - x0) / nc
     ch  <- (y1 - y0) / nr
@@ -825,34 +841,34 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       mh    <- m_top - m_bot
       
       sh_i <- if (!is.null(shapes)) shapes[[i]] else shape  # this color's shape (vector or scalar)
-
+      
       if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
-
+        
         rect(m_xl, m_bot, m_xr, m_top, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-
+        
       } else if (identical(sh_i, "circle")) {
-
+        
         rr <- min(mw / 2, mh / 2)  # radius (in the smaller device direction)
         rx <- rr; ry <- rr
-
+        
         if (sx > 0 && sy > 0) { # equalize to a round circle (in inches):
-
+          
           rin <- min(rr * sx, rr * sy)
           rx  <- rin / sx; ry <- rin / sy
-
+          
         }
-
+        
         a  <- seq(0, 2 * pi, length.out = 64)
-
+        
         polygon(xc + rx * cos(a), yc + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-
+        
       } else if (is.numeric(sh_i)) {
-
+        
         cexp <- pch_cex(min(mw, mh) * min(sx, sy), sh_i)  # fill the mark region
-
+        
         points(xc, yc, pch = sh_i, bg = cols[i], col = bc(cols[i], i),
                cex = max(.30, cexp), lwd = lw(i))
-
+        
       }
       
       # Labels: in the strip below the mark, or centered inside it (contrast color):
@@ -1127,29 +1143,29 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
       for (i in seq_len(k)) {
         
         xl <- (i - 1)
-
+        
         sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
-
+        
         if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
-
+          
           rect(xl + gxx, band_bot + vg, xl + 1 - gxx, band_top - vg,
                col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-
+          
         } else if (identical(sh_i, "circle")) {
-
+          
           r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap)
           rx <- r_in * in2x; ry <- r_in * in2y
           a  <- seq(0, 2 * pi, length.out = 64)
-
+          
           polygon(xl + .50 + rx * cos(a), yc_band + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-
+          
         } else if (is.numeric(sh_i)) {
-
+          
           cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap), sh_i)
-
+          
           points(xl + .50, yc_band, pch = sh_i, bg = cols[i],
                  col = bc(cols[i], i), cex = max(.30, cexp), lwd = lw(i))
-
+          
         }
         
         # Labels: inside the band (center, contrast) or below it (horizontal / 45-degree):
@@ -1503,10 +1519,14 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 #   length(pal)), mixing keywords and pch symbols (e.g., c("circle", 22)); supported for a single
 #   palette in the "tile" and "line" layouts (not "none" per color). [2026-12-16]
 
-# - Enable per-shape border colors and widths: 'col_brd' and 'lwd_brd' accept a vector (one per color, 
-#   recycled to length(pal), with NA elements leaving a mark borderless); 
-#   the col_brd <-> lwd_brd interplay is resolved once; supported for a single palette in the "tile" and "line" layouts. 
+# - Enable per-shape border colors and widths: 'col_brd' and 'lwd_brd' accept a vector (one per color,
+#   recycled to length(pal), with NA elements leaving a mark borderless);
+#   the col_brd <-> lwd_brd interplay is resolved once; supported for a single palette in the "tile" and "line" layouts.
 #   'col_grid' is left a scalar by design, as it colors a single reference grid (not one value per color). [2026-12-16]
+
+# - Make the background-match border optional: 'mark_bg_match = TRUE' (default) borders a mark whose
+#   fill matches 'col_bg' with a subtle 'col_grid' border (keeping it visible); FALSE leaves such a
+#   mark borderless (blending in). Gated at the single 'bc()' chokepoint, so it covers all layouts. [2026-12-18]
 
 
 ## ToDo: ------
@@ -1514,7 +1534,8 @@ plot_swatch <- function(pal = "unikn_all",  # palette(s) or keyword
 
 # ToDo next: ----
 
-# - etc.
+# - ToDo 2: Add a numeric argument to re-size shape sizes by multiplying their default sizes a factor (usually in range 0 to 1):
+#           A constant uniformly re-sizes all shapes, a vector of length(pal) individually re-sizes each shape.
 
 
 # ToDo in future: ------

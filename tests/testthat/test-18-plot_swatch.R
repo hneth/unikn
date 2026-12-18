@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 16
+## unikn | 2026 12 18
 ## ------------------
 
 
@@ -323,6 +323,31 @@ test_that("plot_swatch() guards shapes whose fill color matches the background c
   expect_no_error(plot_swatch(pal_unikn, col_bg = "white", shape = "circle"))      # circle variant
   expect_no_error(plot_swatch(c(Seeblau, Pinky), col_bg = Seeblau, shape = 21))    # filled pch, named match
   expect_no_error(plot_swatch(pal_unikn, col_bg = "white", layout = "line"))       # line layout
+
+})
+
+
+test_that("plot_swatch() respects mark_bg_match (the background-match border toggle)", {
+
+  # mark_bg_match = FALSE leaves a bg-matching mark borderless (across shapes/layouts):
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white", mark_bg_match = FALSE))
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white", shape = "circle", mark_bg_match = FALSE))
+  expect_no_error(plot_swatch(c(Seeblau, Pinky), col_bg = Seeblau, shape = 21, mark_bg_match = FALSE))
+  expect_no_error(plot_swatch(pal_unikn, col_bg = "white", layout = "line", mark_bg_match = FALSE))
+
+  # The toggle changes the rendered output (a border appears only when TRUE):
+  f_on  <- tempfile(fileext = ".png")
+  f_off <- tempfile(fileext = ".png")
+  on.exit(unlink(c(f_on, f_off)), add = TRUE)
+
+  png(f_on,  width = 120, height = 120);  plot_swatch("white", col_bg = "white", mark_bg_match = TRUE);  dev.off()
+  png(f_off, width = 120, height = 120);  plot_swatch("white", col_bg = "white", mark_bg_match = FALSE); dev.off()
+
+  expect_false(identical(readBin(f_on, "raw", file.info(f_on)$size),      # ON has a visible border
+                         readBin(f_off, "raw", file.info(f_off)$size)))    # OFF is borderless (all white)
+
+  # An explicit col_brd still wins (toggle only governs the fallback):
+  expect_no_error(suppressMessages(plot_swatch(pal_unikn, col_bg = "white", col_brd = "red", mark_bg_match = FALSE)))
 
 })
 
