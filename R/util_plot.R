@@ -561,7 +561,11 @@ plot_panels_reset <- function(main = NULL,     # main title
                               cex_main = 1.10,
                               cex_sub = .80,
                               col_main = grDevices::grey(.20, alpha = 1),
-                              col_sub =  grDevices::grey(.60, alpha = 1)){
+                              col_sub =  grDevices::grey(.60, alpha = 1),
+                              font_main = 1,    # font face of main (1 = plain, 2 = bold, 3 = italic, 4 = bold-italic)
+                              font_sub  = 1,    # font face of sub  (1 = plain, 2 = bold, 3 = italic, 4 = bold-italic)
+                              family_main = "", # font family of main ("" = device default; e.g., "sans", "serif", "mono")
+                              family_sub  = ""){# font family of sub  ("" = device default; e.g., "sans", "serif", "mono")
 
   if (is.null(panels_env$opar)){
 
@@ -587,9 +591,9 @@ plot_panels_reset <- function(main = NULL,     # main title
   if (plot_drawn){
 
     # Overall titles (in outer margins of the current page; pad shifts them away from the plots):
-    if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75 + pad, outer = TRUE, adj = adj_main, font = 1, cex = cex_main, col = col_main) }
+    if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75 + pad, outer = TRUE, adj = adj_main, font = font_main, family = family_main, cex = cex_main, col = col_main) }
 
-    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25 + pad, outer = TRUE, adj = adj_sub, cex = cex_sub, col = col_sub) }
+    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25 + pad, outer = TRUE, adj = adj_sub,  font = font_sub,  family = family_sub,  cex = cex_sub,  col = col_sub) }
 
   } else {  # called without a plot: skip titles, but still restore the previous options (below)
 
@@ -649,6 +653,10 @@ plot_panels_reset <- function(main = NULL,     # main title
 
 # - Made the sub-title justification user-adjustable via 'adj_sub' (0 = left, .50 = center,
 #   1 = right; default 1), matching 'adj_main' for the main title. [2026-12-19]
+
+# - Made the title fonts user-adjustable: 'font_main'/'font_sub' set the face (1 = plain, 2 = bold,
+#   3 = italic, 4 = bold-italic) and 'family_main'/'family_sub' set the family ("" = device default;
+#   portable: "sans", "serif", "mono"; a system/decorative font name depends on the device/OS). [2026-12-19]
 
 
 ## ToDo: ------
