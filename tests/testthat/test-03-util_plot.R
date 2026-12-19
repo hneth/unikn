@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 18
+## unikn | 2026 12 19
 ## ------------------
 
 
@@ -189,6 +189,97 @@ test_that("plot_panels_set() sets a background color that plot_panels_reset() re
   plot_panels_set(1, 2)  # default: keep current background
   expect_equal(par("bg"), "white")
   plot_panels_reset()
+
+})
+
+
+test_that("plot_panels_set() works for a single (1x1) panel by default", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  plot_panels_set()  # no args: default is a single panel
+  expect_equal(par("mfrow"), c(1, 1))
+
+  plot_swatch(pal_unikn_pref)
+  expect_equal(par("mfg")[1:2], c(1, 1))
+
+  plot_panels_reset()
+
+})
+
+
+test_that("plot_panels_set() adds extra outer lines via 'oma_add'", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # (a) A scalar 'oma_add' adds to all four sides (here: no titles, so base oma is 0):
+  plot_panels_set(1, 1, oma_add = 2)
+  expect_equal(par("oma"), c(2, 2, 2, 2))
+  plot_panels_reset()
+
+  # (b) A vector 'oma_add' adds per side, as c(bottom, left, top, right):
+  plot_panels_set(1, 1, oma_add = c(1, 2, 3, 4))
+  expect_equal(par("oma"), c(1, 2, 3, 4))
+  plot_panels_reset()
+
+  # (c) 'oma_add' adds on top of the auto-computed room for main and sub:
+  plot_panels_set(1, 1, main = "M", sub = "S")
+  oma_base <- par("oma")
+  plot_swatch(pal_seeblau)  # draw a panel (so the title-drawing reset has a page)
+  plot_panels_reset()
+
+  plot_panels_set(1, 1, main = "M", sub = "S", oma_add = c(1, 1, 1, 1))
+  expect_equal(par("oma"), oma_base + 1)
+  plot_swatch(pal_seeblau)
+  plot_panels_reset()
+
+})
+
+
+test_that("plot_panels_set() adds title padding via 'pad' (on title sides only)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the title-side outer margins without extra padding:
+  plot_panels_set(1, 1, main = "M", sub = "S", pad = 0)
+  oma_0 <- par("oma")
+  plot_swatch(pal_seeblau)  # draw a panel (so the title-drawing reset has a page)
+  plot_panels_reset()
+
+  # 'pad' grows the top (main) and bottom (sub) outer margins by 'pad' lines:
+  plot_panels_set(1, 1, main = "M", sub = "S", pad = 1.50)
+  oma_p <- par("oma")
+  expect_equal(oma_p[1], oma_0[1] + 1.50)  # bottom (sub)
+  expect_equal(oma_p[3], oma_0[3] + 1.50)  # top (main)
+  expect_equal(oma_p[c(2, 4)], oma_0[c(2, 4)])  # left/right unchanged (no titles there)
+
+  # plot_panels_reset() reads the stored 'pad' without error:
+  plot_swatch(pal_unikn_pref)
+  expect_silent(plot_panels_reset())
+
+})
+
+
+test_that("plot_panels_reset() restores previous options (with a message) when called without a plot", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  par(mfrow = c(1, 1), oma = c(0, 0, 0, 0))
+  op0 <- par(c("mfrow", "oma"))
+
+  plot_panels_set(2, 2, main = "Main title", sub = "Subtitle")  # changes mfrow + oma
+  expect_equal(par("mfrow"), c(2, 2))
+
+  # Reset without drawing any plot: graceful restore + message (no error, no titles):
+  expect_message(plot_panels_reset(), "Called without a plot")
+  expect_equal(par(c("mfrow", "oma")), op0)  # previous options restored
+
+  # Stored state was cleared, so a 2nd reset reports "No panels set":
+  expect_message(plot_panels_reset(), "No panels set")
 
 })
 
