@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 18
+## spds | uni.kn | 2026 12 19
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -513,23 +513,33 @@ panels_env <- new.env(parent = emptyenv())
 
 # - plot_panels_set: Set up a grid of n_row x n_col panels (with outer margins for titles) ------ 
 
-plot_panels_set <- function(n_row = 1, n_col = 2, 
+plot_panels_set <- function(n_row = 1, n_col = 1,     # number of rows x columns
                             main = NULL, sub = NULL,  # overall title and subtitle (drawn by plot_panels_reset())
-                            oma = NULL,               # outer margins (default: room for main and sub)
+                            oma = NULL,               # outer margins (in lines; default: room for main and sub)
+                            oma_add = 0,              # extra outer lines, recycled as c(bottom, left, top, right)
+                            pad = 0,                  # extra padding (in lines) between the titles and the plot(s)
                             col_bg = NULL){           # background color (of the entire page; default: keep current)
-  
+
   # Outer margins (in lines): Room for main (top) and sub (bottom):
   if (is.null(oma)){
-    
-    oma <- c(ifelse(is.null(sub), 0, 1.5), 0, ifelse(is.null(main), 0, 2.5), 0)
-    
+
+    oma <- c(ifelse(is.null(sub), 0, 1.50), 0, ifelse(is.null(main), 0, 2.50), 0)
+
   }
-  
-  # Store original settings (and titles) for plot_panels_reset():
+
+  # Extra padding (in lines) between the titles and the plot(s), on the title sides:
+  if (!is.null(sub))  { oma[1] <- oma[1] + pad }  # bottom
+  if (!is.null(main)) { oma[3] <- oma[3] + pad }  # top
+
+  # Extra outer lines (recycled as c(bottom, left, top, right)):
+  oma <- oma + rep_len(oma_add, 4)
+
+  # Store original settings (and titles/padding) for plot_panels_reset():
   panels_env$opar <- graphics::par(c("mfrow", "oma", "bg"))
   panels_env$main <- main
   panels_env$sub  <- sub
-  
+  panels_env$pad  <- pad
+
   graphics::par(mfrow = c(n_row, n_col), oma = oma)
   
   # Background color (drawn with the 1st panel; unname, as par() misreads a named 'bg'):
@@ -540,37 +550,52 @@ plot_panels_set <- function(n_row = 1, n_col = 2,
 } # plot_panels_set().
 
 
+
 # - plot_panels_reset: Add overall titles (to the current page) and restore original settings ------ 
 
-plot_panels_reset <- function(main = NULL,     # main title 
-                              sub = NULL,      # sub title (default: reserves room for titles)
+plot_panels_reset <- function(main = NULL,     # main title
+                              sub  = NULL,     # sub title (default: reserves room for titles)
+                              pad  = NULL,     # padding between titles and plots (default: as set by plot_panels_set())
                               adj_main = .50,  # justification of main (0 = left, .50 = center, 1 = right)
-                              cex_main = 1.10, 
-                              cex_sub = .80, 
-                              col_main = grDevices::grey(.10, alpha = 1), 
+                              cex_main = 1.10,
+                              cex_sub = .80,
+                              col_main = grDevices::grey(.20, alpha = 1),
                               col_sub =  grDevices::grey(.60, alpha = 1)){
-  
+
   if (is.null(panels_env$opar)){
-    
+
     message("plot_panels_reset: No panels set (use plot_panels_set() first).")
-    
+
     return(invisible(NULL))
-    
+
   }
-  
+
   if (is.null(main)) { main <- panels_env$main }
-  
+
   if (is.null(sub))  { sub  <- panels_env$sub }
-  
-  # Overall titles (in outer margins of the current page):
-  if (plot_exists()){
-    
-    if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75, outer = TRUE, adj = adj_main, font = 1, cex = cex_main, col = col_main) }
-    
-    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25, outer = TRUE, adj = 1, cex = cex_sub, col = col_sub) }
-    
+
+  if (is.null(pad))  { pad  <- panels_env$pad }
+
+  if (is.null(pad))  { pad  <- 0 }  # fallback (if not stored by plot_panels_set())
+
+  # Check whether a plot has actually been drawn (plot.new called) on the current page:
+  # Note: A zero-ink mtext() probe succeeds only once a plot exists (an open device is not enough).
+  plot_drawn <- tryCatch({ graphics::mtext("", side = 3, line = 0, outer = TRUE); TRUE },
+                         error = function(e) FALSE)
+
+  if (plot_drawn){
+
+    # Overall titles (in outer margins of the current page; pad shifts them away from the plots):
+    if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75 + pad, outer = TRUE, adj = adj_main, font = 1, cex = cex_main, col = col_main) }
+
+    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25 + pad, outer = TRUE, adj = 1, cex = cex_sub, col = col_sub) }
+
+  } else {  # called without a plot: skip titles, but still restore the previous options (below)
+
+    message("plot_panels_reset: Called without a plot (restoring previous plotting options; no titles drawn).")
+
   }
-  
+
   # Restore original settings (incl. background color, and clear stored state):
   opar <- panels_env$opar
   graphics::par(opar)
@@ -583,12 +608,13 @@ plot_panels_reset <- function(main = NULL,     # main title
 ## Check:
 # 
 # # (1) A 4x4 grid:
-# plot_panels_set(2, 2, main = "Four swatch layouts", sub = "Colors of pal_unikn_pref")
-# plot_swatch(pal_unikn_pref, layout = "tile")
-# plot_swatch(pal_unikn_pref, layout = "line")
-# plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
-# plot_swatch(pal_unikn_pref, layout = "pie", shape = NA)
-# plot_panels_reset()
+plot_panels_set(2, 2, main = "2x2 panels with swatch layouts", sub = "Colors of pal_unikn_pref",
+                oma_add = c(3, 2, 3, 2), pad = 3)  # c(bottom, left, top, right))
+plot_swatch(pal_unikn_pref, layout = "tile", asp =  1)
+plot_swatch(pal_unikn_pref, layout = "line", asp = 10)
+plot_swatch(pal_unikn_pref, layout = "pie",   shape = NA)
+plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
+plot_panels_reset()
 # 
 # # (2) After reset:
 # plot_swatch(pal_unikn_pref, layout = "tile", main = "A tile plot")
@@ -598,12 +624,26 @@ plot_panels_reset <- function(main = NULL,     # main title
 # plot_swatch(pal_unikn, layout = "tile")
 # plot_swatch(pal_unikn, layout = "donut", shape = NA)
 # plot_panels_reset()
+#
+# # (4) A single (1x1) panel (the default) with extra outer lines and title padding:
+# plot_panels_set(main = "A panel", sub = "Colors of pal_unikn",
+#                 oma_add = c(4, 2, 3, 2), pad = 3)  # c(bottom, left, top, right)
+# plot_swatch(sample(pal_unikn, size = 49, replace = TRUE), layout = "tile", asp = 1)
+# plot_panels_reset()
 
 
 ## Done: ------
 
-# - Created a pair of plot_panels_set() and plot_panels_reset() helpers (a light version, 
-#   named "panels" to avoid confusion with plot_grid()). 
+# - Created a pair of plot_panels_set() and plot_panels_reset() helpers (a light version,
+#   named "panels" to avoid confusion with plot_grid()).
+
+# - Extended the pair: default to a single (1x1) panel; 'oma_add' adds extra outer lines
+#   (recycled as c(bottom, left, top, right)); 'pad' adds extra padding (in lines) between
+#   the titles and the plot(s). [2026-12-19]
+
+# - Made plot_panels_reset() robust when called without a plot: a zero-ink mtext() probe
+#   detects whether a plot was actually drawn (an open device alone is not enough); if not,
+#   it skips the titles, restores the previous plotting options, and reports this in a message. [2026-12-19]
 
 
 ## ToDo: ------
