@@ -557,6 +557,7 @@ plot_panels_reset <- function(main = NULL,     # main title
                               sub  = NULL,     # sub title (default: reserves room for titles)
                               pad  = NULL,     # padding between titles and plots (default: as set by plot_panels_set())
                               adj_main = .50,  # justification of main (0 = left, .50 = center, 1 = right)
+                              adj_sub  = 1,    # justification of sub  (0 = left, .50 = center, 1 = right)
                               cex_main = 1.10,
                               cex_sub = .80,
                               col_main = grDevices::grey(.20, alpha = 1),
@@ -588,7 +589,7 @@ plot_panels_reset <- function(main = NULL,     # main title
     # Overall titles (in outer margins of the current page; pad shifts them away from the plots):
     if (!is.null(main)) { graphics::mtext(main, side = 3, line = .75 + pad, outer = TRUE, adj = adj_main, font = 1, cex = cex_main, col = col_main) }
 
-    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25 + pad, outer = TRUE, adj = 1, cex = cex_sub, col = col_sub) }
+    if (!is.null(sub))  { graphics::mtext(sub,  side = 1, line = .25 + pad, outer = TRUE, adj = adj_sub, cex = cex_sub, col = col_sub) }
 
   } else {  # called without a plot: skip titles, but still restore the previous options (below)
 
@@ -608,13 +609,13 @@ plot_panels_reset <- function(main = NULL,     # main title
 ## Check:
 # 
 # # (1) A 4x4 grid:
-plot_panels_set(2, 2, main = "2x2 panels with swatch layouts", sub = "Colors of pal_unikn_pref",
-                oma_add = c(3, 2, 3, 2), pad = 3)  # c(bottom, left, top, right))
-plot_swatch(pal_unikn_pref, layout = "tile", asp =  1)
-plot_swatch(pal_unikn_pref, layout = "line", asp = 10)
-plot_swatch(pal_unikn_pref, layout = "pie",   shape = NA)
-plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
-plot_panels_reset()
+# plot_panels_set(2, 2, main = "2x2 panels with swatch layouts", sub = "Colors of pal_unikn_pref",
+#                 oma_add = c(3, 2, 3, 2), pad = 3)  # c(bottom, left, top, right))
+# plot_swatch(pal_unikn_pref, layout = "tile", asp =  1)
+# plot_swatch(pal_unikn_pref, layout = "line", asp = 10)
+# plot_swatch(pal_unikn_pref, layout = "pie",   shape = NA)
+# plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
+# plot_panels_reset()
 # 
 # # (2) After reset:
 # plot_swatch(pal_unikn_pref, layout = "tile", main = "A tile plot")
@@ -629,7 +630,8 @@ plot_panels_reset()
 # plot_panels_set(main = "A panel", sub = "Colors of pal_unikn",
 #                 oma_add = c(4, 2, 3, 2), pad = 3)  # c(bottom, left, top, right)
 # plot_swatch(sample(pal_unikn, size = 49, replace = TRUE), layout = "tile", asp = 1)
-# plot_panels_reset()
+# plot_panels_reset(col_main = pal_seeblau[[5]], col_sub = pal_grau[[4]],  # title colors 
+#                   adj_main = .5, adj_sub = .5)  # title left, subtitle center
 
 
 ## Done: ------
@@ -644,6 +646,9 @@ plot_panels_reset()
 # - Made plot_panels_reset() robust when called without a plot: a zero-ink mtext() probe
 #   detects whether a plot was actually drawn (an open device alone is not enough); if not,
 #   it skips the titles, restores the previous plotting options, and reports this in a message. [2026-12-19]
+
+# - Made the sub-title justification user-adjustable via 'adj_sub' (0 = left, .50 = center,
+#   1 = right; default 1), matching 'adj_main' for the main title. [2026-12-19]
 
 
 ## ToDo: ------
