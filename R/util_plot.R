@@ -634,7 +634,8 @@ plot_panels_reset <- function(main = NULL,     # main title
 # plot_panels_set(main = "A panel", sub = "Colors of pal_unikn",
 #                 oma_add = c(4, 2, 3, 2), pad = 3)  # c(bottom, left, top, right)
 # plot_swatch(sample(pal_unikn, size = 49, replace = TRUE), layout = "tile", asp = 1)
-# plot_panels_reset(col_main = pal_seeblau[[5]], col_sub = pal_grau[[4]],  # title colors 
+# plot_panels_reset(font_main = 2, font_sub = 1, family_main = "mono", family_sub = "arial",  
+#                   col_main = pal_seeblau[[5]], col_sub = pal_grau[[5]],  # title colors
 #                   adj_main = .5, adj_sub = .5)  # title left, subtitle center
 
 
