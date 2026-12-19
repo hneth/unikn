@@ -263,6 +263,33 @@ test_that("plot_panels_set() adds title padding via 'pad' (on title sides only)"
 })
 
 
+test_that("plot_panels_reset() honors a user-adjustable sub-title justification 'adj_sub'", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  plot_panels_set(1, 1, main = "Main title", sub = "Subtitle")
+  plot_swatch(pal_unikn_pref)
+  expect_silent(plot_panels_reset(adj_main = 0, adj_sub = 0))  # both left-justified
+
+})
+
+
+test_that("plot_panels_reset() honors user-adjustable title fonts (face and family)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  plot_panels_set(1, 1, main = "Main title", sub = "Subtitle")
+  plot_swatch(pal_unikn_pref)
+
+  # Face (bold main, italic sub) and generic families (portable), incl. "" = device default:
+  expect_silent(plot_panels_reset(font_main = 2, font_sub = 3,
+                                  family_main = "serif", family_sub = ""))
+
+})
+
+
 test_that("plot_panels_reset() restores previous options (with a message) when called without a plot", {
 
   pdf(NULL)
