@@ -645,12 +645,14 @@ plot_panels_reset <- function(main = NULL,     # main title
 
 # Draws a frame (on the current page) in one or more regions of a panel set (as set by plot_panels_set()):
 # "outer" (device edge, incl. captions), "inner" (around the panel block, excl. captions),
-# "margin" (enclosing all panels, offset 'line' margin-line(s) outside the block, e.g., into an 'oma_add' band),
-# and/or "each" (the figure region of every panel/cell). To be called after the panels are drawn
-# (and before plot_panels_reset(), which restores the layout).
+# "margin" (enclosing all panels, offset 'line' margin-line(s) into the outer margins; anchored by 'from'
+# either outside the block ("inner", e.g. into an 'oma_add' band) or inside the device edge ("outer",
+# surrounding the captions)), and/or "each" (the figure region of every panel/cell). To be called after
+# the panels are drawn (and before plot_panels_reset(), which restores the layout).
 
 plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "outer", "inner", "margin", "each"
-                              line = 1,           # 'margin' frame: offset (in lines) outside the block; c(bottom, left, top, right), recycled
+                              line = 1,           # 'margin' frame: offset (in lines); c(bottom, left, top, right), recycled
+                              from = "inner",     # 'margin' frame anchor: "inner" (lines outside the block) or "outer" (lines inside the device edge)
                               col = grDevices::grey(.75, alpha = 1),  # frame color (default: thin grey)
                               lwd = .75,          # line width
                               lty = 1){           # line type
@@ -679,11 +681,13 @@ plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "oute
   if ("inner" %in% which) { graphics::box(which = "inner", col = col, lwd = lwd, lty = lty) }
 
 
-  # (3) Frame enclosing all panels, offset 'line' margin-line(s) outside the panel block (into the oma):
+  # (3) Frame enclosing all panels, offset 'line' margin-line(s) into the outer margins (anchored by 'from'):
 
   if ("margin" %in% which){
 
     if (!is.numeric(line) || any(!is.finite(line))) { stop("'line' must be a (vector of) finite number(s).", call. = FALSE) }
+
+    from <- match.arg(from, choices = c("inner", "outer"))
 
     line <- rep_len(line, 4)  # c(bottom, left, top, right)
 
@@ -691,11 +695,27 @@ plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "oute
     omi <- graphics::par("omi")  # outer margins (in inches)
     lh  <- graphics::par("csi")  # height of a margin line (in inches)
 
-    # Panel-block boundary in normalized device coordinates (NDC), expanded outward by 'line' lines (clamped to the page):
-    x0 <- max(0, (omi[2] - line[2] * lh) / din[1])
-    x1 <- min(1, 1 - (omi[4] - line[4] * lh) / din[1])
-    y0 <- max(0, (omi[1] - line[1] * lh) / din[2])
-    y1 <- min(1, 1 - (omi[3] - line[3] * lh) / din[2])
+    # Frame boundary in normalized device coordinates (NDC): measured either outward from the panel block
+    # ('from = "inner"', into the oma / an 'oma_add' band) or inward from the device edge
+    # ('from = "outer"', surrounding the captions); clamped to the page:
+
+    if (from == "inner"){  # 'line' line(s) outside the panel block
+
+      x0 <- (omi[2] - line[2] * lh) / din[1]
+      x1 <- 1 - (omi[4] - line[4] * lh) / din[1]
+      y0 <- (omi[1] - line[1] * lh) / din[2]
+      y1 <- 1 - (omi[3] - line[3] * lh) / din[2]
+
+    } else {               # 'line' line(s) inside the device edge
+
+      x0 <- (line[2] * lh) / din[1]
+      x1 <- 1 - (line[4] * lh) / din[1]
+      y0 <- (line[1] * lh) / din[2]
+      y1 <- 1 - (line[3] * lh) / din[2]
+
+    }
+
+    x0 <- max(0, x0); x1 <- min(1, x1); y0 <- max(0, y0); y1 <- min(1, y1)
 
     # Convert NDC to the current panel's user coordinates and draw (xpd = NA allows drawing across the whole page):
     ux <- graphics::grconvertX(c(x0, x1), from = "ndc", to = "user")
@@ -756,20 +776,21 @@ plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "oute
 #
 # plot_panels_reset()
 #
-# (2) A "margin" frame enclosing all panels, set into the extra 'oma_add' band (2 lines outside the block):
-# plot_panels_set(2, 2, main = "Margin frame", sub = "Colors of pal_seeblau",
-#                 oma_add = c(3, 3, 3, 3), pad = 3)  # reserve extra outer bands
+# # (2) "margin" frames enclosing all panels, anchored by 'from' (both inside AND outside the captions):
+# #     'from = "inner"' sits between the panels and the captions; 'from = "outer"' surrounds the captions.
+# plot_panels_set(2, 2, main = "Margin frames", sub = "Colors of pal_seeblau",
+#                 oma_add = c(3, 3, 3, 3), pad = 2)  # reserve extra outer bands (room for both frames)
 # 
 # plot_swatch(pal_seeblau, layout = "tile", asp = 1)
 # plot_swatch(pal_seeblau, layout = "line", asp = 8)
 # plot_swatch(pal_seeblau, layout = "donut", shape = NA)
 # plot_swatch(pal_seeblau, layout = "pie",   shape = NA)
 # 
-# plot_panels_frame(which = "margin", line = 1, col = grey(.75), lwd = 1, lty = 1)  # into 1st oma_add band
-# plot_panels_frame(which = "margin", line = 2, col = grey(.50), lwd = 2, lty = 2)  # into 2nd oma_add band
-# plot_panels_frame(which = "margin", line = 3, col = grey(.25), lwd = 3, lty = 3)  # into 3rd oma_add band
+# plot_panels_frame(which = "margin", from = "inner", line = 1, col = "gold", lwd = 1)  # inside captions: 1st line from panels
+# plot_panels_frame(which = "margin", from = "inner", line = 2, col = "grey", lwd = 2)  # 2nd line from panels 
 # 
-# plot_panels_frame(which = "outer", col = "steelblue", lwd = 2, lty = 1)  # solid outer margin
+# plot_panels_frame(which = "margin", from = "outer", line = 1, col = "steelblue", lwd = 1)  # surrounding captions: 1st line from edge
+# plot_panels_frame(which = "margin", from = "outer", line = 2, col = "firebrick", lwd = 2)  # 2nd line from edge
 # 
 # plot_panels_reset()
 
@@ -801,9 +822,11 @@ plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "oute
 #   already-drawn panels via par(mfg = ...)). [2026-12-20]
 
 # - Extended plot_panels_frame() with which = "margin": a frame enclosing all panels, offset 'line'
-#   margin-line(s) outside the panel block (e.g., to sit in an 'oma_add' band). Computed in normalized
-#   device coordinates from par("din")/"omi"/"csi" (device size, not one panel's "fin"), converted to
-#   user coordinates via grconvertX/Y, and drawn with rect(xpd = NA). [2026-12-20]
+#   margin-line(s) into the outer margins. 'from' anchors the offset either outside the panel block
+#   ("inner", e.g. into an 'oma_add' band, between the panels and the captions) or inside the device
+#   edge ("outer", surrounding the captions). Computed in normalized device coordinates from
+#   par("din")/"omi"/"csi" (device size, not one panel's "fin"), converted to user coordinates via
+#   grconvertX/Y, and drawn with rect(xpd = NA). [2026-12-20]
 
 
 ## ToDo: ------
