@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 19
+## spds | uni.kn | 2026 12 20
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -610,6 +610,7 @@ plot_panels_reset <- function(main = NULL,     # main title
   
 } # plot_panels_reset().
 
+
 ## Check:
 # 
 # # (1) A 4x4 grid:
@@ -639,6 +640,95 @@ plot_panels_reset <- function(main = NULL,     # main title
 #                   adj_main = .5, adj_sub = .5)  # title left, subtitle center
 
 
+
+# - plot_panels_frame: Draw thin grey frame(s) around and/or inside the current panel set ------
+
+# Draws a frame (on the current page) in one or more regions of a panel set (as set by plot_panels_set()):
+# "outer" (device edge, incl. captions), "inner" (around the panel block, excl. captions), and/or
+# "each" (the figure region of every panel/cell). To be called after the panels are drawn
+# (and before plot_panels_reset(), which restores the layout).
+
+plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "outer", "inner", "each"
+                              col = grDevices::grey(.75, alpha = 1),  # frame color (default: thin grey)
+                              lwd = .75,          # line width
+                              lty = 1){           # line type
+
+  which <- match.arg(which, choices = c("outer", "inner", "each"), several.ok = TRUE)
+
+  # Require a plot to have been drawn (an open device is not enough; same probe as plot_panels_reset()):
+  plot_drawn <- tryCatch({ graphics::mtext("", side = 3, line = 0, outer = TRUE); TRUE },
+                         error = function(e) FALSE)
+
+  if (!plot_drawn){
+
+    message("plot_panels_frame: Called without a plot (nothing to frame).")
+
+    return(invisible(NULL))
+
+  }
+
+  # (1) Frame around the whole set (at the device edge, incl. captions / oma):
+  
+  if ("outer" %in% which) { graphics::box(which = "outer", col = col, lwd = lwd, lty = lty) }
+
+  
+  # (2) Frame around the panel block (excl. captions / oma):
+  
+  if ("inner" %in% which) { graphics::box(which = "inner", col = col, lwd = lwd, lty = lty) }
+
+  
+  # (3) Frame inside each panel (the figure region of every cell):
+  
+  if ("each" %in% which){
+
+    mf <- graphics::par("mfrow")
+    nr <- mf[1]
+    nc <- mf[2]
+
+    mfg_0 <- graphics::par("mfg")  # store current panel (to restore below)
+
+    for (i in 1:nr){
+
+      for (j in 1:nc){
+
+        # Select cell (i, j) without clearing it, then frame its figure region
+        # (tryCatch skips any not-yet-drawn cell of a partially filled grid):
+        
+        tryCatch({ graphics::par(mfg = c(i, j, nr, nc))
+                   graphics::box(which = "figure", col = col, lwd = lwd, lty = lty) },
+                 error = function(e) NULL)
+
+      }
+
+    }
+
+    graphics::par(mfg = mfg_0)  # restore the current panel
+
+  }
+
+  invisible(which)
+
+} # plot_panels_frame().
+
+
+## Check:
+
+# # (1) 2x2 panels with a dark grey solid outer frame and light grey dashed inner (per-panel) frames:
+# plot_panels_set(2, 2, main = "Framed panels", sub = "Colors of pal_unikn_pref", 
+#                 oma_add = c(4, 3, 4, 3), pad = 3)  # c(bottom, left, top, right)
+# 
+# plot_swatch(pal_unikn_pref, layout = "tile", asp = 1)
+# plot_swatch(pal_unikn_pref, layout = "line", asp = 10)
+# plot_swatch(pal_unikn_pref, layout = "pie",   shape = NA)
+# plot_swatch(pal_unikn_pref, layout = "donut", shape = NA)
+# 
+# plot_panels_frame(which = "outer", col = grey(.33), lwd = 1.5, lty = 1)  # dark grey, solid
+# plot_panels_frame(which = "each",  col = grey(.67), lwd = .75,  lty = 2)  # light grey, dashed
+# 
+# plot_panels_reset()
+
+
+
 ## Done: ------
 
 # - Created a pair of plot_panels_set() and plot_panels_reset() helpers (a light version,
@@ -658,6 +748,11 @@ plot_panels_reset <- function(main = NULL,     # main title
 # - Made the title fonts user-adjustable: 'font_main'/'font_sub' set the face (1 = plain, 2 = bold,
 #   3 = italic, 4 = bold-italic) and 'family_main'/'family_sub' set the family ("" = device default;
 #   portable: "sans", "serif", "mono"; a system/decorative font name depends on the device/OS). [2026-12-19]
+
+# - Added plot_panels_frame(): draws thin grey frame(s) on the current panel set via base graphics'
+#   box(which = ...), selected by a 'which' vector of any of "outer" (device edge, incl. captions),
+#   "inner" (panel block, excl. captions), and "each" (figure region of every cell; overlaid on the
+#   already-drawn panels via par(mfg = ...)). [2026-12-20]
 
 
 ## ToDo: ------
