@@ -217,12 +217,12 @@ test_that("plot_panels_set() adds extra outer lines via 'oma_add'", {
   # (a) A scalar 'oma_add' adds to all four sides (here: no titles, so base oma is 0):
   plot_panels_set(1, 1, oma_add = 2)
   expect_equal(par("oma"), c(2, 2, 2, 2))
-  plot_panels_reset()
+  suppressMessages(plot_panels_reset())  # no plot drawn here: silence the "without a plot" message
 
   # (b) A vector 'oma_add' adds per side, as c(bottom, left, top, right):
   plot_panels_set(1, 1, oma_add = c(1, 2, 3, 4))
   expect_equal(par("oma"), c(1, 2, 3, 4))
-  plot_panels_reset()
+  suppressMessages(plot_panels_reset())  # no plot drawn here: silence the "without a plot" message
 
   # (c) 'oma_add' adds on top of the auto-computed room for main and sub:
   plot_panels_set(1, 1, main = "M", sub = "S")
@@ -357,7 +357,7 @@ test_that("plot_panels_frame() validates 'which' and handles being called withou
   plot_panels_set(2, 2)
   expect_message(plot_panels_frame(), "without a plot")
   expect_null(suppressMessages(plot_panels_frame()))
-  plot_panels_reset()
+  suppressMessages(plot_panels_reset())  # no plot drawn here: silence the "without a plot" message
 
 })
 
