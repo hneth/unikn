@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 19
+## unikn | 2026 12 20
 ## ------------------
 
 
@@ -307,6 +307,50 @@ test_that("plot_panels_reset() restores previous options (with a message) when c
 
   # Stored state was cleared, so a 2nd reset reports "No panels set":
   expect_message(plot_panels_reset(), "No panels set")
+
+})
+
+
+test_that("plot_panels_frame() draws frame(s) on the current panel set", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  plot_panels_set(2, 2, main = "Main title", sub = "Subtitle")
+  plot_swatch(pal_seeblau, layout = "tile")
+  plot_swatch(pal_seeblau, layout = "line")
+  plot_swatch(pal_seeblau, layout = "donut", shape = NA)
+  plot_swatch(pal_seeblau, layout = "pie",   shape = NA)
+
+  # Single and combined 'which' selections all draw without error:
+  expect_silent(plot_panels_frame())                              # default: "outer"
+  expect_silent(plot_panels_frame(which = "inner"))
+  expect_silent(plot_panels_frame(which = "each"))
+  expect_silent(plot_panels_frame(which = c("outer", "inner", "each"),
+                                  col = Seeblau, lwd = 1, lty = 2))
+
+  mfg_before <- par("mfg")
+  plot_panels_frame(which = "each")
+  expect_equal(par("mfg"), mfg_before)  # current panel restored after the 'each' loop
+
+  plot_panels_reset()
+
+})
+
+
+test_that("plot_panels_frame() validates 'which' and handles being called without a plot", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # Invalid 'which' is rejected (match.arg runs before anything is drawn):
+  expect_error(plot_panels_frame(which = "nope"))
+
+  # Called without a plot (fresh device, nothing drawn): a message (not an error), returning NULL:
+  plot_panels_set(2, 2)
+  expect_message(plot_panels_frame(), "without a plot")
+  expect_null(suppressMessages(plot_panels_frame()))
+  plot_panels_reset()
 
 })
 
