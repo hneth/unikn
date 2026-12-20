@@ -326,12 +326,19 @@ test_that("plot_panels_frame() draws frame(s) on the current panel set", {
   expect_silent(plot_panels_frame())                              # default: "outer"
   expect_silent(plot_panels_frame(which = "inner"))
   expect_silent(plot_panels_frame(which = "each"))
-  expect_silent(plot_panels_frame(which = c("outer", "inner", "each"),
+  expect_silent(plot_panels_frame(which = "margin"))              # offset frame (default: from = "inner")
+  expect_silent(plot_panels_frame(which = "margin", from = "inner", line = c(2, 2, 2, 2)))  # per-side offset
+  expect_silent(plot_panels_frame(which = "margin", from = "outer", line = 1))  # anchored at the device edge
+  expect_error(plot_panels_frame(which = "margin", from = "nope"))              # invalid 'from' rejected
+  expect_silent(plot_panels_frame(which = c("outer", "inner", "margin", "each"),
                                   col = Seeblau, lwd = 1, lty = 2))
 
   mfg_before <- par("mfg")
-  plot_panels_frame(which = "each")
+  plot_panels_frame(which = c("margin", "each"))  # 'margin' must not disturb the panel pointer
   expect_equal(par("mfg"), mfg_before)  # current panel restored after the 'each' loop
+
+  # Non-numeric 'line' for a "margin" frame is rejected:
+  expect_error(plot_panels_frame(which = "margin", line = "x"))
 
   plot_panels_reset()
 
