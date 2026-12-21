@@ -15,6 +15,8 @@ plot_swatch(
   order = "keep",
   gap = NULL,
   size = 1,
+  adj_x = 0,
+  adj_y = 0,
   angle = 0,
   layer = "keep",
   ncol = NULL,
@@ -117,6 +119,22 @@ Note that \code{pch} symbols keep a small minimum size (so they stay visible),
 and continuous sectors (\code{shape = "none"} for \code{"pie"}/\code{"donut"})
 are unaffected.
 Default: \code{size = 1}.}
+
+\item{adj_x, adj_y}{Horizontal and vertical adjustment (nudging) of the
+positions of color marks and their labels, in units of cells
+(positive values shift marks to the right and up, respectively).
+One unit corresponds to the width/height of a tile (for \code{layout = "tile"}),
+the width of a color position and the height of a band (for \code{"line"}),
+or the default size of a mark (for \code{"pie"} and \code{"donut"}).
+A scalar value shifts all marks by the same amount;
+a vector value individually shifts each color/shape (in the order of their
+positions, recycled to the number of colors/shapes),
+but is only supported for a single color palette.
+Labels are shifted with their marks (except that labels below the marks of a
+\code{"line"} layout remain on a common baseline, i.e., only follow \code{adj_x}).
+Shifted marks can extend into the plot margins, but any reference \code{grid} is not shifted.
+Continuous shapes (i.e., \code{shape = "none"}) are not shifted (with a message).
+Default: \code{adj_x = 0} and \code{adj_y = 0} (i.e., no adjustment).}
 
 \item{angle}{Rotation angle of \code{"square"} and \code{"rect"} shapes
 (in degrees, counterclockwise, around the center of each mark/shape).
@@ -293,6 +311,11 @@ plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr",
 plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
 plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
+
+# Adjusting/nudging positions (adj_x/adj_y, in cell units):
+plot_swatch(pal_unikn_pref, ncol = 3, gap = 0, asp = 1, 
+            adj_x = c(0, 0, 0, .5, .5, .5, 0, 0, 0))   # brick pattern
+plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))    # recycled
 
 # Reference grids (by layout):
 plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
