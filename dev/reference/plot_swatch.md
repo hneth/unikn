@@ -19,6 +19,8 @@ plot_swatch(
   order = "keep",
   gap = NULL,
   size = 1,
+  adj_x = 0,
+  adj_y = 0,
   angle = 0,
   layer = "keep",
   ncol = NULL,
@@ -132,6 +134,24 @@ plot_swatch(
   `shape`). Note that `pch` symbols keep a small minimum size (so they
   stay visible), and continuous sectors (`shape = "none"` for
   `"pie"`/`"donut"`) are unaffected. Default: `size = 1`.
+
+- adj_x, adj_y:
+
+  Horizontal and vertical adjustment (nudging) of the positions of color
+  marks and their labels, in units of cells (positive values shift marks
+  to the right and up, respectively). One unit corresponds to the
+  width/height of a tile (for `layout = "tile"`), the width of a color
+  position and the height of a band (for `"line"`), or the default size
+  of a mark (for `"pie"` and `"donut"`). A scalar value shifts all marks
+  by the same amount; a vector value individually shifts each
+  color/shape (in the order of their positions, recycled to the number
+  of colors/shapes), but is only supported for a single color palette.
+  Labels are shifted with their marks (except that labels below the
+  marks of a `"line"` layout remain on a common baseline, i.e., only
+  follow `adj_x`). Shifted marks can extend into the plot margins, but
+  any reference `grid` is not shifted. Continuous shapes (i.e.,
+  `shape = "none"`) are not shifted (with a message). Default:
+  `adj_x = 0` and `adj_y = 0` (i.e., no adjustment).
 
 - angle:
 
@@ -380,6 +400,13 @@ plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant v
 plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 
 plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
+
+
+# Adjusting/nudging positions (adj_x/adj_y, in cell units):
+plot_swatch(pal_unikn_pref, ncol = 3, gap = 0, asp = 1, 
+            adj_x = c(0, 0, 0, .5, .5, .5, 0, 0, 0))   # brick pattern
+
+plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))    # recycled
 
 
 # Reference grids (by layout):
