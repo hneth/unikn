@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 20
+## spds | uni.kn | 2026 12 21
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -641,7 +641,7 @@ plot_panels_reset <- function(main = NULL,     # main title
 
 
 
-# - plot_panels_frame: Draw thin grey frame(s) around and/or inside the current panel set ------
+# - plot_panels_frame: Draw frames/lines around or inside a panel set ------
 
 # Draws a frame (on the current page) in one or more regions of a panel set (as set by plot_panels_set()):
 # "outer" (device edge, incl. captions), "inner" (around the panel block, excl. captions),
@@ -650,7 +650,7 @@ plot_panels_reset <- function(main = NULL,     # main title
 # surrounding the captions)), and/or "each" (the figure region of every panel/cell). To be called after
 # the panels are drawn (and before plot_panels_reset(), which restores the layout).
 
-plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "outer", "inner", "margin", "each"
+plot_panels_frame <- function(which = "outer",    # frame(s) to draw: any of "outer", "inner", "margin", "each"
                               line = 1,           # 'margin' frame: offset (in lines); c(bottom, left, top, right), recycled
                               from = "inner",     # 'margin' frame anchor: "inner" (lines outside the block) or "outer" (lines inside the device edge)
                               col = grDevices::grey(.75, alpha = 1),  # frame color (default: thin grey)
@@ -787,7 +787,7 @@ plot_panels_frame <- function(which = "outer",  # frame(s) to draw: any of "oute
 # plot_swatch(pal_seeblau, layout = "pie",   shape = NA)
 # 
 # plot_panels_frame(which = "margin", from = "inner", line = 1, col = "gold", lwd = 1)  # inside captions: 1st line from panels
-# plot_panels_frame(which = "margin", from = "inner", line = 2, col = "grey", lwd = 2)  # 2nd line from panels 
+# plot_panels_frame(which = "margin", from = "inner", line = 2, col = "grey", lwd = 2)  # 2nd line from panels
 # 
 # plot_panels_frame(which = "margin", from = "outer", line = 1, col = "steelblue", lwd = 1)  # surrounding captions: 1st line from edge
 # plot_panels_frame(which = "margin", from = "outer", line = 2, col = "firebrick", lwd = 2)  # 2nd line from edge
