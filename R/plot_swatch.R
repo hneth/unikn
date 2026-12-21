@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 18
+## spds | uni.kn | 2026 12 21
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -345,6 +345,22 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' are unaffected.
 #' Default: \code{size = 1}.
 #'
+#' @param adj_x,adj_y Horizontal and vertical adjustment (nudging) of the
+#' positions of color marks/shapes and their labels, in units of cells
+#' (positive values shift marks to the right and up, respectively).
+#' One unit corresponds to the width/height of a tile (for \code{layout = "tile"}),
+#' the width of a color position and the height of a band (for \code{"line"}),
+#' or the default size of a mark (for \code{"pie"} and \code{"donut"}).
+#' A scalar value shifts all marks by the same amount;
+#' a vector value individually shifts each color/shape (in the order of their
+#' positions, recycled to the number of colors/shapes),
+#' but is only supported for a single color palette.
+#' Labels are shifted with their marks (except that labels below the marks of a
+#' \code{"line"} layout remain on a common baseline, i.e., only follow \code{adj_x}).
+#' Shifted marks can extend into the plot margins, but any reference \code{grid} is not shifted.
+#' Continuous shapes (i.e., \code{shape = "none"}) are not shifted (with a message).
+#' Default: \code{adj_x = 0} and \code{adj_y = 0} (i.e., no adjustment).
+#'
 #' @param angle Rotation angle of \code{"square"} and \code{"rect"} shapes
 #' (in degrees, counterclockwise, around the center of each mark/shape).
 #' A scalar value rotates all marks by the same angle (in any \code{layout});
@@ -487,6 +503,11 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", 
 #'             layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
 #' 
+#' # Adjusting/nudging positions (adj_x/adj_y, in cell/shape units):
+#' plot_swatch(pal_unikn_pref, ncol = 3, gap = .1, asp = 1, 
+#'             adj_x = c(-.05, 0, .05), adj_y = c(-.05, 0, .05))  # recycled
+#' plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))
+#' 
 #' # Rotating (angle for rect/square shapes):
 #' plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
 #' plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
@@ -526,6 +547,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         order = "keep",       # "keep"/"rev"/"shuffle"/index/sortpal key
                         gap = NULL,           # gap between marks (fraction of cell; NULL: auto)
                         size = 1,             # shape size factor (multiplier of default; scalar, or a vector per color)
+                        adj_x = 0,            # horizontal shift of marks (in cells, > 0: right; scalar, or a vector per color)
+                        adj_y = 0,            # vertical shift of marks (in cells, > 0: up; scalar, or a vector per color)
                         angle = 0,            # rotation of "square"/"rect" shapes (in degrees, counterclockwise; scalar, or a vector per color)
                         layer = "keep",       # drawing order of marks: "keep"/"rev"/"size", or a rank (per color)
                         ncol = NULL,          # nr of tile columns (NULL: auto)
@@ -795,11 +818,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # (one per color, recycled) is only supported for a single palette in the "tile"/"line" layouts.
   size_vec <- NULL  # per-color size factors (non-NULL => a vector 'size')
   size_s   <- 1     # scalar size factor (fallback, and the value used in all layouts)
-
+  
   if (!is.numeric(size) || any(!is.finite(size)) || any(size < 0)) {
-
+    
     stop("'size' must be (a vector of) non-negative number(s) (0 hides the mark).", call. = FALSE)
-
+    
   }
   
   if (length(size) > 1) {  # vector 'size': single palette, tile/line only
@@ -835,6 +858,49 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # Size factor of a mark (color index 'i'): per-color when a vector 'size' was given.
   sz <- function(i = NULL) { if (!is.null(size_vec) && !is.null(i)) size_vec[[i]] else size_s }
+  
+  # Adjusting (nudging) the positions of marks and their labels (in cell units): A scalar applies to 
+  # all marks, a vector (one per color, recycled) is only supported for a single palette. 
+  get_adj <- function(v, nm) {
+    
+    if (is.null(v) || (length(v) == 1 && is.na(v))) { return(0) }
+    
+    if (!is.numeric(v) || length(v) == 0 || any(!is.finite(v))) {
+      
+      stop(paste0("'", nm, "' must be (a vector of) finite number(s) (in cell units)."), call. = FALSE)
+      
+    }
+    
+    if (length(v) == 1) { return(v) }
+    
+    if (multi) { stop(paste0("A vector '", nm, "' is only supported for a single color palette."), call. = FALSE) }
+    
+    n_cl <- length(unlist(pal_tmp[[1]], use.names = FALSE))
+    
+    if (n_cl %% length(v) != 0L) {
+      
+      warning(paste0("A vector '", nm, "' of length ", length(v), " does not evenly divide the ", n_cl, " colors of 'pal' (recycled with a partial final cycle)."), call. = FALSE)
+      
+    }
+    
+    rep_len(v, n_cl)
+    
+  } # get_adj().
+  
+  adj_x <- get_adj(adj_x, "adj_x")
+  adj_y <- get_adj(adj_y, "adj_y")
+  
+  if (shape_none && any(c(adj_x, adj_y) != 0)) {  # continuous shapes are not shifted:
+    
+    message("plot_swatch: 'adj_x' and 'adj_y' are ignored for continuous shapes (shape = \"none\").")
+    adj_x <- 0
+    adj_y <- 0
+    
+  }
+  
+  # Shift of a mark (color index 'i', in cell units):
+  ax <- function(i) { if (length(adj_x) > 1) adj_x[[i]] else adj_x }
+  ay <- function(i) { if (length(adj_y) > 1) adj_y[[i]] else adj_y }
   
   # Rotation angle of "square"/"rect" shapes (in degrees, counterclockwise): A scalar applies to 
   # all marks, a vector (one per color, recycled) is only supported for a single palette. 
@@ -878,6 +944,16 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   if (any((ang_vec %% 360 != 0) & !can_rotate)) {
     
     message("plot_swatch: 'angle' only rotates \"square\" and \"rect\" shapes (and is ignored for other shapes).")
+    
+  }
+  
+  # Clipping of a mark (color index 'i'): Shifted or rotated marks may extend into the margins 
+  # (all others use the current setting, i.e., are clipped to the plot region by default):
+  is_rotated <- (ang_vec %% 360 != 0) & can_rotate
+  
+  mark_xpd <- function(i) {
+    
+    if (ax(i) != 0 || ay(i) != 0 || is_rotated[[min(i, length(is_rotated))]]) TRUE else par("xpd")
     
   }
   
@@ -1069,79 +1145,79 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     lseq <- layer_seq(cols)
     
     for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
-    for (i in (if (pass == 1) lseq else seq_len(k))) {
-
-      if (sz(i) == 0) { next }       # 'size' = 0 hides this mark (and its label)
-
-      r  <- ceiling(i / nc)          # row (from top)
-      c  <- i - (r - 1) * nc         # column (from left)
-      xl <- x0 + (c - 1) * cw
-      yt <- y1 - (r - 1) * ch        # top of this cell
-      cb <- yt - ch                  # bottom of this cell
-      xc <- xl + cw / 2
-      
-      # Mark region (raised above the label strip when labels go below):
-      m_xl  <- xl + gx
-      m_xr  <- xl + cw - gx
-      m_bot <- cb + gy + lab_h
-      m_top <- yt - gy
-      yc    <- (m_bot + m_top) / 2
-      mw    <- m_xr - m_xl
-      mh    <- m_top - m_bot
-      
-      sh_i <- if (!is.null(shapes)) shapes[[i]] else shape  # this color's shape (vector or scalar)
-      
-      if (pass != 1) {
+      for (i in (if (pass == 1) lseq else seq_len(k))) {
         
-        # (marks are only drawn in pass 1)
+        if (sz(i) == 0) { next }       # 'size' = 0 hides this mark (and its label)
         
-      } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
+        r  <- ceiling(i / nc)          # row (from top)
+        c  <- i - (r - 1) * nc         # column (from left)
+        xl <- x0 + (c - 1 + ax(i)) * cw       # left of this cell (shifted by 'adj_x')
+        yt <- y1 - (r - 1 - ay(i)) * ch       # top of this cell (shifted by 'adj_y')
+        cb <- yt - ch                  # bottom of this cell
+        xc <- xl + cw / 2
         
-        hw <- (mw / 2) * sz(i); hh <- (mh / 2) * sz(i)  # 'size' shrinks/grows about the cell center
-        draw_rect(xc, yc, hw, hh, i, col = cols[i], border = bc(cols[i], i), lwd = lw(i))
+        # Mark region (raised above the label strip when labels go below):
+        m_xl  <- xl + gx
+        m_xr  <- xl + cw - gx
+        m_bot <- cb + gy + lab_h
+        m_top <- yt - gy
+        yc    <- (m_bot + m_top) / 2
+        mw    <- m_xr - m_xl
+        mh    <- m_top - m_bot
         
-      } else if (identical(sh_i, "circle")) {
+        sh_i <- if (!is.null(shapes)) shapes[[i]] else shape  # this color's shape (vector or scalar)
         
-        rr <- min(mw / 2, mh / 2) * sz(i)  # radius (in the smaller device direction)
-        rx <- rr; ry <- rr
-        
-        if (sx > 0 && sy > 0) { # equalize to a round circle (in inches):
+        if (pass != 1) {
           
-          rin <- min(rr * sx, rr * sy)
-          rx  <- rin / sx; ry <- rin / sy
+          # (marks are only drawn in pass 1)
           
-        }
-        
-        a  <- seq(0, 2 * pi, length.out = 64)
-        
-        polygon(xc + rx * cos(a), yc + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-        
-      } else if (is.numeric(sh_i)) {
-        
-        cexp <- pch_cex(min(mw, mh) * min(sx, sy) * sz(i), sh_i)  # fill the mark region (scaled by 'size')
-        
-        points(xc, yc, pch = sh_i, bg = cols[i], col = bc(cols[i], i),
-               cex = max(.30, cexp), lwd = lw(i))
-        
-      }
-      
-      # Labels: in the strip below the mark, or centered inside it (contrast color):
-      if (pass == 2 && !is.null(lab_list) && !is.null(lab_list[[i]])) {
-        
-        if (below) {
+        } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
           
-          text(xc, cb + gy + lab_y_off, paste(lab_list[[i]], collapse = "\n"),
-               cex = .70, xpd = TRUE)
+          hw <- (mw / 2) * sz(i); hh <- (mh / 2) * sz(i)  # 'size' shrinks/grows about the cell center
+          draw_rect(xc, yc, hw, hh, i, col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
           
-        } else {
+        } else if (identical(sh_i, "circle")) {
           
-          text(xc, yc, paste(lab_list[[i]], collapse = "\n"),
-               cex = .70, col = col_luminance_contrast(cols[i]))
+          rr <- min(mw / 2, mh / 2) * sz(i)  # radius (in the smaller device direction)
+          rx <- rr; ry <- rr
+          
+          if (sx > 0 && sy > 0) { # equalize to a round circle (in inches):
+            
+            rin <- min(rr * sx, rr * sy)
+            rx  <- rin / sx; ry <- rin / sy
+            
+          }
+          
+          a  <- seq(0, 2 * pi, length.out = 64)
+          
+          polygon(xc + rx * cos(a), yc + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
+          
+        } else if (is.numeric(sh_i)) {
+          
+          cexp <- pch_cex(min(mw, mh) * min(sx, sy) * sz(i), sh_i)  # fill the mark region (scaled by 'size')
+          
+          points(xc, yc, pch = sh_i, bg = cols[i], col = bc(cols[i], i),
+                 cex = max(.30, cexp), lwd = lw(i), xpd = mark_xpd(i))
           
         }
         
+        # Labels: in the strip below the mark, or centered inside it (contrast color):
+        if (pass == 2 && !is.null(lab_list) && !is.null(lab_list[[i]])) {
+          
+          if (below) {
+            
+            text(xc, cb + gy + lab_y_off, paste(lab_list[[i]], collapse = "\n"),
+                 cex = .70, xpd = TRUE)
+            
+          } else {
+            
+            text(xc, yc, paste(lab_list[[i]], collapse = "\n"),
+                 cex = .70, col = col_luminance_contrast(cols[i]), xpd = mark_xpd(i))
+            
+          }
+          
+        }
       }
-    }
     }  # (pass)
     
   } # draw_tile_cells().
@@ -1398,64 +1474,67 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       lseq <- layer_seq(cols)
       
       for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
-      for (i in (if (pass == 1) lseq else seq_len(k))) {
-
-        if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
-
-        xl <- (i - 1)
-
-        sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
-        
-        if (pass != 1) {
+        for (i in (if (pass == 1) lseq else seq_len(k))) {
           
-          # (marks are only drawn in pass 1)
+          if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
           
-        } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
+          xl   <- (i - 1) + ax(i)  # left of this color position (shifted by 'adj_x')
+          dy_i <- ay(i) * band_h   # vertical shift (by 'adj_y')
+          yc_i <- yc_band + dy_i   # vertical center
           
-          rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
-          rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
-          draw_rect(xl + .50, yc_band, rhw, rhh, i,
-                    col = cols[i], border = bc(cols[i], i), lwd = lw(i))
+          sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
           
-        } else if (identical(sh_i, "circle")) {
-          
-          r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap) * sz(i)
-          rx <- r_in * in2x; ry <- r_in * in2y
-          a  <- seq(0, 2 * pi, length.out = 64)
-          
-          polygon(xl + .50 + rx * cos(a), yc_band + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i))
-          
-        } else if (is.numeric(sh_i)) {
-          
-          cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap) * sz(i), sh_i)
-          
-          points(xl + .50, yc_band, pch = sh_i, bg = cols[i],
-                 col = bc(cols[i], i), cex = max(.30, cexp), lwd = lw(i))
-          
-        }
-        
-        # Labels: inside the band (center, contrast) or below it (horizontal / 45-degree):
-        if (pass == 2 && length(lines_j[[i]]) > 0) {
-          
-          lab <- paste(lines_j[[i]], collapse = "\n")
-          
-          if (lab_center) {
+          if (pass != 1) {
             
-            text(xl + .50, yc_band, lab, adj = c(.50, .50), cex = cex_lab, col = col_luminance_contrast(cols[i]))
+            # (marks are only drawn in pass 1)
             
-          } else if (!rot) {
+          } else if (shape_none || (is.character(sh_i) && sh_i %in% c("square", "rect"))) {
             
-            text(xl + .50, band_bot - .01 - tick_len, lab, adj = c(.50, 1), cex = cex_lab, xpd = TRUE)
+            rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
+            rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
+            draw_rect(xl + .50, yc_i, rhw, rhh, i,
+                      col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
             
-          } else {
+          } else if (identical(sh_i, "circle")) {
             
-            text(xl + .50, band_bot - .01 - tick_len, lab, srt = 45, adj = c(1, 1), cex = cex_lab, xpd = TRUE)
+            r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap) * sz(i)
+            rx <- r_in * in2x; ry <- r_in * in2y
+            a  <- seq(0, 2 * pi, length.out = 64)
+            
+            polygon(xl + .50 + rx * cos(a), yc_i + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
+            
+          } else if (is.numeric(sh_i)) {
+            
+            cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap) * sz(i), sh_i)
+            
+            points(xl + .50, yc_i, pch = sh_i, bg = cols[i],
+                   col = bc(cols[i], i), cex = max(.30, cexp), lwd = lw(i), xpd = mark_xpd(i))
+            
+          }
+          
+          # Labels: inside the band (center, contrast) or below it (horizontal / 45-degree;
+          # on a common baseline, i.e., only shifted by 'adj_x'):
+          if (pass == 2 && length(lines_j[[i]]) > 0) {
+            
+            lab <- paste(lines_j[[i]], collapse = "\n")
+            
+            if (lab_center) {
+              
+              text(xl + .50, yc_i, lab, adj = c(.50, .50), cex = cex_lab, col = col_luminance_contrast(cols[i]), xpd = mark_xpd(i))
+              
+            } else if (!rot) {
+              
+              text(xl + .50, band_bot - .01 - tick_len, lab, adj = c(.50, 1), cex = cex_lab, xpd = TRUE)
+              
+            } else {
+              
+              text(xl + .50, band_bot - .01 - tick_len, lab, srt = 45, adj = c(1, 1), cex = cex_lab, xpd = TRUE)
+              
+            }
             
           }
           
         }
-        
-      }
       }  # (pass)
       
       # Palette name (at left): shown for comparisons, or when labels are requested:
@@ -1555,54 +1634,55 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         lseq <- layer_seq(cols)
         
         for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
-        for (i in (if (pass == 1) lseq else seq_len(k))) {
-
-          if (size_s == 0) { next }  # 'size' = 0 hides the marks (and their labels)
-
-          t  <- (i - 0.5) / k
-          cx <- r * cos(ang(t)); cy <- r * sin(ang(t))
-
-          if (pass != 1) {
+          for (i in (if (pass == 1) lseq else seq_len(k))) {
             
-            # (marks are only drawn in pass 1)
+            if (size_s == 0) { next }  # 'size' = 0 hides the marks (and their labels)
             
-          } else if (is_pch) {
-
-            cexp <- pch_cex(msz_d * 2 * min(sx, sy))
+            t  <- (i - 0.5) / k
+            dx <- ax(i) * 2 * msz; dy <- ay(i) * 2 * msz  # shift (by 'adj_x'/'adj_y', in default mark sizes)
+            cx <- r * cos(ang(t)) + dx; cy <- r * sin(ang(t)) + dy
             
-            points(cx, cy, pch = shape, bg = cols[i],
-                   col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd)
-            
-          } else if (identical(shape, "square") || identical(shape, "rect")) {  # a square marker (rotated by 'angle'):
-            
-            draw_rect(cx, cy, msz_d, msz_d, i, col = cols[i], border = bc(cols[i]), lwd = lwd)
-            
-          } else {  # a circle (default marker on a ring):
-            
-            polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd)
-            
-          }
-          
-          # Labels: on the mark (centered, contrast), or radially outside (single ring only):
-          if (pass == 2 && !is.null(lab_list[[i]])) {
-            
-            if (label_pos == "outside" && n_pal == 1) {
+            if (pass != 1) {
               
-              rl <- r + msz_d + .05
-              am <- ang(t)
-              text(rl * cos(am), rl * sin(am), paste(lab_list[[i]], collapse = "\n"),
-                   cex = .60, xpd = TRUE, adj = if (cos(am) >= 0) 0 else 1)
+              # (marks are only drawn in pass 1)
               
-            } else {
+            } else if (is_pch) {
               
-              text(cx, cy, paste(lab_list[[i]], collapse = "\n"),
-                   cex = .60, xpd = TRUE, col = col_luminance_contrast(cols[i]))
+              cexp <- pch_cex(msz_d * 2 * min(sx, sy))
+              
+              points(cx, cy, pch = shape, bg = cols[i],
+                     col = bc(cols[i]), cex = max(.30, cexp), lwd = lwd, xpd = mark_xpd(i))
+              
+            } else if (identical(shape, "square") || identical(shape, "rect")) {  # a square marker (rotated by 'angle'):
+              
+              draw_rect(cx, cy, msz_d, msz_d, i, col = cols[i], border = bc(cols[i]), lwd = lwd, xpd = mark_xpd(i))
+              
+            } else {  # a circle (default marker on a ring):
+              
+              polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cols[i], border = bc(cols[i]), lwd = lwd, xpd = mark_xpd(i))
+              
+            }
+            
+            # Labels: on the mark (centered, contrast), or radially outside (single ring only):
+            if (pass == 2 && !is.null(lab_list[[i]])) {
+              
+              if (label_pos == "outside" && n_pal == 1) {
+                
+                rl <- r + msz_d + .05
+                am <- ang(t)
+                text(rl * cos(am) + dx, rl * sin(am) + dy, paste(lab_list[[i]], collapse = "\n"),
+                     cex = .60, xpd = TRUE, adj = if (cos(am) >= 0) 0 else 1)
+                
+              } else {
+                
+                text(cx, cy, paste(lab_list[[i]], collapse = "\n"),
+                     cex = .60, xpd = TRUE, col = col_luminance_contrast(cols[i]))
+                
+              }
               
             }
             
           }
-          
-        }
         }  # (pass)
         
       }
@@ -1708,6 +1788,13 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
           drawn <- which(!is.na(pos_x))  # (the colors that fit into the disc)
           
+          for (i in drawn) {  # shift marks (by 'adj_x'/'adj_y', in default mark sizes):
+            
+            pos_x[i] <- pos_x[i] + ax(i) * 2 * msz
+            pos_y[i] <- pos_y[i] + ay(i) * 2 * msz
+            
+          }
+          
           if (size_s > 0) {  # ('size' = 0 hides the marks and their labels)
             
             for (i in layer_seq(cols)[layer_seq(cols) %in% drawn]) {  # pass 1: marks (in 'layer' order)
@@ -1718,15 +1805,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                 
                 cexp <- pch_cex(msz_d * 2 * min(sx, sy))
                 points(cx, cy, pch = shape, bg = cl,
-                       col = bc(cl), cex = max(.30, cexp), lwd = lwd)
+                       col = bc(cl), cex = max(.30, cexp), lwd = lwd, xpd = mark_xpd(i))
                 
               } else if (identical(shape, "square") || identical(shape, "rect")) {  # a square marker (rotated by 'angle'):
                 
-                draw_rect(cx, cy, msz_d, msz_d, i, col = cl, border = bc(cl), lwd = lwd)
+                draw_rect(cx, cy, msz_d, msz_d, i, col = cl, border = bc(cl), lwd = lwd, xpd = mark_xpd(i))
                 
               } else {  # a circle (default packed mark):
                 
-                polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cl, border = bc(cl), lwd = lwd)
+                polygon(cx + msz_d * cos(a), cy + msz_d * sin(a), col = cl, border = bc(cl), lwd = lwd, xpd = mark_xpd(i))
                 
               }
               
@@ -1737,7 +1824,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
               if (!is.na(lab_cex) && length(lab_list[[i]]) > 0) {
                 
                 text(pos_x[i], pos_y[i], paste(lab_list[[i]], collapse = "\n"),
-                     cex = lab_cex, col = col_luminance_contrast(cols[i]))
+                     cex = lab_cex, col = col_luminance_contrast(cols[i]), xpd = mark_xpd(i))
                 
               }
               
@@ -1805,13 +1892,17 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 ## Done: ------
 
-# - ToDo 2: Added an 'angle' argument for rotating "square"/"rect" shapes (in degrees, counterclockwise): 
-#           a scalar (all layouts and palettes), or a vector (one per color, for a single palette);
-#           other shapes are not rotated (with a message). [2026-12-18]
+# - Added 'adj_x' and 'adj_y' arguments for adjusting/nudging marks and their labels (in cell units): 
+#   a scalar (all palettes), or a vector (one per color, recycled, for a single palette).
+#   Shifted and rotated marks are no longer clipped to the plot region (but can extend into its margins). [2026-12-21]
 
-# - ToDo 1: Added a 'layer' argument for the drawing order of marks (where they overlap): 
-#           keywords "keep"/"rev"/"size", or a numeric rank per color (of the original palette);
-#           labels are now drawn in a 2nd pass (on top of all marks).
+# - Added an 'angle' argument for rotating "square"/"rect" shapes (in degrees, counterclockwise): 
+#   a scalar (all layouts and palettes), or a vector (one per color, for a single palette);
+#   other shapes are not rotated (with a message). [2026-12-18]
+
+# - Added a 'layer' argument for the drawing order of marks (where they overlap): 
+#   keywords "keep"/"rev"/"size", or a numeric rank per color (of the original palette);
+#   labels are now drawn in a 2nd pass (on top of all marks).
 
 # - Grid options (analog to those of seecol(), fitting each geometry): grid = TRUE draws grid lines
 #   (layout "tile"), short tick marks below each band ("line"), or rings ("pie"/"donut" with marks;
@@ -1843,6 +1934,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 
 ## ToDo: ------
+
 
 
 # ToDo next: ----
