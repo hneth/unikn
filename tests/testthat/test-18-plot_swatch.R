@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 18
+## unikn | 2026 12 21
 ## ------------------
 
 
@@ -763,6 +763,71 @@ test_that("plot_swatch() compares marks to the current background (if col_bg is 
   expect_equal(get_brd(mark_bg_match = FALSE), c("white", "black"))
 
   expect_equal(get_brd(col_bg = "white"), c("red", "black"))  # col_bg takes precedence
+
+})
+
+
+
+test_that("plot_swatch() adjusts positions by 'adj_x' and 'adj_y' (scalar or vector)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  p <- pal_unikn_pref  # 9 colors
+
+  # All layouts and shapes (scalar and recycled vectors):
+  for (ly in c("tile", "line", "donut", "pie")) {
+    for (sh in list("square", "circle", 22)) {
+      expect_silent(plot_swatch(p, layout = ly, shape = sh, labels = "nr", adj_x = .2, adj_y = c(-.1, 0, .1)))
+    }
+    expect_silent(plot_swatch(list(pal_seeblau, pal_pinky), layout = ly, adj_x = .2, adj_y = -.2))
+    expect_message(plot_swatch(p, layout = ly, shape = "none", adj_x = .2), "ignored")
+  }
+  expect_silent(plot_swatch(p, adj_x = NA, adj_y = NULL))
+
+  # Invalid inputs:
+  expect_warning(plot_swatch(p, adj_x = c(0, .5)), "'adj_x'.*does not evenly divide")
+  expect_error(plot_swatch(p, adj_x = ".5"), "'adj_x'.*finite number")
+  expect_error(plot_swatch(p, adj_y = c(.5, NA)), "'adj_y'.*finite number")
+  expect_error(plot_swatch(list(pal_seeblau, pal_pinky), adj_y = 1:5), "single color palette")
+
+})
+
+
+test_that("plot_swatch() shifts marks by cell units and draws them into the margins", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the center and clipping of each mark:
+  ctr <- NULL
+  local_mocked_bindings(rect = function(xleft, ybottom, xright, ytop, ..., xpd = NA) {
+    ctr <<- rbind(ctr, c(x = (xleft + xright) / 2, y = (ybottom + ytop) / 2, xpd = xpd))
+  })
+
+  get_ctr <- function(...) {
+    ctr <<- NULL
+    plot_swatch(pal_unikn_pref, ...)
+    ctr
+  }
+
+  # Tiles (3 x 3 cells):
+  c_0 <- get_ctr(ncol = 3, asp = 1)
+  c_1 <- get_ctr(ncol = 3, asp = 1, adj_x = c(0, .5, 1), adj_y = -.5)
+  cw  <- c_0[2, "x"] - c_0[1, "x"]  # cell width
+  ch  <- c_0[1, "y"] - c_0[4, "y"]  # cell height
+
+  expect_equal(c_1[, "x"] - c_0[, "x"], rep(c(0, .5, 1), 3) * unname(cw))
+  expect_equal(c_1[, "y"] - c_0[, "y"], rep(-.5, 9) * unname(ch))
+
+  expect_true(all(c_0[, "xpd"] == 0))  # default: clipped to plot region
+  expect_true(all(c_1[, "xpd"] == 1))  # shifted: drawn into margins
+
+  # Line (x-unit: 1 color position):
+  l_0 <- get_ctr(layout = "line")
+  l_1 <- get_ctr(layout = "line", adj_x = .25)
+  expect_equal(l_1[, "x"] - l_0[, "x"], rep(.25, 9))
+  expect_equal(l_1[, "y"], l_0[, "y"])
 
 })
 
