@@ -1,5 +1,5 @@
 
-# unikn 1.1.0.9015
+# unikn 1.1.0.9018
 
 <!-- This release of **unikn** (v1.x.0) adds functionality and fixes some bugs. [2026-12-xx] --> 
 
@@ -508,6 +508,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-21.]
+[File `NEWS.md` updated on 2026-12-22.]
 
 <!-- eof. -->
