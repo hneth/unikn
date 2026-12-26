@@ -235,7 +235,9 @@ Default: \code{seed = NULL}.}
 \item{...}{Additional arguments passed to \code{plot.default}.}
 }
 \value{
-The resolved palette(s), invisibly (as a named list).
+The plotted colors (in their plotted order), invisibly:
+A (named) vector of colors for a single palette, or
+a named list of such vectors for several palettes (as in \code{\link{seecol}}).
 }
 \description{
 \code{plot_swatch} shows one or more color palettes as a
