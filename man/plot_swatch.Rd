@@ -123,7 +123,7 @@ are unaffected.
 Default: \code{size = 1}.}
 
 \item{adj_x, adj_y}{Horizontal and vertical adjustment (nudging) of the
-positions of color marks and their labels, in units of cells
+positions of color marks/shapes and their labels, in units of cells
 (positive values shift marks to the right and up, respectively).
 One unit corresponds to the width/height of a tile (for \code{layout = "tile"}),
 the width of a color position and the height of a band (for \code{"line"}),
@@ -311,15 +311,15 @@ plot_swatch(pal_unikn_pref, shape = "circle", size = c(1, 2, 1.5),
 plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr", 
             layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
 
+# Adjusting/nudging positions (adj_x/adj_y, in cell/shape units):
+plot_swatch(pal_unikn_pref, ncol = 3, gap = .1, asp = 1, 
+            adj_x = c(-.05, 0, .05), adj_y = c(-.05, 0, .05))  # recycled
+plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))
+
 # Rotating (angle for rect/square shapes):
 plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
 plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
-
-# Adjusting/nudging positions (adj_x/adj_y, in cell units):
-plot_swatch(pal_unikn_pref, ncol = 3, gap = 0, asp = 1, 
-            adj_x = c(0, 0, 0, .5, .5, .5, 0, 0, 0))   # brick pattern
-plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))    # recycled
 
 # Reference grids (by layout):
 plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
