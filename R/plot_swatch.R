@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 21
+## spds | uni.kn | 2026 12 26
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -459,7 +459,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #'
 #' @param ... Additional arguments passed to \code{plot.default}.
 #'
-#' @return The resolved palette(s), invisibly (as a named list).
+#' @return The plotted colors (in their plotted order), invisibly:
+#' A (named) vector of colors for a single palette, or
+#' a named list of such vectors for several palettes (as in \code{\link{seecol}}).
 #'
 #' @examples
 #' # Basics:
@@ -1855,7 +1857,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # 5. Output: Invisibly return the resolved palette(s) (without the internal 'ix0' attribute): ------
   
-  invisible(lapply(pal_tmp, function(p) { attr(p, "ix0") <- NULL; p }))
+  out <- lapply(pal_tmp, function(p) { attr(p, "ix0") <- NULL; p })
+  
+  if (length(out) == 1) { out <- out[[1]] }  # a single palette: return a vector (as in seecol())
+  
+  invisible(out)
   
   
 } # plot_swatch().
@@ -1891,6 +1897,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 
 ## Done: ------
+
+# - Return a vector of colors for a single palette, and a list for several palettes (as in seecol()). [2026-12-26]
 
 # - Added 'adj_x' and 'adj_y' arguments for adjusting/nudging marks and their labels (in cell units): 
 #   a scalar (all palettes), or a vector (one per color, recycled, for a single palette).
