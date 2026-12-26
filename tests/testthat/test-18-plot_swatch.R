@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 21
+## unikn | 2026 12 26
 ## ------------------
 
 
@@ -10,9 +10,10 @@ test_that("plot_swatch() returns the resolved palette(s) invisibly", {
 
   expect_invisible(plot_swatch(pal_unikn))
 
-  out <- plot_swatch(pal_unikn)
-  expect_true(is.list(out))
-  expect_length(out, 1)
+  out <- plot_swatch(pal_unikn)  # a single palette: a vector (as in seecol())
+  expect_type(out, "character")
+  expect_length(out, length(pal_unikn))
+  expect_equal(unname(out), unname(seecol(pal_unikn)), ignore_attr = TRUE)
 
 })
 
@@ -231,10 +232,10 @@ test_that("plot_swatch() handles order options", {
 
 test_that("plot_swatch(order = 'rev') reverses the colors", {
 
-  base <- unlist(plot_swatch(pal_unikn, order = "keep")[[1]], use.names = FALSE)
-  revd <- unlist(plot_swatch(pal_unikn, order = "rev")[[1]],  use.names = FALSE)
+  base <- unname(plot_swatch(pal_unikn, order = "keep"))
+  revd <- unname(plot_swatch(pal_unikn, order = "rev"))
 
-  expect_equal(revd, rev(base))
+  expect_equal(revd, rev(base), ignore_attr = TRUE)
 
 })
 
@@ -242,9 +243,8 @@ test_that("plot_swatch(order = 'rev') reverses the colors", {
 test_that("plot_swatch() accepts a custom numeric order index", {
 
   out <- plot_swatch(c("red", "green", "blue"), order = c(3, 1, 2))
-  cols <- unlist(out[[1]], use.names = FALSE)
 
-  expect_length(cols, 3)
+  expect_equal(unname(out), c("blue", "red", "green"), ignore_attr = TRUE)
 
 })
 
@@ -267,7 +267,7 @@ test_that("plot_swatch() 'nr' labels use the original (pre-sort) index", {
   expect_equal(as.integer(unlist(keep_lab)), seq_len(n))
 
   # The returned palette carries no internal 'ix0' attribute:
-  expect_null(attr(plot_swatch(pal_unikn, order = "lum")[[1]], "ix0"))
+  expect_null(attr(plot_swatch(pal_unikn, order = "lum"), "ix0"))
 
 })
 
@@ -285,7 +285,8 @@ test_that("plot_swatch() handles multiple palettes (comparison)", {
   expect_no_error(plot_swatch(pals, layout = "pie"))     # concentric rings
   expect_no_error(plot_swatch(pals, layout = "donut"))   # concentric rings
 
-  out <- plot_swatch(pals)
+  out <- plot_swatch(pals)  # several palettes: a list
+  expect_type(out, "list")
   expect_length(out, 3)
 
 })
@@ -426,7 +427,7 @@ test_that("seecol(swatch = ...) dispatches to plot_swatch()", {
   expect_no_error(seecol(list(pal_seeblau, pal_peach), swatch = TRUE))
 
   out <- seecol(pal_unikn, swatch = TRUE)
-  expect_true(is.list(out))
+  expect_type(out, "character")
 
 })
 
@@ -488,7 +489,7 @@ test_that("plot_swatch() resolves keywords, palette names, and named lists", {
   expect_equal(names(z)[1], "warm")
 
   w <- plot_swatch(pal_seeblau, pal_names = "mine")                 # a single palette
-  expect_equal(names(w), "mine")
+  expect_equal(names(w), names(pal_seeblau))  # (a vector with color names)
 
 })
 
