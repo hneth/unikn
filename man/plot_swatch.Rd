@@ -41,6 +41,8 @@ plot_swatch(
 \item{pal}{A color palette (as a vector of colors), a list of
 palettes (for comparison), or a palette keyword (e.g.,
 \code{"unikn_all"}), as in \code{\link{seecol}}.
+The names of \strong{unikn} palettes can also be provided as characters
+(e.g., \code{"seeblau"} or \code{"pal_seeblau"}).
 Default: \code{pal = "unikn_all"}.}
 
 \item{n}{Number of colors to use (per palette).

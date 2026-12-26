@@ -833,4 +833,34 @@ test_that("plot_swatch() shifts marks by cell units and draws them into the marg
 })
 
 
+test_that("plot_swatch() accepts the names of palettes", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  p_1 <- plot_swatch(pal_seeblau)
+  p_2 <- plot_swatch(list(pal_seeblau, pal_peach))
+
+  # A single name (with or without "pal_", or as a variable):
+  v <- "seeblau"
+  expect_equal(plot_swatch("seeblau"), p_1)
+  expect_equal(plot_swatch("pal_seeblau"), p_1)
+  expect_equal(plot_swatch(v), p_1)
+  expect_equal(plot_swatch("seeblau", n = 3), plot_swatch(pal_seeblau, n = 3))
+  expect_equal(seecol("seeblau", swatch = TRUE), p_1)
+
+  # Vectors yield 1 palette, lists yield several palettes:
+  expect_length(plot_swatch(c("seeblau", "red")), 6)
+  expect_length(plot_swatch(c("seeblau", "peach")), 10)
+  expect_equal(plot_swatch(list("seeblau", "peach")), p_2)
+  expect_equal(plot_swatch(list("seeblau", pal_peach)), p_2)
+
+  # Unknown names are still reported (with their positions):
+  expect_error(plot_swatch("seeblua"), "1 invalid color: \"seeblua\"")
+  expect_error(plot_swatch(c("red", "foo")), "at position 2")
+  expect_error(plot_swatch(c("red", NA)), "1 missing value")
+
+})
+
+
 ## eof. ------------------------------------------

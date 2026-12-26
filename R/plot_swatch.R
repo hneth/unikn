@@ -19,6 +19,38 @@
 
 # Utility 1: Resolve palette input (as in seecol) ------
 
+# resolve_pal_names(): Replace the names of unikn palettes (e.g., "seeblau" or "pal_seeblau") 
+#                      in 'pal' (a vector or list) by their colors:
+#                      Names in a vector are merged into 1 palette, names in a list yield 1 palette each.
+#                      If any element remains unknown, 'pal' is returned as is (to be reported by usecol()).
+
+resolve_pal_names <- function(pal){
+  
+  get_cols <- function(x) {  # x: a vector
+    
+    if (!is.character(x)) { return(x) }
+    
+    nms <- ifelse(x %in% all_pals, x, paste0("pal_", x))
+    ix  <- (nms %in% all_pals) & !is_col(x)  # color names take precedence
+    
+    if (!any(ix)) { return(x) }
+    
+    out <- as.list(x)
+    out[ix] <- lapply(nms[ix], function(nm) unlist(get(nm)))
+    
+    unlist(out)
+    
+  }
+  
+  out <- if (is.list(pal)) { lapply(pal, get_cols) } else { get_cols(pal) }
+  
+  if (identical(out, pal) || !all(is_col(unlist(out)))) { return(pal) }
+  
+  out
+  
+} # resolve_pal_names().
+
+
 # plot_swatch_pals(): Resolve 'pal' (keyword/list/single) into a NAMED list of color vectors 
 #                     (each a resolved palette), mirroring seecol().
 
@@ -33,6 +65,17 @@ plot_swatch_pals <- function(pal, n = "all", alpha = NA, pal_names = NA){
             "add")
   
   by_key <- tryCatch(all(pal %in% keys), error = function(e) FALSE, silent = TRUE)
+  
+  # Allow for names of palettes (e.g., "seeblau"):
+  # Note: Re-assign pal ONLY if names were replaced, as usecol() evaluates the expression of 'pal' 
+  #       (and an unchanged, but re-assigned pal would yield different error messages).
+  if (!by_key) {
+    
+    pal_cols <- resolve_pal_names(pal)
+    
+    if (!identical(pal_cols, pal)) { pal <- pal_cols }
+    
+  }
   
   compare <- tryCatch(is.list(pal) & any(lapply(pal, length) > 1),
                       error = function(e) FALSE, silent = TRUE)
@@ -266,6 +309,8 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' @param pal A color palette (as a vector of colors), a list of
 #' palettes (for comparison), or a palette keyword (e.g.,
 #' \code{"unikn_all"}), as in \code{\link{seecol}}.
+#' The names of \strong{unikn} palettes can also be provided as characters
+#' (e.g., \code{"seeblau"} or \code{"pal_seeblau"}).
 #' Default: \code{pal = "unikn_all"}.
 #'
 #' @param n Number of colors to use (per palette).
@@ -1939,6 +1984,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 #   scales the drawn mark only, not the ring packing); a vector (one per color, recycled) is supported
 #   for a single palette in the "tile" and "line" layouts (as for 'shape'). pch marks keep their
 #   minimum size; 0 skips the draw (bypassing that floor), leaving the position and grid unchanged. [2026-12-18]
+
+# - Accept names of unikn palettes in 'pal' (e.g., "seeblau" or "pal_seeblau", also in vectors and lists),
+#   via resolve_pal_names(). This also enables seecol("seeblau", swatch = TRUE). [2026-12-26]
 
 
 ## ToDo: ------
