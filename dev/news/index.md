@@ -44,6 +44,11 @@ Changes since last release:
     [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md);
   - `seecol(cube = TRUE)` now also shows multiple palettes (as paths in
     the cube), rather than falling back to the standard view;
+  - [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+    and
+    [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+    both return the plotted colors (invisibly) as a vector for a single
+    palette, and as a list for multiple palettes;
   - Shared options for a reference `grid` (passed on to swatches only
     when set explicitly, as default shows no grid), the plot background
     color (`col_bg`), and the color and width of borders (`col_brd`,
@@ -114,6 +119,15 @@ Changes since last release:
   `col_brd = "white"` (or automatic colors in
   [`plot_cube()`](https://hneth.github.io/unikn/dev/reference/plot_cube.md)),
   and invalid `lwd_brd` values are ignored, each with a message.
+
+- Improve error messages (in
+  [`usecol()`](https://hneth.github.io/unikn/dev/reference/usecol.md),
+  [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md),
+  and
+  [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)):
+  Report missing values (`NA`) or invalid colors and their positions.
+  (For instance, `hcl.colors(81, "Geyser")` contains a missing value,
+  due to a rounding error.)
 
 - Bug fixes to
   [`demopal()`](https://hneth.github.io/unikn/dev/reference/demopal.md):
@@ -610,4 +624,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-22.\]
+\[File `NEWS.md` updated on 2026-12-26.\]

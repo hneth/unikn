@@ -282,7 +282,10 @@ plot_swatch(
 
 ## Value
 
-The resolved palette(s), invisibly (as a named list).
+The plotted colors (in their plotted order), invisibly: A (named) vector
+of colors for a single palette, or a named list of such vectors for
+several palettes (as in
+[`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md)).
 
 ## Details
 

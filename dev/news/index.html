@@ -58,6 +58,8 @@
 <code>seecol(pal, swatch = TRUE)</code> and <code>seecol(pal, cube = TRUE)</code> show the swatch and cube views of the same palette(s), and pass further arguments (as a list, e.g., <code>cube = list(type = "b")</code>) on to <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code> and <code><a href="../reference/plot_cube.html">plot_cube()</a></code>;</li>
 <li>
 <code>seecol(cube = TRUE)</code> now also shows multiple palettes (as paths in the cube), rather than falling back to the standard view;</li>
+<li>
+<code><a href="../reference/seecol.html">seecol()</a></code> and <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code> both return the plotted colors (invisibly) as a vector for a single palette, and as a list for multiple palettes;</li>
 <li>Shared options for a reference <code>grid</code> (passed on to swatches only when set explicitly, as default shows no grid), the plot background color (<code>col_bg</code>), and the color and width of borders (<code>col_brd</code>, <code>lwd_brd</code>).</li>
 </ul></li>
 </ul><!-- next: --><ul><li>Extend <code><a href="../reference/plot_cube.html">plot_cube()</a></code> function:
@@ -78,6 +80,7 @@
 <li>the cube view (<code><a href="../reference/plot_cube.html">plot_cube()</a></code>) <em>where</em> colors lie relative to each other.</li>
 </ol></li>
 </ul><!-- next: --><ul><li><p>Revise border rules (in <code><a href="../reference/seecol.html">seecol()</a></code>, <code><a href="../reference/plot_cube.html">plot_cube()</a></code> and <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code>): Setting only <code>col_brd</code> uses <code>lwd_brd = 1</code>, setting only <code>lwd_brd</code> uses <code>col_brd = "white"</code> (or automatic colors in <code><a href="../reference/plot_cube.html">plot_cube()</a></code>), and invalid <code>lwd_brd</code> values are ignored, each with a message.</p></li>
+<li><p>Improve error messages (in <code><a href="../reference/usecol.html">usecol()</a></code>, <code><a href="../reference/seecol.html">seecol()</a></code>, and <code><a href="../reference/plot_swatch.html">plot_swatch()</a></code>): Report missing values (<code>NA</code>) or invalid colors and their positions. (For instance, <code>hcl.colors(81, "Geyser")</code> contains a missing value, due to a rounding error.)</p></li>
 <li>
 <p>Bug fixes to <code><a href="../reference/demopal.html">demopal()</a></code>:</p>
 <ul><li>Bound the number of bar categories (in <code>plot_bar()</code>) so that a large <code>n</code> (e.g., from <code>type = "all"</code>) no longer overwhelms a bar plot;<br></li>
@@ -373,7 +376,7 @@ Show HEX codes on two alternating lines (or with diagonal labels) when length of
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="unikn-010">unikn 0.1.0<a class="anchor" aria-label="anchor" href="#unikn-010"></a></h2><p class="text-muted">CRAN release: 2019-06-15</p>
 <ul><li>Initial release of <strong>unikn</strong> (v0.1.0) on CRAN: <a href="https://CRAN.R-project.org/package=unikn" class="external-link uri">https://CRAN.R-project.org/package=unikn</a>. [2019-06-15]</li>
-</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-22.]</p>
+</ul><!-- Footer:  --><hr><p>[File <code>NEWS.md</code> updated on 2026-12-26.]</p>
 <!-- eof. -->
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
