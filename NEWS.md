@@ -69,6 +69,8 @@ Changes since last release:
 
 - Revise border rules (in `seecol()`, `plot_cube()` and `plot_swatch()`): Setting only `col_brd` uses `lwd_brd = 1`, setting only `lwd_brd` uses `col_brd = "white"` (or automatic colors in `plot_cube()`), and invalid `lwd_brd` values are ignored, each with a message. 
 
+- Improve error messages (in `usecol()`, `seecol()`, and `plot_swatch()`): Report missing values (`NA`) or invalid colors and their positions. (For instance, `hcl.colors(81, "Geyser")` contains a missing value, due to a rounding error.) 
+
 - Bug fixes to `demopal()`: 
     - Bound the number of bar categories (in `plot_bar()`) so that a large `n` (e.g., from `type = "all"`) no longer overwhelms a bar plot;  
     - Truncate an over-long auto-generated `pal_name` so that it no longer overflows the plot subtitle; 
