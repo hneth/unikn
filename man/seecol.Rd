@@ -30,6 +30,8 @@ seecol(
 \item{pal}{A single color palette (as a vector of colors), 
 multiple color palettes (as a list), 
 or a recognized keyword (as a character string). 
+The names of \strong{unikn} palettes can also be provided as characters 
+(e.g., \code{"seeblau"} or \code{"pal_seeblau"}). 
 Default: \code{pal = "unikn_all"} (i.e., plot all color palettes 
 provided by the \bold{unikn} package). 
 

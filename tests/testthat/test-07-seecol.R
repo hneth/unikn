@@ -1,5 +1,5 @@
 ## test-07-seecol.R
-## unikn | 2026 12 14
+## unikn | 2026 12 26
 ## ------------------
 
 
@@ -292,6 +292,35 @@ test_that("seecol() uses the current col.sub for its margin note", {
   on.exit(par(op))
 
   expect_no_error(seecol(pal_seeblau, mar_note = "A note"))
+
+})
+
+
+test_that("seecol() accepts the names of palettes", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  p_1 <- seecol(pal_seeblau)
+  p_2 <- seecol(list(pal_seeblau, pal_peach))
+
+  # A single name (with or without "pal_", or as a variable):
+  v <- "seeblau"
+  expect_equal(seecol("seeblau"), p_1)
+  expect_equal(seecol("pal_seeblau"), p_1)
+  expect_equal(seecol(v), p_1)
+
+  # Names in lists (1 palette per element):
+  expect_equal(seecol(list("seeblau", pal_peach)), p_2)
+  expect_equal(seecol(list("seeblau", "peach")), p_2)
+  expect_named(seecol(list("seeblau", c("red", "blue"))), c("pal_seeblau", "c(\"red\", \"blue\")"))
+
+  # Other views:
+  expect_length(seecol(list("seeblau", pal_peach), swatch = TRUE), 2)
+  expect_length(seecol(list("seeblau", pal_peach), cube = TRUE), 2)
+
+  # Unknown names are still reported:
+  expect_error(seecol("seeblua"), "\"seeblua\" does not exist")
 
 })
 
