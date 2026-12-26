@@ -1,5 +1,5 @@
 ## color_fun_1.R | unikn
-## spds | uni.kn | 2026 12 15
+## spds | uni.kn | 2026 12 26
 ## --------------------------
 
 ## Define color-related functions 
@@ -116,6 +116,8 @@ usecol <- function(pal = pal_unikn,
     # Handle errors by checking further:
     error = function(e) {
       
+      has_NA <- anyNA(unlist(pal))  # (before re-defining pal)
+      
       # Get object name in parenv (always triggered by seecol):
       pal <- deparse(substitute(expr = pal, env = parenv))
       
@@ -127,8 +129,9 @@ usecol <- function(pal = pal_unikn,
       pal <- gsub("\\\\", "", pal)
       pal <- gsub("\"",   "", pal)
       
-      # Recursion: Re-parse with new input pal: 
-      parse_pal(pal = pal)
+      # Recursion: Re-parse with new input pal 
+      # (if this fails for a pal with missing values, report the original error, which mentions them): 
+      tryCatch(parse_pal(pal = pal), error = function(e2) { stop(if (has_NA) e else e2) })
       
     }
   )
