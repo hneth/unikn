@@ -820,7 +820,7 @@ parse_pal <- function(pal) {
 #       Names in a vector are merged into 1 palette, names in a list yield 1 palette each.
 #       If any element remains unknown, 'pal' is returned as is (so that
 #       the calling function reports it).
-#       Used in plot_swatch() and plot_cube().
+#       Used in seecol(), plot_swatch(), and plot_cube().
 
 resolve_pal_names <- function(pal){
   

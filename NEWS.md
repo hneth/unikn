@@ -26,7 +26,8 @@ Changes since last release:
 ## Minor changes 
 
 - Align `seecol()` function with the `plot_cube()` and `plot_swatch()` functions: 
-   - All three accept individual colors, a color palette, or multiple color palettes (as a list or a keyword like `"grad"`); 
+   - All three accept individual colors, a color palette, or multiple color palettes (as a list, or as a keyword like `"grad"` in `seecol()` and `plot_swatch()`); 
+   - All three also accept the names of **unikn** palettes (e.g., `"seeblau"` or `"pal_seeblau"`) as single names, in vectors (merged into one palette), and in lists (one palette per element). Thus, `seecol(list("seeblau", "peach"))` now shows two palettes, rather than one merged palette (as `seecol(c("seeblau", "peach"))` does); 
    - `seecol(pal, swatch = TRUE)` and `seecol(pal, cube = TRUE)` show the swatch and cube views of the same palette(s), and pass further arguments (as a list, e.g., `cube = list(type = "b")`) on to `plot_swatch()` and `plot_cube()`; 
    - `seecol(cube = TRUE)` now also shows multiple palettes (as paths in the cube), rather than falling back to the standard view; 
    - `seecol()` and `plot_swatch()` both return the plotted colors (invisibly) as a vector for a single palette, and as a list for multiple palettes; 

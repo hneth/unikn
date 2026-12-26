@@ -497,6 +497,8 @@ usecol <- function(pal = pal_unikn,
 #' @param pal A single color palette (as a vector of colors), 
 #' multiple color palettes (as a list), 
 #' or a recognized keyword (as a character string). 
+#' The names of \strong{unikn} palettes can also be provided as characters 
+#' (e.g., \code{"seeblau"} or \code{"pal_seeblau"}). 
 #' Default: \code{pal = "unikn_all"} (i.e., plot all color palettes 
 #' provided by the \bold{unikn} package). 
 #' 
@@ -792,6 +794,18 @@ seecol <- function(pal = "unikn_all",  # which palette?
     silent = TRUE
   )
   
+  # Allow for names of palettes (e.g., "seeblau"), also in lists: 
+  # Note: Re-assign pal ONLY if names were replaced, as usecol() evaluates the expression of 'pal'. 
+  pal_expr <- substitute(pal)  # original expression (before re-assigning pal)
+  
+  if (!by_key) {
+    
+    pal_cols <- resolve_pal_names(pal)
+    
+    if (!identical(pal_cols, pal)) { pal <- pal_cols }
+    
+  }
+  
   # Check whether pal input is a list: 
   compare <- tryCatch(
     {
@@ -865,7 +879,6 @@ seecol <- function(pal = "unikn_all",  # which palette?
           elem_nms <- names(pal)
           
           # (b) else, for a literal list(...) call, deparse the element expressions:
-          pal_expr <- substitute(pal)
           if (is.null(elem_nms) && is.call(pal_expr) &&
               (length(pal_expr) == (length(pal_tmp) + 1L))) {
             
@@ -1459,6 +1472,9 @@ seecol <- function(pal = "unikn_all",  # which palette?
 
 
 ## Done: ------
+
+# - seecol() accepts names of unikn palettes (e.g., "seeblau" or "pal_seeblau") in variables and lists,
+#   via resolve_pal_names() (as plot_swatch() and plot_cube()): Each name in a list is 1 palette. [2026-12-26]
 
 # - Aligned plot_cube() and plot_swatch() options with seecol() options and descriptions: [2026-12-14]
 #   A - All 3 functions provide the same options for setting a background color (col_bg),
