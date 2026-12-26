@@ -49,7 +49,8 @@ plot_cube(
 \item{x}{A (character) vector of colors to be plotted,
 specified as R color names (e.g., \code{"deepskyblue"}),
 HEX values (e.g., \code{"#59C7EBFF"}), or any mixture thereof.
-Color palettes (e.g., \code{pal_unikn}) are also accepted.
+Color palettes (e.g., \code{pal_unikn}) are also accepted,
+as are the names of \strong{unikn} palettes (e.g., \code{"seeblau"} or \code{"pal_seeblau"}).
 
 Alternatively, \code{x} may be a \strong{list} of color groups,
 which provides control over \emph{which} colors are linked

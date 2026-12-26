@@ -19,38 +19,6 @@
 
 # Utility 1: Resolve palette input (as in seecol) ------
 
-# resolve_pal_names(): Replace the names of unikn palettes (e.g., "seeblau" or "pal_seeblau") 
-#                      in 'pal' (a vector or list) by their colors:
-#                      Names in a vector are merged into 1 palette, names in a list yield 1 palette each.
-#                      If any element remains unknown, 'pal' is returned as is (to be reported by usecol()).
-
-resolve_pal_names <- function(pal){
-  
-  get_cols <- function(x) {  # x: a vector
-    
-    if (!is.character(x)) { return(x) }
-    
-    nms <- ifelse(x %in% all_pals, x, paste0("pal_", x))
-    ix  <- (nms %in% all_pals) & !is_col(x)  # color names take precedence
-    
-    if (!any(ix)) { return(x) }
-    
-    out <- as.list(x)
-    out[ix] <- lapply(nms[ix], function(nm) unlist(get(nm)))
-    
-    unlist(out)
-    
-  }
-  
-  out <- if (is.list(pal)) { lapply(pal, get_cols) } else { get_cols(pal) }
-  
-  if (identical(out, pal) || !all(is_col(unlist(out)))) { return(pal) }
-  
-  out
-  
-} # resolve_pal_names().
-
-
 # plot_swatch_pals(): Resolve 'pal' (keyword/list/single) into a NAMED list of color vectors 
 #                     (each a resolved palette), mirroring seecol().
 

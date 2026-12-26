@@ -1,5 +1,5 @@
 ## test-17-plot_cube.R
-## unikn | 2026 12 14
+## unikn | 2026 12 26
 ## ------------------
 
 
@@ -259,6 +259,36 @@ test_that("seecol(cube = TRUE) passes col_bg, col_brd, and lwd_brd on to plot_cu
   expect_no_error(seecol(pal_seeblau, cube = TRUE, col_bg = "grey90"))
   expect_message(seecol(pal_seeblau, cube = TRUE, col_brd = "white"), "lwd_brd")  # (seecol's interplay rule)
   expect_no_error(seecol(pal_seeblau, cube = list(col_brd = "black", lwd_brd = 2), col_brd = "white", lwd_brd = 1))
+
+})
+
+
+test_that("plot_cube() accepts the names of palettes", {
+
+  # Get the colors of points drawn:
+  bgs <- NULL
+  local_mocked_bindings(points = function(..., bg = NA) { bgs <<- c(bgs, bg) }, .package = "graphics")
+
+  get_bgs <- function(...) { bgs <<- NULL; plot_cube(..., show_corners = FALSE); bgs }
+
+  p_1 <- get_bgs(pal_seeblau)
+  p_2 <- get_bgs(list(pal_seeblau, pal_peach))
+  expect_length(p_1, 5)
+  expect_length(p_2, 10)
+
+  # A single name (with or without "pal_", or as a variable):
+  v <- "seeblau"
+  expect_equal(get_bgs("seeblau"), p_1)
+  expect_equal(get_bgs("pal_seeblau"), p_1)
+  expect_equal(get_bgs(v), p_1)
+
+  # Names in vectors (dropping NA) and lists:
+  expect_length(get_bgs(c("seeblau", "red", NA)), 6)
+  expect_equal(get_bgs(list("seeblau", "peach")), p_2)
+  expect_equal(get_bgs(list("seeblau", pal_peach)), p_2)
+
+  # Unknown names are still reported:
+  expect_error(plot_cube("seeblua"), "Invalid color\\(s\\): seeblua")
 
 })
 

@@ -813,6 +813,42 @@ parse_pal <- function(pal) {
 
 
 
+# - resolve_pal_names(): Get colors of palettes by name -------
+
+# Goal: Replace the names of unikn palettes (e.g., "seeblau" or "pal_seeblau") 
+#       in 'pal' (a vector or list) by their colors:
+#       Names in a vector are merged into 1 palette, names in a list yield 1 palette each.
+#       If any element remains unknown, 'pal' is returned as is (so that
+#       the calling function reports it).
+#       Used in plot_swatch() and plot_cube().
+
+resolve_pal_names <- function(pal){
+  
+  get_cols <- function(x) {  # x: a vector
+    
+    if (!is.character(x)) { return(x) }
+    
+    nms <- ifelse(x %in% all_pals, x, paste0("pal_", x))
+    ix  <- (nms %in% all_pals) & !is_col(x)  # color names take precedence
+    
+    if (!any(ix)) { return(x) }
+    
+    out <- as.list(x)
+    out[ix] <- lapply(nms[ix], function(nm) unlist(get(nm)))
+    
+    unlist(out)
+    
+  }
+  
+  out <- if (is.list(pal)) { lapply(pal, get_cols) } else { get_cols(pal) }
+  
+  if (identical(out, pal) || !all(is_col(unlist(out)))) { return(pal) }
+  
+  out
+  
+} # resolve_pal_names().
+
+
 # - get_pal_key(): Get a color palette or list of palettes by keyword -------
 
 get_pal_key <- function(pal = "all", n = "all", alpha = NA) {

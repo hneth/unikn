@@ -1,5 +1,5 @@
 ## plot_cube.R | unikn
-## spds | uni.kn | 2026 12 14
+## spds | uni.kn | 2026 12 26
 ## --------------------------
 
 ## Plot R colors as points in a 3D RGB color cube.
@@ -46,7 +46,8 @@
 #' @param x A (character) vector of colors to be plotted,
 #' specified as R color names (e.g., \code{"deepskyblue"}),
 #' HEX values (e.g., \code{"#59C7EBFF"}), or any mixture thereof.
-#' Color palettes (e.g., \code{pal_unikn}) are also accepted.
+#' Color palettes (e.g., \code{pal_unikn}) are also accepted,
+#' as are the names of \strong{unikn} palettes (e.g., \code{"seeblau"} or \code{"pal_seeblau"}).
 #'
 #' Alternatively, \code{x} may be a \strong{list} of color groups,
 #' which provides control over \emph{which} colors are linked
@@ -604,6 +605,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     
     groups <- lapply(x, function(g) { g <- unlist(g, use.names = TRUE); g[!is.na(g)] })
     groups <- groups[vapply(groups, length, integer(1)) > 0]  # drop empty groups
+    groups <- resolve_pal_names(groups)  # allow for names of palettes (e.g., "seeblau")
     
     cols <- unlist(groups, use.names = TRUE)                   # all colors (in group order)
     
@@ -613,6 +615,7 @@ plot_cube <- function(x,                       # vector of colors to plot
     
     cols <- unlist(x, use.names = TRUE)
     cols <- cols[!is.na(cols)]
+    cols <- resolve_pal_names(cols)  # allow for names of palettes (e.g., "seeblau")
     
   }
   
@@ -2130,6 +2133,9 @@ plot_cube <- function(x,                       # vector of colors to plot
 
 # - Plane outline: Drawn along the outer edges only (no inner fan diagonals), as gradient
 #   (or solid col_line) lines of a separate, thin width (lwd_outline; 0: no outline).
+
+# - Names: Accept names of unikn palettes in 'x' (e.g., "seeblau" or "pal_seeblau", also in vectors
+#          and lists), via resolve_pal_names(). [2026-12-26]
 
 
 # ToDo next: ------
