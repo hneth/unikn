@@ -1,5 +1,5 @@
 ## util_color.R  | unikn
-## spds | uni.kn | 2026 12 16
+## spds | uni.kn | 2026 12 26
 ## --------------------------
 
 # Color-related utility functions: 
@@ -623,6 +623,49 @@ col_distinct <- function(pal, use_hex = TRUE, use_alpha = FALSE, use_names = FAL
 
 # (B) Color and color palette retrieval functions: ------
 
+# - msg_non_col(): Describe missing or invalid colors (and their positions) ------ 
+
+# Returns a message (as a character string), or NULL (if there is nothing to report). 
+# Missing values (NA) are reported first; invalid colors only if na_only = FALSE.
+
+msg_non_col <- function(pal, na_only = FALSE, max = 5) {
+  
+  val <- tryCatch(unlist(pal), error = function(e) NULL)
+  
+  if (is.null(val) || !is.atomic(val)) { return(NULL) }
+  
+  # Collapse elements (showing up to max):
+  show <- function(x) {
+    paste0(paste(x[seq_len(min(length(x), max))], collapse = ", "), if (length(x) > max) ", ..." else "")
+  }
+  
+  ix <- which(is.na(val))
+  n  <- length(ix)
+  
+  if (n > 0) {  # A. missing values: 
+    
+    return(paste0("Input contains ", n, " missing value", if (n > 1) "s", " (NA) at position", 
+                  if (n > 1) "s", " ", show(ix)))
+    
+  }
+  
+  if (na_only) { return(NULL) }
+  
+  ix <- which(!is_col(val))
+  n  <- length(ix)
+  
+  if (n > 0) {  # B. invalid colors: 
+    
+    return(paste0("Input contains ", n, " invalid color", if (n > 1) "s", ": ", 
+                  show(paste0("\"", val[ix], "\" (at position ", ix, ")"))))
+    
+  }
+  
+  NULL
+  
+} # msg_non_col().
+
+
 # - parse_pal(): Parse color palette input ------ 
 
 parse_pal <- function(pal) {
@@ -728,7 +771,12 @@ parse_pal <- function(pal) {
         
       }
       
-      stop(errmsg)
+      # More informative message (if values of pal are missing, or its name is only internal):
+      colmsg <- msg_non_col(pal, na_only = !all(nex %in% c("pal", "X[[i]]")))
+      
+      if (!is.null(colmsg)) { errmsg <- colmsg }
+      
+      stop(errmsg, call. = FALSE)
       
     }
     
