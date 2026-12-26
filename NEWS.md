@@ -29,6 +29,7 @@ Changes since last release:
    - All three accept individual colors, a color palette, or multiple color palettes (as a list or a keyword like `"grad"`); 
    - `seecol(pal, swatch = TRUE)` and `seecol(pal, cube = TRUE)` show the swatch and cube views of the same palette(s), and pass further arguments (as a list, e.g., `cube = list(type = "b")`) on to `plot_swatch()` and `plot_cube()`; 
    - `seecol(cube = TRUE)` now also shows multiple palettes (as paths in the cube), rather than falling back to the standard view; 
+   - `seecol()` and `plot_swatch()` both return the plotted colors (invisibly) as a vector for a single palette, and as a list for multiple palettes; 
    - Shared options for a reference `grid` (passed on to swatches only when set explicitly, as default shows no grid), the plot background color (`col_bg`), and the color and width of borders (`col_brd`, `lwd_brd`). 
    
 <!-- next: -->    
@@ -508,6 +509,6 @@ Changes in existing functionality:
 
 ---------- 
 
-[File `NEWS.md` updated on 2026-12-22.]
+[File `NEWS.md` updated on 2026-12-26.]
 
 <!-- eof. -->
