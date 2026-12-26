@@ -1,5 +1,5 @@
 ## test-02-util_color.R
-## unikn | 2026 12 15
+## unikn | 2026 12 26
 ## ------------------
 
 
@@ -144,6 +144,28 @@ test_that("parse_pal() reports inputs that do not exist", {
 
   expect_error(seecol(c("nonsense", "red")), "Input \"nonsense\" does not exist")
   expect_error(seecol(c("nonsense_1", "nonsense_2")), "Inputs .* do not exist")
+
+})
+
+
+test_that("parse_pal() reports missing and invalid colors (with their positions)", {
+
+  # Missing values (as returned by hcl.colors() for some diverging palettes):
+  msg_1 <- "1 missing value \\(NA\\) at position 2"
+  expect_error(usecol(c("red", NA, "blue")), msg_1)
+  expect_error(seecol(c("red", NA, "blue")), msg_1)
+  expect_error(plot_swatch(c("red", NA, "blue")), msg_1)
+  expect_error(plot_swatch(c(NA, "red", NA)), "2 missing values \\(NA\\) at positions 1, 3")
+
+  # Invalid colors:
+  expect_error(plot_swatch(c("red", "foo")), "1 invalid color: \"foo\" \\(at position 2\\)")
+  expect_error(plot_swatch(c("foo", "bar")), "2 invalid colors: \"foo\" .* \"bar\"")
+
+  # Utility function:
+  expect_null(msg_non_col(c("red", "#FFFFFF")))
+  expect_null(msg_non_col(c("red", "foo"), na_only = TRUE))
+  expect_null(msg_non_col(mean))
+  expect_match(msg_non_col(rep(NA, 9)), "9 missing values .* 1, 2, 3, 4, 5, \\.\\.\\.$")
 
 })
 
