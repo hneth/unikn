@@ -33,6 +33,7 @@ plot_swatch(
   grid = FALSE,
   grid_position = "center",
   col_grid = grey(0.5, 0.5),
+  lwd_grid = 0.6,
   main = NA,
   sub = NULL,
   mar_note = NA,
@@ -48,8 +49,9 @@ plot_swatch(
 
   A color palette (as a vector of colors), a list of palettes (for
   comparison), or a palette keyword (e.g., `"unikn_all"`), as in
-  [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md).
-  Default: `pal = "unikn_all"`.
+  [`seecol`](https://hneth.github.io/unikn/dev/reference/seecol.md). The
+  names of **unikn** palettes can also be provided as characters (e.g.,
+  `"seeblau"` or `"pal_seeblau"`). Default: `pal = "unikn_all"`.
 
 - n:
 
@@ -138,12 +140,12 @@ plot_swatch(
 - adj_x, adj_y:
 
   Horizontal and vertical adjustment (nudging) of the positions of color
-  marks and their labels, in units of cells (positive values shift marks
-  to the right and up, respectively). One unit corresponds to the
-  width/height of a tile (for `layout = "tile"`), the width of a color
-  position and the height of a band (for `"line"`), or the default size
-  of a mark (for `"pie"` and `"donut"`). A scalar value shifts all marks
-  by the same amount; a vector value individually shifts each
+  marks/shapes and their labels, in units of cells (positive values
+  shift marks to the right and up, respectively). One unit corresponds
+  to the width/height of a tile (for `layout = "tile"`), the width of a
+  color position and the height of a band (for `"line"`), or the default
+  size of a mark (for `"pie"` and `"donut"`). A scalar value shifts all
+  marks by the same amount; a vector value individually shifts each
   color/shape (in the order of their positions, recycled to the number
   of colors/shapes), but is only supported for a single color palette.
   Labels are shifted with their marks (except that labels below the
@@ -251,6 +253,10 @@ plot_swatch(
 - col_grid:
 
   Color of grid lines. Default: `col_grid = grey(.50, .50)`.
+
+- lwd_grid:
+
+  Line width of grid lines. Default: `lwd_grid = .60`.
 
 - main:
 
@@ -397,19 +403,19 @@ plot_swatch(pal_unikn_pref, size = 1.6, labels = "nr",
             layer = c(1, 8, 2, 3, 9, 7, 4, 6, 5))      # draw in order (by rank)
 
 
+# Adjusting/nudging positions (adj_x/adj_y, in cell/shape units):
+plot_swatch(pal_unikn_pref, ncol = 3, gap = .1, asp = 1, 
+            adj_x = c(-.05, 0, .05), adj_y = c(-.05, 0, .05))  # recycled
+
+plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))
+
+
 # Rotating (angle for rect/square shapes):
 plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
 
 plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 
 plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
-
-
-# Adjusting/nudging positions (adj_x/adj_y, in cell units):
-plot_swatch(pal_unikn_pref, ncol = 3, gap = 0, asp = 1, 
-            adj_x = c(0, 0, 0, .5, .5, .5, 0, 0, 0))   # brick pattern
-
-plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))    # recycled
 
 
 # Reference grids (by layout):

@@ -35,7 +35,15 @@ Changes since last release:
   [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
   functions:
   - All three accept individual colors, a color palette, or multiple
-    color palettes (as a list or a keyword like `"grad"`);
+    color palettes (as a list, or as a keyword like `"grad"` in
+    [`seecol()`](https://hneth.github.io/unikn/dev/reference/seecol.md)
+    and
+    [`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md));
+  - All three also accept the names of **unikn** palettes (e.g.,
+    `"seeblau"` or `"pal_seeblau"`) as single names, in vectors (merged
+    into one palette), and in lists (one palette per element). Thus,
+    `seecol(list("seeblau", "peach"))` now shows two palettes, rather
+    than one merged palette (as `seecol(c("seeblau", "peach"))` does);
   - `seecol(pal, swatch = TRUE)` and `seecol(pal, cube = TRUE)` show the
     swatch and cube views of the same palette(s), and pass further
     arguments (as a list, e.g., `cube = list(type = "b")`) on to

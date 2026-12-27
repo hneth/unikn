@@ -15,7 +15,7 @@ donut, or pie)."><meta property="og:image" content="https://hneth.github.io/unik
 
     <a class="navbar-brand me-2" href="../index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9018</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9019</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,6 +81,7 @@ donut, or pie).</p>
 <span>  grid <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  grid_position <span class="op">=</span> <span class="st">"center"</span>,</span>
 <span>  col_grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/gray.html" class="external-link">grey</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span>,</span>
+<span>  lwd_grid <span class="op">=</span> <span class="fl">0.6</span>,</span>
 <span>  main <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  sub <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mar_note <span class="op">=</span> <span class="cn">NA</span>,</span>
@@ -98,6 +99,8 @@ donut, or pie).</p>
 <dd><p>A color palette (as a vector of colors), a list of
 palettes (for comparison), or a palette keyword (e.g.,
 <code>"unikn_all"</code>), as in <code><a href="seecol.html">seecol</a></code>.
+The names of <strong>unikn</strong> palettes can also be provided as characters
+(e.g., <code>"seeblau"</code> or <code>"pal_seeblau"</code>).
 Default: <code>pal = "unikn_all"</code>.</p></dd>
 
 
@@ -198,7 +201,7 @@ Default: <code>size = 1</code>.</p></dd>
 
 <dt id="arg-adj-x-adj-y">adj_x, adj_y<a class="anchor" aria-label="anchor" href="#arg-adj-x-adj-y"></a></dt>
 <dd><p>Horizontal and vertical adjustment (nudging) of the
-positions of color marks and their labels, in units of cells
+positions of color marks/shapes and their labels, in units of cells
 (positive values shift marks to the right and up, respectively).
 One unit corresponds to the width/height of a tile (for <code>layout = "tile"</code>),
 the width of a color position and the height of a band (for <code>"line"</code>),
@@ -314,6 +317,11 @@ Default: <code>grid_position = "center"</code>.</p></dd>
 <dt id="arg-col-grid">col_grid<a class="anchor" aria-label="anchor" href="#arg-col-grid"></a></dt>
 <dd><p>Color of grid lines.
 Default: <code>col_grid = grey(.50, .50)</code>.</p></dd>
+
+
+<dt id="arg-lwd-grid">lwd_grid<a class="anchor" aria-label="anchor" href="#arg-lwd-grid"></a></dt>
+<dd><p>Line width of grid lines.
+Default: <code>lwd_grid = .60</code>.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -455,19 +463,19 @@ separated by thin gaps (a dense field of color patches).</p>
 <span class="r-in"><span>            layer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">8</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">9</span>, <span class="fl">7</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span>      <span class="co"># draw in order (by rank)</span></span></span>
 <span class="r-plt img"><img src="plot_swatch-20.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Adjusting/nudging positions (adj_x/adj_y, in cell/shape units):</span></span></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, ncol <span class="op">=</span> <span class="fl">3</span>, gap <span class="op">=</span> <span class="fl">.1</span>, asp <span class="op">=</span> <span class="fl">1</span>, </span></span>
+<span class="r-in"><span>            adj_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.05</span>, <span class="fl">0</span>, <span class="fl">.05</span><span class="op">)</span>, adj_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.05</span>, <span class="fl">0</span>, <span class="fl">.05</span><span class="op">)</span><span class="op">)</span>  <span class="co"># recycled</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-21.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, layout <span class="op">=</span> <span class="st">"line"</span>, shape <span class="op">=</span> <span class="st">"circle"</span>, adj_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.1</span>, <span class="fl">0</span>, <span class="fl">.1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plot_swatch-22.png" alt="" width="672" height="571"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Rotating (angle for rect/square shapes):</span></span></span>
 <span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fl">45</span>, size <span class="op">=</span> <span class="fl">.8</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>         <span class="co"># constant value </span></span></span>
-<span class="r-plt img"><img src="plot_swatch-21.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">80</span>, by <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># an angle per color</span></span></span>
-<span class="r-plt img"><img src="plot_swatch-22.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">10</span>, <span class="op">+</span><span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>        <span class="co"># recycling</span></span></span>
 <span class="r-plt img"><img src="plot_swatch-23.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Adjusting/nudging positions (adj_x/adj_y, in cell units):</span></span></span>
-<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, ncol <span class="op">=</span> <span class="fl">3</span>, gap <span class="op">=</span> <span class="fl">0</span>, asp <span class="op">=</span> <span class="fl">1</span>, </span></span>
-<span class="r-in"><span>            adj_x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">.5</span>, <span class="fl">.5</span>, <span class="fl">.5</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>   <span class="co"># brick pattern</span></span></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">80</span>, by <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># an angle per color</span></span></span>
 <span class="r-plt img"><img src="plot_swatch-24.png" alt="" width="672" height="571"></span>
-<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, layout <span class="op">=</span> <span class="st">"line"</span>, shape <span class="op">=</span> <span class="st">"circle"</span>, adj_y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.1</span>, <span class="fl">0</span>, <span class="fl">.1</span><span class="op">)</span><span class="op">)</span>    <span class="co"># recycled</span></span></span>
+<span class="r-in"><span><span class="fu">plot_swatch</span><span class="op">(</span><span class="va">pal_unikn_pref</span>, angle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">10</span>, <span class="op">+</span><span class="fl">10</span><span class="op">)</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>        <span class="co"># recycling</span></span></span>
 <span class="r-plt img"><img src="plot_swatch-25.png" alt="" width="672" height="571"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Reference grids (by layout):</span></span></span>

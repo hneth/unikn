@@ -56,7 +56,8 @@ plot_cube(
   A (character) vector of colors to be plotted, specified as R color
   names (e.g., `"deepskyblue"`), HEX values (e.g., `"#59C7EBFF"`), or
   any mixture thereof. Color palettes (e.g., `pal_unikn`) are also
-  accepted.
+  accepted, as are the names of **unikn** palettes (e.g., `"seeblau"` or
+  `"pal_seeblau"`).
 
   Alternatively, `x` may be a **list** of color groups, which provides
   control over *which* colors are linked as lines or planes

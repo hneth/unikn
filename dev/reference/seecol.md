@@ -34,8 +34,9 @@ seecol(
 
   A single color palette (as a vector of colors), multiple color
   palettes (as a list), or a recognized keyword (as a character string).
-  Default: `pal = "unikn_all"` (i.e., plot all color palettes provided
-  by the **unikn** package).
+  The names of **unikn** palettes can also be provided as characters
+  (e.g., `"seeblau"` or `"pal_seeblau"`). Default: `pal = "unikn_all"`
+  (i.e., plot all color palettes provided by the **unikn** package).
 
   Recognized keywords are:
 
