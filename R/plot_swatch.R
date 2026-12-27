@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 26
+## spds | uni.kn | 2026 12 27
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -454,6 +454,9 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' @param col_grid Color of grid lines.
 #' Default: \code{col_grid = grey(.50, .50)}.
 #'
+#' @param lwd_grid Line width of grid lines.
+#' Default: \code{lwd_grid = .60}.
+#'
 #' @param main Main plot title. 
 #' Default: \code{main = NA} (i.e., no title; 
 #' set a character string to show one).
@@ -576,6 +579,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         grid = FALSE,         # show a reference grid (behind the marks)?
                         grid_position = "center",  # grid lines "center" (through marks) or "boundary" (between marks)
                         col_grid = grey(.50, .50), # color of grid lines
+                        lwd_grid = .60,       # line width of grid lines
                         main = NA,            # main title
                         sub = NULL,           # subtitle (bottom)
                         mar_note = NA,        # margin note (bottom right)
@@ -611,7 +615,6 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Grid options: Show a grid (behind the marks), with lines through mark "center"s or along "boundary"s:
   show_grid <- isTRUE(grid)
   grid_pos  <- if (substr(tolower(as.character(grid_position)[1]), 1, 1) == "b") "boundary" else "center"
-  lwd_grid  <- .60  # constant value  # ToDo: Expose argument?
   
   # Small-n "info" case: 
   # A few colors in a tile layout are shown large, with their full labels (name/hex/rgb) below each swatch (in a single row):
@@ -1956,6 +1959,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 # - Accept names of unikn palettes in 'pal' (e.g., "seeblau" or "pal_seeblau", also in vectors and lists),
 #   via resolve_pal_names(). This also enables seecol("seeblau", swatch = TRUE). [2026-12-26]
 
+# - Expose the line width of grid lines as 'lwd_grid' argument (default: .60, as before). [2026-12-27]
+
 
 ## ToDo: ------
 
@@ -1964,8 +1969,6 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 # ToDo next: ----
 
 # ToDo in future: ------
-
-# - The lwd_grid parameter is a constant (lwd <- .60). Consider making it an argument?
 
 # - Consider a 'scale_x' option (as in seecol) to normalize line widths.
 

@@ -29,6 +29,7 @@ plot_swatch(
   grid = FALSE,
   grid_position = "center",
   col_grid = grey(0.5, 0.5),
+  lwd_grid = 0.6,
   main = NA,
   sub = NULL,
   mar_note = NA,
@@ -217,6 +218,9 @@ Default: \code{grid_position = "center"}.}
 
 \item{col_grid}{Color of grid lines.
 Default: \code{col_grid = grey(.50, .50)}.}
+
+\item{lwd_grid}{Line width of grid lines.
+Default: \code{lwd_grid = .60}.}
 
 \item{main}{Main plot title. 
 Default: \code{main = NA} (i.e., no title; 

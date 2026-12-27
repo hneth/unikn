@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 26
+## unikn | 2026 12 27
 ## ------------------
 
 
@@ -859,6 +859,37 @@ test_that("plot_swatch() accepts the names of palettes", {
   expect_error(plot_swatch("seeblua"), "1 invalid color: \"seeblua\"")
   expect_error(plot_swatch(c("red", "foo")), "at position 2")
   expect_error(plot_swatch(c("red", NA)), "1 missing value")
+
+})
+
+
+test_that("plot_swatch() sets the line width of grid lines (lwd_grid)", {
+
+  pdf(NULL)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the line widths of grid lines (drawn in col_grid):
+  lwds <- NULL
+  rec  <- function(..., col = NA, lwd = NA) { if (identical(col, "red")) { lwds <<- c(lwds, lwd) } }
+  local_mocked_bindings(segments = rec, lines = rec)
+
+  get_lwd <- function(..., fun = plot_swatch) {
+    lwds <<- NULL
+    fun(pal_unikn_pref, ...)
+    unique(lwds)
+  }
+
+  # Default and custom values (by layout):
+  expect_equal(get_lwd(grid = TRUE, col_grid = "red"), .60)
+
+  for (lay in c("tile", "line", "pie", "donut")) {
+    expect_equal(get_lwd(grid = TRUE, col_grid = "red", layout = lay, shape = "circle", lwd_grid = 2), 2)
+  }
+
+  expect_null(get_lwd(grid = FALSE, col_grid = "red", lwd_grid = 2))  # no grid
+
+  # Passed on by seecol():
+  expect_equal(get_lwd(fun = seecol, grid = TRUE, swatch = list(col_grid = "red", lwd_grid = 2)), 2)
 
 })
 
