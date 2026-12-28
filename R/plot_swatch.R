@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 27
+## spds | uni.kn | 2026 12 28
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -664,7 +664,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   is_pch <- if (!is.null(shape_vec)) any(vapply(shape_vec, is.numeric, logical(1))) else is.numeric(shape)
   
-  # Any round marks (circle/pch), in a scalar or vector shape? (Used for the default 'gap'.)
+  
+  # Any round marks (circle/pch), in a scalar or vector shape? (Used for the default 'gap'):
+  
   shape_is_round <- if (!is.null(shape_vec)) {
     
     any(vapply(shape_vec, function(s) is.numeric(s) || identical(s, "circle"), logical(1)))
@@ -816,6 +818,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   #   equals the background: when 'mark_bg_match' is TRUE, a subtle grid-colored border
   #   then keeps the shape visible (else the mark is left borderless, blending in).
   # ('bg_fill' is resolved below, before any drawing, so it is available when 'bc' is called.)
+  
   bc <- function(fc, i = NULL) {
     
     b <- if (!is.null(brd_vec) && !is.null(i)) brd_vec[[i]] else brd
@@ -831,9 +834,11 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Border width of a mark (color index 'i'): per-color when a vector 'lwd_brd' was given.
   lw <- function(i = NULL) { if (!is.null(lwd_vec) && !is.null(i)) lwd_vec[[i]] else lwd }
   
+  
   # Shape size factor: a multiplier of each mark's default size (1 = default; < 1 shrinks,
   # > 1 grows, possibly overlapping; 0 hides the mark). A scalar applies to all layouts; a vector
   # (one per color, recycled) is only supported for a single palette in the "tile"/"line" layouts.
+  
   size_vec <- NULL  # per-color size factors (non-NULL => a vector 'size')
   size_s   <- 1     # scalar size factor (fallback, and the value used in all layouts)
   
@@ -879,6 +884,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # Adjusting (nudging) the positions of marks and their labels (in cell units): A scalar applies to 
   # all marks, a vector (one per color, recycled) is only supported for a single palette. 
+  
   get_adj <- function(v, nm) {
     
     if (is.null(v) || (length(v) == 1 && is.na(v))) { return(0) }
@@ -975,7 +981,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     
   }
   
+  
   # Draw a rectangle with center (xc, yc) and half-width/-height (hw, hh), rotated by the angle of color index 'i':
+  
   draw_rect <- function(xc, yc, hw, hh, i, ...) {
     
     ang_i <- if (length(ang_vec) > 1) ang_vec[[i]] else ang_vec
@@ -1052,6 +1060,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     if (!is.null(layer_num)) {  # ranks refer to the colors of the original palette (tracked by 'ix0'):
       
       ix0 <- attr(cols, "ix0")
+      
       if (is.null(ix0) || length(ix0) != k) { ix0 <- pos }
       
       rk <- rep_len(layer_num, max(c(ix0, length(layer_num))))[ix0]
@@ -1121,6 +1130,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # 3. Draw: ------
   
+  
   # -- Helper: draw a vector of colors as tiles (a lattice of cells) in box [x0,x1] x [y0,y1]: ----
   
   draw_tile_cells <- function(cols, x0, x1, y0, y1, nc, nr, lab_list = NULL, shapes = NULL){
@@ -1131,12 +1141,16 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     gx  <- gap * cw / 2
     gy  <- gap * ch / 2
     
+    
     # User-unit -> inch scale (for round circles / pch sizing):
+    
     pin <- par("pin"); usr <- par("usr")
     sx  <- pin[1] / (usr[2] - usr[1])
     sy  <- pin[2] / (usr[4] - usr[3])
     
+    
     # Label strip beneath each mark (for label_pos = "below"); 0 otherwise:
+    
     n_ll  <- if (!is.null(lab_list)) max(0L, vapply(lab_list, length, integer(1))) else 0L
     below <- (label_pos == "below") && (n_ll > 0)
     lab_h     <- 0
@@ -1163,6 +1177,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     lseq <- layer_seq(cols)
     
     for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+      
       for (i in (if (pass == 1) lseq else seq_len(k))) {
         
         if (sz(i) == 0) { next }       # 'size' = 0 hides this mark (and its label)
@@ -1174,7 +1189,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         cb <- yt - ch                  # bottom of this cell
         xc <- xl + cw / 2
         
+        
         # Mark region (raised above the label strip when labels go below):
+        
         m_xl  <- xl + gx
         m_xr  <- xl + cw - gx
         m_bot <- cb + gy + lab_h
@@ -1219,7 +1236,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
         }
         
+        
         # Labels: in the strip below the mark, or centered inside it (contrast color):
+        
         if (pass == 2 && !is.null(lab_list) && !is.null(lab_list[[i]])) {
           
           if (below) {
@@ -1243,7 +1262,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # -- Helpers: draw a reference grid (behind the marks) for each layout: ----
   
+  
   # (a) Grid lines for a lattice of nc x nr cells in box [x0,x1] x [y0,y1]:
+  
   draw_grid_lines <- function(x0, x1, y0, y1, nc, nr){
     
     if (!show_grid) { return(invisible()) }
@@ -1265,8 +1286,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     
   } # draw_grid_lines().
   
+  
   # (b) Short tick marks below a band of k colors (at x = 0, ..., k), from y down to y - len
   #     (every color for up to 10 colors, else every 5th):
+  
   draw_grid_ticks <- function(k, y, len){
     
     if (!show_grid) { return(invisible()) }
@@ -1467,7 +1490,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       lab_h <- min((maxw_in * .72 + (n_lines - 1) * lh_in + .06) * in2y, .62 / n_pal)
       
-    }
+    } # if. 
     
     for (j in seq_len(n_pal)) {
       
@@ -1492,6 +1515,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       lseq <- layer_seq(cols)
       
       for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+        
         for (i in (if (pass == 1) lseq else seq_len(k))) {
           
           if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
@@ -1510,6 +1534,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             
             rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
             rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
+            
             draw_rect(xl + .50, yc_i, rhw, rhh, i,
                       col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
             
@@ -1553,6 +1578,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           }
           
         }
+        
       }  # (pass)
       
       # Palette name (at left): shown for comparisons, or when labels are requested:
@@ -1568,7 +1594,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     
   } else {  # ---- PIE / DONUT (concentric rings) ----
     
-    R   <- 1
+    R    <- 1
     hole <- if (layout == "donut") .35 else 0
     
     plot(0, type = "n", xlim = c(-R, R), ylim = c(-R, R), asp = 1,
@@ -1652,6 +1678,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         lseq <- layer_seq(cols)
         
         for (pass in 1:2) {  # pass 1: marks (in 'layer' order); pass 2: labels (on top of all marks)
+          
           for (i in (if (pass == 1) lseq else seq_len(k))) {
             
             if (size_s == 0) { next }  # 'size' = 0 hides the marks (and their labels)
@@ -1700,10 +1727,10 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
               
             }
             
-          }
-        }  # (pass)
+          } # for (i in (if (pass == 1)...
+        }  # for (pass in). 
         
-      }
+      } # draw_marks_on_ring().
       
       if (multi) {  # one ring per palette (concentric):
         
@@ -1851,7 +1878,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           } # if (size_s > 0).
           
         }
-      }
+      } # else (single palette).
       
     }
   }
@@ -1866,6 +1893,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   if (has_note) {
     
     col_note <- if (par("col.sub") == "black") "grey50" else par("col.sub")
+    
     mtext(mar_note, side = 1, line = 1, adj = 1.0, cex = .90, col = col_note)
     
   }
@@ -1967,6 +1995,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 
 # ToDo next: ----
+
+# ToDo 1: Add options for flipping / rotating plots:
+# - rectangular layouts (bands or grids): Rotate entire layout by -90, +90, or 180 degrees
+# - round layouts (pies and donuts): Rotate entire layout by some angle. 
+# Notes: 
+# - If the plot was an object (with full x/y-coordinates), flipping could be done AFTER all plotting is done. 
+#   (by simply swapping x/y-coordinates).
+# - This function should probably be a general drawing helper utility (in util_plot.R).
+
 
 # ToDo in future: ------
 
