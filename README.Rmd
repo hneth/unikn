@@ -128,13 +128,13 @@ The `seecol()` function shows either the details of a single color palette or a 
 
 #### Viewing a color palette {-}
 
-```{r seecol-pal-unikn, fig.width = 5.75, out.width = "525px", fig.asp = .70}
+```{r seecol-pal-unikn, fig.width = 5.75, out.width = "500px", fig.asp = .70}
 seecol(pal_unikn)
 ```
 
 #### Comparing color palettes {-}
 
-```{r seecol-unikn-all, fig.width = 5.75, out.width = "525px", fig.asp = .85}
+```{r seecol-unikn-all, fig.width = 5.75, out.width = "500px", fig.asp = .85}
 seecol("unikn_all")
 ```
 
@@ -143,7 +143,7 @@ seecol("unikn_all")
 
 The `usecol()` function mixes, scales, and returns colors for use in **base** R and other R packages (e.g., **ggplot2**): 
 
-```{r usecol-barplot, fig.width = 5, out.width = "525px", fig.asp = .75}
+```{r usecol-barplot, fig.width = 5, out.width = "500px", fig.asp = .75}
 my_pal <- usecol(c(Seeblau, "white", Pinky), n = 9)  # mix colors into a new palette
 barplot(1/sqrt(1:9), col = my_pal)                   # use the palette
 ```
@@ -160,6 +160,17 @@ pal_sunset <- newpal(col = c("#1F3B5A", "#3E7CB1", "goldenrod1", "sienna1", "orc
 
 demopal(pal_sunset, type = "all", seed = 1)
 ```
+
+The `plot_swatch()` function allows creating many color swatch options:
+
+```{r plot-swatch, fig.width = 5, out.width = "400px", fig.asp = 1}
+set.seed(1)
+my_pal <- usecol(pal_sunset, n = 49)
+
+plot_swatch(sample(my_pal), layout = "tile",  shape = "square", asp = 1)
+plot_swatch(sample(my_pal), layout = "donut", shape = NA, asp = 1, labels = NA)
+```
+
 
 
 ### More color functions

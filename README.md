@@ -31,7 +31,7 @@ downloads](https://cranlogs.r-pkg.org/badges/grand-total/unikn)](https://www.r-p
 [![Rdoc](https://www.rdocumentation.org/badges/version/unikn/)](https://www.rdocumentation.org/packages/unikn/)
 -->
 
-# unikn 1.1.0.9019 <img src = "./logo.png" align = "right" alt = "unikn" width = "160" />
+# unikn 1.1.0.9020 <img src = "./logo.png" align = "right" alt = "unikn" width = "160" />
 
 <!-- unikn pkg logo and link (to CRAN): -->
 
@@ -135,7 +135,7 @@ palette or a comparison of multiple color palettes.
 seecol(pal_unikn)
 ```
 
-<img src="man/figures/README-seecol-pal-unikn-1.png" alt="" width="525px" style="display: block; margin: auto;" />
+<img src="man/figures/README-seecol-pal-unikn-1.png" alt="" width="500px" style="display: block; margin: auto;" />
 
 #### Comparing color palettes
 
@@ -143,7 +143,7 @@ seecol(pal_unikn)
 seecol("unikn_all")
 ```
 
-<img src="man/figures/README-seecol-unikn-all-1.png" alt="" width="525px" style="display: block; margin: auto;" />
+<img src="man/figures/README-seecol-unikn-all-1.png" alt="" width="500px" style="display: block; margin: auto;" />
 
 ### Using colors with `usecol()`
 
@@ -155,7 +155,7 @@ my_pal <- usecol(c(Seeblau, "white", Pinky), n = 9)  # mix colors into a new pal
 barplot(1/sqrt(1:9), col = my_pal)                   # use the palette
 ```
 
-<img src="man/figures/README-usecol-barplot-1.png" alt="" width="525px" style="display: block; margin: auto;" />
+<img src="man/figures/README-usecol-barplot-1.png" alt="" width="500px" style="display: block; margin: auto;" />
 
 ### Creating and demonstrating color palettes
 
@@ -171,6 +171,23 @@ demopal(pal_sunset, type = "all", seed = 1)
 ```
 
 <img src="man/figures/README-newpal-demopal-1.png" alt="" width="525px" style="display: block; margin: auto;" />
+
+The `plot_swatch()` function allows creating many color swatch options:
+
+``` r
+set.seed(1)
+my_pal <- usecol(pal_sunset, n = 49)
+
+plot_swatch(sample(my_pal), layout = "tile",  shape = "square", asp = 1)
+```
+
+<img src="man/figures/README-plot-swatch-1.png" alt="" width="400px" style="display: block; margin: auto;" />
+
+``` r
+plot_swatch(sample(my_pal), layout = "donut", shape = NA, asp = 1, labels = NA)
+```
+
+<img src="man/figures/README-plot-swatch-2.png" alt="" width="400px" style="display: block; margin: auto;" />
 
 ### More color functions
 
@@ -373,6 +390,6 @@ remain with their original creators:
 
 <!-- Footer: -->
 
-\[File `README.md` updated on 2026-12-27.\]
+\[File `README.md` updated on 2026-12-31.\]
 
 <!-- eof. -->
