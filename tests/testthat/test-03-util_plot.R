@@ -1,5 +1,5 @@
 ## test-03-util_plot.R
-## unikn | 2026 12 20
+## unikn | 2026 12 31
 ## ------------------
 
 
@@ -358,6 +358,33 @@ test_that("plot_panels_frame() validates 'which' and handles being called withou
   expect_message(plot_panels_frame(), "without a plot")
   expect_null(suppressMessages(plot_panels_frame()))
   suppressMessages(plot_panels_reset())  # no plot drawn here: silence the "without a plot" message
+
+})
+
+
+test_that("map_xy() flips and rotates coordinates", {
+
+  xy <- function(...) { unlist(map_xy(...), use.names = FALSE) }
+
+  # Top left corner of the unit square:
+  expect_equal(xy(0, 1), c(0, 1))
+  expect_equal(xy(0, 1, rotate =  90), c(0, 0))
+  expect_equal(xy(0, 1, rotate = 180), c(1, 0))
+  expect_equal(xy(0, 1, rotate = -90), c(1, 1))
+  expect_equal(xy(0, 1, flip = TRUE),  c(0, 1))
+
+  # Top right corner (moves to bottom left when flipped):
+  expect_equal(xy(1, 1, flip = TRUE), c(0, 0))
+  expect_equal(xy(1, 1, flip = TRUE, rotate = 90), c(1, 0))  # flip first, then rotate
+
+  # Boxes with other limits (are swapped, if axes are swapped):
+  expect_equal(xy(1, 2, rotate = 90,  xlim = c(0, 4), ylim = c(0, 2)), c(0, 1))
+  expect_equal(xy(1, 2, rotate = 180, xlim = c(0, 4), ylim = c(0, 2)), c(3, 0))
+
+  expect_true(swap_xy(rotate = -90))
+  expect_true(swap_xy(flip = TRUE))
+  expect_false(swap_xy(rotate = 90, flip = TRUE))
+  expect_error(map_xy(0, 1, rotate = 45), "multiple of 90")
 
 })
 

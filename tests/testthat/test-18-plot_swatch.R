@@ -1,5 +1,5 @@
 ## test-18-plot_swatch.R
-## unikn | 2026 12 27
+## unikn | 2026 12 31
 ## ------------------
 
 
@@ -890,6 +890,93 @@ test_that("plot_swatch() sets the line width of grid lines (lwd_grid)", {
 
   # Passed on by seecol():
   expect_equal(get_lwd(fun = seecol, grid = TRUE, swatch = list(col_grid = "red", lwd_grid = 2)), 2)
+
+})
+
+
+test_that("plot_swatch() rotates and flips layouts", {
+
+  pdf(NULL, width = 7, height = 7)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the centers of marks (drawn as rectangles or polygons):
+  ctr <- NULL
+  add <- function(x, y) { ctr <<- rbind(ctr, c(x = mean(range(x)), y = mean(range(y)))) }
+  local_mocked_bindings(rect = function(xleft, ybottom, xright, ytop, ...) { add(c(xleft, xright), c(ybottom, ytop)) },
+                        polygon = function(x, y, ...) { add(x, y) })
+
+  get_ctr <- function(...) { ctr <<- NULL; plot_swatch(...); ctr }
+  p_6 <- pal_unikn_pref[1:6]
+
+  # Tiles (2 rows x 3 columns, in the order of colors):
+  tile <- function(...) { get_ctr(p_6, ncol = 3, asp = 1, ...) }
+
+  expect_equal(tile()[, "x"], rep(c(.5, 1.5, 2.5), 2))
+  expect_equal(tile()[, "y"], rep(c(1.5, .5), each = 3))
+
+  expect_equal(tile(flip = TRUE)[, "x"], rep(c(.5, 1.5), each = 3))  # filled by column
+  expect_equal(tile(flip = TRUE)[, "y"], rep(c(2.5, 1.5, .5), 2))
+  expect_equal(tile(rotate = 90)[, "y"], rep(c(.5, 1.5, 2.5), 2))    # from bottom to top
+  expect_equal(tile(rotate = -90)[, "x"], rep(c(1.5, .5), each = 3))
+  expect_equal(tile(rotate = 180), tile()[6:1, ])
+  expect_equal(tile(rotate = 270), tile(rotate = -90))
+  expect_equal(tile(rotate = NA), tile())
+
+  # Shifts refer to the plot as shown:
+  expect_equal(tile(rotate = 90, adj_x = .2)[, "x"], tile(rotate = 90)[, "x"] + .2)
+
+  # Lines (palettes as columns, with colors from top to bottom):
+  l_2 <- get_ctr(list(pal_seeblau, pal_pinky), flip = TRUE)
+  expect_equal(l_2[, "y"], rep(4.5:.5, 2))
+  expect_lt(l_2[1, "x"], l_2[6, "x"])
+  expect_equal(get_ctr(p_6, layout = "line", rotate = 90)[, "y"], 1:6 - .5)
+
+  l_y <- function(...) { get_ctr(p_6, layout = "line", shape = "circle", flip = TRUE, ...)[, "y"] }
+  expect_equal(l_y(adj_y = .5) - l_y(), rep(.5, 6), tolerance = .001)
+
+  # Donut (any angle, or reversed direction):
+  ang <- function(...) {
+    xy <- get_ctr(p_6, layout = "donut", shape = "square", ...)
+    atan2(xy[, "y"], xy[, "x"]) * 180 / pi
+  }
+  expect_equal((ang(rotate = 25) - ang()) %% 360, rep(25, 6))
+  expect_equal(round(ang(flip = TRUE)) %% 360, round(ang()[6:1]) %% 360)
+
+  # Names, labels, and grids (also via seecol()):
+  expect_no_error(seecol("grad", swatch = list(flip = TRUE)))                       # rotated names (on top)
+  expect_no_error(plot_swatch("grad", rotate = 90, sub = "Sub", mar_note = "Note")) # rotated names (on bottom)
+  expect_no_error(plot_swatch(hcl.colors(40), layout = "line", flip = TRUE, labels = "all", grid = TRUE))
+  expect_no_error(plot_swatch(list(pal_seeblau, pal_pinky), layout = "tile", rotate = 180, grid = TRUE))
+
+  # Invalid values:
+  expect_error(tile(rotate = 45), "multiple of 90")
+  expect_error(tile(rotate = "a"), "finite number")
+  expect_error(tile(rotate = c(0, 90)), "finite number")
+
+})
+
+
+test_that("plot_swatch() leaves room for palette names in tile layouts", {
+
+  pdf(NULL, width = 7, height = 7)
+  on.exit(dev.off(), add = TRUE)
+
+  # Record the left and right edges of palette names (in inches, relative to the figure):
+  x_nm <- NULL
+  local_mocked_bindings(text = function(x, y, labels, ..., adj = .5, cex = 1) {
+    if (any(grepl("^pal_", labels))) {
+      wd   <- strwidth(labels, units = "inches", cex = cex)
+      x_in <- grconvertX(x, from = "user", to = "inches") - adj[1] * wd
+      x_nm <<- rbind(x_nm, c(x_in, x_in + wd))
+    }
+  })
+
+  for (rot in c(0, 90, 180, 270)) {
+    x_nm <- NULL
+    plot_swatch(list(pal_karpfenblau, pal_seegruen), layout = "tile", rotate = rot)
+    expect_equal(nrow(x_nm), 2)
+    expect_true(all(x_nm > 0 & x_nm < 7))
+  }
 
 })
 
