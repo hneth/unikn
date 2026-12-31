@@ -1,6 +1,6 @@
 # Changelog
 
-## unikn 1.1.0.9018
+## unikn 1.1.0.9020
 
 This is the development version of **unikn**, available at
 <https://github.com/hneth/unikn/>.
@@ -632,4 +632,4 @@ CRAN release: 2019-06-15
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` updated on 2026-12-26.\]
+\[File `NEWS.md` updated on 2026-12-31.\]

@@ -1,4 +1,4 @@
-# unikn 1.1.0.9019
+# unikn 1.1.0.9020
 
 ## Enabling corporate design elements in R
 
@@ -147,6 +147,27 @@ demopal(pal_sunset, type = "all", seed = 1)
 ```
 
 ![](reference/figures/README-newpal-demopal-1.png)
+
+The
+[`plot_swatch()`](https://hneth.github.io/unikn/dev/reference/plot_swatch.md)
+function allows creating many color swatch options:
+
+``` r
+
+set.seed(1)
+my_pal <- usecol(pal_sunset, n = 49)
+
+plot_swatch(sample(my_pal), layout = "tile",  shape = "square", asp = 1)
+```
+
+![](reference/figures/README-plot-swatch-1.png)
+
+``` r
+
+plot_swatch(sample(my_pal), layout = "donut", shape = NA, asp = 1, labels = NA)
+```
+
+![](reference/figures/README-plot-swatch-2.png)
 
 ### More color functions
 
@@ -356,4 +377,4 @@ remain with their original creators:
 
 ------------------------------------------------------------------------
 
-\[File `README.md` updated on 2026-12-27.\]
+\[File `README.md` updated on 2026-12-31.\]

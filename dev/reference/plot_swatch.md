@@ -26,6 +26,8 @@ plot_swatch(
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
+  rotate = 0,
+  flip = FALSE,
   col_bg = NULL,
   col_brd = NULL,
   lwd_brd = NULL,
@@ -194,6 +196,25 @@ plot_swatch(
   Aspect ratio of the plot. Default: `asp = NULL` (i.e., fill the
   plotting area for tiles/lines; `asp = 1` is enforced for
   `"pie"`/`"donut"` and can be set to `1` for square tiles).
+
+- rotate:
+
+  Rotation angle of the entire layout (in degrees, counterclockwise). In
+  `"tile"` and `"line"` layouts, `rotate` must be a multiple of `90`
+  (e.g., `90`, `-90`, or `180`), whereas `"pie"` and `"donut"` layouts
+  can be rotated by any value. Only the positions of colors are rotated:
+  Shapes, labels, and names stay upright, and `adj_x`, `adj_y`, and
+  `angle` refer to the plot as shown. Importantly, `ncol` and `nrow`
+  describe a `"tile"` layout *before* it is flipped or rotated. Default:
+  `rotate = 0` (i.e., no rotation).
+
+- flip:
+
+  Flip the entire layout (before any rotation)? In `"tile"` and `"line"`
+  layouts, `flip = TRUE` swaps rows and columns (i.e., tiles are filled
+  by column, and palettes are shown as vertical bands, from left to
+  right). In `"pie"` and `"donut"` layouts, `flip = TRUE` reverses the
+  direction of colors (i.e., counterclockwise). Default: `flip = FALSE`.
 
 - col_bg:
 
@@ -408,6 +429,16 @@ plot_swatch(pal_unikn_pref, ncol = 3, gap = .1, asp = 1,
             adj_x = c(-.05, 0, .05), adj_y = c(-.05, 0, .05))  # recycled
 
 plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0, .1))
+
+
+# Orienting layouts (flip and rotate):
+plot_swatch(pal_unikn, layout = "line", rotate = -90)                     # vertical (top to bottom)
+
+plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), flip = TRUE)      # compare palette columns
+
+plot_swatch(pal_unikn_pref, ncol = 3, labels = "nr", asp = 1, flip = TRUE)  # fill tiles by column
+
+plot_swatch(pal_unikn_pref, layout = "pie", shape = NA, rotate = 45)      # rotate by any angle
 
 
 # Rotating (angle for rect/square shapes):

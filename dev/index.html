@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">unikn</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9019</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.1.0.9020</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
 -->
 <div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="unikn-1109019-">unikn 1.1.0.9019 <a class="anchor" aria-label="anchor" href="#unikn-1109019-"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="unikn-1109020-">unikn 1.1.0.9020 <a class="anchor" aria-label="anchor" href="#unikn-1109020-"></a>
 </h1>
 </div>
 <!-- unikn pkg logo and link (to CRAN): -->
@@ -133,14 +133,14 @@
 </h4>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/seecol.html">seecol</a></span><span class="op">(</span><span class="va">pal_unikn</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-seecol-pal-unikn-1.png" alt="" width="525px" style="display: block; margin: auto;"></p>
+<p><img src="reference/figures/README-seecol-pal-unikn-1.png" alt="" width="500px" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level4">
 <h4 id="comparing-color-palettes">Comparing color palettes<a class="anchor" aria-label="anchor" href="#comparing-color-palettes"></a>
 </h4>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/seecol.html">seecol</a></span><span class="op">(</span><span class="st">"unikn_all"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-seecol-unikn-all-1.png" alt="" width="525px" style="display: block; margin: auto;"></p>
+<p><img src="reference/figures/README-seecol-unikn-all-1.png" alt="" width="500px" style="display: block; margin: auto;"></p>
 </div>
 </div>
 <div class="section level3">
@@ -151,7 +151,7 @@
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">my_pal</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/usecol.html">usecol</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Seeblau</span>, <span class="st">"white"</span>, <span class="va">Pinky</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">9</span><span class="op">)</span>  <span class="co"># mix colors into a new palette</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span>, col <span class="op">=</span> <span class="va">my_pal</span><span class="op">)</span>                   <span class="co"># use the palette</span></span></code></pre></div>
-<p><img src="reference/figures/README-usecol-barplot-1.png" alt="" width="525px" style="display: block; margin: auto;"></p>
+<p><img src="reference/figures/README-usecol-barplot-1.png" alt="" width="500px" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level3">
 <h3 id="creating-and-demonstrating-color-palettes">Creating and demonstrating color palettes<a class="anchor" aria-label="anchor" href="#creating-and-demonstrating-color-palettes"></a>
@@ -163,6 +163,16 @@
 <span></span>
 <span><span class="fu"><a href="reference/demopal.html">demopal</a></span><span class="op">(</span><span class="va">pal_sunset</span>, type <span class="op">=</span> <span class="st">"all"</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-newpal-demopal-1.png" alt="" width="525px" style="display: block; margin: auto;"></p>
+<p>The <code><a href="reference/plot_swatch.html">plot_swatch()</a></code> function allows creating many color swatch options:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">my_pal</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/usecol.html">usecol</a></span><span class="op">(</span><span class="va">pal_sunset</span>, n <span class="op">=</span> <span class="fl">49</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/plot_swatch.html">plot_swatch</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">my_pal</span><span class="op">)</span>, layout <span class="op">=</span> <span class="st">"tile"</span>,  shape <span class="op">=</span> <span class="st">"square"</span>, asp <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-swatch-1.png" alt="" width="400px" style="display: block; margin: auto;"></p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/plot_swatch.html">plot_swatch</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="va">my_pal</span><span class="op">)</span>, layout <span class="op">=</span> <span class="st">"donut"</span>, shape <span class="op">=</span> <span class="cn">NA</span>, asp <span class="op">=</span> <span class="fl">1</span>, labels <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-swatch-2.png" alt="" width="400px" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level3">
 <h3 id="more-color-functions">More color functions<a class="anchor" aria-label="anchor" href="#more-color-functions"></a>
@@ -171,20 +181,20 @@
 <ol style="list-style-type: decimal">
 <li>Adjust transparency (by the <code><a href="reference/ac.html">ac()</a></code> function):</li>
 </ol>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/ac.html">ac</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">Seeblau</span>, <span class="va">Pinky</span><span class="op">)</span>, alpha <span class="op">=</span> <span class="fl">.50</span><span class="op">)</span>  <span class="co"># adjust transparency</span></span>
 <span><span class="co">#&gt; Seeblau_0.5   Pinky_0.5 </span></span>
 <span><span class="co">#&gt; "#59C7EB80" "#E0607E80"</span></span></code></pre></div>
 <ol start="2" style="list-style-type: decimal">
 <li>Create a color gradient (by the <code><a href="reference/shades_of.html">shades_of()</a></code> function):</li>
 </ol>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/shades_of.html">shades_of</a></span><span class="op">(</span><span class="fl">5</span>, col_1 <span class="op">=</span> <span class="va">Petrol</span><span class="op">)</span>  <span class="co"># create a color gradient</span></span>
 <span><span class="co">#&gt; [1] "#077187" "#4594A5" "#83B8C3" "#C1DBE1" "#FFFFFF"</span></span></code></pre></div>
 <ol start="3" style="list-style-type: decimal">
 <li>Sort colors by some criterion (by the <code><a href="reference/sortpal.html">sortpal()</a></code> function):</li>
 </ol>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/sortpal.html">sortpal</a></span><span class="op">(</span><span class="va">pal_unikn_pref</span>, by <span class="op">=</span> <span class="st">"lum"</span><span class="op">)</span>  <span class="co"># sort colors (by luminance)</span></span>
 <span><span class="co">#&gt;      Signal       Peach     Seeblau        Grau       Pinky    Seegruen </span></span>
 <span><span class="co">#&gt;   "#EFDC60"   "#FEA090"   "#59C7EB"   "#9AA0A7"   "#E0607E"   "#0A9086" </span></span>
@@ -193,7 +203,7 @@
 <ol start="4" style="list-style-type: decimal">
 <li>Find similar colors (by the <code><a href="reference/simcol.html">simcol()</a></code> function):</li>
 </ol>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/simcol.html">simcol</a></span><span class="op">(</span><span class="va">Peach</span>, tol <span class="op">=</span> <span class="fl">30</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># find similar colors</span></span>
 <span><span class="co">#&gt;            Peach       darksalmon       lightpink2      lightsalmon </span></span>
 <span><span class="co">#&gt;        "#FEA090"     "darksalmon"     "lightpink2"    "lightsalmon" </span></span>
@@ -202,7 +212,7 @@
 <ol start="5" style="list-style-type: decimal">
 <li>Find colors by name (by the <code><a href="reference/grepal.html">grepal()</a></code> function):</li>
 </ol>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/grepal.html">grepal</a></span><span class="op">(</span><span class="st">"olive"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>  <span class="co"># find colors by name</span></span>
 <span><span class="co">#&gt;  [1] "darkolivegreen"  "darkolivegreen1" "darkolivegreen2" "darkolivegreen3"</span></span>
 <span><span class="co">#&gt;  [5] "darkolivegreen4" "olivedrab"       "olivedrab1"      "olivedrab2"     </span></span>
@@ -214,12 +224,12 @@
 <h2 id="text-decorations">Text decorations<a class="anchor" aria-label="anchor" href="#text-decorations"></a>
 </h2>
 <p>Beyond colors, <strong>unikn</strong> provides functions for plotting styled text elements. For instance, <code><a href="reference/mark.html">mark()</a></code> emphasizes text with a colored background (to provide the functionality of “Markieren”):</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/mark.html">mark</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Markieren"</span>, <span class="st">"ist ein Bestandteil"</span>, <span class="st">"von Studieren."</span><span class="op">)</span>, </span>
 <span>     x <span class="op">=</span> <span class="fl">0</span>, y <span class="op">=</span> <span class="fl">.8</span>, y_layout <span class="op">=</span> <span class="fl">.03</span>, cex <span class="op">=</span> <span class="fl">1.5</span>, new_plot <span class="op">=</span> <span class="st">"slide"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-mark-new-plot-1.png" alt="" width="250px" style="display: block; margin: auto;"></p>
 <p>The <code><a href="reference/heading.html">heading()</a></code> function is a convenient wrapper around <code><a href="reference/mark.html">mark()</a></code>:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/heading.html">heading</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pa-"</span>, <span class="st">"ra-"</span>, <span class="st">"die-"</span>, <span class="st">"sisch"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-heading-demo-1.png" alt="" width="200px" style="display: block; margin: auto;"></p>
 <p>Additional functions underline text (<code><a href="reference/uline.html">uline()</a></code>), add text to boxes (<code><a href="reference/post.html">post()</a></code> and <code><a href="reference/xbox.html">xbox()</a></code>), and format URLs (<code><a href="reference/url_unikn.html">url_unikn()</a></code>). See the vignette on <a href="https://hneth.github.io/unikn/articles/text_decorations.html">Text boxes and decorations</a> for instructions, examples, and caveats.</p>
@@ -305,16 +315,16 @@ Retrieved from <a href="https://CRAN.R-project.org/package=unikn" class="externa
 </li>
 </ul>
 <!-- BibTeX:  --><p>A BibTeX entry for LaTeX users is:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="sc">@</span>Manual{,</span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  title <span class="ot">=</span> {unikn<span class="sc">:</span> Graphical elements of the University of Konstanz<span class="st">'s corporate design},</span></span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="st">  author = {Hansjörg Neth and Nico Gradwohl},</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="st">  year = {2026},</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="st">  organization = {Social Psychology and Decision Sciences, University of Konstanz},</span></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="st">  address = {Konstanz, Germany},</span></span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="st">  note = {R package (version 1.1.0, November 11, 2026)},</span></span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="st">  url = {https://CRAN.R-project.org/package=unikn},</span></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="st">  doi = {10.5281/zenodo.7096191},</span></span>
-<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="st">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="sc">@</span>Manual{,</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  title <span class="ot">=</span> {unikn<span class="sc">:</span> Graphical elements of the University of Konstanz<span class="st">'s corporate design},</span></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="st">  author = {Hansjörg Neth and Nico Gradwohl},</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="st">  year = {2026},</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="st">  organization = {Social Psychology and Decision Sciences, University of Konstanz},</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a><span class="st">  address = {Konstanz, Germany},</span></span>
+<span id="cb16-7"><a href="#cb16-7" tabindex="-1"></a><span class="st">  note = {R package (version 1.1.0, November 11, 2026)},</span></span>
+<span id="cb16-8"><a href="#cb16-8" tabindex="-1"></a><span class="st">  url = {https://CRAN.R-project.org/package=unikn},</span></span>
+<span id="cb16-9"><a href="#cb16-9" tabindex="-1"></a><span class="st">  doi = {10.5281/zenodo.7096191},</span></span>
+<span id="cb16-10"><a href="#cb16-10" tabindex="-1"></a><span class="st">}</span></span></code></pre></div>
 <!-- Copyrights of designs: -->
 <p>The copyrights to all <a href="https://www.uni-konstanz.de/" class="external-link">uni.kn</a> designs remain with their original creators:</p>
 <ul>
@@ -325,7 +335,7 @@ Retrieved from <a href="https://CRAN.R-project.org/package=unikn" class="externa
 </li>
 </ul>
 <hr>
-<!-- Footer: --><p>[File <code>README.md</code> updated on 2026-12-27.]</p>
+<!-- Footer: --><p>[File <code>README.md</code> updated on 2026-12-31.]</p>
 <!-- eof. -->
 </div>
 </div>
