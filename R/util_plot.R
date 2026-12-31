@@ -1,5 +1,5 @@
 ## util_plot.R | unikn
-## spds | uni.kn | 2026 12 21
+## spds | uni.kn | 2026 12 31
 ## ---------------------------
 
 # Plot-related utility functions (mostly for internal use, not exported).
@@ -168,6 +168,51 @@ plot_exists <- function(){
   if (is.null(dev.list())) {FALSE} else {TRUE}
   
 } # plot_exists().
+
+
+
+# - map_xy: Flip and/or rotate xy-coordinates (within a box) ------ 
+
+# Goal: Change the orientation of a plot by mapping the coordinates (x, y) of a box (xlim, ylim) 
+#       to those of the flipped and/or rotated box, BEFORE plotting them.  
+#       (Base R plots cannot be rotated after plotting.) 
+# - flip:   Swap rows and columns (keeping the top left corner)? 
+# - rotate: Rotate (counterclockwise) by a multiple of 90 degrees (after any flipping).
+# Note: If the orientation swaps the axes (see swap_xy()), xlim and ylim are swapped as well.
+
+swap_xy <- function(rotate = 0, flip = FALSE) { isTRUE(flip) != (rotate %% 180 != 0) }
+
+map_xy <- function(x, y, rotate = 0, flip = FALSE, xlim = c(0, 1), ylim = c(0, 1)) {
+  
+  rot <- rotate %% 360
+  
+  if (!(rot %in% c(0, 90, 180, 270))) { stop("'rotate' must be a multiple of 90 (degrees).", call. = FALSE) }
+  if ((rot == 0) && !flip) { return(list(x = x, y = y)) }  # as is
+  
+  # Relative positions (in the unit square):
+  u <- (x - xlim[1]) / (xlim[2] - xlim[1])
+  v <- (y - ylim[1]) / (ylim[2] - ylim[1])
+  
+  if (flip) { u_0 <- u;  u <- 1 - v;  v <- 1 - u_0 }
+  
+  p <- switch(as.character(rot),
+              "0"   = list(u, v),
+              "90"  = list(1 - v, u),
+              "180" = list(1 - u, 1 - v),
+              "270" = list(v, 1 - u))
+  
+  if (swap_xy(rotate, flip)) { x_0 <- xlim;  xlim <- ylim;  ylim <- x_0 }
+  
+  list(x = xlim[1] + p[[1]] * (xlim[2] - xlim[1]),
+       y = ylim[1] + p[[2]] * (ylim[2] - ylim[1]))
+  
+} # map_xy().
+
+## Check:
+# map_xy(0, 1)                 # top left corner
+# map_xy(0, 1, rotate = 90)    # bottom left
+# map_xy(0, 1, rotate = -90)   # top right
+# map_xy(0, 1, flip = TRUE)    # top left (but rows become columns)
 
 
 
@@ -827,6 +872,9 @@ plot_panels_frame <- function(which = "outer",    # frame(s) to draw: any of "ou
 #   edge ("outer", surrounding the captions). Computed in normalized device coordinates from
 #   par("din")/"omi"/"csi" (device size, not one panel's "fin"), converted to user coordinates via
 #   grconvertX/Y, and drawn with rect(xpd = NA). [2026-12-20]
+
+# - Added map_xy() and swap_xy(): Flip and/or rotate the coordinates of a plot before plotting 
+#   (used in plot_swatch()). [2026-12-31]
 
 
 ## ToDo: ------

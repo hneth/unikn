@@ -1,5 +1,5 @@
 ## plot_swatch.R | unikn
-## spds | uni.kn | 2026 12 28
+## spds | uni.kn | 2026 12 31
 ## --------------------------
 
 ## Plot R colors or color palettes as a traditional color swatch.
@@ -409,6 +409,23 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' tiles/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
 #' and can be set to \code{1} for square tiles).
 #'
+#' @param rotate Rotation angle of the entire layout (in degrees, counterclockwise).
+#' In \code{"tile"} and \code{"line"} layouts, \code{rotate} must be a multiple of \code{90} 
+#' (e.g., \code{90}, \code{-90}, or \code{180}), whereas \code{"pie"} and \code{"donut"}
+#' layouts can be rotated by any value.
+#' Only the positions of colors are rotated: Shapes, labels, and names stay upright,
+#' and \code{adj_x}, \code{adj_y}, and \code{angle} refer to the plot as shown.
+#' By contrast, \code{ncol} and \code{nrow} describe a \code{"tile"} layout
+#' before it is flipped or rotated.
+#' Default: \code{rotate = 0} (i.e., no rotation).
+#'
+#' @param flip Flip the entire layout (before any rotation)?
+#' In \code{"tile"} and \code{"line"} layouts, \code{flip = TRUE} swaps rows and columns
+#' (i.e., tiles are filled by column, and palettes are shown as vertical bands, from left to right).
+#' In \code{"pie"} and \code{"donut"} layouts, \code{flip = TRUE} reverses the direction
+#' of colors (i.e., counterclockwise).
+#' Default: \code{flip = FALSE}.
+#'
 #' @param col_bg Color of plot background. 
 #' Default: \code{col_bg = NULL} (i.e., the current background color, \code{par("bg")}).
 #'
@@ -531,6 +548,12 @@ plot_swatch_arc <- function(a0, a1, r, cx = 0, cy = 0, k = 64){
 #' plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 #' plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
 #' 
+#' # Orienting the entire layout (rotate and flip):
+#' plot_swatch(pal_unikn_pref, layout = "line", rotate = -90)                # vertical (colors from top to bottom)
+#' plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), flip = TRUE)      # compare palettes as columns
+#' plot_swatch(pal_unikn_pref, ncol = 3, labels = "nr", asp = 1, flip = TRUE)  # fill tiles by column
+#' plot_swatch(pal_unikn_pref, layout = "pie", shape = NA, rotate = 45)      # rotate by any angle
+#' 
 #' # Reference grids (by layout):
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
 #' plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE, grid_position = "boundary")  # between marks
@@ -572,6 +595,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
                         ncol = NULL,          # nr of tile columns (NULL: auto)
                         nrow = NULL,          # nr of tile rows (NULL: auto)
                         asp = NULL,           # aspect ratio (NULL: fill; 1 enforced for pie/donut)
+                        rotate = 0,           # rotation of the entire layout (in degrees, counterclockwise; tile/line: multiples of 90)
+                        flip = FALSE,         # flip the layout (tile/line: swap rows and columns; pie/donut: reverse direction)?
                         col_bg = NULL,        # background color
                         col_brd = NULL,       # border color of marks
                         lwd_brd = NULL,       # border line width
@@ -615,6 +640,36 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # Grid options: Show a grid (behind the marks), with lines through mark "center"s or along "boundary"s:
   show_grid <- isTRUE(grid)
   grid_pos  <- if (substr(tolower(as.character(grid_position)[1]), 1, 1) == "b") "boundary" else "center"
+  
+  # Orientation: Rotate and/or flip the entire layout (by mapping positions, see map_xy(); texts and shapes stay upright):
+  if (is.null(rotate) || (length(rotate) == 1 && is.na(rotate))) { rotate <- 0 }
+  
+  if (!is.numeric(rotate) || length(rotate) != 1 || !is.finite(rotate)) {
+    
+    stop("'rotate' must be a finite number (in degrees).", call. = FALSE)
+    
+  }
+  
+  if ((layout %in% c("tile", "line")) && (rotate %% 90 != 0)) {
+    
+    stop("'rotate' must be a multiple of 90 (degrees) in the 'tile' and 'line' layouts.", call. = FALSE)
+    
+  }
+  
+  flip <- isTRUE(flip)
+  swap <- (layout %in% c("tile", "line")) && swap_xy(rotate, flip)  # are rows and columns swapped?
+  
+  # Direction (dx, dy) in which an offset of the original layout points after mapping:
+  map_dir <- function(dx, dy) {
+    
+    p_0 <- map_xy(0, 0, rotate, flip);  p_1 <- map_xy(dx, dy, rotate, flip)
+    
+    round(c(p_1$x - p_0$x, p_1$y - p_0$y))
+    
+  }
+  
+  # Text justification (adj) for a label placed in direction d of its object: 
+  adj_dir <- function(d) { .50 - d / 2 }
   
   # Small-n "info" case: 
   # A few colors in a tile layout are shown large, with their full labels (name/hex/rgb) below each swatch (in a single row):
@@ -1110,8 +1165,39 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   mar_t <- if (has_main) 2.5 else 1
   
   # Room at left for palette names (only when they will be shown):
-  mar_l <- if (layout == "line" && (multi || !labels_none)) 6 else 1
-  par(mar = c(mar_b, mar_l, mar_t, 1))
+  mar_l <- if ((layout == "line" && (multi || !labels_none)) || (layout == "tile" && multi)) 6 else 1
+  mar_r <- 1
+  
+  # Palette names move with the layout (from the left to the right, top, or bottom):
+  dir_nm <- if (layout %in% c("tile", "line")) map_dir(-1, 0) else c(-1, 0)
+  add_b  <- 0      # extra lines at the bottom (above any sub or mar_note)
+  rot_nm <- FALSE  # rotate names on top/bottom?
+  
+  if (dir_nm[1] > 0) {  # names at right:
+    
+    mar_r <- mar_l
+    mar_l <- 1
+    
+  } else if (dir_nm[2] != 0) {  # names on top or bottom of vertical bands:
+    
+    mar_l <- 1
+    
+    if (multi || (layout == "line" && !labels_none)) {
+      
+      # Rotate names (by 45 degrees), if they are much wider than a band (using estimated widths, in inches):
+      nm_in  <- max(nchar(names(pal_tmp))) * .50 * .90 * par("cin")[1]
+      rot_nm <- nm_in > 1.4 * (par("fin")[1] / n_pal)
+      add_nm <- if (rot_nm) .65 * nm_in / par("csi") else .50
+      
+      if (dir_nm[2] > 0) { mar_t <- mar_t + add_nm } else { add_b <- add_nm;  mar_b <- mar_b + add_b }
+      
+      if (rot_nm) { if (dir_nm[2] > 0) { mar_r <- 1 + .80 * add_nm } else { mar_l <- 1 + .80 * add_nm } }
+      
+    }
+    
+  }
+  
+  par(mar = c(mar_b, mar_l, mar_t, mar_r))
   
   # Drop any name (unikn colors are named, e.g. c(Seeblau = "#59C7EB"); par() misreads a named 'bg'):
   if (!is.null(col_bg)) { col_bg <- unname(col_bg) }
@@ -1131,13 +1217,43 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   # 3. Draw: ------
   
   
+  # -- Helper: draw the name of a palette (next to its band, at x/y): ----
+  
+  draw_pal_name <- function(x, y, name) {
+    
+    cex_nm <- .90
+    
+    if (!swap) {  # names at left or right:
+      
+      text(x, y, name, xpd = TRUE, adj = if (dir_nm[1] > 0) 0 else 1, cex = cex_nm)
+      
+    } else if (rot_nm) {  # rotated names (on top or bottom): 
+      
+      text(x, y, name, xpd = TRUE, srt = 45, adj = if (dir_nm[2] > 0) c(0, .50) else c(1, .50), cex = .75)
+      
+    } else {  # horizontal names (on top or bottom), shrunk to fit the width of a band:
+      
+      wd_nm  <- max(graphics::strwidth(names(pal_tmp), units = "inches", cex = cex_nm))
+      wd_bnd <- .92 * par("pin")[1] / n_pal
+      if (wd_nm > .95 * wd_bnd) { cex_nm <- max(.50, cex_nm * .95 * wd_bnd / wd_nm) }
+      
+      text(x, y, name, xpd = TRUE, adj = adj_dir(dir_nm), cex = cex_nm)
+      
+    }
+    
+  } # draw_pal_name().
+  
+  
   # -- Helper: draw a vector of colors as tiles (a lattice of cells) in box [x0,x1] x [y0,y1]: ----
+  #    (nc x nr: columns x rows BEFORE any flipping/rotating)
   
   draw_tile_cells <- function(cols, x0, x1, y0, y1, nc, nr, lab_list = NULL, shapes = NULL){
     
-    k   <- length(cols)
-    cw  <- (x1 - x0) / nc
-    ch  <- (y1 - y0) / nr
+    k    <- length(cols)
+    nc_d <- if (swap) nr else nc  # columns and rows as drawn
+    nr_d <- if (swap) nc else nr
+    cw   <- (x1 - x0) / nc_d
+    ch   <- (y1 - y0) / nr_d
     gx  <- gap * cw / 2
     gy  <- gap * ch / 2
     
@@ -1184,6 +1300,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         
         r  <- ceiling(i / nc)          # row (from top)
         c  <- i - (r - 1) * nc         # column (from left)
+        
+        if (flip || (rotate %% 360 != 0)) {  # row and column as drawn:
+          
+          p_i <- map_xy(c - .50, nr - r + .50, rotate, flip, xlim = c(0, nc), ylim = c(0, nr))
+          c   <- round(p_i$x + .50)
+          r   <- round(nr_d - p_i$y + .50)
+          
+        }
+        
         xl <- x0 + (c - 1 + ax(i)) * cw       # left of this cell (shifted by 'adj_x')
         yt <- y1 - (r - 1 - ay(i)) * ch       # top of this cell (shifted by 'adj_y')
         cb <- yt - ch                  # bottom of this cell
@@ -1269,6 +1394,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     
     if (!show_grid) { return(invisible()) }
     
+    if (swap) { nc_0 <- nc;  nc <- nr;  nr <- nc_0 }  # columns and rows as drawn
+    
     cw <- (x1 - x0) / nc;  ch <- (y1 - y0) / nr
     
     if (grid_pos == "center") {
@@ -1306,7 +1433,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
     }
     
-    segments(xs, y, xs, y - len, col = col_grid, lwd = lwd_grid, xpd = TRUE)
+    p_0 <- to_xy(xs, y);  p_1 <- to_xy(xs, y - len)
+    
+    segments(p_0$x, p_0$y, p_1$x, p_1$y, col = col_grid, lwd = lwd_grid, xpd = TRUE)
     
   } # draw_grid_ticks().
   
@@ -1347,12 +1476,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         nc <- max(1L, min(nc, k))
         nr <- if (!is.null(nrow)) nrow else ceiling(k / nc)
         
-        plot(0, type = "n", xlim = c(0, nc), ylim = c(0, nr), asp = use_asp,
+        nc_d <- if (swap) nr else nc  # columns and rows as drawn
+        nr_d <- if (swap) nc else nr
+        
+        plot(0, type = "n", xlim = c(0, nc_d), ylim = c(0, nr_d), asp = use_asp,
              xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
         
         lab_list <- plot_swatch_labels(cols, labels)
-        draw_grid_lines(0, nc, 0, nr, nc, nr)
-        draw_tile_cells(cols, 0, nc, 0, nr, nc, nr, lab_list, shapes = shape_vec)
+        draw_grid_lines(0, nc_d, 0, nr_d, nc, nr)
+        draw_tile_cells(cols, 0, nc_d, 0, nr_d, nc, nr, lab_list, shapes = shape_vec)
         
       } else {  # fill the plotting area (cells may be slightly rectangular):
         
@@ -1361,6 +1493,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         
         # Aspect-aware columns (fill the plotting area), unless user set ncol/nrow:
         pin   <- par("pin")
+        if (swap) { pin <- rev(pin) }  # (before flipping/rotating)
         a_dev <- if (pin[2] > 0) pin[1] / pin[2] else 1
         
         nc <- if (!is.null(ncol)) ncol else if (!is.null(nrow)) ceiling(k / nrow) else if (info_small) k else
@@ -1382,6 +1515,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       bh <- 1 / n_pal
       pin   <- par("pin")
+      if (swap) { pin <- rev(pin) }  # (before flipping/rotating)
       
       for (j in seq_len(n_pal)) {
         
@@ -1397,11 +1531,14 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
         nc <- max(1L, min(nc, k))
         nr <- ceiling(k / nc)
         
-        draw_grid_lines(0, 1, y0 + .01, y1 - .01, nc, nr)
-        draw_tile_cells(cols, 0, 1, y0 + .01, y1 - .01, nc, nr,
+        box <- lapply(map_xy(c(0, 1), c(y0 + .01, y1 - .01), rotate, flip), sort)  # band as drawn
+        
+        draw_grid_lines(box$x[1], box$x[2], box$y[1], box$y[2], nc, nr)
+        draw_tile_cells(cols, box$x[1], box$x[2], box$y[1], box$y[2], nc, nr,
                         plot_swatch_labels(cols, labels))
         
-        text(-.02, (y0 + y1) / 2, names(pal_tmp)[j], xpd = TRUE, adj = 1, cex = .90)
+        p_nm <- map_xy(-.02, (y0 + y1) / 2, rotate, flip)
+        draw_pal_name(p_nm$x, p_nm$y, names(pal_tmp)[j])
         
       }
       
@@ -1457,10 +1594,14 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     all_str  <- unlist(lines_all)
     maxchars <- if (length(all_str)) max(nchar(all_str)) else 0L
     
-    plot(0, type = "n", xlim = c(0, max_k), ylim = c(0, 1), asp = use_asp,
+    # Map positions (x: 0 to max_k, y: 0 to 1) to the current orientation: 
+    to_xy <- function(x, y) { map_xy(x, y, rotate, flip, xlim = c(0, max_k), ylim = c(0, 1)) }
+    
+    plot(0, type = "n", xlim = if (swap) c(0, 1) else c(0, max_k), ylim = if (swap) c(0, max_k) else c(0, 1), asp = use_asp,
          xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
     
     pin  <- par("pin"); cin <- par("cin")
+    if (swap) { pin <- rev(pin) }  # (before flipping/rotating)
     in2x <- max_k / pin[1]        # x-units per inch
     in2y <- 1 / pin[2]            # y-units (fraction) per inch
     
@@ -1472,7 +1613,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     maxw_in <- if (length(all_str)) max(graphics::strwidth(all_str, units = "inches", cex = cex_lab)) else 0
     
     # Rotate labels 45 degrees once the widest label no longer fits a band horizontally:
-    rot <- (n_lines > 0) && (maxw_in > band_w_in * .98)
+    # (but not for vertical bands, as their labels are placed beside the band):
+    rot <- !swap && (n_lines > 0) && (maxw_in > band_w_in * .98)
     
     # Labels inside the band (label_pos = "center") need no label zone below:
     lab_center <- (label_pos == "center") && (n_lines > 0)
@@ -1481,6 +1623,29 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
     if (n_lines == 0 || lab_center) {
       
       lab_h <- 0
+      
+    } else if (swap) {  # labels beside vertical bands:
+      
+      if (n_lines * lh_in > band_w_in) {  # too many lines: show all label elements in 1 line
+        
+        lines_all <- lapply(lines_all, function(L) lapply(L, function(l) if (length(l) > 0) paste(l, collapse = ", ") else l))
+        n_lines   <- 1L
+        maxw_in   <- max(graphics::strwidth(unlist(lines_all), units = "inches", cex = cex_lab))
+        
+      }
+      
+      max_h <- .62 / n_pal
+      fit   <- min(1, (max_h / in2y - .12) / maxw_in, band_w_in / (n_lines * ch_in * .90))
+      
+      if (fit < 1) {  # shrink labels to fit (to at least 50%):
+        
+        fit     <- max(fit, .50)
+        cex_lab <- cex_lab * fit
+        maxw_in <- maxw_in * fit
+        
+      }
+      
+      lab_h <- min((maxw_in + .12) * in2y, max_h)
       
     } else if (!rot) {
       
@@ -1491,6 +1656,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       lab_h <- min((maxw_in * .72 + (n_lines - 1) * lh_in + .06) * in2y, .62 / n_pal)
       
     } # if. 
+    
+    dir_lab <- map_dir(0, -1)  # direction of labels (originally below the band)
     
     for (j in seq_len(n_pal)) {
       
@@ -1520,9 +1687,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
           
           if (sz(i) == 0) { next }  # 'size' = 0 hides this mark (and its label)
           
-          xl   <- (i - 1) + ax(i)  # left of this color position (shifted by 'adj_x')
-          dy_i <- ay(i) * band_h   # vertical shift (by 'adj_y')
-          yc_i <- yc_band + dy_i   # vertical center
+          p_i  <- to_xy(i - .50, yc_band)                     # center of this color position (as drawn)
+          xc_i <- p_i$x + ax(i) * (if (swap) band_h else 1)   # shifted by 'adj_x'
+          yc_i <- p_i$y + ay(i) * (if (swap) 1 else band_h)   # shifted by 'adj_y'
           
           sh_i <- if (!is.null(shape_vec)) shape_vec[[i]] else shape  # this color's shape (vector or scalar)
           
@@ -1535,43 +1702,49 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
             rhw <- (0.5 - gxx) * sz(i)                                 # 'size' shrinks/grows about the band center
             rhh <- ((band_top - vg) - (band_bot + vg)) / 2 * sz(i)
             
-            draw_rect(xl + .50, yc_i, rhw, rhh, i,
+            if (swap) { rhw_0 <- rhw;  rhw <- rhh;  rhh <- rhw_0 }  # (vertical band)
+            
+            draw_rect(xc_i, yc_i, rhw, rhh, i,
                       col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
             
           } else if (identical(sh_i, "circle")) {
             
             r_in <- min(0.5 * band_w_in, .50 * band_h_in) * (1 - gap) * sz(i)
-            rx <- r_in * in2x; ry <- r_in * in2y
+            rx <- r_in * (if (swap) in2y else in2x); ry <- r_in * (if (swap) in2x else in2y)
             a  <- seq(0, 2 * pi, length.out = 64)
             
-            polygon(xl + .50 + rx * cos(a), yc_i + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
+            polygon(xc_i + rx * cos(a), yc_i + ry * sin(a), col = cols[i], border = bc(cols[i], i), lwd = lw(i), xpd = mark_xpd(i))
             
           } else if (is.numeric(sh_i)) {
             
             cexp <- pch_cex(min(band_w_in, band_h_in) * (1 - gap) * sz(i), sh_i)
             
-            points(xl + .50, yc_i, pch = sh_i, bg = cols[i],
+            points(xc_i, yc_i, pch = sh_i, bg = cols[i],
                    col = bc(cols[i], i), cex = max(.30, cexp), lwd = lw(i), xpd = mark_xpd(i))
             
           }
           
           # Labels: inside the band (center, contrast) or below it (horizontal / 45-degree;
-          # on a common baseline, i.e., only shifted by 'adj_x'):
+          # on a common baseline, i.e., only shifted by 'adj_x'), or beside a vertical band
+          # (only shifted by 'adj_y'):
           if (pass == 2 && length(lines_j[[i]]) > 0) {
             
             lab <- paste(lines_j[[i]], collapse = "\n")
             
+            p_l <- to_xy(i - .50, band_bot - .01 - tick_len)
+            if (swap) { p_l$y <- p_l$y + ay(i) } else { p_l$x <- p_l$x + ax(i) }
+            
             if (lab_center) {
               
-              text(xl + .50, yc_i, lab, adj = c(.50, .50), cex = cex_lab, col = col_luminance_contrast(cols[i]), xpd = mark_xpd(i))
+              text(xc_i, yc_i, lab, adj = c(.50, .50), cex = cex_lab, col = col_luminance_contrast(cols[i]), xpd = mark_xpd(i))
               
             } else if (!rot) {
               
-              text(xl + .50, band_bot - .01 - tick_len, lab, adj = c(.50, 1), cex = cex_lab, xpd = TRUE)
+              text(p_l$x, p_l$y, lab, adj = adj_dir(dir_lab), cex = cex_lab, xpd = TRUE)
               
             } else {
               
-              text(xl + .50, band_bot - .01 - tick_len, lab, srt = 45, adj = c(1, 1), cex = cex_lab, xpd = TRUE)
+              text(p_l$x, p_l$y, lab, srt = 45, adj = if (dir_lab[2] < 0) c(1, 1) else c(0, 0), cex = cex_lab, xpd = TRUE)
               
             }
             
@@ -1586,7 +1759,8 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
       
       if ((multi || !labels_none) && !is.null(nm_j) && nm_j != "" && !(nm_j == "custom palette" && labels_none)) {
         
-        text(-0.15, yc_band, nm_j, xpd = TRUE, adj = 1, cex = .90)
+        p_nm <- to_xy(if (swap) -.08 * in2x else -.15, yc_band)
+        draw_pal_name(p_nm$x, p_nm$y, nm_j)
         
       }
       
@@ -1601,7 +1775,9 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
          xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n", main = "", ...)
     
     # Angle: start at 12 o'clock, go clockwise => theta(t) = pi/2 - 2*pi*t
-    ang <- function(t) { pi / 2 - 2 * pi * t }
+    # ('flip' reverses the direction, 'rotate' turns the start position counterclockwise):
+    dir_t <- if (flip) -1 else 1
+    ang   <- function(t) { pi / 2 - dir_t * 2 * pi * t + rotate * pi / 180 }
     
     if (shape_none) {  # ---- continuous sectors (pure pie / donut) ----
       
@@ -1886,15 +2062,15 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
   
   # 4. Titles and notes: ------
   
-  if (has_main) { title(main = main, adj = 0, line = 1, font.main = 1, cex.main = 1.2) }
+  if (has_main) { title(main = main, adj = 0, line = mar_t - 1.5, font.main = 1, cex.main = 1.2) }
   
-  if (has_sub)  { title(sub = sub, adj = 0, line = 2.5, font.sub = 1, cex.sub = 0.9) }
+  if (has_sub)  { title(sub = sub, adj = 0, line = 2.5 + add_b, font.sub = 1, cex.sub = 0.9) }
   
   if (has_note) {
     
     col_note <- if (par("col.sub") == "black") "grey50" else par("col.sub")
     
-    mtext(mar_note, side = 1, line = 1, adj = 1.0, cex = .90, col = col_note)
+    mtext(mar_note, side = 1, line = 1 + add_b, adj = 1.0, cex = .90, col = col_note)
     
   }
   
@@ -1989,6 +2165,12 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 # - Expose the line width of grid lines as 'lwd_grid' argument (default: .60, as before). [2026-12-27]
 
+# - Enable changing the orientation of the entire layout: 'rotate' (by multiples of 90 degrees for "tile"/"line", 
+#   by any angle for "pie"/"donut") and 'flip' (swap rows and columns, or reverse the direction of "pie"/"donut"). 
+#   Positions are mapped before drawing (by map_xy(), see util_plot.R); texts and shapes stay upright. [2026-12-31]
+
+# - Fix cut-off palette names in "tile" layouts with multiple palettes (by a wider left margin). [2026-12-31]
+
 
 ## ToDo: ------
 
@@ -1996,13 +2178,7 @@ plot_swatch <- function(pal = "unikn_all",    # palette(s) or keyword
 
 # ToDo next: ----
 
-# ToDo 1: Add options for flipping / rotating plots:
-# - rectangular layouts (bands or grids): Rotate entire layout by -90, +90, or 180 degrees
-# - round layouts (pies and donuts): Rotate entire layout by some angle. 
-# Notes: 
-# - If the plot was an object (with full x/y-coordinates), flipping could be done AFTER all plotting is done. 
-#   (by simply swapping x/y-coordinates).
-# - This function should probably be a general drawing helper utility (in util_plot.R).
+# - none
 
 
 # ToDo in future: ------

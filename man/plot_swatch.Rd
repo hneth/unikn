@@ -22,6 +22,8 @@ plot_swatch(
   ncol = NULL,
   nrow = NULL,
   asp = NULL,
+  rotate = 0,
+  flip = FALSE,
   col_bg = NULL,
   col_brd = NULL,
   lwd_brd = NULL,
@@ -174,6 +176,23 @@ Default: \code{asp = NULL} (i.e., fill the plotting area for
 tiles/lines; \code{asp = 1} is enforced for \code{"pie"}/\code{"donut"} 
 and can be set to \code{1} for square tiles).}
 
+\item{rotate}{Rotation angle of the entire layout (in degrees, counterclockwise).
+In \code{"tile"} and \code{"line"} layouts, \code{rotate} must be a multiple of 90
+(e.g., \code{90}, \code{-90}, or \code{180}), whereas \code{"pie"} and \code{"donut"}
+layouts can be rotated by any angle.
+Only the positions of colors are rotated: Shapes, labels, and names stay upright,
+and \code{adj_x}, \code{adj_y}, and \code{angle} refer to the plot as shown.
+By contrast, \code{ncol} and \code{nrow} describe a \code{"tile"} layout
+before it is flipped or rotated.
+Default: \code{rotate = 0} (i.e., no rotation).}
+
+\item{flip}{Flip the entire layout (before any rotation)?
+In \code{"tile"} and \code{"line"} layouts, \code{flip = TRUE} swaps rows and columns
+(i.e., tiles are filled by column, and palettes are shown as vertical bands, from left to right).
+In \code{"pie"} and \code{"donut"} layouts, \code{flip = TRUE} reverses the direction
+of colors (i.e., counterclockwise).
+Default: \code{flip = FALSE}.}
+
 \item{col_bg}{Color of plot background. 
 Default: \code{col_bg = NULL} (i.e., the current background color, \code{par("bg")}).}
 
@@ -324,6 +343,12 @@ plot_swatch(pal_unikn_pref, layout = "line", shape = "circle", adj_y = c(-.1, 0,
 plot_swatch(pal_unikn_pref, angle = 45, size = .8, asp = 1)         # constant value 
 plot_swatch(pal_unikn_pref, angle = seq(0, 80, by = 10), asp = 1)   # an angle per color
 plot_swatch(pal_unikn_pref, angle = c(0, -10, +10), asp = 1)        # recycling
+
+# Orienting the entire layout (rotate and flip):
+plot_swatch(pal_unikn_pref, layout = "line", rotate = -90)                # vertical (colors from top to bottom)
+plot_swatch(list(pal_seeblau, pal_pinky, pal_seegruen), flip = TRUE)      # compare palettes as columns
+plot_swatch(pal_unikn_pref, ncol = 3, labels = "nr", asp = 1, flip = TRUE)  # fill tiles by column
+plot_swatch(pal_unikn_pref, layout = "pie", shape = NA, rotate = 45)      # rotate by any angle
 
 # Reference grids (by layout):
 plot_swatch(sample(vivcol, 16), asp = 1, grid = TRUE)                    # through mark centers
